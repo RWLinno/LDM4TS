@@ -1,0 +1,332 @@
+[1mBasic Config[0m
+  Task Name:          zero_shot_forecast  Is Training:        1                   
+  Model ID:           ETTh2_ETTm2_96_96   Model:              LightTS             
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        32                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                2                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:2
+Learnable model parameters: 18,490
+Total model parameters: 18,490
+>>>>>>>start training : zero_shot_forecast_ETTh2_ETTm2_96_96_LightTS_ETTh2_ftM_sl96_ll48_pl96_dm128_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8449
+val 2785
+test 11425
+Train data: ETTh2.csv
+Vali data: ETTh2.csv
+Test data: ETTm2.csv
+	iters: 100, epoch: 1 | loss: 0.3760477
+	speed: 0.0206s/iter; left time: 52.5315s
+	iters: 200, epoch: 1 | loss: 0.2387377
+	speed: 0.0063s/iter; left time: 15.3565s
+Epoch: 1 cost time: 3.2451364994049072
+Epoch: 1, Steps: 265 | Train Loss: 0.4920564 Vali Loss: 0.2593302 Test Loss: 0.2848318
+Validation loss decreased (inf --> 0.259330).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh2_ETTm2_96_96_LightTS_ETTh2_ftM_sl96_ll48_pl96_dm128_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.2338872
+	speed: 0.0549s/iter; left time: 125.5850s
+	iters: 200, epoch: 2 | loss: 0.2183440
+	speed: 0.0053s/iter; left time: 11.5641s
+Epoch: 2 cost time: 2.3342173099517822
+Epoch: 2, Steps: 265 | Train Loss: 0.3717851 Vali Loss: 0.3186116 Test Loss: 0.4266559
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.4699500
+	speed: 0.0431s/iter; left time: 87.0351s
+	iters: 200, epoch: 3 | loss: 0.4708458
+	speed: 0.0075s/iter; left time: 14.5022s
+Epoch: 3 cost time: 2.521263360977173
+Epoch: 3, Steps: 265 | Train Loss: 0.3370136 Vali Loss: 0.3894898 Test Loss: 0.6433615
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.3607146
+	speed: 0.0678s/iter; left time: 119.0082s
+	iters: 200, epoch: 4 | loss: 0.3423193
+	speed: 0.0072s/iter; left time: 11.9897s
+Epoch: 4 cost time: 3.6007351875305176
+Epoch: 4, Steps: 265 | Train Loss: 0.3240579 Vali Loss: 0.4169600 Test Loss: 0.7489478
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : zero_shot_forecast_ETTh2_ETTm2_96_96_LightTS_ETTh2_ftM_sl96_ll48_pl96_dm128_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 11425
+Test data: ETTm2.csv
+Test shape: (11425, 96, 7) (11425, 96, 7)
+Test shape: (11425, 96, 7) (11425, 96, 7)
+MSE: 0.2853163480758667, MAE: 0.38534167408943176, DTW: not calculated
+[1mBasic Config[0m
+  Task Name:          zero_shot_forecast  Is Training:        1                   
+  Model ID:           ETTh2_ETTm2_96_192  Model:              LightTS             
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        32                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                2                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:2
+Learnable model parameters: 29,434
+Total model parameters: 29,434
+>>>>>>>start training : zero_shot_forecast_ETTh2_ETTm2_96_192_LightTS_ETTh2_ftM_sl96_ll48_pl192_dm128_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8353
+val 2689
+test 11329
+Train data: ETTh2.csv
+Vali data: ETTh2.csv
+Test data: ETTm2.csv
+	iters: 100, epoch: 1 | loss: 0.7015098
+	speed: 0.0494s/iter; left time: 124.6432s
+	iters: 200, epoch: 1 | loss: 0.4870716
+	speed: 0.0281s/iter; left time: 68.0357s
+Epoch: 1 cost time: 9.327292442321777
+Epoch: 1, Steps: 262 | Train Loss: 0.5618293 Vali Loss: 0.3654202 Test Loss: 0.4810829
+Validation loss decreased (inf --> 0.365420).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh2_ETTm2_96_192_LightTS_ETTh2_ftM_sl96_ll48_pl192_dm128_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.3942703
+	speed: 0.6138s/iter; left time: 1386.5868s
+	iters: 200, epoch: 2 | loss: 0.4734256
+	speed: 0.0290s/iter; left time: 62.5545s
+Epoch: 2 cost time: 8.900396585464478
+Epoch: 2, Steps: 262 | Train Loss: 0.4358041 Vali Loss: 0.5485300 Test Loss: 1.0911287
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.4354564
+	speed: 0.6265s/iter; left time: 1251.1720s
+	iters: 200, epoch: 3 | loss: 0.2228239
+	speed: 0.0281s/iter; left time: 53.3464s
+Epoch: 3 cost time: 8.861814022064209
+Epoch: 3, Steps: 262 | Train Loss: 0.4007272 Vali Loss: 0.6825919 Test Loss: 1.5820997
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.5845094
+	speed: 0.4543s/iter; left time: 788.1973s
+	iters: 200, epoch: 4 | loss: 0.2727608
+	speed: 0.0243s/iter; left time: 39.6726s
+Epoch: 4 cost time: 7.295175790786743
+Epoch: 4, Steps: 262 | Train Loss: 0.3884903 Vali Loss: 0.8691202 Test Loss: 2.2168055
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : zero_shot_forecast_ETTh2_ETTm2_96_192_LightTS_ETTh2_ftM_sl96_ll48_pl192_dm128_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 11329
+Test data: ETTm2.csv
+Test shape: (11329, 192, 7) (11329, 192, 7)
+Test shape: (11329, 192, 7) (11329, 192, 7)
+MSE: 0.481851726770401, MAE: 0.4986334443092346, DTW: not calculated
+[1mBasic Config[0m
+  Task Name:          zero_shot_forecast  Is Training:        1                   
+  Model ID:           ETTh2_ETTm2_96_336  Model:              LightTS             
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        32                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                2                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:2
+Learnable model parameters: 45,850
+Total model parameters: 45,850
+>>>>>>>start training : zero_shot_forecast_ETTh2_ETTm2_96_336_LightTS_ETTh2_ftM_sl96_ll48_pl336_dm128_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8209
+val 2545
+test 11185
+Train data: ETTh2.csv
+Vali data: ETTh2.csv
+Test data: ETTm2.csv
+	iters: 100, epoch: 1 | loss: 0.7704388
+	speed: 0.0818s/iter; left time: 202.0582s
+	iters: 200, epoch: 1 | loss: 0.4747491
+	speed: 0.0487s/iter; left time: 115.5779s
+Epoch: 1 cost time: 14.349817037582397
+Epoch: 1, Steps: 257 | Train Loss: 0.6408349 Vali Loss: 0.5036852 Test Loss: 0.7987294
+Validation loss decreased (inf --> 0.503685).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh2_ETTm2_96_336_LightTS_ETTh2_ftM_sl96_ll48_pl336_dm128_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.6126187
+	speed: 0.6760s/iter; left time: 1496.6874s
+	iters: 200, epoch: 2 | loss: 0.4726812
+	speed: 0.0613s/iter; left time: 129.5313s
+Epoch: 2 cost time: 16.043532371520996
+Epoch: 2, Steps: 257 | Train Loss: 0.4982317 Vali Loss: 0.6671059 Test Loss: 1.2793673
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.4142216
+	speed: 0.6436s/iter; left time: 1259.5162s
+	iters: 200, epoch: 3 | loss: 0.6441310
+	speed: 0.0420s/iter; left time: 78.0453s
+Epoch: 3 cost time: 11.592299461364746
+Epoch: 3, Steps: 257 | Train Loss: 0.4641985 Vali Loss: 0.7578353 Test Loss: 1.6318035
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.3526815
+	speed: 0.2073s/iter; left time: 352.3671s
+	iters: 200, epoch: 4 | loss: 0.3290616
+	speed: 0.0302s/iter; left time: 48.2821s
+Epoch: 4 cost time: 7.031261682510376
+Epoch: 4, Steps: 257 | Train Loss: 0.4520930 Vali Loss: 0.8330271 Test Loss: 1.9100749
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : zero_shot_forecast_ETTh2_ETTm2_96_336_LightTS_ETTh2_ftM_sl96_ll48_pl336_dm128_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 11185
+Test data: ETTm2.csv
+Test shape: (11185, 336, 7) (11185, 336, 7)
+Test shape: (11185, 336, 7) (11185, 336, 7)
+MSE: 0.7993887662887573, MAE: 0.6559272408485413, DTW: not calculated
+[1mBasic Config[0m
+  Task Name:          zero_shot_forecast  Is Training:        1                   
+  Model ID:           ETTh2_ETTm2_96_720  Model:              LightTS             
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        32                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                2                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:2
+Learnable model parameters: 89,626
+Total model parameters: 89,626
+>>>>>>>start training : zero_shot_forecast_ETTh2_ETTm2_96_720_LightTS_ETTh2_ftM_sl96_ll48_pl720_dm128_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7825
+val 2161
+test 10801
+Train data: ETTh2.csv
+Vali data: ETTh2.csv
+Test data: ETTm2.csv
+	iters: 100, epoch: 1 | loss: 1.0787735
+	speed: 0.0417s/iter; left time: 98.1176s
+	iters: 200, epoch: 1 | loss: 0.6610302
+	speed: 0.0195s/iter; left time: 43.9653s
+Epoch: 1 cost time: 6.491692781448364
+Epoch: 1, Steps: 245 | Train Loss: 0.7618298 Vali Loss: 0.7104933 Test Loss: 1.2455925
+Validation loss decreased (inf --> 0.710493).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh2_ETTm2_96_720_LightTS_ETTh2_ftM_sl96_ll48_pl720_dm128_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.4354315
+	speed: 0.0891s/iter; left time: 187.6099s
+	iters: 200, epoch: 2 | loss: 0.8273665
+	speed: 0.0074s/iter; left time: 14.9247s
+Epoch: 2 cost time: 4.241132497787476
+Epoch: 2, Steps: 245 | Train Loss: 0.6164582 Vali Loss: 0.7749308 Test Loss: 1.4498655
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.6443713
+	speed: 0.0675s/iter; left time: 125.6426s
+	iters: 200, epoch: 3 | loss: 0.7239212
+	speed: 0.0065s/iter; left time: 11.4678s
+Epoch: 3 cost time: 2.6959025859832764
+Epoch: 3, Steps: 245 | Train Loss: 0.5752579 Vali Loss: 0.9190149 Test Loss: 1.8872846
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.5330469
+	speed: 0.0754s/iter; left time: 121.7685s
+	iters: 200, epoch: 4 | loss: 0.9015977
+	speed: 0.0114s/iter; left time: 17.3314s
+Epoch: 4 cost time: 4.315364360809326
+Epoch: 4, Steps: 245 | Train Loss: 0.5602279 Vali Loss: 0.9716042 Test Loss: 2.1548233
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : zero_shot_forecast_ETTh2_ETTm2_96_720_LightTS_ETTh2_ftM_sl96_ll48_pl720_dm128_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 10801
+Test data: ETTm2.csv
+Test shape: (10801, 720, 7) (10801, 720, 7)
+Test shape: (10801, 720, 7) (10801, 720, 7)
+MSE: 1.2463418245315552, MAE: 0.8014739155769348, DTW: not calculated

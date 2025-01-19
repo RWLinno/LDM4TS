@@ -1,0 +1,662 @@
+True
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           weather_96_192      Model:              ScoreGrad           
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/weather/  
+  Data Path:          weather.csv         Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           192                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             21                  Dec In:             21                  
+  C Out:              21                  d model:            32                  
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               32                  
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 4,018,911
+Total model parameters: 4,018,911
+>>>>>>>start training : long_term_forecast_weather_96_192_ScoreGrad_custom_ftM_sl96_ll48_pl192_dm32_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 36600
+val 5079
+test 10348
+	iters: 100, epoch: 1 | loss: 0.8968166
+	speed: 0.0554s/iter; left time: 628.2195s
+	iters: 200, epoch: 1 | loss: 0.6581742
+	speed: 0.0401s/iter; left time: 450.6973s
+	iters: 300, epoch: 1 | loss: 0.7194027
+	speed: 0.0408s/iter; left time: 454.1513s
+	iters: 400, epoch: 1 | loss: 0.9920968
+	speed: 0.0404s/iter; left time: 445.8177s
+	iters: 500, epoch: 1 | loss: 0.8899359
+	speed: 0.0409s/iter; left time: 447.3891s
+	iters: 600, epoch: 1 | loss: 0.6844941
+	speed: 0.0422s/iter; left time: 456.9991s
+	iters: 700, epoch: 1 | loss: 0.8230603
+	speed: 0.0421s/iter; left time: 451.9286s
+	iters: 800, epoch: 1 | loss: 0.7245899
+	speed: 0.0435s/iter; left time: 463.3529s
+	iters: 900, epoch: 1 | loss: 1.2776905
+	speed: 0.0430s/iter; left time: 453.2445s
+	iters: 1000, epoch: 1 | loss: 0.9554219
+	speed: 0.0479s/iter; left time: 500.1652s
+	iters: 1100, epoch: 1 | loss: 0.9749897
+	speed: 0.0563s/iter; left time: 581.7157s
+Epoch: 1 cost time: 52.59327697753906
+Epoch: 1, Steps: 1144 | Train Loss: 0.9477050 Vali Loss: 0.8766595 Test Loss: 0.3168460
+Validation loss decreased (inf --> 0.876659).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_weather_96_192_ScoreGrad_custom_ftM_sl96_ll48_pl192_dm32_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.7953478
+	speed: 0.4847s/iter; left time: 4942.2228s
+	iters: 200, epoch: 2 | loss: 0.8264208
+	speed: 0.0791s/iter; left time: 798.8687s
+	iters: 300, epoch: 2 | loss: 0.8236368
+	speed: 0.0788s/iter; left time: 787.9537s
+	iters: 400, epoch: 2 | loss: 1.4145120
+	speed: 0.0789s/iter; left time: 780.5781s
+	iters: 500, epoch: 2 | loss: 0.9975261
+	speed: 0.0789s/iter; left time: 772.9683s
+	iters: 600, epoch: 2 | loss: 0.7584867
+	speed: 0.0730s/iter; left time: 707.6145s
+	iters: 700, epoch: 2 | loss: 0.9283965
+	speed: 0.0782s/iter; left time: 750.9123s
+	iters: 800, epoch: 2 | loss: 0.8450516
+	speed: 0.0785s/iter; left time: 745.6911s
+	iters: 900, epoch: 2 | loss: 1.0350252
+	speed: 0.0801s/iter; left time: 752.5495s
+	iters: 1000, epoch: 2 | loss: 1.8323450
+	speed: 0.0792s/iter; left time: 736.3996s
+	iters: 1100, epoch: 2 | loss: 0.7334807
+	speed: 0.0796s/iter; left time: 732.1680s
+Epoch: 2 cost time: 90.03214287757874
+Epoch: 2, Steps: 1144 | Train Loss: 0.9475547 Vali Loss: 0.8762449 Test Loss: 0.3169462
+Validation loss decreased (0.876659 --> 0.876245).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_weather_96_192_ScoreGrad_custom_ftM_sl96_ll48_pl192_dm32_fs1_0/checkpoint.pth
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.7680020
+	speed: 0.5185s/iter; left time: 4693.9879s
+	iters: 200, epoch: 3 | loss: 0.7808896
+	speed: 0.0789s/iter; left time: 706.3338s
+	iters: 300, epoch: 3 | loss: 0.8000962
+	speed: 0.0804s/iter; left time: 711.4629s
+	iters: 400, epoch: 3 | loss: 1.3377571
+	speed: 0.0809s/iter; left time: 707.7487s
+	iters: 500, epoch: 3 | loss: 0.8846420
+	speed: 0.0819s/iter; left time: 708.9865s
+	iters: 600, epoch: 3 | loss: 1.1592054
+	speed: 0.0807s/iter; left time: 689.9700s
+	iters: 700, epoch: 3 | loss: 0.7964129
+	speed: 0.0797s/iter; left time: 673.7826s
+	iters: 800, epoch: 3 | loss: 0.8840422
+	speed: 0.0758s/iter; left time: 633.2399s
+	iters: 900, epoch: 3 | loss: 0.7483060
+	speed: 0.0766s/iter; left time: 631.7711s
+	iters: 1000, epoch: 3 | loss: 1.1824669
+	speed: 0.0778s/iter; left time: 634.1671s
+	iters: 1100, epoch: 3 | loss: 0.8223742
+	speed: 0.0804s/iter; left time: 647.2516s
+Epoch: 3 cost time: 91.11355829238892
+Epoch: 3, Steps: 1144 | Train Loss: 0.9477893 Vali Loss: 0.8756313 Test Loss: 0.3169725
+Validation loss decreased (0.876245 --> 0.875631).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_weather_96_192_ScoreGrad_custom_ftM_sl96_ll48_pl192_dm32_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.7030110
+	speed: 0.3982s/iter; left time: 3149.0600s
+	iters: 200, epoch: 4 | loss: 1.9166707
+	speed: 0.0465s/iter; left time: 363.2176s
+	iters: 300, epoch: 4 | loss: 1.2496080
+	speed: 0.0836s/iter; left time: 644.4731s
+	iters: 400, epoch: 4 | loss: 0.7888925
+	speed: 0.0826s/iter; left time: 628.5939s
+	iters: 500, epoch: 4 | loss: 0.8017396
+	speed: 0.0789s/iter; left time: 592.2410s
+	iters: 600, epoch: 4 | loss: 0.8289926
+	speed: 0.0780s/iter; left time: 577.7440s
+	iters: 700, epoch: 4 | loss: 0.8138735
+	speed: 0.0746s/iter; left time: 545.1310s
+	iters: 800, epoch: 4 | loss: 0.8550662
+	speed: 0.0758s/iter; left time: 546.2816s
+	iters: 900, epoch: 4 | loss: 0.9247434
+	speed: 0.0787s/iter; left time: 559.6870s
+	iters: 1000, epoch: 4 | loss: 0.8131475
+	speed: 0.0807s/iter; left time: 565.6659s
+	iters: 1100, epoch: 4 | loss: 0.9706806
+	speed: 0.0788s/iter; left time: 544.3139s
+Epoch: 4 cost time: 84.04637098312378
+Epoch: 4, Steps: 1144 | Train Loss: 0.9479322 Vali Loss: 0.8772613 Test Loss: 0.3170250
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 0.8999696
+	speed: 0.4924s/iter; left time: 3330.9991s
+	iters: 200, epoch: 5 | loss: 0.7314519
+	speed: 0.0749s/iter; left time: 498.8927s
+	iters: 300, epoch: 5 | loss: 0.8506761
+	speed: 0.0773s/iter; left time: 507.7285s
+	iters: 400, epoch: 5 | loss: 0.8836038
+	speed: 0.0731s/iter; left time: 472.4673s
+	iters: 500, epoch: 5 | loss: 1.2911477
+	speed: 0.0455s/iter; left time: 289.7032s
+	iters: 600, epoch: 5 | loss: 0.6333898
+	speed: 0.0424s/iter; left time: 265.4443s
+	iters: 700, epoch: 5 | loss: 0.9250185
+	speed: 0.0451s/iter; left time: 277.8930s
+	iters: 800, epoch: 5 | loss: 0.8847056
+	speed: 0.0428s/iter; left time: 259.8835s
+	iters: 900, epoch: 5 | loss: 1.2949387
+	speed: 0.0442s/iter; left time: 263.7115s
+	iters: 1000, epoch: 5 | loss: 0.7258186
+	speed: 0.0435s/iter; left time: 255.2934s
+	iters: 1100, epoch: 5 | loss: 1.2494518
+	speed: 0.0438s/iter; left time: 252.5609s
+Epoch: 5 cost time: 63.495595932006836
+Epoch: 5, Steps: 1144 | Train Loss: 0.9483163 Vali Loss: 0.8756196 Test Loss: 0.3168911
+Validation loss decreased (0.875631 --> 0.875620).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_weather_96_192_ScoreGrad_custom_ftM_sl96_ll48_pl192_dm32_fs1_0/checkpoint.pth
+Updating learning rate to 6.25e-05
+	iters: 100, epoch: 6 | loss: 0.7897872
+	speed: 0.2723s/iter; left time: 1530.4881s
+	iters: 200, epoch: 6 | loss: 0.7964204
+	speed: 0.0439s/iter; left time: 242.3717s
+	iters: 300, epoch: 6 | loss: 1.5882591
+	speed: 0.0441s/iter; left time: 238.9940s
+	iters: 400, epoch: 6 | loss: 0.7410070
+	speed: 0.0444s/iter; left time: 236.0551s
+	iters: 500, epoch: 6 | loss: 1.1309260
+	speed: 0.0452s/iter; left time: 235.8806s
+	iters: 600, epoch: 6 | loss: 0.9632043
+	speed: 0.0427s/iter; left time: 218.8883s
+	iters: 700, epoch: 6 | loss: 0.8887191
+	speed: 0.0457s/iter; left time: 229.3332s
+	iters: 800, epoch: 6 | loss: 0.8732169
+	speed: 0.0446s/iter; left time: 219.6895s
+	iters: 900, epoch: 6 | loss: 1.7349724
+	speed: 0.0439s/iter; left time: 211.4220s
+	iters: 1000, epoch: 6 | loss: 0.8720436
+	speed: 0.0425s/iter; left time: 200.5432s
+	iters: 1100, epoch: 6 | loss: 1.3389359
+	speed: 0.0447s/iter; left time: 206.4816s
+Epoch: 6 cost time: 50.76580214500427
+Epoch: 6, Steps: 1144 | Train Loss: 0.9475011 Vali Loss: 0.8766560 Test Loss: 0.3167943
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 3.125e-05
+	iters: 100, epoch: 7 | loss: 0.7057764
+	speed: 0.2837s/iter; left time: 1270.1160s
+	iters: 200, epoch: 7 | loss: 1.2483860
+	speed: 0.0454s/iter; left time: 198.7463s
+	iters: 300, epoch: 7 | loss: 1.2152241
+	speed: 0.0426s/iter; left time: 182.3638s
+	iters: 400, epoch: 7 | loss: 0.8552305
+	speed: 0.0458s/iter; left time: 191.3807s
+	iters: 500, epoch: 7 | loss: 1.2394601
+	speed: 0.0460s/iter; left time: 187.7360s
+	iters: 600, epoch: 7 | loss: 1.1412446
+	speed: 0.0459s/iter; left time: 182.4864s
+	iters: 700, epoch: 7 | loss: 0.9269961
+	speed: 0.0451s/iter; left time: 174.9398s
+	iters: 800, epoch: 7 | loss: 0.8163843
+	speed: 0.0454s/iter; left time: 171.6050s
+	iters: 900, epoch: 7 | loss: 1.4661229
+	speed: 0.0465s/iter; left time: 170.9213s
+	iters: 1000, epoch: 7 | loss: 0.8633367
+	speed: 0.0460s/iter; left time: 164.6225s
+	iters: 1100, epoch: 7 | loss: 0.8000736
+	speed: 0.0440s/iter; left time: 153.1337s
+Epoch: 7 cost time: 52.15403962135315
+Epoch: 7, Steps: 1144 | Train Loss: 0.9481098 Vali Loss: 0.8770807 Test Loss: 0.3168145
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 1.5625e-05
+	iters: 100, epoch: 8 | loss: 0.8112553
+	speed: 0.2963s/iter; left time: 987.5702s
+	iters: 200, epoch: 8 | loss: 0.6328533
+	speed: 0.0451s/iter; left time: 145.7054s
+	iters: 300, epoch: 8 | loss: 0.9200185
+	speed: 0.0438s/iter; left time: 137.3511s
+	iters: 400, epoch: 8 | loss: 1.0390095
+	speed: 0.0429s/iter; left time: 130.1461s
+	iters: 500, epoch: 8 | loss: 0.8339401
+	speed: 0.0402s/iter; left time: 117.9978s
+	iters: 600, epoch: 8 | loss: 1.4047194
+	speed: 0.0396s/iter; left time: 112.0760s
+	iters: 700, epoch: 8 | loss: 0.7913145
+	speed: 0.0395s/iter; left time: 108.0493s
+	iters: 800, epoch: 8 | loss: 0.7489027
+	speed: 0.0398s/iter; left time: 104.7027s
+	iters: 900, epoch: 8 | loss: 1.0230572
+	speed: 0.0418s/iter; left time: 105.9177s
+	iters: 1000, epoch: 8 | loss: 0.8264453
+	speed: 0.0415s/iter; left time: 100.8652s
+	iters: 1100, epoch: 8 | loss: 0.8114123
+	speed: 0.0414s/iter; left time: 96.5742s
+Epoch: 8 cost time: 48.12974953651428
+Epoch: 8, Steps: 1144 | Train Loss: 0.9477503 Vali Loss: 0.8772149 Test Loss: 0.3168626
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_weather_96_192_ScoreGrad_custom_ftM_sl96_ll48_pl192_dm32_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 10348
+test shape: (10348, 192, 21) (10348, 192, 21)
+test shape: (10348, 192, 21) (10348, 192, 21)
+mse:0.31735971570014954, mae:0.3341238498687744, dtw:-999
+True
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           weather_96_336      Model:              ScoreGrad           
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/weather/  
+  Data Path:          weather.csv         Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           336                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             21                  Dec In:             21                  
+  C Out:              21                  d model:            32                  
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               32                  
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 4,018,911
+Total model parameters: 4,018,911
+>>>>>>>start training : long_term_forecast_weather_96_336_ScoreGrad_custom_ftM_sl96_ll48_pl336_dm32_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 36456
+val 4935
+test 10204
+	iters: 100, epoch: 1 | loss: 0.8450350
+	speed: 0.0674s/iter; left time: 761.5501s
+	iters: 200, epoch: 1 | loss: 0.9383530
+	speed: 0.0596s/iter; left time: 667.1535s
+	iters: 300, epoch: 1 | loss: 1.1801807
+	speed: 0.0576s/iter; left time: 639.9024s
+	iters: 400, epoch: 1 | loss: 1.1645677
+	speed: 0.0569s/iter; left time: 626.4720s
+	iters: 500, epoch: 1 | loss: 0.7983232
+	speed: 0.0606s/iter; left time: 660.0885s
+	iters: 600, epoch: 1 | loss: 0.8514121
+	speed: 0.0593s/iter; left time: 640.8630s
+	iters: 700, epoch: 1 | loss: 0.8910508
+	speed: 0.0595s/iter; left time: 636.9216s
+	iters: 800, epoch: 1 | loss: 1.1748304
+	speed: 0.0601s/iter; left time: 637.3971s
+	iters: 900, epoch: 1 | loss: 1.0064175
+	speed: 0.0591s/iter; left time: 620.2573s
+	iters: 1000, epoch: 1 | loss: 1.3389920
+	speed: 0.0596s/iter; left time: 619.6289s
+	iters: 1100, epoch: 1 | loss: 0.7884194
+	speed: 0.0581s/iter; left time: 598.9055s
+Epoch: 1 cost time: 68.07817220687866
+Epoch: 1, Steps: 1140 | Train Loss: 0.9968112 Vali Loss: 0.9514109 Test Loss: 0.3662769
+Validation loss decreased (inf --> 0.951411).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_weather_96_336_ScoreGrad_custom_ftM_sl96_ll48_pl336_dm32_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.7875022
+	speed: 0.4047s/iter; left time: 4112.1247s
+	iters: 200, epoch: 2 | loss: 0.9537241
+	speed: 0.0589s/iter; left time: 592.1509s
+	iters: 300, epoch: 2 | loss: 0.9393340
+	speed: 0.0577s/iter; left time: 574.6096s
+	iters: 400, epoch: 2 | loss: 1.0514191
+	speed: 0.0588s/iter; left time: 579.4131s
+	iters: 500, epoch: 2 | loss: 0.7940521
+	speed: 0.0579s/iter; left time: 564.9170s
+	iters: 600, epoch: 2 | loss: 1.3929768
+	speed: 0.0576s/iter; left time: 556.2010s
+	iters: 700, epoch: 2 | loss: 1.1610950
+	speed: 0.0581s/iter; left time: 555.7433s
+	iters: 800, epoch: 2 | loss: 1.0559267
+	speed: 0.0601s/iter; left time: 568.5136s
+	iters: 900, epoch: 2 | loss: 0.8934979
+	speed: 0.0560s/iter; left time: 524.5509s
+	iters: 1000, epoch: 2 | loss: 1.3825114
+	speed: 0.0566s/iter; left time: 524.4183s
+	iters: 1100, epoch: 2 | loss: 1.0445865
+	speed: 0.0595s/iter; left time: 544.8086s
+Epoch: 2 cost time: 66.59302353858948
+Epoch: 2, Steps: 1140 | Train Loss: 0.9965372 Vali Loss: 0.9526535 Test Loss: 0.3664495
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 1.0278252
+	speed: 0.4166s/iter; left time: 3758.0584s
+	iters: 200, epoch: 3 | loss: 0.9012907
+	speed: 0.0585s/iter; left time: 521.5081s
+	iters: 300, epoch: 3 | loss: 1.2383927
+	speed: 0.0577s/iter; left time: 508.6869s
+	iters: 400, epoch: 3 | loss: 0.8647104
+	speed: 0.0589s/iter; left time: 513.6332s
+	iters: 500, epoch: 3 | loss: 0.9509107
+	speed: 0.0604s/iter; left time: 520.4764s
+	iters: 600, epoch: 3 | loss: 0.7512373
+	speed: 0.0574s/iter; left time: 488.8948s
+	iters: 700, epoch: 3 | loss: 0.9340913
+	speed: 0.0590s/iter; left time: 497.1685s
+	iters: 800, epoch: 3 | loss: 0.8052257
+	speed: 0.0592s/iter; left time: 492.9032s
+	iters: 900, epoch: 3 | loss: 0.9353001
+	speed: 0.0590s/iter; left time: 485.1449s
+	iters: 1000, epoch: 3 | loss: 0.8060191
+	speed: 0.0593s/iter; left time: 481.7712s
+	iters: 1100, epoch: 3 | loss: 0.9337578
+	speed: 0.0572s/iter; left time: 458.7190s
+Epoch: 3 cost time: 67.39176321029663
+Epoch: 3, Steps: 1140 | Train Loss: 0.9968009 Vali Loss: 0.9519513 Test Loss: 0.3662663
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.8898701
+	speed: 0.4054s/iter; left time: 3195.1909s
+	iters: 200, epoch: 4 | loss: 1.4628733
+	speed: 0.0576s/iter; left time: 447.8856s
+	iters: 300, epoch: 4 | loss: 0.8378171
+	speed: 0.0571s/iter; left time: 438.8208s
+	iters: 400, epoch: 4 | loss: 0.8239815
+	speed: 0.0600s/iter; left time: 454.9888s
+	iters: 500, epoch: 4 | loss: 1.2050374
+	speed: 0.0589s/iter; left time: 440.6358s
+	iters: 600, epoch: 4 | loss: 0.7935239
+	speed: 0.0594s/iter; left time: 438.1008s
+	iters: 700, epoch: 4 | loss: 1.2194229
+	speed: 0.0588s/iter; left time: 427.7890s
+	iters: 800, epoch: 4 | loss: 1.3695658
+	speed: 0.0585s/iter; left time: 420.2432s
+	iters: 900, epoch: 4 | loss: 0.8353295
+	speed: 0.0576s/iter; left time: 408.0529s
+	iters: 1000, epoch: 4 | loss: 0.8422942
+	speed: 0.0595s/iter; left time: 415.6417s
+	iters: 1100, epoch: 4 | loss: 0.8492205
+	speed: 0.0588s/iter; left time: 404.3171s
+Epoch: 4 cost time: 67.17258429527283
+Epoch: 4, Steps: 1140 | Train Loss: 0.9966662 Vali Loss: 0.9544449 Test Loss: 0.3662882
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_weather_96_336_ScoreGrad_custom_ftM_sl96_ll48_pl336_dm32_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 10204
+test shape: (10204, 336, 21) (10204, 336, 21)
+test shape: (10204, 336, 21) (10204, 336, 21)
+mse:0.36644843220710754, mae:0.3640282452106476, dtw:-999
+True
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           weather_96_720      Model:              ScoreGrad           
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/weather/  
+  Data Path:          weather.csv         Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           720                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             21                  Dec In:             21                  
+  C Out:              21                  d model:            32                  
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               32                  
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 4,018,911
+Total model parameters: 4,018,911
+>>>>>>>start training : long_term_forecast_weather_96_720_ScoreGrad_custom_ftM_sl96_ll48_pl720_dm32_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 36072
+val 4551
+test 9820
+	iters: 100, epoch: 1 | loss: 1.0585147
+	speed: 0.1137s/iter; left time: 1271.3517s
+	iters: 200, epoch: 1 | loss: 1.1120348
+	speed: 0.1037s/iter; left time: 1149.3254s
+	iters: 300, epoch: 1 | loss: 1.1512078
+	speed: 0.1070s/iter; left time: 1174.7016s
+	iters: 400, epoch: 1 | loss: 1.0318389
+	speed: 0.1054s/iter; left time: 1146.6904s
+	iters: 500, epoch: 1 | loss: 0.9353662
+	speed: 0.1063s/iter; left time: 1145.8872s
+	iters: 600, epoch: 1 | loss: 1.5627074
+	speed: 0.1069s/iter; left time: 1141.3540s
+	iters: 700, epoch: 1 | loss: 1.0429791
+	speed: 0.1082s/iter; left time: 1145.2628s
+	iters: 800, epoch: 1 | loss: 1.0021870
+	speed: 0.1035s/iter; left time: 1084.8359s
+	iters: 900, epoch: 1 | loss: 1.0228369
+	speed: 0.1047s/iter; left time: 1086.7801s
+	iters: 1000, epoch: 1 | loss: 1.0505495
+	speed: 0.1047s/iter; left time: 1076.8276s
+	iters: 1100, epoch: 1 | loss: 1.1887163
+	speed: 0.1031s/iter; left time: 1049.3696s
+Epoch: 1 cost time: 119.57358717918396
+Epoch: 1, Steps: 1128 | Train Loss: 1.0610120 Vali Loss: 1.0635128 Test Loss: 0.4344821
+Validation loss decreased (inf --> 1.063513).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_weather_96_720_ScoreGrad_custom_ftM_sl96_ll48_pl720_dm32_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.9353411
+	speed: 0.6467s/iter; left time: 6501.6527s
+	iters: 200, epoch: 2 | loss: 0.9642229
+	speed: 0.1028s/iter; left time: 1023.0166s
+	iters: 300, epoch: 2 | loss: 0.9410896
+	speed: 0.1032s/iter; left time: 1016.5620s
+	iters: 400, epoch: 2 | loss: 1.2307992
+	speed: 0.1049s/iter; left time: 1022.6458s
+	iters: 500, epoch: 2 | loss: 1.1574136
+	speed: 0.1071s/iter; left time: 1034.0437s
+	iters: 600, epoch: 2 | loss: 1.0457059
+	speed: 0.1063s/iter; left time: 1015.8655s
+	iters: 700, epoch: 2 | loss: 1.0998099
+	speed: 0.1068s/iter; left time: 1009.1081s
+	iters: 800, epoch: 2 | loss: 0.9049579
+	speed: 0.1039s/iter; left time: 972.0464s
+	iters: 900, epoch: 2 | loss: 1.3819722
+	speed: 0.1024s/iter; left time: 947.6365s
+	iters: 1000, epoch: 2 | loss: 0.9656246
+	speed: 0.1037s/iter; left time: 948.8444s
+	iters: 1100, epoch: 2 | loss: 1.0070465
+	speed: 0.1059s/iter; left time: 958.8267s
+Epoch: 2 cost time: 118.6241250038147
+Epoch: 2, Steps: 1128 | Train Loss: 1.0601417 Vali Loss: 1.0608132 Test Loss: 0.4346323
+Validation loss decreased (1.063513 --> 1.060813).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_weather_96_720_ScoreGrad_custom_ftM_sl96_ll48_pl720_dm32_fs1_0/checkpoint.pth
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.8591781
+	speed: 0.6671s/iter; left time: 5954.2283s
+	iters: 200, epoch: 3 | loss: 0.9198068
+	speed: 0.1067s/iter; left time: 941.7032s
+	iters: 300, epoch: 3 | loss: 0.8751001
+	speed: 0.1043s/iter; left time: 910.0016s
+	iters: 400, epoch: 3 | loss: 1.4567993
+	speed: 0.1036s/iter; left time: 893.6671s
+	iters: 500, epoch: 3 | loss: 0.8201410
+	speed: 0.1031s/iter; left time: 878.6383s
+	iters: 600, epoch: 3 | loss: 1.1021955
+	speed: 0.1039s/iter; left time: 875.5807s
+	iters: 700, epoch: 3 | loss: 1.1602191
+	speed: 0.1036s/iter; left time: 862.5061s
+	iters: 800, epoch: 3 | loss: 0.9559053
+	speed: 0.1072s/iter; left time: 881.4792s
+	iters: 900, epoch: 3 | loss: 1.0832720
+	speed: 0.1061s/iter; left time: 861.9372s
+	iters: 1000, epoch: 3 | loss: 1.1278392
+	speed: 0.1063s/iter; left time: 852.9473s
+	iters: 1100, epoch: 3 | loss: 1.2528985
+	speed: 0.1054s/iter; left time: 835.3382s
+Epoch: 3 cost time: 119.11937165260315
+Epoch: 3, Steps: 1128 | Train Loss: 1.0608532 Vali Loss: 1.0599233 Test Loss: 0.4345235
+Validation loss decreased (1.060813 --> 1.059923).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_weather_96_720_ScoreGrad_custom_ftM_sl96_ll48_pl720_dm32_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.9658340
+	speed: 0.6710s/iter; left time: 5231.5290s
+	iters: 200, epoch: 4 | loss: 0.8845913
+	speed: 0.1029s/iter; left time: 791.6371s
+	iters: 300, epoch: 4 | loss: 0.8957049
+	speed: 0.1050s/iter; left time: 797.4462s
+	iters: 400, epoch: 4 | loss: 0.9959048
+	speed: 0.1046s/iter; left time: 783.9490s
+	iters: 500, epoch: 4 | loss: 0.9831801
+	speed: 0.1056s/iter; left time: 780.8660s
+	iters: 600, epoch: 4 | loss: 1.1266459
+	speed: 0.1063s/iter; left time: 775.8190s
+	iters: 700, epoch: 4 | loss: 0.9469849
+	speed: 0.1059s/iter; left time: 762.2275s
+	iters: 800, epoch: 4 | loss: 0.9332655
+	speed: 0.1058s/iter; left time: 750.8449s
+	iters: 900, epoch: 4 | loss: 1.0031310
+	speed: 0.1063s/iter; left time: 743.7007s
+	iters: 1000, epoch: 4 | loss: 1.1675757
+	speed: 0.1056s/iter; left time: 728.6279s
+	iters: 1100, epoch: 4 | loss: 1.1145869
+	speed: 0.1064s/iter; left time: 723.1735s
+Epoch: 4 cost time: 119.42133092880249
+Epoch: 4, Steps: 1128 | Train Loss: 1.0606753 Vali Loss: 1.0588623 Test Loss: 0.4345909
+Validation loss decreased (1.059923 --> 1.058862).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_weather_96_720_ScoreGrad_custom_ftM_sl96_ll48_pl720_dm32_fs1_0/checkpoint.pth
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 1.1283094
+	speed: 0.6708s/iter; left time: 4473.8490s
+	iters: 200, epoch: 5 | loss: 0.9434920
+	speed: 0.1087s/iter; left time: 713.9064s
+	iters: 300, epoch: 5 | loss: 0.9175451
+	speed: 0.1085s/iter; left time: 701.9963s
+	iters: 400, epoch: 5 | loss: 0.9050999
+	speed: 0.1073s/iter; left time: 683.2363s
+	iters: 500, epoch: 5 | loss: 1.2872920
+	speed: 0.1074s/iter; left time: 672.9986s
+	iters: 600, epoch: 5 | loss: 0.8607931
+	speed: 0.1072s/iter; left time: 661.1932s
+	iters: 700, epoch: 5 | loss: 1.1011097
+	speed: 0.1078s/iter; left time: 653.9373s
+	iters: 800, epoch: 5 | loss: 1.1596258
+	speed: 0.1059s/iter; left time: 631.8328s
+	iters: 900, epoch: 5 | loss: 0.8952671
+	speed: 0.1036s/iter; left time: 607.8482s
+	iters: 1000, epoch: 5 | loss: 0.8813522
+	speed: 0.1033s/iter; left time: 595.6670s
+	iters: 1100, epoch: 5 | loss: 0.9871711
+	speed: 0.1049s/iter; left time: 594.6147s
+Epoch: 5 cost time: 120.67476606369019
+Epoch: 5, Steps: 1128 | Train Loss: 1.0611616 Vali Loss: 1.0591776 Test Loss: 0.4345819
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 6.25e-05
+	iters: 100, epoch: 6 | loss: 1.4286498
+	speed: 0.6750s/iter; left time: 3739.9782s
+	iters: 200, epoch: 6 | loss: 1.2798046
+	speed: 0.1059s/iter; left time: 576.3104s
+	iters: 300, epoch: 6 | loss: 1.0640445
+	speed: 0.1075s/iter; left time: 574.0634s
+	iters: 400, epoch: 6 | loss: 1.4878509
+	speed: 0.1060s/iter; left time: 555.7049s
+	iters: 500, epoch: 6 | loss: 1.1456966
+	speed: 0.1040s/iter; left time: 534.4921s
+	iters: 600, epoch: 6 | loss: 0.8691195
+	speed: 0.1045s/iter; left time: 526.7272s
+	iters: 700, epoch: 6 | loss: 1.0114850
+	speed: 0.1041s/iter; left time: 514.5146s
+	iters: 800, epoch: 6 | loss: 0.9583247
+	speed: 0.1042s/iter; left time: 504.4763s
+	iters: 900, epoch: 6 | loss: 1.1731371
+	speed: 0.1043s/iter; left time: 494.4666s
+	iters: 1000, epoch: 6 | loss: 0.9272249
+	speed: 0.1056s/iter; left time: 490.1617s
+	iters: 1100, epoch: 6 | loss: 1.0320040
+	speed: 0.1061s/iter; left time: 481.6530s
+Epoch: 6 cost time: 119.64046120643616
+Epoch: 6, Steps: 1128 | Train Loss: 1.0607727 Vali Loss: 1.0602958 Test Loss: 0.4345856
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 3.125e-05
+	iters: 100, epoch: 7 | loss: 0.9403659
+	speed: 0.6730s/iter; left time: 2970.1657s
+	iters: 200, epoch: 7 | loss: 0.9644293
+	speed: 0.1035s/iter; left time: 446.4394s
+	iters: 300, epoch: 7 | loss: 1.1438519
+	speed: 0.1043s/iter; left time: 439.2818s
+	iters: 400, epoch: 7 | loss: 0.9137574
+	speed: 0.1036s/iter; left time: 425.9025s
+	iters: 500, epoch: 7 | loss: 0.9628713
+	speed: 0.1033s/iter; left time: 414.5183s
+	iters: 600, epoch: 7 | loss: 1.1061804
+	speed: 0.1049s/iter; left time: 410.5489s
+	iters: 700, epoch: 7 | loss: 1.1548557
+	speed: 0.1094s/iter; left time: 417.2657s
+	iters: 800, epoch: 7 | loss: 1.3387114
+	speed: 0.1098s/iter; left time: 407.5655s
+	iters: 900, epoch: 7 | loss: 0.9801731
+	speed: 0.1098s/iter; left time: 396.6082s
+	iters: 1000, epoch: 7 | loss: 1.1798934
+	speed: 0.1086s/iter; left time: 381.6636s
+	iters: 1100, epoch: 7 | loss: 1.2746686
+	speed: 0.1102s/iter; left time: 375.9630s
+Epoch: 7 cost time: 121.09819197654724
+Epoch: 7, Steps: 1128 | Train Loss: 1.0608155 Vali Loss: 1.0609093 Test Loss: 0.4344875
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_weather_96_720_ScoreGrad_custom_ftM_sl96_ll48_pl720_dm32_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 9820
+test shape: (9820, 720, 21) (9820, 720, 21)
+test shape: (9820, 720, 21) (9820, 720, 21)
+mse:0.43447259068489075, mae:0.4050668478012085, dtw:-999

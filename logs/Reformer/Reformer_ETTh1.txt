@@ -1,0 +1,396 @@
+nohup: ignoring input
+True
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh1_96_96         Model:              Reformer            
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            512                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               2048                
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        10                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.0001              
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 5,794,823
+Total model parameters: 5,794,823
+>>>>>>>start training : long_term_forecast_ETTh1_96_96_Reformer_ETTh1_ftM_sl96_ll48_pl96_dm512_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8449
+val 2785
+test 2785
+	iters: 100, epoch: 1 | loss: 0.4774607
+	speed: 0.0709s/iter; left time: 180.7717s
+	iters: 200, epoch: 1 | loss: 0.4434385
+	speed: 0.0575s/iter; left time: 140.9861s
+Epoch: 1 cost time: 16.559162139892578
+Epoch: 1, Steps: 265 | Train Loss: 0.5208897 Vali Loss: 0.9991682 Test Loss: 0.8924805
+Validation loss decreased (inf --> 0.999168).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh1_96_96_Reformer_ETTh1_ftM_sl96_ll48_pl96_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.4509586
+	speed: 0.1650s/iter; left time: 377.0949s
+	iters: 200, epoch: 2 | loss: 0.3489116
+	speed: 0.0581s/iter; left time: 127.0866s
+Epoch: 2 cost time: 15.611160516738892
+Epoch: 2, Steps: 265 | Train Loss: 0.3912962 Vali Loss: 0.9538420 Test Loss: 0.8508859
+Validation loss decreased (0.999168 --> 0.953842).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh1_96_96_Reformer_ETTh1_ftM_sl96_ll48_pl96_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 5e-05
+	iters: 100, epoch: 3 | loss: 0.3343317
+	speed: 0.1674s/iter; left time: 338.2275s
+	iters: 200, epoch: 3 | loss: 0.3658718
+	speed: 0.0581s/iter; left time: 111.6170s
+Epoch: 3 cost time: 15.704002380371094
+Epoch: 3, Steps: 265 | Train Loss: 0.3494313 Vali Loss: 1.0344146 Test Loss: 0.8324190
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 2.5e-05
+	iters: 100, epoch: 4 | loss: 0.3379957
+	speed: 0.1661s/iter; left time: 291.6065s
+	iters: 200, epoch: 4 | loss: 0.3525319
+	speed: 0.0573s/iter; left time: 94.8732s
+Epoch: 4 cost time: 15.63616394996643
+Epoch: 4, Steps: 265 | Train Loss: 0.3331167 Vali Loss: 1.0015050 Test Loss: 0.9085966
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 1.25e-05
+	iters: 100, epoch: 5 | loss: 0.3179158
+	speed: 0.1660s/iter; left time: 247.5501s
+	iters: 200, epoch: 5 | loss: 0.4224574
+	speed: 0.0569s/iter; left time: 79.1642s
+Epoch: 5 cost time: 15.49647045135498
+Epoch: 5, Steps: 265 | Train Loss: 0.3264347 Vali Loss: 1.0116554 Test Loss: 0.9110782
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ETTh1_96_96_Reformer_ETTh1_ftM_sl96_ll48_pl96_dm512_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2785
+test shape: (2785, 96, 7) (2785, 96, 7)
+test shape: (2785, 96, 7) (2785, 96, 7)
+mse:0.8519847393035889, mae:0.6808108687400818, dtw:-999
+True
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh1_96_192        Model:              Reformer            
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           192                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            512                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               2048                
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        10                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.0001              
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 5,794,823
+Total model parameters: 5,794,823
+>>>>>>>start training : long_term_forecast_ETTh1_96_192_Reformer_ETTh1_ftM_sl96_ll48_pl192_dm512_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8353
+val 2689
+test 2689
+	iters: 100, epoch: 1 | loss: 0.5841129
+	speed: 0.1606s/iter; left time: 404.8906s
+	iters: 200, epoch: 1 | loss: 0.5257478
+	speed: 0.1461s/iter; left time: 353.8177s
+Epoch: 1 cost time: 39.074071645736694
+Epoch: 1, Steps: 262 | Train Loss: 0.5768370 Vali Loss: 1.2546332 Test Loss: 0.9066266
+Validation loss decreased (inf --> 1.254633).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh1_96_192_Reformer_ETTh1_ftM_sl96_ll48_pl192_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.4183773
+	speed: 0.3322s/iter; left time: 750.4784s
+	iters: 200, epoch: 2 | loss: 0.3898194
+	speed: 0.1386s/iter; left time: 299.2878s
+Epoch: 2 cost time: 36.5175347328186
+Epoch: 2, Steps: 262 | Train Loss: 0.4302239 Vali Loss: 1.3391166 Test Loss: 0.9036737
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 5e-05
+	iters: 100, epoch: 3 | loss: 0.4081439
+	speed: 0.3033s/iter; left time: 605.6792s
+	iters: 200, epoch: 3 | loss: 0.4203867
+	speed: 0.1099s/iter; left time: 208.5056s
+Epoch: 3 cost time: 29.252099752426147
+Epoch: 3, Steps: 262 | Train Loss: 0.3762753 Vali Loss: 1.2458392 Test Loss: 1.0036863
+Validation loss decreased (1.254633 --> 1.245839).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh1_96_192_Reformer_ETTh1_ftM_sl96_ll48_pl192_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 2.5e-05
+	iters: 100, epoch: 4 | loss: 0.3342420
+	speed: 0.3368s/iter; left time: 584.3202s
+	iters: 200, epoch: 4 | loss: 0.3488029
+	speed: 0.1463s/iter; left time: 239.1464s
+Epoch: 4 cost time: 38.53166079521179
+Epoch: 4, Steps: 262 | Train Loss: 0.3576950 Vali Loss: 1.3199205 Test Loss: 0.9902642
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 1.25e-05
+	iters: 100, epoch: 5 | loss: 0.3750226
+	speed: 0.3586s/iter; left time: 528.1484s
+	iters: 200, epoch: 5 | loss: 0.3808983
+	speed: 0.1468s/iter; left time: 201.5808s
+Epoch: 5 cost time: 38.54507851600647
+Epoch: 5, Steps: 262 | Train Loss: 0.3494829 Vali Loss: 1.3457378 Test Loss: 1.0113692
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 6.25e-06
+	iters: 100, epoch: 6 | loss: 0.3700205
+	speed: 0.3216s/iter; left time: 389.4142s
+	iters: 200, epoch: 6 | loss: 0.3317452
+	speed: 0.1172s/iter; left time: 130.2056s
+Epoch: 6 cost time: 31.372112274169922
+Epoch: 6, Steps: 262 | Train Loss: 0.3449340 Vali Loss: 1.3376645 Test Loss: 1.0230511
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ETTh1_96_192_Reformer_ETTh1_ftM_sl96_ll48_pl192_dm512_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2689
+test shape: (2689, 192, 7) (2689, 192, 7)
+test shape: (2689, 192, 7) (2689, 192, 7)
+mse:1.0084460973739624, mae:0.7416340708732605, dtw:-999
+True
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh1_96_336        Model:              Reformer            
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           336                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            512                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               2048                
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        10                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.0001              
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 5,794,823
+Total model parameters: 5,794,823
+>>>>>>>start training : long_term_forecast_ETTh1_96_336_Reformer_ETTh1_ftM_sl96_ll48_pl336_dm512_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8209
+val 2545
+test 2545
+	iters: 100, epoch: 1 | loss: 0.6015171
+	speed: 0.2286s/iter; left time: 564.7570s
+	iters: 200, epoch: 1 | loss: 0.5116902
+	speed: 0.2178s/iter; left time: 516.3330s
+Epoch: 1 cost time: 56.838539361953735
+Epoch: 1, Steps: 257 | Train Loss: 0.6166545 Vali Loss: 1.3616676 Test Loss: 0.9343681
+Validation loss decreased (inf --> 1.361668).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh1_96_336_Reformer_ETTh1_ftM_sl96_ll48_pl336_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.4275565
+	speed: 0.4360s/iter; left time: 965.3234s
+	iters: 200, epoch: 2 | loss: 0.4221403
+	speed: 0.1682s/iter; left time: 355.5953s
+Epoch: 2 cost time: 45.299378633499146
+Epoch: 2, Steps: 257 | Train Loss: 0.4479116 Vali Loss: 1.4458402 Test Loss: 1.0122676
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 5e-05
+	iters: 100, epoch: 3 | loss: 0.3951858
+	speed: 0.4564s/iter; left time: 893.0801s
+	iters: 200, epoch: 3 | loss: 0.3717674
+	speed: 0.2134s/iter; left time: 396.2035s
+Epoch: 3 cost time: 55.14096808433533
+Epoch: 3, Steps: 257 | Train Loss: 0.3916357 Vali Loss: 1.5134966 Test Loss: 1.0879117
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 2.5e-05
+	iters: 100, epoch: 4 | loss: 0.3934631
+	speed: 0.4697s/iter; left time: 798.4924s
+	iters: 200, epoch: 4 | loss: 0.3776123
+	speed: 0.1663s/iter; left time: 266.1217s
+Epoch: 4 cost time: 46.68586277961731
+Epoch: 4, Steps: 257 | Train Loss: 0.3725279 Vali Loss: 1.5557621 Test Loss: 1.0771081
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ETTh1_96_336_Reformer_ETTh1_ftM_sl96_ll48_pl336_dm512_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2545
+test shape: (2545, 336, 7) (2545, 336, 7)
+test shape: (2545, 336, 7) (2545, 336, 7)
+mse:0.9338704347610474, mae:0.725612223148346, dtw:-999
+True
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh1_96_720        Model:              Reformer            
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           720                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            512                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               2048                
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        10                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.0001              
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 5,794,823
+Total model parameters: 5,794,823
+>>>>>>>start training : long_term_forecast_ETTh1_96_720_Reformer_ETTh1_ftM_sl96_ll48_pl720_dm512_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7825
+val 2161
+test 2161
+	iters: 100, epoch: 1 | loss: 0.5917698
+	speed: 0.4002s/iter; left time: 940.8690s
+	iters: 200, epoch: 1 | loss: 0.5528929
+	speed: 0.3986s/iter; left time: 897.2208s
+Epoch: 1 cost time: 95.71898937225342
+Epoch: 1, Steps: 245 | Train Loss: 0.6591501 Vali Loss: 1.8425543 Test Loss: 1.1378534
+Validation loss decreased (inf --> 1.842554).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh1_96_720_Reformer_ETTh1_ftM_sl96_ll48_pl720_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.4663950
+	speed: 0.6261s/iter; left time: 1318.5368s
+	iters: 200, epoch: 2 | loss: 0.4141593
+	speed: 0.4026s/iter; left time: 807.7093s
+Epoch: 2 cost time: 89.12042236328125
+Epoch: 2, Steps: 245 | Train Loss: 0.4525521 Vali Loss: 1.9450389 Test Loss: 1.2046359
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 5e-05
+	iters: 100, epoch: 3 | loss: 0.3963729
+	speed: 0.7934s/iter; left time: 1476.5648s
+	iters: 200, epoch: 3 | loss: 0.3816105
+	speed: 0.4055s/iter; left time: 714.1634s
+Epoch: 3 cost time: 96.0507664680481
+Epoch: 3, Steps: 245 | Train Loss: 0.3922602 Vali Loss: 1.8742198 Test Loss: 1.1880996
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 2.5e-05
+	iters: 100, epoch: 4 | loss: 0.3942128
+	speed: 0.7368s/iter; left time: 1190.6219s
+	iters: 200, epoch: 4 | loss: 0.3922857
+	speed: 0.5282s/iter; left time: 800.7238s
+Epoch: 4 cost time: 111.78910756111145
+Epoch: 4, Steps: 245 | Train Loss: 0.3721572 Vali Loss: 1.8314419 Test Loss: 1.2300756
+Validation loss decreased (1.842554 --> 1.831442).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh1_96_720_Reformer_ETTh1_ftM_sl96_ll48_pl720_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 1.25e-05
+	iters: 100, epoch: 5 | loss: 0.3574334
+	speed: 1.0438s/iter; left time: 1431.0958s
+	iters: 200, epoch: 5 | loss: 0.3619316
+	speed: 0.3859s/iter; left time: 490.4868s
+Epoch: 5 cost time: 103.67120671272278
+Epoch: 5, Steps: 245 | Train Loss: 0.3623974 Vali Loss: 1.8992457 Test Loss: 1.2096773
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 6.25e-06
+	iters: 100, epoch: 6 | loss: 0.3680952
+	speed: 0.8990s/iter; left time: 1012.2595s
+	iters: 200, epoch: 6 | loss: 0.3455874
+	speed: 0.4989s/iter; left time: 511.9161s
+Epoch: 6 cost time: 108.91643023490906
+Epoch: 6, Steps: 245 | Train Loss: 0.3573361 Vali Loss: 1.8792162 Test Loss: 1.2101612
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 3.125e-06
+	iters: 100, epoch: 7 | loss: 0.3466678
+	speed: 1.0747s/iter; left time: 946.7905s
+	iters: 200, epoch: 7 | loss: 0.3507859
+	speed: 0.4400s/iter; left time: 343.6267s
+Epoch: 7 cost time: 114.98492646217346
+Epoch: 7, Steps: 245 | Train Loss: 0.3548200 Vali Loss: 1.8746228 Test Loss: 1.2138351
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ETTh1_96_720_Reformer_ETTh1_ftM_sl96_ll48_pl720_dm512_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2161
+test shape: (2161, 720, 7) (2161, 720, 7)
+test shape: (2161, 720, 7) (2161, 720, 7)
+mse:1.2293357849121094, mae:0.8308277130126953, dtw:-999

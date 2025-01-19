@@ -1,0 +1,600 @@
+nohup: ignoring input
+True
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           traffic_96_96       Model:              Reformer            
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/traffic/  
+  Data Path:          traffic.csv         Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             862                 Dec In:             862                 
+  C Out:              862                 d model:            512                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               512                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        10                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.0001              
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 4,397,918
+Total model parameters: 4,397,918
+>>>>>>>start training : long_term_forecast_traffic_96_96_Reformer_custom_ftM_sl96_ll48_pl96_dm512_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 12089
+val 1661
+test 3413
+	iters: 100, epoch: 1 | loss: 0.6820439
+	speed: 0.0601s/iter; left time: 221.1583s
+	iters: 200, epoch: 1 | loss: 0.5934583
+	speed: 0.0424s/iter; left time: 151.9850s
+	iters: 300, epoch: 1 | loss: 0.5780499
+	speed: 0.0424s/iter; left time: 147.6879s
+Epoch: 1 cost time: 17.995412826538086
+Epoch: 1, Steps: 378 | Train Loss: 0.6558987 Vali Loss: 0.7193245 Test Loss: 0.8951699
+Validation loss decreased (inf --> 0.719325).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_96_Reformer_custom_ftM_sl96_ll48_pl96_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.4000184
+	speed: 0.1975s/iter; left time: 652.3980s
+	iters: 200, epoch: 2 | loss: 0.3577461
+	speed: 0.0649s/iter; left time: 207.9017s
+	iters: 300, epoch: 2 | loss: 0.3479825
+	speed: 0.0661s/iter; left time: 205.2079s
+Epoch: 2 cost time: 23.99897575378418
+Epoch: 2, Steps: 378 | Train Loss: 0.3827500 Vali Loss: 0.5885056 Test Loss: 0.7466566
+Validation loss decreased (0.719325 --> 0.588506).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_96_Reformer_custom_ftM_sl96_ll48_pl96_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 5e-05
+	iters: 100, epoch: 3 | loss: 0.2998636
+	speed: 0.3929s/iter; left time: 1149.1206s
+	iters: 200, epoch: 3 | loss: 0.3200934
+	speed: 0.0821s/iter; left time: 231.8653s
+	iters: 300, epoch: 3 | loss: 0.2901640
+	speed: 0.0769s/iter; left time: 209.4710s
+Epoch: 3 cost time: 27.947197437286377
+Epoch: 3, Steps: 378 | Train Loss: 0.3197738 Vali Loss: 0.5800725 Test Loss: 0.7485714
+Validation loss decreased (0.588506 --> 0.580072).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_96_Reformer_custom_ftM_sl96_ll48_pl96_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 2.5e-05
+	iters: 100, epoch: 4 | loss: 0.3032110
+	speed: 0.3454s/iter; left time: 879.7460s
+	iters: 200, epoch: 4 | loss: 0.3341312
+	speed: 0.0523s/iter; left time: 127.9593s
+	iters: 300, epoch: 4 | loss: 0.3028057
+	speed: 0.0678s/iter; left time: 159.2318s
+Epoch: 4 cost time: 22.176357746124268
+Epoch: 4, Steps: 378 | Train Loss: 0.3038848 Vali Loss: 0.5705167 Test Loss: 0.7450213
+Validation loss decreased (0.580072 --> 0.570517).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_96_Reformer_custom_ftM_sl96_ll48_pl96_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 1.25e-05
+	iters: 100, epoch: 5 | loss: 0.3017094
+	speed: 0.3520s/iter; left time: 763.4913s
+	iters: 200, epoch: 5 | loss: 0.2897967
+	speed: 0.0715s/iter; left time: 147.9531s
+	iters: 300, epoch: 5 | loss: 0.2865424
+	speed: 0.0843s/iter; left time: 166.0089s
+Epoch: 5 cost time: 30.970943689346313
+Epoch: 5, Steps: 378 | Train Loss: 0.2968808 Vali Loss: 0.5611793 Test Loss: 0.7361004
+Validation loss decreased (0.570517 --> 0.561179).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_96_Reformer_custom_ftM_sl96_ll48_pl96_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 6.25e-06
+	iters: 100, epoch: 6 | loss: 0.2901506
+	speed: 0.6429s/iter; left time: 1151.4323s
+	iters: 200, epoch: 6 | loss: 0.2808545
+	speed: 0.0915s/iter; left time: 154.6573s
+	iters: 300, epoch: 6 | loss: 0.2913116
+	speed: 0.0739s/iter; left time: 117.6354s
+Epoch: 6 cost time: 34.67133855819702
+Epoch: 6, Steps: 378 | Train Loss: 0.2934750 Vali Loss: 0.5633674 Test Loss: 0.7456926
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 3.125e-06
+	iters: 100, epoch: 7 | loss: 0.2968752
+	speed: 0.3369s/iter; left time: 476.0518s
+	iters: 200, epoch: 7 | loss: 0.2902379
+	speed: 0.0435s/iter; left time: 57.0697s
+	iters: 300, epoch: 7 | loss: 0.3082061
+	speed: 0.0533s/iter; left time: 64.6022s
+Epoch: 7 cost time: 19.402852058410645
+Epoch: 7, Steps: 378 | Train Loss: 0.2916636 Vali Loss: 0.5650461 Test Loss: 0.7472767
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 1.5625e-06
+	iters: 100, epoch: 8 | loss: 0.3008614
+	speed: 0.4160s/iter; left time: 430.5670s
+	iters: 200, epoch: 8 | loss: 0.2758156
+	speed: 0.0715s/iter; left time: 66.8067s
+	iters: 300, epoch: 8 | loss: 0.2756789
+	speed: 0.0824s/iter; left time: 68.8227s
+Epoch: 8 cost time: 30.221551656723022
+Epoch: 8, Steps: 378 | Train Loss: 0.2905452 Vali Loss: 0.5650580 Test Loss: 0.7482318
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_traffic_96_96_Reformer_custom_ftM_sl96_ll48_pl96_dm512_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 3413
+test shape: (3413, 96, 862) (3413, 96, 862)
+test shape: (3413, 96, 862) (3413, 96, 862)
+mse:0.7362236380577087, mae:0.4181337058544159, dtw:-999
+True
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           traffic_96_192      Model:              Reformer            
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/traffic/  
+  Data Path:          traffic.csv         Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           192                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             862                 Dec In:             862                 
+  C Out:              862                 d model:            512                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               512                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        10                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.0001              
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 4,397,918
+Total model parameters: 4,397,918
+>>>>>>>start training : long_term_forecast_traffic_96_192_Reformer_custom_ftM_sl96_ll48_pl192_dm512_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 11993
+val 1565
+test 3317
+	iters: 100, epoch: 1 | loss: 0.6624173
+	speed: 0.1001s/iter; left time: 365.6115s
+	iters: 200, epoch: 1 | loss: 0.5833638
+	speed: 0.0691s/iter; left time: 245.2323s
+	iters: 300, epoch: 1 | loss: 0.5318976
+	speed: 0.0624s/iter; left time: 215.1765s
+Epoch: 1 cost time: 28.021047592163086
+Epoch: 1, Steps: 375 | Train Loss: 0.6530604 Vali Loss: 0.6888333 Test Loss: 0.8456686
+Validation loss decreased (inf --> 0.688833).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_192_Reformer_custom_ftM_sl96_ll48_pl192_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.4056082
+	speed: 0.3935s/iter; left time: 1288.9450s
+	iters: 200, epoch: 2 | loss: 0.3705059
+	speed: 0.0693s/iter; left time: 220.0540s
+	iters: 300, epoch: 2 | loss: 0.3580529
+	speed: 0.0847s/iter; left time: 260.5629s
+Epoch: 2 cost time: 32.10602641105652
+Epoch: 2, Steps: 375 | Train Loss: 0.3847321 Vali Loss: 0.5875290 Test Loss: 0.7302342
+Validation loss decreased (0.688833 --> 0.587529).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_192_Reformer_custom_ftM_sl96_ll48_pl192_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 5e-05
+	iters: 100, epoch: 3 | loss: 0.3331767
+	speed: 0.5674s/iter; left time: 1645.9476s
+	iters: 200, epoch: 3 | loss: 0.3322916
+	speed: 0.0946s/iter; left time: 264.8532s
+	iters: 300, epoch: 3 | loss: 0.3083408
+	speed: 0.1001s/iter; left time: 270.5038s
+Epoch: 3 cost time: 38.48097825050354
+Epoch: 3, Steps: 375 | Train Loss: 0.3265935 Vali Loss: 0.5693510 Test Loss: 0.7214848
+Validation loss decreased (0.587529 --> 0.569351).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_192_Reformer_custom_ftM_sl96_ll48_pl192_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 2.5e-05
+	iters: 100, epoch: 4 | loss: 0.3188259
+	speed: 0.4686s/iter; left time: 1183.7163s
+	iters: 200, epoch: 4 | loss: 0.3188768
+	speed: 0.0684s/iter; left time: 166.0448s
+	iters: 300, epoch: 4 | loss: 0.3034170
+	speed: 0.0636s/iter; left time: 147.8794s
+Epoch: 4 cost time: 26.335005283355713
+Epoch: 4, Steps: 375 | Train Loss: 0.3120624 Vali Loss: 0.5644659 Test Loss: 0.7225817
+Validation loss decreased (0.569351 --> 0.564466).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_192_Reformer_custom_ftM_sl96_ll48_pl192_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 1.25e-05
+	iters: 100, epoch: 5 | loss: 0.2979305
+	speed: 0.3032s/iter; left time: 652.2019s
+	iters: 200, epoch: 5 | loss: 0.3153820
+	speed: 0.0732s/iter; left time: 150.0829s
+	iters: 300, epoch: 5 | loss: 0.3148687
+	speed: 0.0767s/iter; left time: 149.6303s
+Epoch: 5 cost time: 28.920178651809692
+Epoch: 5, Steps: 375 | Train Loss: 0.3051550 Vali Loss: 0.5601133 Test Loss: 0.7206904
+Validation loss decreased (0.564466 --> 0.560113).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_192_Reformer_custom_ftM_sl96_ll48_pl192_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 6.25e-06
+	iters: 100, epoch: 6 | loss: 0.3052821
+	speed: 0.4161s/iter; left time: 738.9143s
+	iters: 200, epoch: 6 | loss: 0.3065536
+	speed: 0.1069s/iter; left time: 179.1308s
+	iters: 300, epoch: 6 | loss: 0.2957524
+	speed: 0.1020s/iter; left time: 160.8013s
+Epoch: 6 cost time: 38.95066261291504
+Epoch: 6, Steps: 375 | Train Loss: 0.3019831 Vali Loss: 0.5563397 Test Loss: 0.7140319
+Validation loss decreased (0.560113 --> 0.556340).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_192_Reformer_custom_ftM_sl96_ll48_pl192_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 3.125e-06
+	iters: 100, epoch: 7 | loss: 0.2932238
+	speed: 0.5239s/iter; left time: 733.9595s
+	iters: 200, epoch: 7 | loss: 0.2925176
+	speed: 0.0983s/iter; left time: 127.8514s
+	iters: 300, epoch: 7 | loss: 0.2951649
+	speed: 0.0965s/iter; left time: 115.8998s
+Epoch: 7 cost time: 38.720847368240356
+Epoch: 7, Steps: 375 | Train Loss: 0.3001673 Vali Loss: 0.5542417 Test Loss: 0.7107057
+Validation loss decreased (0.556340 --> 0.554242).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_192_Reformer_custom_ftM_sl96_ll48_pl192_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 1.5625e-06
+	iters: 100, epoch: 8 | loss: 0.3058956
+	speed: 0.3081s/iter; left time: 316.0840s
+	iters: 200, epoch: 8 | loss: 0.2953937
+	speed: 0.0617s/iter; left time: 57.1547s
+	iters: 300, epoch: 8 | loss: 0.3012073
+	speed: 0.0622s/iter; left time: 51.3632s
+Epoch: 8 cost time: 24.563140869140625
+Epoch: 8, Steps: 375 | Train Loss: 0.2993272 Vali Loss: 0.5542158 Test Loss: 0.7124910
+Validation loss decreased (0.554242 --> 0.554216).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_192_Reformer_custom_ftM_sl96_ll48_pl192_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 7.8125e-07
+	iters: 100, epoch: 9 | loss: 0.2837334
+	speed: 0.3667s/iter; left time: 238.7517s
+	iters: 200, epoch: 9 | loss: 0.2893627
+	speed: 0.0986s/iter; left time: 54.3458s
+	iters: 300, epoch: 9 | loss: 0.2994232
+	speed: 0.1009s/iter; left time: 45.5134s
+Epoch: 9 cost time: 36.07378435134888
+Epoch: 9, Steps: 375 | Train Loss: 0.2987302 Vali Loss: 0.5547402 Test Loss: 0.7126723
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 3.90625e-07
+	iters: 100, epoch: 10 | loss: 0.2975871
+	speed: 0.3858s/iter; left time: 106.4675s
+	iters: 200, epoch: 10 | loss: 0.3134508
+	speed: 0.0666s/iter; left time: 11.7203s
+	iters: 300, epoch: 10 | loss: 0.3055547
+	speed: 0.0661s/iter; left time: 5.0235s
+Epoch: 10 cost time: 26.710314989089966
+Epoch: 10, Steps: 375 | Train Loss: 0.2985800 Vali Loss: 0.5540603 Test Loss: 0.7128153
+Validation loss decreased (0.554216 --> 0.554060).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_192_Reformer_custom_ftM_sl96_ll48_pl192_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 1.953125e-07
+>>>>>>>testing : long_term_forecast_traffic_96_192_Reformer_custom_ftM_sl96_ll48_pl192_dm512_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 3317
+test shape: (3317, 192, 862) (3317, 192, 862)
+test shape: (3317, 192, 862) (3317, 192, 862)
+mse:0.7122917175292969, mae:0.39627256989479065, dtw:-999
+True
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           traffic_96_336      Model:              Reformer            
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/traffic/  
+  Data Path:          traffic.csv         Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           336                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             862                 Dec In:             862                 
+  C Out:              862                 d model:            512                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               512                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        10                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.0001              
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 4,397,918
+Total model parameters: 4,397,918
+>>>>>>>start training : long_term_forecast_traffic_96_336_Reformer_custom_ftM_sl96_ll48_pl336_dm512_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 11849
+val 1421
+test 3173
+	iters: 100, epoch: 1 | loss: 0.6672588
+	speed: 0.1148s/iter; left time: 414.5387s
+	iters: 200, epoch: 1 | loss: 0.5618611
+	speed: 0.1014s/iter; left time: 356.1769s
+	iters: 300, epoch: 1 | loss: 0.5304608
+	speed: 0.1094s/iter; left time: 373.0016s
+Epoch: 1 cost time: 39.936848878860474
+Epoch: 1, Steps: 371 | Train Loss: 0.6483604 Vali Loss: 0.6998940 Test Loss: 0.8673784
+Validation loss decreased (inf --> 0.699894).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_336_Reformer_custom_ftM_sl96_ll48_pl336_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.4011016
+	speed: 0.7907s/iter; left time: 2561.9096s
+	iters: 200, epoch: 2 | loss: 0.3785506
+	speed: 0.1427s/iter; left time: 448.1691s
+	iters: 300, epoch: 2 | loss: 0.3673340
+	speed: 0.1453s/iter; left time: 441.6737s
+Epoch: 2 cost time: 53.146703481674194
+Epoch: 2, Steps: 371 | Train Loss: 0.3931596 Vali Loss: 0.5807008 Test Loss: 0.7200283
+Validation loss decreased (0.699894 --> 0.580701).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_336_Reformer_custom_ftM_sl96_ll48_pl336_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 5e-05
+	iters: 100, epoch: 3 | loss: 0.3480835
+	speed: 0.4510s/iter; left time: 1294.0339s
+	iters: 200, epoch: 3 | loss: 0.3420233
+	speed: 0.0926s/iter; left time: 256.3875s
+	iters: 300, epoch: 3 | loss: 0.3264505
+	speed: 0.0922s/iter; left time: 245.9979s
+Epoch: 3 cost time: 34.78333282470703
+Epoch: 3, Steps: 371 | Train Loss: 0.3383700 Vali Loss: 0.5632445 Test Loss: 0.7113215
+Validation loss decreased (0.580701 --> 0.563245).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_336_Reformer_custom_ftM_sl96_ll48_pl336_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 2.5e-05
+	iters: 100, epoch: 4 | loss: 0.3270487
+	speed: 0.6500s/iter; left time: 1623.6018s
+	iters: 200, epoch: 4 | loss: 0.3296149
+	speed: 0.1233s/iter; left time: 295.5700s
+	iters: 300, epoch: 4 | loss: 0.3165163
+	speed: 0.1169s/iter; left time: 268.6891s
+Epoch: 4 cost time: 46.905187368392944
+Epoch: 4, Steps: 371 | Train Loss: 0.3224420 Vali Loss: 0.5568702 Test Loss: 0.7119407
+Validation loss decreased (0.563245 --> 0.556870).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_336_Reformer_custom_ftM_sl96_ll48_pl336_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 1.25e-05
+	iters: 100, epoch: 5 | loss: 0.3112624
+	speed: 0.4272s/iter; left time: 908.6832s
+	iters: 200, epoch: 5 | loss: 0.3203544
+	speed: 0.0975s/iter; left time: 197.6173s
+	iters: 300, epoch: 5 | loss: 0.3135107
+	speed: 0.1129s/iter; left time: 217.4625s
+Epoch: 5 cost time: 39.28602623939514
+Epoch: 5, Steps: 371 | Train Loss: 0.3154157 Vali Loss: 0.5557259 Test Loss: 0.7104610
+Validation loss decreased (0.556870 --> 0.555726).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_336_Reformer_custom_ftM_sl96_ll48_pl336_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 6.25e-06
+	iters: 100, epoch: 6 | loss: 0.3168198
+	speed: 0.5262s/iter; left time: 924.0299s
+	iters: 200, epoch: 6 | loss: 0.3145559
+	speed: 0.1080s/iter; left time: 178.8798s
+	iters: 300, epoch: 6 | loss: 0.3088967
+	speed: 0.1125s/iter; left time: 175.0045s
+Epoch: 6 cost time: 39.96255826950073
+Epoch: 6, Steps: 371 | Train Loss: 0.3120856 Vali Loss: 0.5567260 Test Loss: 0.7139561
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 3.125e-06
+	iters: 100, epoch: 7 | loss: 0.3109482
+	speed: 0.4479s/iter; left time: 620.3266s
+	iters: 200, epoch: 7 | loss: 0.3098908
+	speed: 0.0983s/iter; left time: 126.3364s
+	iters: 300, epoch: 7 | loss: 0.3009551
+	speed: 0.0969s/iter; left time: 114.8588s
+Epoch: 7 cost time: 36.96581792831421
+Epoch: 7, Steps: 371 | Train Loss: 0.3100919 Vali Loss: 0.5557331 Test Loss: 0.7117791
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 1.5625e-06
+	iters: 100, epoch: 8 | loss: 0.3062937
+	speed: 0.4288s/iter; left time: 434.8193s
+	iters: 200, epoch: 8 | loss: 0.3141662
+	speed: 0.0939s/iter; left time: 85.7905s
+	iters: 300, epoch: 8 | loss: 0.2985221
+	speed: 0.0923s/iter; left time: 75.1478s
+Epoch: 8 cost time: 35.02548289299011
+Epoch: 8, Steps: 371 | Train Loss: 0.3092789 Vali Loss: 0.5561321 Test Loss: 0.7130310
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_traffic_96_336_Reformer_custom_ftM_sl96_ll48_pl336_dm512_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 3173
+test shape: (3173, 336, 862) (3173, 336, 862)
+test shape: (3173, 336, 862) (3173, 336, 862)
+mse:0.712063193321228, mae:0.39316126704216003, dtw:-999
+True
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           traffic_96_720      Model:              Reformer            
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/traffic/  
+  Data Path:          traffic.csv         Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           720                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             862                 Dec In:             862                 
+  C Out:              862                 d model:            512                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               512                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        10                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.0001              
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 4,397,918
+Total model parameters: 4,397,918
+>>>>>>>start training : long_term_forecast_traffic_96_720_Reformer_custom_ftM_sl96_ll48_pl720_dm512_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 11465
+val 1037
+test 2789
+	iters: 100, epoch: 1 | loss: 0.6969294
+	speed: 0.1989s/iter; left time: 694.2714s
+	iters: 200, epoch: 1 | loss: 0.5711097
+	speed: 0.1850s/iter; left time: 627.3261s
+	iters: 300, epoch: 1 | loss: 0.5364406
+	speed: 0.1902s/iter; left time: 625.8259s
+Epoch: 1 cost time: 68.19985914230347
+Epoch: 1, Steps: 359 | Train Loss: 0.6587561 Vali Loss: 0.6749119 Test Loss: 0.8647366
+Validation loss decreased (inf --> 0.674912).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_720_Reformer_custom_ftM_sl96_ll48_pl720_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.4183767
+	speed: 0.6757s/iter; left time: 2116.1951s
+	iters: 200, epoch: 2 | loss: 0.3935377
+	speed: 0.1864s/iter; left time: 565.1307s
+	iters: 300, epoch: 2 | loss: 0.3737841
+	speed: 0.1872s/iter; left time: 548.9443s
+Epoch: 2 cost time: 67.48620080947876
+Epoch: 2, Steps: 359 | Train Loss: 0.4080348 Vali Loss: 0.5845658 Test Loss: 0.7569734
+Validation loss decreased (0.674912 --> 0.584566).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_720_Reformer_custom_ftM_sl96_ll48_pl720_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 5e-05
+	iters: 100, epoch: 3 | loss: 0.3607128
+	speed: 0.6773s/iter; left time: 1878.1393s
+	iters: 200, epoch: 3 | loss: 0.3461667
+	speed: 0.1881s/iter; left time: 502.7020s
+	iters: 300, epoch: 3 | loss: 0.3495747
+	speed: 0.1881s/iter; left time: 483.9177s
+Epoch: 3 cost time: 67.41747379302979
+Epoch: 3, Steps: 359 | Train Loss: 0.3542143 Vali Loss: 0.5587747 Test Loss: 0.7175636
+Validation loss decreased (0.584566 --> 0.558775).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_720_Reformer_custom_ftM_sl96_ll48_pl720_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 2.5e-05
+	iters: 100, epoch: 4 | loss: 0.3402309
+	speed: 0.6655s/iter; left time: 1606.4426s
+	iters: 200, epoch: 4 | loss: 0.3376053
+	speed: 0.1830s/iter; left time: 423.3501s
+	iters: 300, epoch: 4 | loss: 0.3396944
+	speed: 0.1841s/iter; left time: 407.6138s
+Epoch: 4 cost time: 66.50347375869751
+Epoch: 4, Steps: 359 | Train Loss: 0.3404457 Vali Loss: 0.5552531 Test Loss: 0.7174621
+Validation loss decreased (0.558775 --> 0.555253).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_720_Reformer_custom_ftM_sl96_ll48_pl720_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 1.25e-05
+	iters: 100, epoch: 5 | loss: 0.3346482
+	speed: 0.6774s/iter; left time: 1392.0147s
+	iters: 200, epoch: 5 | loss: 0.3292041
+	speed: 0.1822s/iter; left time: 356.2040s
+	iters: 300, epoch: 5 | loss: 0.3404375
+	speed: 0.1824s/iter; left time: 338.4100s
+Epoch: 5 cost time: 65.90642547607422
+Epoch: 5, Steps: 359 | Train Loss: 0.3341995 Vali Loss: 0.5509042 Test Loss: 0.7106168
+Validation loss decreased (0.555253 --> 0.550904).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_720_Reformer_custom_ftM_sl96_ll48_pl720_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 6.25e-06
+	iters: 100, epoch: 6 | loss: 0.3163140
+	speed: 0.6699s/iter; left time: 1136.2049s
+	iters: 200, epoch: 6 | loss: 0.3366920
+	speed: 0.1942s/iter; left time: 309.9249s
+	iters: 300, epoch: 6 | loss: 0.3364411
+	speed: 0.1839s/iter; left time: 275.1377s
+Epoch: 6 cost time: 67.78564238548279
+Epoch: 6, Steps: 359 | Train Loss: 0.3306863 Vali Loss: 0.5517069 Test Loss: 0.7127296
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 3.125e-06
+	iters: 100, epoch: 7 | loss: 0.3246174
+	speed: 0.6744s/iter; left time: 901.6592s
+	iters: 200, epoch: 7 | loss: 0.3317240
+	speed: 0.1821s/iter; left time: 225.2391s
+	iters: 300, epoch: 7 | loss: 0.3308686
+	speed: 0.1826s/iter; left time: 207.6610s
+Epoch: 7 cost time: 66.1970763206482
+Epoch: 7, Steps: 359 | Train Loss: 0.3287143 Vali Loss: 0.5505676 Test Loss: 0.7140270
+Validation loss decreased (0.550904 --> 0.550568).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_720_Reformer_custom_ftM_sl96_ll48_pl720_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 1.5625e-06
+	iters: 100, epoch: 8 | loss: 0.3308057
+	speed: 0.6809s/iter; left time: 665.8899s
+	iters: 200, epoch: 8 | loss: 0.3313670
+	speed: 0.1814s/iter; left time: 159.2335s
+	iters: 300, epoch: 8 | loss: 0.3329602
+	speed: 0.1820s/iter; left time: 141.6211s
+Epoch: 8 cost time: 65.6478443145752
+Epoch: 8, Steps: 359 | Train Loss: 0.3277597 Vali Loss: 0.5500730 Test Loss: 0.7096353
+Validation loss decreased (0.550568 --> 0.550073).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_720_Reformer_custom_ftM_sl96_ll48_pl720_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 7.8125e-07
+	iters: 100, epoch: 9 | loss: 0.3268581
+	speed: 0.6810s/iter; left time: 421.5429s
+	iters: 200, epoch: 9 | loss: 0.3278582
+	speed: 0.1830s/iter; left time: 94.9604s
+	iters: 300, epoch: 9 | loss: 0.3324549
+	speed: 0.1817s/iter; left time: 76.1483s
+Epoch: 9 cost time: 66.51404643058777
+Epoch: 9, Steps: 359 | Train Loss: 0.3271325 Vali Loss: 0.5486528 Test Loss: 0.7078268
+Validation loss decreased (0.550073 --> 0.548653).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_traffic_96_720_Reformer_custom_ftM_sl96_ll48_pl720_dm512_fs1_0/checkpoint.pth
+Updating learning rate to 3.90625e-07
+	iters: 100, epoch: 10 | loss: 0.3303841
+	speed: 0.6603s/iter; left time: 171.6864s
+	iters: 200, epoch: 10 | loss: 0.3184561
+	speed: 0.1827s/iter; left time: 29.2370s
+	iters: 300, epoch: 10 | loss: 0.3348389
+	speed: 0.1841s/iter; left time: 11.0471s
+Epoch: 10 cost time: 66.03008151054382
+Epoch: 10, Steps: 359 | Train Loss: 0.3267760 Vali Loss: 0.5499798 Test Loss: 0.7091901
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 1.953125e-07
+>>>>>>>testing : long_term_forecast_traffic_96_720_Reformer_custom_ftM_sl96_ll48_pl720_dm512_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2789
+test shape: (2789, 720, 862) (2789, 720, 862)
+test shape: (2789, 720, 862) (2789, 720, 862)
+mse:0.7086372375488281, mae:0.3889878988265991, dtw:-999

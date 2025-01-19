@@ -1,0 +1,572 @@
+True
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ECL_512_96          Model:              ScoreGrad           
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/electricity/
+  Data Path:          electricity.csv     Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            512                 Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             321                 Dec In:             321                 
+  C Out:              321                 d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 5,289,411
+Total model parameters: 5,289,411
+>>>>>>>start training : long_term_forecast_ECL_512_96_ScoreGrad_custom_ftM_sl512_ll48_pl96_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 17805
+val 2537
+test 5165
+	iters: 100, epoch: 1 | loss: 1.3257211
+	speed: 0.0773s/iter; left time: 422.9727s
+	iters: 200, epoch: 1 | loss: 1.2771281
+	speed: 0.0662s/iter; left time: 355.7922s
+	iters: 300, epoch: 1 | loss: 1.2202091
+	speed: 0.0661s/iter; left time: 348.6743s
+	iters: 400, epoch: 1 | loss: 1.2978978
+	speed: 0.0675s/iter; left time: 349.1056s
+	iters: 500, epoch: 1 | loss: 1.2326151
+	speed: 0.0675s/iter; left time: 342.2646s
+Epoch: 1 cost time: 38.32298684120178
+Epoch: 1, Steps: 557 | Train Loss: 1.2795208 Vali Loss: 1.1000038 Test Loss: 1.2401385
+Validation loss decreased (inf --> 1.100004).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_96_ScoreGrad_custom_ftM_sl512_ll48_pl96_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 1.2831070
+	speed: 0.3173s/iter; left time: 1559.0982s
+	iters: 200, epoch: 2 | loss: 1.3119950
+	speed: 0.0711s/iter; left time: 342.3286s
+	iters: 300, epoch: 2 | loss: 1.2500211
+	speed: 0.0666s/iter; left time: 313.8222s
+	iters: 400, epoch: 2 | loss: 1.2345446
+	speed: 0.0661s/iter; left time: 305.1509s
+	iters: 500, epoch: 2 | loss: 1.3206530
+	speed: 0.0649s/iter; left time: 292.9918s
+Epoch: 2 cost time: 38.74722981452942
+Epoch: 2, Steps: 557 | Train Loss: 1.2796059 Vali Loss: 1.1001450 Test Loss: 1.2400937
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 1.2940600
+	speed: 0.3579s/iter; left time: 1559.2736s
+	iters: 200, epoch: 3 | loss: 1.3184657
+	speed: 0.0660s/iter; left time: 280.9857s
+	iters: 300, epoch: 3 | loss: 1.1956482
+	speed: 0.0661s/iter; left time: 274.8630s
+	iters: 400, epoch: 3 | loss: 1.2908871
+	speed: 0.0652s/iter; left time: 264.6889s
+	iters: 500, epoch: 3 | loss: 1.3061197
+	speed: 0.0655s/iter; left time: 259.3269s
+Epoch: 3 cost time: 37.94576954841614
+Epoch: 3, Steps: 557 | Train Loss: 1.2795578 Vali Loss: 1.0996532 Test Loss: 1.2400103
+Validation loss decreased (1.100004 --> 1.099653).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_96_ScoreGrad_custom_ftM_sl512_ll48_pl96_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 1.3038123
+	speed: 0.3070s/iter; left time: 1166.6463s
+	iters: 200, epoch: 4 | loss: 1.3042660
+	speed: 0.0670s/iter; left time: 247.7613s
+	iters: 300, epoch: 4 | loss: 1.2817968
+	speed: 0.0687s/iter; left time: 247.2087s
+	iters: 400, epoch: 4 | loss: 1.2352896
+	speed: 0.0690s/iter; left time: 241.6313s
+	iters: 500, epoch: 4 | loss: 1.2297070
+	speed: 0.0666s/iter; left time: 226.5542s
+Epoch: 4 cost time: 38.37970852851868
+Epoch: 4, Steps: 557 | Train Loss: 1.2797180 Vali Loss: 1.0997320 Test Loss: 1.2400950
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 1.2362120
+	speed: 0.3081s/iter; left time: 999.3269s
+	iters: 200, epoch: 5 | loss: 1.3100713
+	speed: 0.0668s/iter; left time: 209.8902s
+	iters: 300, epoch: 5 | loss: 1.1985464
+	speed: 0.0663s/iter; left time: 201.7536s
+	iters: 400, epoch: 5 | loss: 1.3450334
+	speed: 0.0668s/iter; left time: 196.5528s
+	iters: 500, epoch: 5 | loss: 1.2518609
+	speed: 0.0663s/iter; left time: 188.4202s
+Epoch: 5 cost time: 37.67621827125549
+Epoch: 5, Steps: 557 | Train Loss: 1.2796039 Vali Loss: 1.0997497 Test Loss: 1.2399559
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 6.25e-05
+	iters: 100, epoch: 6 | loss: 1.2399821
+	speed: 0.3135s/iter; left time: 842.0122s
+	iters: 200, epoch: 6 | loss: 1.2656673
+	speed: 0.0691s/iter; left time: 178.8123s
+	iters: 300, epoch: 6 | loss: 1.3153164
+	speed: 0.0676s/iter; left time: 168.0819s
+	iters: 400, epoch: 6 | loss: 1.3397317
+	speed: 0.0680s/iter; left time: 162.3407s
+	iters: 500, epoch: 6 | loss: 1.2089807
+	speed: 0.0682s/iter; left time: 155.9795s
+Epoch: 6 cost time: 38.823498010635376
+Epoch: 6, Steps: 557 | Train Loss: 1.2795930 Vali Loss: 1.1000171 Test Loss: 1.2400371
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ECL_512_96_ScoreGrad_custom_ftM_sl512_ll48_pl96_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 5165
+test shape: (5165, 96, 321) (5165, 96, 321)
+test shape: (5165, 96, 321) (5165, 96, 321)
+mse:1.2398234605789185, mae:0.8772389888763428, dtw:-999
+True
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ECL_512_192         Model:              ScoreGrad           
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/electricity/
+  Data Path:          electricity.csv     Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            512                 Label Len:          48                  
+  Pred Len:           192                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             321                 Dec In:             321                 
+  C Out:              321                 d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 5,289,411
+Total model parameters: 5,289,411
+>>>>>>>start training : long_term_forecast_ECL_512_192_ScoreGrad_custom_ftM_sl512_ll48_pl192_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 17709
+val 2441
+test 5069
+	iters: 100, epoch: 1 | loss: 1.3278655
+	speed: 0.0897s/iter; left time: 487.8436s
+	iters: 200, epoch: 1 | loss: 1.2828069
+	speed: 0.0825s/iter; left time: 440.5476s
+	iters: 300, epoch: 1 | loss: 1.2737383
+	speed: 0.0830s/iter; left time: 435.2260s
+	iters: 400, epoch: 1 | loss: 1.2781812
+	speed: 0.0819s/iter; left time: 421.0415s
+	iters: 500, epoch: 1 | loss: 1.2344273
+	speed: 0.0775s/iter; left time: 390.7548s
+Epoch: 1 cost time: 45.82344627380371
+Epoch: 1, Steps: 554 | Train Loss: 1.2877734 Vali Loss: 1.1042491 Test Loss: 1.2483001
+Validation loss decreased (inf --> 1.104249).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_192_ScoreGrad_custom_ftM_sl512_ll48_pl192_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 1.2387202
+	speed: 0.3930s/iter; left time: 1920.4246s
+	iters: 200, epoch: 2 | loss: 1.3202068
+	speed: 0.0827s/iter; left time: 395.9951s
+	iters: 300, epoch: 2 | loss: 1.3019747
+	speed: 0.0834s/iter; left time: 391.0509s
+	iters: 400, epoch: 2 | loss: 1.3727514
+	speed: 0.0804s/iter; left time: 368.6445s
+	iters: 500, epoch: 2 | loss: 1.2978250
+	speed: 0.0791s/iter; left time: 354.9775s
+Epoch: 2 cost time: 46.24285006523132
+Epoch: 2, Steps: 554 | Train Loss: 1.2878568 Vali Loss: 1.1046062 Test Loss: 1.2481771
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 1.3110383
+	speed: 0.4017s/iter; left time: 1740.6918s
+	iters: 200, epoch: 3 | loss: 1.2585559
+	speed: 0.0839s/iter; left time: 354.9535s
+	iters: 300, epoch: 3 | loss: 1.2509373
+	speed: 0.0790s/iter; left time: 326.6397s
+	iters: 400, epoch: 3 | loss: 1.3547757
+	speed: 0.0801s/iter; left time: 322.8699s
+	iters: 500, epoch: 3 | loss: 1.3676447
+	speed: 0.0881s/iter; left time: 346.4867s
+Epoch: 3 cost time: 46.609917640686035
+Error in validation batch 119: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 120: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 121: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 122: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 123: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 124: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 125: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 126: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 127: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 128: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 129: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 130: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 131: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 132: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 133: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 134: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 135: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 136: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 137: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 138: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 139: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 140: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 141: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 142: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 143: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 144: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 145: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 146: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 147: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 148: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 46.88 GiB memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Error in validation batch 149: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 47.54 GiB of which 18.00 MiB is free. Including non-PyTorch memory, this process has 630.00 MiB memory in use. Process 96388 has 0 bytes memory in use. Of the allocated memory 240.59 MiB is allocated by PyTorch, and 69.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Epoch: 3, Steps: 554 | Train Loss: 1.2877471 Vali Loss: 1.1048379 Test Loss: 1.2688897
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 1.3232858
+	speed: 0.4048s/iter; left time: 1529.8942s
+	iters: 200, epoch: 4 | loss: 1.2469280
+	speed: 0.1209s/iter; left time: 444.8705s
+	iters: 300, epoch: 4 | loss: 1.2932099
+	speed: 0.1305s/iter; left time: 467.2334s
+	iters: 400, epoch: 4 | loss: 1.2929565
+	speed: 0.1329s/iter; left time: 462.2696s
+	iters: 500, epoch: 4 | loss: 1.2786900
+	speed: 0.1322s/iter; left time: 446.8515s
+Epoch: 4 cost time: 68.26025819778442
+Epoch: 4, Steps: 554 | Train Loss: 1.2877935 Vali Loss: 1.1047208 Test Loss: 1.2480358
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ECL_512_192_ScoreGrad_custom_ftM_sl512_ll48_pl192_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 5069
+test shape: (5069, 192, 321) (5069, 192, 321)
+test shape: (5069, 192, 321) (5069, 192, 321)
+mse:1.2476806640625, mae:0.8803093433380127, dtw:-999
+True
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ECL_512_336         Model:              ScoreGrad           
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/electricity/
+  Data Path:          electricity.csv     Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            512                 Label Len:          48                  
+  Pred Len:           336                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             321                 Dec In:             321                 
+  C Out:              321                 d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 5,289,411
+Total model parameters: 5,289,411
+>>>>>>>start training : long_term_forecast_ECL_512_336_ScoreGrad_custom_ftM_sl512_ll48_pl336_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 17565
+val 2297
+test 4925
+	iters: 100, epoch: 1 | loss: 1.3079077
+	speed: 0.1179s/iter; left time: 635.8577s
+	iters: 200, epoch: 1 | loss: 1.3076195
+	speed: 0.1059s/iter; left time: 560.0582s
+	iters: 300, epoch: 1 | loss: 1.2379699
+	speed: 0.1081s/iter; left time: 561.2784s
+	iters: 400, epoch: 1 | loss: 1.2269777
+	speed: 0.1059s/iter; left time: 539.2933s
+	iters: 500, epoch: 1 | loss: 1.3239053
+	speed: 0.1028s/iter; left time: 512.8329s
+Epoch: 1 cost time: 59.31727385520935
+Epoch: 1, Steps: 549 | Train Loss: 1.2996541 Vali Loss: 1.1109830 Test Loss: 1.2584184
+Validation loss decreased (inf --> 1.110983).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_336_ScoreGrad_custom_ftM_sl512_ll48_pl336_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 1.2659501
+	speed: 0.4515s/iter; left time: 2186.1611s
+	iters: 200, epoch: 2 | loss: 1.2667361
+	speed: 0.1026s/iter; left time: 486.5133s
+	iters: 300, epoch: 2 | loss: 1.3050277
+	speed: 0.1034s/iter; left time: 479.7832s
+	iters: 400, epoch: 2 | loss: 1.3124965
+	speed: 0.1088s/iter; left time: 494.1451s
+	iters: 500, epoch: 2 | loss: 1.3322644
+	speed: 0.1076s/iter; left time: 477.8674s
+Epoch: 2 cost time: 59.12988638877869
+Epoch: 2, Steps: 549 | Train Loss: 1.2996135 Vali Loss: 1.1111704 Test Loss: 1.2582731
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 1.2781761
+	speed: 0.4925s/iter; left time: 2114.1376s
+	iters: 200, epoch: 3 | loss: 1.3306962
+	speed: 0.1049s/iter; left time: 440.0280s
+	iters: 300, epoch: 3 | loss: 1.3027894
+	speed: 0.1041s/iter; left time: 425.9994s
+	iters: 400, epoch: 3 | loss: 1.3286313
+	speed: 0.1020s/iter; left time: 407.3874s
+	iters: 500, epoch: 3 | loss: 1.2133821
+	speed: 0.1028s/iter; left time: 400.0720s
+Epoch: 3 cost time: 58.64444661140442
+Epoch: 3, Steps: 549 | Train Loss: 1.2996155 Vali Loss: 1.1109573 Test Loss: 1.2583666
+Validation loss decreased (1.110983 --> 1.110957).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_336_ScoreGrad_custom_ftM_sl512_ll48_pl336_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 1.3191552
+	speed: 0.4764s/iter; left time: 1783.7723s
+	iters: 200, epoch: 4 | loss: 1.2387818
+	speed: 0.1087s/iter; left time: 396.0821s
+	iters: 300, epoch: 4 | loss: 1.2898915
+	speed: 0.1076s/iter; left time: 381.4033s
+	iters: 400, epoch: 4 | loss: 1.3368303
+	speed: 0.1056s/iter; left time: 363.7596s
+	iters: 500, epoch: 4 | loss: 1.3273146
+	speed: 0.1071s/iter; left time: 358.1008s
+Epoch: 4 cost time: 60.68058657646179
+Epoch: 4, Steps: 549 | Train Loss: 1.2996206 Vali Loss: 1.1111076 Test Loss: 1.2583259
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 1.3141639
+	speed: 0.4824s/iter; left time: 1541.2239s
+	iters: 200, epoch: 5 | loss: 1.2896438
+	speed: 0.1030s/iter; left time: 318.9196s
+	iters: 300, epoch: 5 | loss: 1.3130417
+	speed: 0.1071s/iter; left time: 320.8448s
+	iters: 400, epoch: 5 | loss: 1.2973813
+	speed: 0.1067s/iter; left time: 308.9547s
+	iters: 500, epoch: 5 | loss: 1.3174443
+	speed: 0.1062s/iter; left time: 296.8270s
+Epoch: 5 cost time: 59.213462352752686
+Epoch: 5, Steps: 549 | Train Loss: 1.2995552 Vali Loss: 1.1110166 Test Loss: 1.2583508
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 6.25e-05
+	iters: 100, epoch: 6 | loss: 1.3160158
+	speed: 0.4796s/iter; left time: 1269.0785s
+	iters: 200, epoch: 6 | loss: 1.2990000
+	speed: 0.1132s/iter; left time: 288.1257s
+	iters: 300, epoch: 6 | loss: 1.2838085
+	speed: 0.1044s/iter; left time: 255.3148s
+	iters: 400, epoch: 6 | loss: 1.1956803
+	speed: 0.1018s/iter; left time: 238.8060s
+	iters: 500, epoch: 6 | loss: 1.3302237
+	speed: 0.1031s/iter; left time: 231.5830s
+Epoch: 6 cost time: 59.47500991821289
+Epoch: 6, Steps: 549 | Train Loss: 1.2996634 Vali Loss: 1.1109438 Test Loss: 1.2582541
+Validation loss decreased (1.110957 --> 1.110944).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_336_ScoreGrad_custom_ftM_sl512_ll48_pl336_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 3.125e-05
+	iters: 100, epoch: 7 | loss: 1.2964196
+	speed: 0.4918s/iter; left time: 1031.2807s
+	iters: 200, epoch: 7 | loss: 1.2646056
+	speed: 0.1081s/iter; left time: 215.9100s
+	iters: 300, epoch: 7 | loss: 1.3198087
+	speed: 0.1077s/iter; left time: 204.2802s
+	iters: 400, epoch: 7 | loss: 1.2983162
+	speed: 0.1033s/iter; left time: 185.6634s
+	iters: 500, epoch: 7 | loss: 1.2948959
+	speed: 0.1112s/iter; left time: 188.7604s
+Epoch: 7 cost time: 60.633458375930786
+Epoch: 7, Steps: 549 | Train Loss: 1.2996368 Vali Loss: 1.1110439 Test Loss: 1.2584066
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 1.5625e-05
+	iters: 100, epoch: 8 | loss: 1.2796015
+	speed: 0.4990s/iter; left time: 772.4503s
+	iters: 200, epoch: 8 | loss: 1.2997310
+	speed: 0.1004s/iter; left time: 145.3735s
+	iters: 300, epoch: 8 | loss: 1.2933033
+	speed: 0.0998s/iter; left time: 134.5029s
+	iters: 400, epoch: 8 | loss: 1.3092387
+	speed: 0.1009s/iter; left time: 125.9342s
+	iters: 500, epoch: 8 | loss: 1.3012775
+	speed: 0.1054s/iter; left time: 121.0510s
+Epoch: 8 cost time: 57.56080436706543
+Epoch: 8, Steps: 549 | Train Loss: 1.2996342 Vali Loss: 1.1111096 Test Loss: 1.2582560
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 7.8125e-06
+	iters: 100, epoch: 9 | loss: 1.2670549
+	speed: 0.5042s/iter; left time: 503.6572s
+	iters: 200, epoch: 9 | loss: 1.2621396
+	speed: 0.1145s/iter; left time: 102.9337s
+	iters: 300, epoch: 9 | loss: 1.3748759
+	speed: 0.1074s/iter; left time: 85.8230s
+	iters: 400, epoch: 9 | loss: 1.2607297
+	speed: 0.1023s/iter; left time: 71.5156s
+	iters: 500, epoch: 9 | loss: 1.3180320
+	speed: 0.1021s/iter; left time: 61.1422s
+Epoch: 9 cost time: 60.97979283332825
+Epoch: 9, Steps: 549 | Train Loss: 1.2996196 Vali Loss: 1.1111140 Test Loss: 1.2582352
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ECL_512_336_ScoreGrad_custom_ftM_sl512_ll48_pl336_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 4925
+test shape: (4925, 336, 321) (4925, 336, 321)
+test shape: (4925, 336, 321) (4925, 336, 321)
+mse:1.2582927942276, mae:0.8845574855804443, dtw:-999
+True
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ECL_512_720         Model:              ScoreGrad           
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/electricity/
+  Data Path:          electricity.csv     Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            512                 Label Len:          48                  
+  Pred Len:           720                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             321                 Dec In:             321                 
+  C Out:              321                 d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 5,289,411
+Total model parameters: 5,289,411
+>>>>>>>start training : long_term_forecast_ECL_512_720_ScoreGrad_custom_ftM_sl512_ll48_pl720_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 17181
+val 1913
+test 4541
+	iters: 100, epoch: 1 | loss: 1.2974032
+	speed: 0.1816s/iter; left time: 957.1159s
+	iters: 200, epoch: 1 | loss: 1.3476009
+	speed: 0.1776s/iter; left time: 918.4235s
+	iters: 300, epoch: 1 | loss: 1.3182985
+	speed: 0.1690s/iter; left time: 856.7689s
+	iters: 400, epoch: 1 | loss: 1.2993481
+	speed: 0.1674s/iter; left time: 832.2165s
+	iters: 500, epoch: 1 | loss: 1.3754829
+	speed: 0.1669s/iter; left time: 812.8840s
+Epoch: 1 cost time: 92.48062324523926
+Epoch: 1, Steps: 537 | Train Loss: 1.3264249 Vali Loss: 1.1329917 Test Loss: 1.2864722
+Validation loss decreased (inf --> 1.132992).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_720_ScoreGrad_custom_ftM_sl512_ll48_pl720_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 1.3363265
+	speed: 0.6607s/iter; left time: 3127.6867s
+	iters: 200, epoch: 2 | loss: 1.3570437
+	speed: 0.1735s/iter; left time: 803.8026s
+	iters: 300, epoch: 2 | loss: 1.3152845
+	speed: 0.1725s/iter; left time: 782.0102s
+	iters: 400, epoch: 2 | loss: 1.3702501
+	speed: 0.1649s/iter; left time: 731.1754s
+	iters: 500, epoch: 2 | loss: 1.2836030
+	speed: 0.1661s/iter; left time: 719.6692s
+Epoch: 2 cost time: 93.2366771697998
+Epoch: 2, Steps: 537 | Train Loss: 1.3264347 Vali Loss: 1.1330415 Test Loss: 1.2864470
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 1.3116519
+	speed: 0.6930s/iter; left time: 2908.5471s
+	iters: 200, epoch: 3 | loss: 1.3403503
+	speed: 0.1779s/iter; left time: 729.0583s
+	iters: 300, epoch: 3 | loss: 1.3368163
+	speed: 0.1733s/iter; left time: 692.7612s
+	iters: 400, epoch: 3 | loss: 1.3331702
+	speed: 0.1706s/iter; left time: 664.8208s
+	iters: 500, epoch: 3 | loss: 1.2834773
+	speed: 0.1672s/iter; left time: 635.0083s
+Epoch: 3 cost time: 94.38249254226685
+Epoch: 3, Steps: 537 | Train Loss: 1.3264085 Vali Loss: 1.1331171 Test Loss: 1.2864584
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 1.3186209
+	speed: 0.6830s/iter; left time: 2499.8718s
+	iters: 200, epoch: 4 | loss: 1.3343242
+	speed: 0.1675s/iter; left time: 596.1384s
+	iters: 300, epoch: 4 | loss: 1.3708708
+	speed: 0.1711s/iter; left time: 592.0932s
+	iters: 400, epoch: 4 | loss: 1.3553550
+	speed: 0.1735s/iter; left time: 582.9114s
+	iters: 500, epoch: 4 | loss: 1.2767191
+	speed: 0.1691s/iter; left time: 551.1175s
+Epoch: 4 cost time: 93.19029355049133
+Epoch: 4, Steps: 537 | Train Loss: 1.3263995 Vali Loss: 1.1330792 Test Loss: 1.2864438
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ECL_512_720_ScoreGrad_custom_ftM_sl512_ll48_pl720_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 4541
+test shape: (4541, 720, 321) (4541, 720, 321)
+test shape: (4541, 720, 321) (4541, 720, 321)
+mse:1.2864389419555664, mae:0.8954939842224121, dtw:-999
