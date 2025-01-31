@@ -1,0 +1,357 @@
+True
+ETT-small
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh2_96_96         Model:              DLinear             
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 18,624
+Total model parameters: 18,624
+>>>>>>>start training : long_term_forecast_ETTh2_96_96_DLinear_ETTh2_ftM_sl96_ll48_pl96_dm256_df256_fs0.05_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+Few-shot sampling: 5.0% of data, 422 samples
+train 422
+val 2785
+test 2785
+Epoch: 1 cost time: 1.108999252319336
+Epoch: 1, Steps: 14 | Train Loss: 0.5152506 Vali Loss: 0.2772438 Test Loss: 0.3896365
+Validation loss decreased (inf --> 0.277244).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_96_DLinear_ETTh2_ftM_sl96_ll48_pl96_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.001
+Epoch: 2 cost time: 0.3684206008911133
+Epoch: 2, Steps: 14 | Train Loss: 0.4743560 Vali Loss: 0.2701816 Test Loss: 0.3931418
+Validation loss decreased (0.277244 --> 0.270182).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_96_DLinear_ETTh2_ftM_sl96_ll48_pl96_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.0005
+Epoch: 3 cost time: 0.510817289352417
+Epoch: 3, Steps: 14 | Train Loss: 0.4444067 Vali Loss: 0.2578309 Test Loss: 0.3653217
+Validation loss decreased (0.270182 --> 0.257831).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_96_DLinear_ETTh2_ftM_sl96_ll48_pl96_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.00025
+Epoch: 4 cost time: 0.4783785343170166
+Epoch: 4, Steps: 14 | Train Loss: 0.4495330 Vali Loss: 0.2542745 Test Loss: 0.3624147
+Validation loss decreased (0.257831 --> 0.254275).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_96_DLinear_ETTh2_ftM_sl96_ll48_pl96_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.000125
+Epoch: 5 cost time: 0.4740476608276367
+Epoch: 5, Steps: 14 | Train Loss: 0.4323711 Vali Loss: 0.2547210 Test Loss: 0.3649380
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 6.25e-05
+Epoch: 6 cost time: 0.47501254081726074
+Epoch: 6, Steps: 14 | Train Loss: 0.4330092 Vali Loss: 0.2544023 Test Loss: 0.3634876
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 3.125e-05
+Epoch: 7 cost time: 0.42136597633361816
+Epoch: 7, Steps: 14 | Train Loss: 0.4608486 Vali Loss: 0.2532803 Test Loss: 0.3628613
+Validation loss decreased (0.254275 --> 0.253280).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_96_DLinear_ETTh2_ftM_sl96_ll48_pl96_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 1.5625e-05
+Epoch: 8 cost time: 0.5054740905761719
+Epoch: 8, Steps: 14 | Train Loss: 0.4435171 Vali Loss: 0.2549542 Test Loss: 0.3626915
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 7.8125e-06
+Epoch: 9 cost time: 0.48922204971313477
+Epoch: 9, Steps: 14 | Train Loss: 0.4704001 Vali Loss: 0.2543618 Test Loss: 0.3617919
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 3.90625e-06
+Epoch: 10 cost time: 0.5209493637084961
+Epoch: 10, Steps: 14 | Train Loss: 0.4334778 Vali Loss: 0.2541511 Test Loss: 0.3618713
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ETTh2_96_96_DLinear_ETTh2_ftM_sl96_ll48_pl96_dm256_df256_fs0.05_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2785
+test shape: (2785, 96, 7) (2785, 96, 7)
+test shape: (2785, 96, 7) (2785, 96, 7)
+mse: 0.36559370160102844, mae: 0.41265198588371277, dtw: not calculated
+True
+ETT-small
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh2_96_192        Model:              DLinear             
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           192                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 37,248
+Total model parameters: 37,248
+>>>>>>>start training : long_term_forecast_ETTh2_96_192_DLinear_ETTh2_ftM_sl96_ll48_pl192_dm256_df256_fs0.05_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+Few-shot sampling: 5.0% of data, 417 samples
+train 417
+val 2689
+test 2689
+Epoch: 1 cost time: 1.342381477355957
+Epoch: 1, Steps: 14 | Train Loss: 0.5516562 Vali Loss: 0.3412920 Test Loss: 0.4833462
+Validation loss decreased (inf --> 0.341292).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_192_DLinear_ETTh2_ftM_sl96_ll48_pl192_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.001
+Epoch: 2 cost time: 0.4550001621246338
+Epoch: 2, Steps: 14 | Train Loss: 0.4913880 Vali Loss: 0.3527090 Test Loss: 0.5261821
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+Epoch: 3 cost time: 0.6546351909637451
+Epoch: 3, Steps: 14 | Train Loss: 0.4792808 Vali Loss: 0.3416119 Test Loss: 0.5004790
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00025
+Epoch: 4 cost time: 0.503164529800415
+Epoch: 4, Steps: 14 | Train Loss: 0.4710531 Vali Loss: 0.3321082 Test Loss: 0.4842311
+Validation loss decreased (0.341292 --> 0.332108).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_192_DLinear_ETTh2_ftM_sl96_ll48_pl192_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.000125
+Epoch: 5 cost time: 0.4744076728820801
+Epoch: 5, Steps: 14 | Train Loss: 0.4619922 Vali Loss: 0.3396508 Test Loss: 0.4943305
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 6.25e-05
+Epoch: 6 cost time: 0.70548415184021
+Epoch: 6, Steps: 14 | Train Loss: 0.5118999 Vali Loss: 0.3332578 Test Loss: 0.4879948
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 3.125e-05
+Epoch: 7 cost time: 0.6348702907562256
+Epoch: 7, Steps: 14 | Train Loss: 0.4784847 Vali Loss: 0.3308467 Test Loss: 0.4771008
+Validation loss decreased (0.332108 --> 0.330847).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_192_DLinear_ETTh2_ftM_sl96_ll48_pl192_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 1.5625e-05
+Epoch: 8 cost time: 0.6727144718170166
+Epoch: 8, Steps: 14 | Train Loss: 0.4627687 Vali Loss: 0.3277635 Test Loss: 0.4772577
+Validation loss decreased (0.330847 --> 0.327763).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_192_DLinear_ETTh2_ftM_sl96_ll48_pl192_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 7.8125e-06
+Epoch: 9 cost time: 0.6273186206817627
+Epoch: 9, Steps: 14 | Train Loss: 0.4570830 Vali Loss: 0.3292715 Test Loss: 0.4776562
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 3.90625e-06
+Epoch: 10 cost time: 0.766247034072876
+Epoch: 10, Steps: 14 | Train Loss: 0.4633905 Vali Loss: 0.3331932 Test Loss: 0.4778684
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 1.953125e-06
+>>>>>>>testing : long_term_forecast_ETTh2_96_192_DLinear_ETTh2_ftM_sl96_ll48_pl192_dm256_df256_fs0.05_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2689
+test shape: (2689, 192, 7) (2689, 192, 7)
+test shape: (2689, 192, 7) (2689, 192, 7)
+mse: 0.4764050245285034, mae: 0.4763225018978119, dtw: not calculated
+True
+ETT-small
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh2_96_336        Model:              DLinear             
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           336                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 65,184
+Total model parameters: 65,184
+>>>>>>>start training : long_term_forecast_ETTh2_96_336_DLinear_ETTh2_ftM_sl96_ll48_pl336_dm256_df256_fs0.05_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+Few-shot sampling: 5.0% of data, 410 samples
+train 410
+val 2545
+test 2545
+Epoch: 1 cost time: 1.5269403457641602
+Epoch: 1, Steps: 13 | Train Loss: 0.7063935 Vali Loss: 0.5080796 Test Loss: 0.7524501
+Validation loss decreased (inf --> 0.508080).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_336_DLinear_ETTh2_ftM_sl96_ll48_pl336_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.001
+Epoch: 2 cost time: 0.724646806716919
+Epoch: 2, Steps: 13 | Train Loss: 0.6506325 Vali Loss: 0.4416590 Test Loss: 0.6125005
+Validation loss decreased (0.508080 --> 0.441659).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_336_DLinear_ETTh2_ftM_sl96_ll48_pl336_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.0005
+Epoch: 3 cost time: 0.8735744953155518
+Epoch: 3, Steps: 13 | Train Loss: 0.6277726 Vali Loss: 0.4604506 Test Loss: 0.6666486
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.00025
+Epoch: 4 cost time: 0.5360634326934814
+Epoch: 4, Steps: 13 | Train Loss: 0.6283841 Vali Loss: 0.4574363 Test Loss: 0.6621407
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.000125
+Epoch: 5 cost time: 0.699162483215332
+Epoch: 5, Steps: 13 | Train Loss: 0.6270412 Vali Loss: 0.4479553 Test Loss: 0.6347121
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ETTh2_96_336_DLinear_ETTh2_ftM_sl96_ll48_pl336_dm256_df256_fs0.05_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2545
+test shape: (2545, 336, 7) (2545, 336, 7)
+test shape: (2545, 336, 7) (2545, 336, 7)
+mse: 0.6081863641738892, mae: 0.5550835728645325, dtw: not calculated
+True
+ETT-small
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh2_96_720        Model:              DLinear             
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           720                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 139,680
+Total model parameters: 139,680
+>>>>>>>start training : long_term_forecast_ETTh2_96_720_DLinear_ETTh2_ftM_sl96_ll48_pl720_dm256_df256_fs0.05_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+Few-shot sampling: 5.0% of data, 391 samples
+train 391
+val 2161
+test 2161
+Epoch: 1 cost time: 1.3775734901428223
+Epoch: 1, Steps: 13 | Train Loss: 0.7798342 Vali Loss: 0.8139519 Test Loss: 1.2331635
+Validation loss decreased (inf --> 0.813952).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_720_DLinear_ETTh2_ftM_sl96_ll48_pl720_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.001
+Epoch: 2 cost time: 0.5983560085296631
+Epoch: 2, Steps: 13 | Train Loss: 0.7365623 Vali Loss: 0.6754030 Test Loss: 0.7318883
+Validation loss decreased (0.813952 --> 0.675403).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_720_DLinear_ETTh2_ftM_sl96_ll48_pl720_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.0005
+Epoch: 3 cost time: 0.6429290771484375
+Epoch: 3, Steps: 13 | Train Loss: 0.6768220 Vali Loss: 0.6882825 Test Loss: 0.8080217
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.00025
+Epoch: 4 cost time: 0.7850639820098877
+Epoch: 4, Steps: 13 | Train Loss: 0.7293364 Vali Loss: 0.6977436 Test Loss: 0.8510324
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.000125
+Epoch: 5 cost time: 0.8672902584075928
+Epoch: 5, Steps: 13 | Train Loss: 0.6716347 Vali Loss: 0.6969646 Test Loss: 0.8481138
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ETTh2_96_720_DLinear_ETTh2_ftM_sl96_ll48_pl720_dm256_df256_fs0.05_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2161
+test shape: (2161, 720, 7) (2161, 720, 7)
+test shape: (2161, 720, 7) (2161, 720, 7)
+mse: 0.7308705449104309, mae: 0.6198441386222839, dtw: not calculated

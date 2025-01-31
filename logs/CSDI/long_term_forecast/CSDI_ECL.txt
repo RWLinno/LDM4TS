@@ -1,0 +1,593 @@
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ECL_512_96          Model:              CSDI                
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/electricity/
+  Data Path:          electricity.csv     Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            512                 Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             321                 Dec In:             321                 
+  C Out:              321                 d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 1,759,297
+Total model parameters: 1,759,297
+>>>>>>>start training : long_term_forecast_ECL_512_96_CSDI_custom_ftM_sl512_ll48_pl96_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 17805
+val 2537
+test 5165
+	iters: 100, epoch: 1 | loss: 1.0325803
+	speed: 0.2885s/iter; left time: 1578.4682s
+	iters: 200, epoch: 1 | loss: 1.0108511
+	speed: 0.2785s/iter; left time: 1495.5644s
+	iters: 300, epoch: 1 | loss: 0.9887081
+	speed: 0.2807s/iter; left time: 1479.6210s
+	iters: 400, epoch: 1 | loss: 1.0746059
+	speed: 0.2777s/iter; left time: 1436.2277s
+	iters: 500, epoch: 1 | loss: 1.0198746
+	speed: 0.2748s/iter; left time: 1393.3852s
+Epoch: 1 cost time: 156.2240810394287
+Epoch: 1, Steps: 557 | Train Loss: 1.0486449 Vali Loss: 0.9579614 Test Loss: 0.9831147
+Validation loss decreased (inf --> 0.957961).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_96_CSDI_custom_ftM_sl512_ll48_pl96_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.9599507
+	speed: 0.8017s/iter; left time: 3939.6900s
+	iters: 200, epoch: 2 | loss: 1.0087247
+	speed: 0.2743s/iter; left time: 1320.4349s
+	iters: 300, epoch: 2 | loss: 1.0190191
+	speed: 0.2771s/iter; left time: 1306.3842s
+	iters: 400, epoch: 2 | loss: 0.9934635
+	speed: 0.2787s/iter; left time: 1285.7594s
+	iters: 500, epoch: 2 | loss: 0.9674407
+	speed: 0.2774s/iter; left time: 1252.1166s
+Epoch: 2 cost time: 154.6711688041687
+Epoch: 2, Steps: 557 | Train Loss: 0.9985014 Vali Loss: 0.9693378 Test Loss: 0.9725751
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 1.0400389
+	speed: 0.8162s/iter; left time: 3556.3217s
+	iters: 200, epoch: 3 | loss: 0.9985847
+	speed: 0.2792s/iter; left time: 1188.4474s
+	iters: 300, epoch: 3 | loss: 0.9506769
+	speed: 0.2822s/iter; left time: 1172.9181s
+	iters: 400, epoch: 3 | loss: 1.0176411
+	speed: 0.2814s/iter; left time: 1141.7579s
+	iters: 500, epoch: 3 | loss: 0.9670624
+	speed: 0.2834s/iter; left time: 1121.2613s
+Epoch: 3 cost time: 157.27243375778198
+Epoch: 3, Steps: 557 | Train Loss: 0.9948513 Vali Loss: 0.9813722 Test Loss: 0.9697592
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.9780199
+	speed: 0.8190s/iter; left time: 3112.1171s
+	iters: 200, epoch: 4 | loss: 0.9959108
+	speed: 0.2810s/iter; left time: 1039.7289s
+	iters: 300, epoch: 4 | loss: 0.9849778
+	speed: 0.2796s/iter; left time: 1006.6651s
+	iters: 400, epoch: 4 | loss: 1.0223547
+	speed: 0.2795s/iter; left time: 978.2856s
+	iters: 500, epoch: 4 | loss: 0.9846352
+	speed: 0.2805s/iter; left time: 953.8602s
+Epoch: 4 cost time: 156.99542903900146
+Epoch: 4, Steps: 557 | Train Loss: 0.9939507 Vali Loss: 0.9784247 Test Loss: 0.9638883
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ECL_512_96_CSDI_custom_ftM_sl512_ll48_pl96_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 5165
+test shape: (5165, 96, 321) (5165, 96, 321)
+test shape: (5165, 96, 321) (5165, 96, 321)
+mse: 0.9830479025840759, mae: 0.8015108108520508, dtw: not calculated
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ECL_512_192         Model:              CSDI                
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/electricity/
+  Data Path:          electricity.csv     Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            512                 Label Len:          48                  
+  Pred Len:           192                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             321                 Dec In:             321                 
+  C Out:              321                 d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 1,759,297
+Total model parameters: 1,759,297
+>>>>>>>start training : long_term_forecast_ECL_512_192_CSDI_custom_ftM_sl512_ll48_pl192_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 17709
+val 2441
+test 5069
+	iters: 100, epoch: 1 | loss: 1.0842123
+	speed: 0.3982s/iter; left time: 2166.3752s
+	iters: 200, epoch: 1 | loss: 1.0308118
+	speed: 0.3861s/iter; left time: 2062.1420s
+	iters: 300, epoch: 1 | loss: 0.9664630
+	speed: 0.3860s/iter; left time: 2023.2485s
+	iters: 400, epoch: 1 | loss: 1.0475005
+	speed: 0.3845s/iter; left time: 1976.9078s
+	iters: 500, epoch: 1 | loss: 0.9948430
+	speed: 0.3852s/iter; left time: 1941.8964s
+Epoch: 1 cost time: 215.0605571269989
+Epoch: 1, Steps: 554 | Train Loss: 1.0659328 Vali Loss: 0.9885502 Test Loss: 0.9844276
+Validation loss decreased (inf --> 0.988550).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_192_CSDI_custom_ftM_sl512_ll48_pl192_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 1.0353553
+	speed: 1.0694s/iter; left time: 5225.9872s
+	iters: 200, epoch: 2 | loss: 0.9767146
+	speed: 0.3859s/iter; left time: 1847.2497s
+	iters: 300, epoch: 2 | loss: 1.0029233
+	speed: 0.3849s/iter; left time: 1803.8156s
+	iters: 400, epoch: 2 | loss: 1.0459642
+	speed: 0.3848s/iter; left time: 1765.2832s
+	iters: 500, epoch: 2 | loss: 1.0469027
+	speed: 0.3851s/iter; left time: 1727.9332s
+Epoch: 2 cost time: 214.29522728919983
+Epoch: 2, Steps: 554 | Train Loss: 1.0096881 Vali Loss: 0.9672866 Test Loss: 0.9972910
+Validation loss decreased (0.988550 --> 0.967287).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_192_CSDI_custom_ftM_sl512_ll48_pl192_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.9912003
+	speed: 1.0753s/iter; left time: 4659.3196s
+	iters: 200, epoch: 3 | loss: 4.5230298
+	speed: 0.3853s/iter; left time: 1631.0118s
+	iters: 300, epoch: 3 | loss: 3.9887645
+	speed: 0.3872s/iter; left time: 1600.3372s
+	iters: 400, epoch: 3 | loss: 3.7722929
+	speed: 0.3869s/iter; left time: 1560.3040s
+	iters: 500, epoch: 3 | loss: 3.7768445
+	speed: 0.3875s/iter; left time: 1524.0961s
+Epoch: 3 cost time: 214.9256272315979
+Epoch: 3, Steps: 554 | Train Loss: 3.0897329 Vali Loss: 4.6718874 Test Loss: 3.5710404
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 3.5621641
+	speed: 1.0873s/iter; left time: 4108.7774s
+	iters: 200, epoch: 4 | loss: 3.9999845
+	speed: 0.3869s/iter; left time: 1423.5821s
+	iters: 300, epoch: 4 | loss: 3.9181364
+	speed: 0.3870s/iter; left time: 1385.1379s
+	iters: 400, epoch: 4 | loss: 3.7303107
+	speed: 0.3873s/iter; left time: 1347.5149s
+	iters: 500, epoch: 4 | loss: 3.7605841
+	speed: 0.3882s/iter; left time: 1311.7112s
+Epoch: 4 cost time: 215.27970099449158
+Epoch: 4, Steps: 554 | Train Loss: 3.8417730 Vali Loss: 4.5767317 Test Loss: 3.5178828
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 3.7434392
+	speed: 1.0810s/iter; left time: 3486.1819s
+	iters: 200, epoch: 5 | loss: 3.7944443
+	speed: 0.3866s/iter; left time: 1207.9865s
+	iters: 300, epoch: 5 | loss: 3.6855917
+	speed: 0.3868s/iter; left time: 1170.1049s
+	iters: 400, epoch: 5 | loss: 3.9340155
+	speed: 0.3865s/iter; left time: 1130.5174s
+	iters: 500, epoch: 5 | loss: 3.6174736
+	speed: 0.3862s/iter; left time: 1090.9037s
+Epoch: 5 cost time: 215.01397895812988
+Epoch: 5, Steps: 554 | Train Loss: 3.7836893 Vali Loss: 4.5295477 Test Loss: 3.4817333
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ECL_512_192_CSDI_custom_ftM_sl512_ll48_pl192_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 5069
+test shape: (5069, 192, 321) (5069, 192, 321)
+test shape: (5069, 192, 321) (5069, 192, 321)
+mse: 0.9970402121543884, mae: 0.8047094345092773, dtw: not calculated
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ECL_512_336         Model:              CSDI                
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/electricity/
+  Data Path:          electricity.csv     Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            512                 Label Len:          48                  
+  Pred Len:           336                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             321                 Dec In:             321                 
+  C Out:              321                 d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 1,759,297
+Total model parameters: 1,759,297
+>>>>>>>start training : long_term_forecast_ECL_512_336_CSDI_custom_ftM_sl512_ll48_pl336_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 17565
+val 2297
+test 4925
+	iters: 100, epoch: 1 | loss: 1.0104203
+	speed: 0.5898s/iter; left time: 3179.6324s
+	iters: 200, epoch: 1 | loss: 1.0146923
+	speed: 0.5768s/iter; left time: 3051.9537s
+	iters: 300, epoch: 1 | loss: 1.0525304
+	speed: 0.5774s/iter; left time: 2997.3225s
+	iters: 400, epoch: 1 | loss: 0.9475603
+	speed: 0.5785s/iter; left time: 2945.0581s
+	iters: 500, epoch: 1 | loss: 1.0285201
+	speed: 0.5790s/iter; left time: 2889.7629s
+Epoch: 1 cost time: 319.02620792388916
+Epoch: 1, Steps: 549 | Train Loss: 1.0704785 Vali Loss: 0.9980229 Test Loss: 0.9921996
+Validation loss decreased (inf --> 0.998023).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_336_CSDI_custom_ftM_sl512_ll48_pl336_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 1.0054175
+	speed: 1.5402s/iter; left time: 7457.7902s
+	iters: 200, epoch: 2 | loss: 0.9992489
+	speed: 0.5780s/iter; left time: 2741.0287s
+	iters: 300, epoch: 2 | loss: 1.0235071
+	speed: 0.5778s/iter; left time: 2682.2862s
+	iters: 400, epoch: 2 | loss: 1.0590819
+	speed: 0.5769s/iter; left time: 2620.4268s
+	iters: 500, epoch: 2 | loss: 1.0273656
+	speed: 0.5774s/iter; left time: 2564.8843s
+Epoch: 2 cost time: 318.42194080352783
+Epoch: 2, Steps: 549 | Train Loss: 1.0173850 Vali Loss: 0.9986812 Test Loss: 0.9882571
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.9696864
+	speed: 1.5601s/iter; left time: 6697.4346s
+	iters: 200, epoch: 3 | loss: 1.0088284
+	speed: 0.5771s/iter; left time: 2419.6126s
+	iters: 300, epoch: 3 | loss: 0.9859682
+	speed: 0.5769s/iter; left time: 2361.2036s
+	iters: 400, epoch: 3 | loss: 1.0430363
+	speed: 0.5767s/iter; left time: 2302.7242s
+	iters: 500, epoch: 3 | loss: 1.0086483
+	speed: 0.5774s/iter; left time: 2247.7726s
+Epoch: 3 cost time: 317.8515477180481
+Epoch: 3, Steps: 549 | Train Loss: 1.0112352 Vali Loss: 0.9884303 Test Loss: 0.9861359
+Validation loss decreased (0.998023 --> 0.988430).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_336_CSDI_custom_ftM_sl512_ll48_pl336_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.9814223
+	speed: 1.5704s/iter; left time: 5879.6732s
+	iters: 200, epoch: 4 | loss: 1.0042243
+	speed: 0.5798s/iter; left time: 2112.8076s
+	iters: 300, epoch: 4 | loss: 0.9728879
+	speed: 0.5775s/iter; left time: 2046.8012s
+	iters: 400, epoch: 4 | loss: 0.9790343
+	speed: 0.5780s/iter; left time: 1990.5925s
+	iters: 500, epoch: 4 | loss: 1.0317557
+	speed: 0.5790s/iter; left time: 1936.3100s
+Epoch: 4 cost time: 318.72573351860046
+Epoch: 4, Steps: 549 | Train Loss: 1.0043685 Vali Loss: 0.9894303 Test Loss: 0.9804641
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 1.0602722
+	speed: 1.5690s/iter; left time: 5012.9759s
+	iters: 200, epoch: 5 | loss: 0.9954731
+	speed: 0.5774s/iter; left time: 1787.0230s
+	iters: 300, epoch: 5 | loss: 1.0005164
+	speed: 0.5783s/iter; left time: 1732.0255s
+	iters: 400, epoch: 5 | loss: 0.9174587
+	speed: 0.5769s/iter; left time: 1670.1523s
+	iters: 500, epoch: 5 | loss: 0.9604422
+	speed: 0.5764s/iter; left time: 1611.1205s
+Epoch: 5 cost time: 318.1279499530792
+Epoch: 5, Steps: 549 | Train Loss: 1.0024999 Vali Loss: 0.9927711 Test Loss: 0.9708557
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 6.25e-05
+	iters: 100, epoch: 6 | loss: 1.0251911
+	speed: 1.5652s/iter; left time: 4141.4202s
+	iters: 200, epoch: 6 | loss: 0.9438711
+	speed: 0.5787s/iter; left time: 1473.4346s
+	iters: 300, epoch: 6 | loss: 0.9528014
+	speed: 0.5776s/iter; left time: 1412.8495s
+	iters: 400, epoch: 6 | loss: 0.9409672
+	speed: 0.5781s/iter; left time: 1356.1397s
+	iters: 500, epoch: 6 | loss: 1.0535976
+	speed: 0.5791s/iter; left time: 1300.6990s
+Epoch: 6 cost time: 318.70043754577637
+Epoch: 6, Steps: 549 | Train Loss: 0.9996924 Vali Loss: 0.9834989 Test Loss: 0.9738762
+Validation loss decreased (0.988430 --> 0.983499).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_336_CSDI_custom_ftM_sl512_ll48_pl336_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 3.125e-05
+	iters: 100, epoch: 7 | loss: 0.9749923
+	speed: 1.5654s/iter; left time: 3282.7456s
+	iters: 200, epoch: 7 | loss: 0.9820615
+	speed: 0.5775s/iter; left time: 1153.2785s
+	iters: 300, epoch: 7 | loss: 1.0323908
+	speed: 0.5768s/iter; left time: 1094.1273s
+	iters: 400, epoch: 7 | loss: 0.9862528
+	speed: 0.5765s/iter; left time: 1035.9023s
+	iters: 500, epoch: 7 | loss: 0.9752052
+	speed: 0.5780s/iter; left time: 980.8663s
+Epoch: 7 cost time: 318.023241519928
+Epoch: 7, Steps: 549 | Train Loss: 0.9988166 Vali Loss: 0.9814699 Test Loss: 0.9753396
+Validation loss decreased (0.983499 --> 0.981470).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_336_CSDI_custom_ftM_sl512_ll48_pl336_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 1.5625e-05
+	iters: 100, epoch: 8 | loss: 0.9605922
+	speed: 1.5642s/iter; left time: 2421.4115s
+	iters: 200, epoch: 8 | loss: 1.0020819
+	speed: 0.5777s/iter; left time: 836.5174s
+	iters: 300, epoch: 8 | loss: 1.0217083
+	speed: 0.5776s/iter; left time: 778.5944s
+	iters: 400, epoch: 8 | loss: 1.0313978
+	speed: 0.5805s/iter; left time: 724.4124s
+	iters: 500, epoch: 8 | loss: 0.9775496
+	speed: 0.5787s/iter; left time: 664.3794s
+Epoch: 8 cost time: 318.81471586227417
+Epoch: 8, Steps: 549 | Train Loss: 0.9983389 Vali Loss: 0.9808265 Test Loss: 0.9744998
+Validation loss decreased (0.981470 --> 0.980826).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_336_CSDI_custom_ftM_sl512_ll48_pl336_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 7.8125e-06
+	iters: 100, epoch: 9 | loss: 0.9825245
+	speed: 1.5692s/iter; left time: 1567.6780s
+	iters: 200, epoch: 9 | loss: 1.0074102
+	speed: 0.5809s/iter; left time: 522.1985s
+	iters: 300, epoch: 9 | loss: 1.0187218
+	speed: 0.5794s/iter; left time: 462.9184s
+	iters: 400, epoch: 9 | loss: 1.0109810
+	speed: 0.5821s/iter; left time: 406.8531s
+	iters: 500, epoch: 9 | loss: 0.9519013
+	speed: 0.5793s/iter; left time: 347.0191s
+Epoch: 9 cost time: 319.90377831459045
+Epoch: 9, Steps: 549 | Train Loss: 0.9981624 Vali Loss: 0.9774883 Test Loss: 0.9761674
+Validation loss decreased (0.980826 --> 0.977488).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_336_CSDI_custom_ftM_sl512_ll48_pl336_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 3.90625e-06
+	iters: 100, epoch: 10 | loss: 0.9956920
+	speed: 1.5730s/iter; left time: 707.8528s
+	iters: 200, epoch: 10 | loss: 1.0269175
+	speed: 0.5801s/iter; left time: 203.0510s
+	iters: 300, epoch: 10 | loss: 0.9825401
+	speed: 0.5814s/iter; left time: 145.3585s
+	iters: 400, epoch: 10 | loss: 0.9988821
+	speed: 0.5831s/iter; left time: 87.4705s
+	iters: 500, epoch: 10 | loss: 0.9391615
+	speed: 0.5806s/iter; left time: 29.0325s
+Epoch: 10 cost time: 320.1213536262512
+Epoch: 10, Steps: 549 | Train Loss: 0.9981017 Vali Loss: 0.9776033 Test Loss: 0.9756223
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 1.953125e-06
+>>>>>>>testing : long_term_forecast_ECL_512_336_CSDI_custom_ftM_sl512_ll48_pl336_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 4925
+test shape: (4925, 336, 321) (4925, 336, 321)
+test shape: (4925, 336, 321) (4925, 336, 321)
+mse: 0.9761229157447815, mae: 0.800482451915741, dtw: not calculated
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ECL_512_720         Model:              CSDI                
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/electricity/
+  Data Path:          electricity.csv     Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            512                 Label Len:          48                  
+  Pred Len:           720                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             321                 Dec In:             321                 
+  C Out:              321                 d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 1,759,297
+Total model parameters: 1,759,297
+>>>>>>>start training : long_term_forecast_ECL_512_720_CSDI_custom_ftM_sl512_ll48_pl720_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 17181
+val 1913
+test 4541
+	iters: 100, epoch: 1 | loss: 1.0735114
+	speed: 1.1517s/iter; left time: 6070.5759s
+	iters: 200, epoch: 1 | loss: 1.1459714
+	speed: 1.1349s/iter; left time: 5868.3842s
+	iters: 300, epoch: 1 | loss: 0.9786661
+	speed: 1.1343s/iter; left time: 5752.2088s
+	iters: 400, epoch: 1 | loss: 1.0625079
+	speed: 1.1341s/iter; left time: 5637.7742s
+	iters: 500, epoch: 1 | loss: 1.0238000
+	speed: 1.1347s/iter; left time: 5526.9679s
+Epoch: 1 cost time: 611.7492017745972
+Epoch: 1, Steps: 537 | Train Loss: 1.0991377 Vali Loss: 1.1331598 Test Loss: 1.0013136
+Validation loss decreased (inf --> 1.133160).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_720_CSDI_custom_ftM_sl512_ll48_pl720_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 1.0894936
+	speed: 2.7043s/iter; left time: 12802.3398s
+	iters: 200, epoch: 2 | loss: 1.0053009
+	speed: 1.1340s/iter; left time: 5254.9105s
+	iters: 300, epoch: 2 | loss: 1.0877718
+	speed: 1.1348s/iter; left time: 5145.1140s
+	iters: 400, epoch: 2 | loss: 0.9953163
+	speed: 1.1336s/iter; left time: 5026.2006s
+	iters: 500, epoch: 2 | loss: 1.0531137
+	speed: 1.1366s/iter; left time: 4925.9112s
+Epoch: 2 cost time: 610.9382107257843
+Epoch: 2, Steps: 537 | Train Loss: 1.0458289 Vali Loss: 1.0750264 Test Loss: 1.0073193
+Validation loss decreased (1.133160 --> 1.075026).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_720_CSDI_custom_ftM_sl512_ll48_pl720_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 1.0601265
+	speed: 2.7354s/iter; left time: 11480.6241s
+	iters: 200, epoch: 3 | loss: 1.0700443
+	speed: 1.1323s/iter; left time: 4638.9513s
+	iters: 300, epoch: 3 | loss: 1.0177540
+	speed: 1.1313s/iter; left time: 4521.7954s
+	iters: 400, epoch: 3 | loss: 0.9933798
+	speed: 1.1325s/iter; left time: 4413.1956s
+	iters: 500, epoch: 3 | loss: 1.0400695
+	speed: 1.1330s/iter; left time: 4302.1606s
+Epoch: 3 cost time: 610.0549926757812
+Epoch: 3, Steps: 537 | Train Loss: 1.0409908 Vali Loss: 1.0602268 Test Loss: 1.0089496
+Validation loss decreased (1.075026 --> 1.060227).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_720_CSDI_custom_ftM_sl512_ll48_pl720_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 1.0881194
+	speed: 2.7492s/iter; left time: 10062.0706s
+	iters: 200, epoch: 4 | loss: 1.0392830
+	speed: 1.1344s/iter; left time: 4038.2911s
+	iters: 300, epoch: 4 | loss: 0.9890947
+	speed: 1.1345s/iter; left time: 3925.3195s
+	iters: 400, epoch: 4 | loss: 1.0001782
+	speed: 1.1338s/iter; left time: 3809.4120s
+	iters: 500, epoch: 4 | loss: 0.9921160
+	speed: 1.1358s/iter; left time: 3702.6783s
+Epoch: 4 cost time: 610.8750445842743
+Epoch: 4, Steps: 537 | Train Loss: 1.0365677 Vali Loss: 1.0334010 Test Loss: 1.0149055
+Validation loss decreased (1.060227 --> 1.033401).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_512_720_CSDI_custom_ftM_sl512_ll48_pl720_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 1.0314180
+	speed: 2.7568s/iter; left time: 8609.4208s
+	iters: 200, epoch: 5 | loss: 0.9612315
+	speed: 1.1376s/iter; left time: 3438.9492s
+	iters: 300, epoch: 5 | loss: 1.0692593
+	speed: 1.1400s/iter; left time: 3332.1814s
+	iters: 400, epoch: 5 | loss: 0.9990985
+	speed: 1.1370s/iter; left time: 3209.8385s
+	iters: 500, epoch: 5 | loss: 1.0862944
+	speed: 1.1387s/iter; left time: 3100.5812s
+Epoch: 5 cost time: 612.9582936763763
+Epoch: 5, Steps: 537 | Train Loss: 1.0355199 Vali Loss: 1.0429001 Test Loss: 1.0114361
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 6.25e-05
+	iters: 100, epoch: 6 | loss: 1.0309883
+	speed: 2.7667s/iter; left time: 7154.6976s
+	iters: 200, epoch: 6 | loss: 1.0171076
+	speed: 1.1385s/iter; left time: 2830.1987s
+	iters: 300, epoch: 6 | loss: 0.9876544
+	speed: 1.1382s/iter; left time: 2715.8467s
+	iters: 400, epoch: 6 | loss: 0.9880443
+	speed: 1.1374s/iter; left time: 2600.1572s
+	iters: 500, epoch: 6 | loss: 1.0850854
+	speed: 1.1369s/iter; left time: 2485.3398s
+Epoch: 6 cost time: 612.7612614631653
+Epoch: 6, Steps: 537 | Train Loss: 1.0353180 Vali Loss: 1.0475690 Test Loss: 1.0069710
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 3.125e-05
+	iters: 100, epoch: 7 | loss: 1.0562617
+	speed: 2.7570s/iter; left time: 5649.0058s
+	iters: 200, epoch: 7 | loss: 1.0273165
+	speed: 1.1376s/iter; left time: 2217.1264s
+	iters: 300, epoch: 7 | loss: 1.0387025
+	speed: 1.1352s/iter; left time: 2099.0631s
+	iters: 400, epoch: 7 | loss: 1.0127121
+	speed: 1.1365s/iter; left time: 1987.7930s
+	iters: 500, epoch: 7 | loss: 1.0360620
+	speed: 1.1363s/iter; left time: 1873.6783s
+Epoch: 7 cost time: 611.9100193977356
+Epoch: 7, Steps: 537 | Train Loss: 1.0351692 Vali Loss: 1.0433105 Test Loss: 1.0095869
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ECL_512_720_CSDI_custom_ftM_sl512_ll48_pl720_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 4541
+test shape: (4541, 720, 321) (4541, 720, 321)
+test shape: (4541, 720, 321) (4541, 720, 321)
+mse: 1.0149219036102295, mae: 0.810001790523529, dtw: not calculated

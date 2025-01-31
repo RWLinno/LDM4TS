@@ -1,0 +1,391 @@
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          zero_shot_forecast  Is Training:        1                   
+  Model ID:           ETTh2_ETTm2_512_96  Model:              LDM4TS              
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        32                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+dataset description: The Electricity Transformer Temperature (ETT) is a crucial indicator in the electric power long-term deployment. This dataset consists of 2 years data from two separated counties in China. To explore the granularity on the Long sequence time-series forecasting (LSTF) problem, different subsets are created, {ETTh1, ETTh2} for 1-hour-level and ETTm1 for 15-minutes-level. Each data point consists of the target value ”oil temperature” and 6 power load features. The train/val/test is 12/4/4 months.
+
+
+Learnable model parameters: 7,361,797
+Total model parameters: 309,980,140
+>>>>>>>start training : zero_shot_forecast_ETTh2_ETTm2_512_96_LDM4TS_ETTh2_ftM_sl512_ll48_pl96_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8033
+val 2785
+test 11425
+Train data: ETTh2.csv
+Vali data: ETTh2.csv
+Test data: ETTm2.csv
+	iters: 100, epoch: 1 | loss: 0.3134689
+	speed: 5.2368s/iter; left time: 12678.3882s
+	iters: 200, epoch: 1 | loss: 0.2992356
+	speed: 5.0462s/iter; left time: 11712.3153s
+Epoch: 1 cost time: 1228.3692162036896
+Epoch: 1, Steps: 252 | Train Loss: 0.4683947 Vali Loss: 0.2674656 Test Loss: 0.2499941
+Validation loss decreased (inf --> 0.267466).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh2_ETTm2_512_96_LDM4TS_ETTh2_ftM_sl512_ll48_pl96_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.2603983
+	speed: 27.2683s/iter; left time: 59144.9223s
+	iters: 200, epoch: 2 | loss: 0.3519463
+	speed: 3.9233s/iter; left time: 8117.2788s
+Epoch: 2 cost time: 1394.5683181285858
+Epoch: 2, Steps: 252 | Train Loss: 0.3837438 Vali Loss: 0.2650271 Test Loss: 0.2862127
+Validation loss decreased (0.267466 --> 0.265027).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh2_ETTm2_512_96_LDM4TS_ETTh2_ftM_sl512_ll48_pl96_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.2192274
+	speed: 23.3388s/iter; left time: 44740.5313s
+	iters: 200, epoch: 3 | loss: 0.2876159
+	speed: 3.9185s/iter; left time: 7119.9099s
+Epoch: 3 cost time: 985.4888074398041
+Epoch: 3, Steps: 252 | Train Loss: 0.3173209 Vali Loss: 0.3550473 Test Loss: 0.3619933
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.3349683
+	speed: 35.6185s/iter; left time: 59304.7626s
+	iters: 200, epoch: 4 | loss: 0.4559586
+	speed: 6.2765s/iter; left time: 9822.7569s
+Epoch: 4 cost time: 1618.8659873008728
+Epoch: 4, Steps: 252 | Train Loss: 0.2800133 Vali Loss: 0.3094476 Test Loss: 0.3615232
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 0.2125441
+	speed: 37.5412s/iter; left time: 53045.6859s
+	iters: 200, epoch: 5 | loss: 0.2436365
+	speed: 5.9872s/iter; left time: 7861.2018s
+Epoch: 5 cost time: 1473.2362847328186
+Epoch: 5, Steps: 252 | Train Loss: 0.2599183 Vali Loss: 0.3171308 Test Loss: 0.3571144
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : zero_shot_forecast_ETTh2_ETTm2_512_96_LDM4TS_ETTh2_ftM_sl512_ll48_pl96_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 11425
+Test data: ETTm2.csv
+Test shape: (11425, 96, 7) (11425, 96, 7)
+Test shape: (11425, 96, 7) (11425, 96, 7)
+MSE: 0.2864711582660675, MAE: 0.3729415833950043, DTW: not calculated
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          zero_shot_forecast  Is Training:        1                   
+  Model ID:           ETTh2_ETTm2_512_192 Model:              LDM4TS              
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        32                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+dataset description: The Electricity Transformer Temperature (ETT) is a crucial indicator in the electric power long-term deployment. This dataset consists of 2 years data from two separated counties in China. To explore the granularity on the Long sequence time-series forecasting (LSTF) problem, different subsets are created, {ETTh1, ETTh2} for 1-hour-level and ETTm1 for 15-minutes-level. Each data point consists of the target value ”oil temperature” and 6 power load features. The train/val/test is 12/4/4 months.
+
+
+Learnable model parameters: 8,937,637
+Total model parameters: 311,555,980
+>>>>>>>start training : zero_shot_forecast_ETTh2_ETTm2_512_192_LDM4TS_ETTh2_ftM_sl512_ll48_pl192_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7937
+val 2689
+test 11329
+Train data: ETTh2.csv
+Vali data: ETTh2.csv
+Test data: ETTm2.csv
+	iters: 100, epoch: 1 | loss: 1.0275089
+	speed: 6.0297s/iter; left time: 14417.1059s
+	iters: 200, epoch: 1 | loss: 0.5170848
+	speed: 6.1775s/iter; left time: 14152.7161s
+Epoch: 1 cost time: 1506.7907545566559
+Epoch: 1, Steps: 249 | Train Loss: 0.5838623 Vali Loss: 0.3427027 Test Loss: 0.3319783
+Validation loss decreased (inf --> 0.342703).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh2_ETTm2_512_192_LDM4TS_ETTh2_ftM_sl512_ll48_pl192_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.3490335
+	speed: 24.7283s/iter; left time: 52967.9583s
+	iters: 200, epoch: 2 | loss: 0.6125950
+	speed: 3.8705s/iter; left time: 7903.4679s
+Epoch: 2 cost time: 964.279290676117
+Epoch: 2, Steps: 249 | Train Loss: 0.4398578 Vali Loss: 0.3957444 Test Loss: 0.3761750
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.3364429
+	speed: 23.8802s/iter; left time: 45205.2614s
+	iters: 200, epoch: 3 | loss: 0.2910856
+	speed: 3.8724s/iter; left time: 6943.2932s
+Epoch: 3 cost time: 962.4552347660065
+Epoch: 3, Steps: 249 | Train Loss: 0.3468031 Vali Loss: 0.3311509 Test Loss: 0.3239144
+Validation loss decreased (0.342703 --> 0.331151).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh2_ETTm2_512_192_LDM4TS_ETTh2_ftM_sl512_ll48_pl192_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.3170761
+	speed: 22.7697s/iter; left time: 37433.3675s
+	iters: 200, epoch: 4 | loss: 0.2659909
+	speed: 3.9095s/iter; left time: 6036.3231s
+Epoch: 4 cost time: 970.6603422164917
+Epoch: 4, Steps: 249 | Train Loss: 0.3019548 Vali Loss: 0.3989849 Test Loss: 0.5092272
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 0.2124487
+	speed: 22.6871s/iter; left time: 31648.5173s
+	iters: 200, epoch: 5 | loss: 0.3459851
+	speed: 3.8652s/iter; left time: 5005.3886s
+Epoch: 5 cost time: 960.9876778125763
+Epoch: 5, Steps: 249 | Train Loss: 0.2815951 Vali Loss: 0.4187729 Test Loss: 0.5504917
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 6.25e-05
+	iters: 100, epoch: 6 | loss: 0.2461015
+	speed: 44.4275s/iter; left time: 50913.9396s
+	iters: 200, epoch: 6 | loss: 0.2926454
+	speed: 3.9001s/iter; left time: 4079.5377s
+Epoch: 6 cost time: 968.884183883667
+Epoch: 6, Steps: 249 | Train Loss: 0.2697700 Vali Loss: 0.4273877 Test Loss: 0.5378931
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : zero_shot_forecast_ETTh2_ETTm2_512_192_LDM4TS_ETTh2_ftM_sl512_ll48_pl192_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 11329
+Test data: ETTm2.csv
+Test shape: (11329, 192, 7) (11329, 192, 7)
+Test shape: (11329, 192, 7) (11329, 192, 7)
+MSE: 0.32550135254859924, MAE: 0.3910621404647827, DTW: not calculated
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          zero_shot_forecast  Is Training:        1                   
+  Model ID:           ETTh2_ETTm2_512_336 Model:              LDM4TS              
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        32                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+dataset description: The Electricity Transformer Temperature (ETT) is a crucial indicator in the electric power long-term deployment. This dataset consists of 2 years data from two separated counties in China. To explore the granularity on the Long sequence time-series forecasting (LSTF) problem, different subsets are created, {ETTh1, ETTh2} for 1-hour-level and ETTm1 for 15-minutes-level. Each data point consists of the target value ”oil temperature” and 6 power load features. The train/val/test is 12/4/4 months.
+
+
+Learnable model parameters: 11,301,397
+Total model parameters: 313,919,740
+>>>>>>>start training : zero_shot_forecast_ETTh2_ETTm2_512_336_LDM4TS_ETTh2_ftM_sl512_ll48_pl336_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7793
+val 2545
+test 11185
+Train data: ETTh2.csv
+Vali data: ETTh2.csv
+Test data: ETTm2.csv
+	iters: 100, epoch: 1 | loss: 0.8927446
+	speed: 3.8996s/iter; left time: 9128.9303s
+	iters: 200, epoch: 1 | loss: 0.4766397
+	speed: 3.8766s/iter; left time: 8687.5701s
+Epoch: 1 cost time: 946.3130798339844
+Epoch: 1, Steps: 244 | Train Loss: 0.5917399 Vali Loss: 0.5325362 Test Loss: 0.4735671
+Validation loss decreased (inf --> 0.532536).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh2_ETTm2_512_336_LDM4TS_ETTh2_ftM_sl512_ll48_pl336_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.6211684
+	speed: 22.8558s/iter; left time: 47928.6430s
+	iters: 200, epoch: 2 | loss: 0.4256642
+	speed: 4.7371s/iter; left time: 9459.9348s
+Epoch: 2 cost time: 1146.729950428009
+Epoch: 2, Steps: 244 | Train Loss: 0.4812670 Vali Loss: 0.6252599 Test Loss: 0.6493754
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.3799928
+	speed: 27.5239s/iter; left time: 51001.7919s
+	iters: 200, epoch: 3 | loss: 0.2628205
+	speed: 4.8039s/iter; left time: 8421.2184s
+Epoch: 3 cost time: 1177.5680441856384
+Epoch: 3, Steps: 244 | Train Loss: 0.4082319 Vali Loss: 0.6215478 Test Loss: 0.5535367
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.3632703
+	speed: 26.9874s/iter; left time: 43422.7813s
+	iters: 200, epoch: 4 | loss: 0.3167902
+	speed: 4.7245s/iter; left time: 7129.3230s
+Epoch: 4 cost time: 1149.2168989181519
+Epoch: 4, Steps: 244 | Train Loss: 0.3518969 Vali Loss: 0.5548972 Test Loss: 0.5456893
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : zero_shot_forecast_ETTh2_ETTm2_512_336_LDM4TS_ETTh2_ftM_sl512_ll48_pl336_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 11185
+Test data: ETTm2.csv
+Test shape: (11185, 336, 7) (11185, 336, 7)
+Test shape: (11185, 336, 7) (11185, 336, 7)
+MSE: 0.4730088710784912, MAE: 0.46099260449409485, DTW: not calculated
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          zero_shot_forecast  Is Training:        1                   
+  Model ID:           ETTh2_ETTm2_512_720 Model:              LDM4TS              
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        32                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+dataset description: The Electricity Transformer Temperature (ETT) is a crucial indicator in the electric power long-term deployment. This dataset consists of 2 years data from two separated counties in China. To explore the granularity on the Long sequence time-series forecasting (LSTF) problem, different subsets are created, {ETTh1, ETTh2} for 1-hour-level and ETTm1 for 15-minutes-level. Each data point consists of the target value ”oil temperature” and 6 power load features. The train/val/test is 12/4/4 months.
+
+
+Learnable model parameters: 17,604,757
+Total model parameters: 320,223,100
+>>>>>>>start training : zero_shot_forecast_ETTh2_ETTm2_512_720_LDM4TS_ETTh2_ftM_sl512_ll48_pl720_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7409
+val 2161
+test 10801
+Train data: ETTh2.csv
+Vali data: ETTh2.csv
+Test data: ETTm2.csv
+	iters: 100, epoch: 1 | loss: 0.7354681
+	speed: 4.9449s/iter; left time: 10982.6824s
+	iters: 200, epoch: 1 | loss: 0.5809845
+	speed: 4.9405s/iter; left time: 10478.7086s
+Epoch: 1 cost time: 1146.6476736068726
+Epoch: 1, Steps: 232 | Train Loss: 0.7373035 Vali Loss: 1.0023875 Test Loss: 0.5799474
+Validation loss decreased (inf --> 1.002388).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh2_ETTm2_512_720_LDM4TS_ETTh2_ftM_sl512_ll48_pl720_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.6930760
+	speed: 26.1659s/iter; left time: 52043.9696s
+	iters: 200, epoch: 2 | loss: 0.4442276
+	speed: 4.9425s/iter; left time: 9336.4561s
+Epoch: 2 cost time: 1150.6601264476776
+Epoch: 2, Steps: 232 | Train Loss: 0.5971166 Vali Loss: 0.9293323 Test Loss: 0.6458482
+Validation loss decreased (1.002388 --> 0.929332).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh2_ETTm2_512_720_LDM4TS_ETTh2_ftM_sl512_ll48_pl720_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.3553935
+	speed: 26.3494s/iter; left time: 46295.8213s
+	iters: 200, epoch: 3 | loss: 0.3762704
+	speed: 4.9088s/iter; left time: 8133.8964s
+Epoch: 3 cost time: 1144.5852835178375
+Epoch: 3, Steps: 232 | Train Loss: 0.5025649 Vali Loss: 1.1135858 Test Loss: 1.0223974
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.4591411
+	speed: 26.6968s/iter; left time: 40712.6502s
+	iters: 200, epoch: 4 | loss: 0.4114240
+	speed: 5.0537s/iter; left time: 7201.4752s
+Epoch: 4 cost time: 1171.6116058826447
+Epoch: 4, Steps: 232 | Train Loss: 0.4305354 Vali Loss: 0.9431567 Test Loss: 1.0167409
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 0.4836636
+	speed: 27.1277s/iter; left time: 35076.0631s
+	iters: 200, epoch: 5 | loss: 0.3761412
+	speed: 5.0479s/iter; left time: 6022.0970s
+Epoch: 5 cost time: 1143.4824199676514
+Epoch: 5, Steps: 232 | Train Loss: 0.3892027 Vali Loss: 0.9478638 Test Loss: 1.3208340
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : zero_shot_forecast_ETTh2_ETTm2_512_720_LDM4TS_ETTh2_ftM_sl512_ll48_pl720_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 10801
+Test data: ETTm2.csv
+Test shape: (10801, 720, 7) (10801, 720, 7)
+Test shape: (10801, 720, 7) (10801, 720, 7)
+MSE: 0.6444408297538757, MAE: 0.55081707239151, DTW: not calculated

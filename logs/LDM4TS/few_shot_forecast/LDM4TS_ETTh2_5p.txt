@@ -1,0 +1,233 @@
+True
+ETT-small
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh2_96_96         Model:              LDM4TS              
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+dataset description: The Electricity Transformer Temperature (ETT) is a crucial indicator in the electric power long-term deployment. This dataset consists of 2 years data from two separated counties in China. To explore the granularity on the Long sequence time-series forecasting (LSTF) problem, different subsets are created, {ETTh1, ETTh2} for 1-hour-level and ETTm1 for 15-minutes-level. Each data point consists of the target value ”oil temperature” and 6 power load features. The train/val/test is 12/4/4 months.
+Learnable model parameters: 2,244,385
+Total model parameters: 305,085,780
+>>>>>>>start training : long_term_forecast_ETTh2_96_96_LDM4TS_ETTh2_ftM_sl96_ll48_pl96_dm256_df256_fs0.05_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+Few-shot sampling: 5.0% of data, 422 samples
+train 422
+val 2785
+test 2785
+Epoch: 1 cost time: 20.409503936767578EEpoch: 1, Steps: 14 | Train Loss: 0.4497425 Vali Loss: 0.3090491 Test Loss: 0.6695203
+Validation loss decreased (inf --> 0.309049).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_96_LDM4TS_ETTh2_ftM_sl96_ll48_pl96_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.001
+Epoch: 2 cost time: 15.119853258132935EEpoch: 2, Steps: 14 | Train Loss: 0.4706488 Vali Loss: 0.2678035 Test Loss: 0.3466749
+Validation loss decreased (0.309049 --> 0.267803).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_96_LDM4TS_ETTh2_ftM_sl96_ll48_pl96_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.0005
+Epoch: 3 cost time: 14.990747451782227EEpoch: 3, Steps: 14 | Train Loss: 0.4752359 Vali Loss: 0.2641425 Test Loss: 0.3441566
+Validation loss decreased (0.267803 --> 0.264143).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_96_LDM4TS_ETTh2_ftM_sl96_ll48_pl96_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.00025
+Epoch: 4 cost time: 15.060357332229614EEpoch: 4, Steps: 14 | Train Loss: 0.4380124 Vali Loss: 0.2652639 Test Loss: 0.3530936
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.000125
+Epoch: 5 cost time: 14.399680137634277EEpoch: 5, Steps: 14 | Train Loss: 0.4301984 Vali Loss: 0.2822455 Test Loss: 0.4443127
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 6.25e-05
+Epoch: 6 cost time: 14.380849123001099EEpoch: 6, Steps: 14 | Train Loss: 0.4045597 Vali Loss: 0.3092050 Test Loss: 0.5734015
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ETTh2_96_96_LDM4TS_ETTh2_ftM_sl96_ll48_pl96_dm256_df256_fs0.05_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2785
+test shape: (2785, 96, 7) (2785, 96, 7)
+test shape: (2785, 96, 7) (2785, 96, 7)
+mse: 0.3468349575996399, mae: 0.3848014771938324, dtw: not calculated
+True
+ETT-small
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh2_96_192        Model:              LDM4TS              
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           192                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+dataset description: The Electricity Transformer Temperature (ETT) is a crucial indicator in the electric power long-term deployment. This dataset consists of 2 years data from two separated counties in China. To explore the granularity on the Long sequence time-series forecasting (LSTF) problem, different subsets are created, {ETTh1, ETTh2} for 1-hour-level and ETTm1 for 15-minutes-level. Each data point consists of the target value ”oil temperature” and 6 power load features. The train/val/test is 12/4/4 months.
+Learnable model parameters: 2,542,273
+Total model parameters: 305,383,668
+>>>>>>>start training : long_term_forecast_ETTh2_96_192_LDM4TS_ETTh2_ftM_sl96_ll48_pl192_dm256_df256_fs0.05_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+Few-shot sampling: 5.0% of data, 417 samples
+train 417
+val 2689
+test 2689
+Epoch: 1 cost time: 15.367589235305786EEpoch: 1, Steps: 14 | Train Loss: 0.6367251 Vali Loss: 0.3271786 Test Loss: 0.8966996
+Validation loss decreased (inf --> 0.327179).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_192_LDM4TS_ETTh2_ftM_sl96_ll48_pl192_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.001
+Epoch: 2 cost time: 14.28932499885559
+Epoch: 2, Steps: 14 | Train Loss: 0.6099287 Vali Loss: 0.3338617 Test Loss: 0.5015472
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+Epoch: 3 cost time: 14.236112833023071
+Epoch: 3, Steps: 14 | Train Loss: 0.5871527 Vali Loss: 0.3498394 Test Loss: 0.5814415
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00025
+Epoch: 4 cost time: 14.216853618621826EEpoch: 4, Steps: 14 | Train Loss: 0.5516721 Vali Loss: 0.3958657 Test Loss: 0.8285405
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ETTh2_96_192_LDM4TS_ETTh2_ftM_sl96_ll48_pl192_dm256_df256_fs0.05_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2689
+test shape: (2689, 192, 7) (2689, 192, 7)
+test shape: (2689, 192, 7) (2689, 192, 7)
+mse: 0.537965059280395, mae: 0.510235965251922, dtw: not calculated
+True
+ETT-small
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh2_96_336        Model:              LDM4TS              
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           336                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+dataset description: The Electricity Transformer Temperature (ETT) is a crucial indicator in the electric power long-term deployment. This dataset consists of 2 years data from two separated counties in China. To explore the granularity on the Long sequence time-series forecasting (LSTF) problem, different subsets are created, {ETTh1, ETTh2} for 1-hour-level and ETTm1 for 15-minutes-level. Each data point consists of the target value ”oil temperature” and 6 power load features. The train/val/test is 12/4/4 months.
+Learnable model parameters: 2,989,105
+Total model parameters: 305,830,500
+>>>>>>>start training : long_term_forecast_ETTh2_96_336_LDM4TS_ETTh2_ftM_sl96_ll48_pl336_dm256_df256_fs0.05_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+Few-shot sampling: 5.0% of data, 410 samples
+train 410
+val 2545
+test 2545
+Epoch: 1 cost time: 15.417710542678833EEpoch: 1, Steps: 13 | Train Loss: 0.6621599 Vali Loss: 0.4144210 Test Loss: 0.6629496
+Validation loss decreased (inf --> 0.414421).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_336_LDM4TS_ETTh2_ftM_sl96_ll48_pl336_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.001
+Epoch: 2 cost time: 14.25063705444336
+Epoch: 2, Steps: 13 | Train Loss: 0.6118683 Vali Loss: 0.4775026 Test Loss: 1.3016049
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+Epoch: 3 cost time: 14.131352186203003
+Epoch: 3, Steps: 13 | Train Loss: 0.5878989 Vali Loss: 0.4274571 Test Loss: 0.6164748
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00025
+Epoch: 4 cost time: 14.150150775909424
+Epoch: 4, Steps: 13 | Train Loss: 0.5857551 Vali Loss: 0.4100641 Test Loss: 0.6112422
+Validation loss decreased (0.414421 --> 0.410064).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_336_LDM4TS_ETTh2_ftM_sl96_ll48_pl336_dm256_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.000125
+Epoch: 5 cost time: 14.26084184646606EpEpoch: 5, Steps: 13 | Train Loss: 0.5647763 Vali Loss: 0.4340675 Test Loss: 0.7807223
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 6.25e-05
+Epoch: 6 cost time: 14.1257803440094EEpoch: 6, Steps: 13 | Train Loss: 0.5576864 Vali Loss: 0.4367008 Test Loss: 0.7895055
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 3.125e-05
+Epoch: 7 cost time: 14.136925220489502EEpoch: 7, Steps: 13 | Train Loss: 0.5489534 Vali Loss: 0.4382873 Test Loss: 0.7962549
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ETTh2_96_336_LDM4TS_ETTh2_ftM_sl96_ll48_pl336_dm256_df256_fs0.05_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2545
+test shape: (2545, 336, 7) (2545, 336, 7)
+test shape: (2545, 336, 7) (2545, 336, 7)
+mse: 0.6047509908676147, mae: 0.515043318271637, dtw: not calculated

@@ -1,0 +1,413 @@
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          zero_shot_forecast  Is Training:        1                   
+  Model ID:           ETTh1_ETTh2_512_96  Model:              CSDI                
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        32                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 1,357,063
+Total model parameters: 1,357,063
+>>>>>>>start training : zero_shot_forecast_ETTh1_ETTh2_512_96_CSDI_ETTh1_ftM_sl512_ll48_pl96_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8033
+val 2785
+test 2785
+Train data: ETTh1.csv
+Vali data: ETTh1.csv
+Test data: ETTh2.csv
+	iters: 100, epoch: 1 | loss: 0.6603815
+	speed: 0.2472s/iter; left time: 598.3888s
+	iters: 200, epoch: 1 | loss: 0.7544704
+	speed: 0.2443s/iter; left time: 566.9699s
+Epoch: 1 cost time: 62.13307571411133
+Epoch: 1, Steps: 252 | Train Loss: 0.7941028 Vali Loss: 1.3346380 Test Loss: 0.4756786
+Validation loss decreased (inf --> 1.334638).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh1_ETTh2_512_96_CSDI_ETTh1_ftM_sl512_ll48_pl96_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.7233943
+	speed: 0.6184s/iter; left time: 1341.2847s
+	iters: 200, epoch: 2 | loss: 0.7526069
+	speed: 0.2887s/iter; left time: 597.2675s
+Epoch: 2 cost time: 76.66277718544006
+Epoch: 2, Steps: 252 | Train Loss: 0.7000225 Vali Loss: 1.4217552 Test Loss: 0.5004329
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.7665883
+	speed: 1.0783s/iter; left time: 2067.1120s
+	iters: 200, epoch: 3 | loss: 0.7211614
+	speed: 0.4097s/iter; left time: 744.4412s
+Epoch: 3 cost time: 104.03072953224182
+Epoch: 3, Steps: 252 | Train Loss: 0.6912302 Vali Loss: 1.3248864 Test Loss: 0.4722987
+Validation loss decreased (1.334638 --> 1.324886).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh1_ETTh2_512_96_CSDI_ETTh1_ftM_sl512_ll48_pl96_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.6905192
+	speed: 1.0774s/iter; left time: 1793.9423s
+	iters: 200, epoch: 4 | loss: 0.7389772
+	speed: 0.4119s/iter; left time: 644.5692s
+Epoch: 4 cost time: 104.08694195747375
+Epoch: 4, Steps: 252 | Train Loss: 0.6879083 Vali Loss: 1.3731049 Test Loss: 0.4664114
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 0.7259690
+	speed: 1.0326s/iter; left time: 1458.9943s
+	iters: 200, epoch: 5 | loss: 0.6518327
+	speed: 0.3183s/iter; left time: 417.9721s
+Epoch: 5 cost time: 85.21015572547913
+Epoch: 5, Steps: 252 | Train Loss: 0.6877957 Vali Loss: 1.3563675 Test Loss: 0.4771017
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 6.25e-05
+	iters: 100, epoch: 6 | loss: 0.6310722
+	speed: 0.9145s/iter; left time: 1061.7432s
+	iters: 200, epoch: 6 | loss: 0.7028877
+	speed: 0.4069s/iter; left time: 431.7190s
+Epoch: 6 cost time: 104.4372763633728
+Epoch: 6, Steps: 252 | Train Loss: 0.6872586 Vali Loss: 1.3488321 Test Loss: 0.4724862
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : zero_shot_forecast_ETTh1_ETTh2_512_96_CSDI_ETTh1_ftM_sl512_ll48_pl96_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2785
+Test data: ETTh2.csv
+Test shape: (2785, 96, 7) (2785, 96, 7)
+Test shape: (2785, 96, 7) (2785, 96, 7)
+MSE: 0.4633675217628479, MAE: 0.48891469836235046, DTW: not calculated
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          zero_shot_forecast  Is Training:        1                   
+  Model ID:           ETTh1_ETTh2_512_192 Model:              CSDI                
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        32                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 1,357,063
+Total model parameters: 1,357,063
+>>>>>>>start training : zero_shot_forecast_ETTh1_ETTh2_512_192_CSDI_ETTh1_ftM_sl512_ll48_pl192_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7937
+val 2689
+test 2689
+Train data: ETTh1.csv
+Vali data: ETTh1.csv
+Test data: ETTh2.csv
+	iters: 100, epoch: 1 | loss: 0.7289881
+	speed: 0.8326s/iter; left time: 1990.7822s
+	iters: 200, epoch: 1 | loss: 0.7224839
+	speed: 0.8135s/iter; left time: 1863.7949s
+Epoch: 1 cost time: 205.24592804908752
+Epoch: 1, Steps: 249 | Train Loss: 0.8102109 Vali Loss: 1.5242403 Test Loss: 0.4901147
+Validation loss decreased (inf --> 1.524240).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh1_ETTh2_512_192_CSDI_ETTh1_ftM_sl512_ll48_pl192_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.6691608
+	speed: 2.0390s/iter; left time: 4367.5995s
+	iters: 200, epoch: 2 | loss: 0.7412071
+	speed: 0.7413s/iter; left time: 1513.8223s
+Epoch: 2 cost time: 190.15583515167236
+Epoch: 2, Steps: 249 | Train Loss: 0.7200576 Vali Loss: 1.5477887 Test Loss: 0.4904122
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.6649936
+	speed: 1.7059s/iter; left time: 3229.2570s
+	iters: 200, epoch: 3 | loss: 0.7228828
+	speed: 0.8017s/iter; left time: 1437.4679s
+Epoch: 3 cost time: 191.4085772037506
+Epoch: 3, Steps: 249 | Train Loss: 0.7134808 Vali Loss: 1.4585100 Test Loss: 0.5112295
+Validation loss decreased (1.524240 --> 1.458510).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh1_ETTh2_512_192_CSDI_ETTh1_ftM_sl512_ll48_pl192_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.6855351
+	speed: 2.0881s/iter; left time: 3432.8281s
+	iters: 200, epoch: 4 | loss: 0.6719778
+	speed: 0.8304s/iter; left time: 1282.0842s
+Epoch: 4 cost time: 206.842031955719
+Epoch: 4, Steps: 249 | Train Loss: 0.7127827 Vali Loss: 1.4577144 Test Loss: 0.4942971
+Validation loss decreased (1.458510 --> 1.457714).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh1_ETTh2_512_192_CSDI_ETTh1_ftM_sl512_ll48_pl192_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 0.6463212
+	speed: 2.0458s/iter; left time: 2853.9145s
+	iters: 200, epoch: 5 | loss: 0.7976743
+	speed: 0.8217s/iter; left time: 1064.0887s
+Epoch: 5 cost time: 208.08192539215088
+Epoch: 5, Steps: 249 | Train Loss: 0.7142553 Vali Loss: 1.4610645 Test Loss: 0.4985809
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 6.25e-05
+	iters: 100, epoch: 6 | loss: 0.7281017
+	speed: 2.0129s/iter; left time: 2306.8340s
+	iters: 200, epoch: 6 | loss: 0.7084013
+	speed: 0.7803s/iter; left time: 816.1920s
+Epoch: 6 cost time: 197.2114200592041
+Epoch: 6, Steps: 249 | Train Loss: 0.7111653 Vali Loss: 1.4627519 Test Loss: 0.4919825
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 3.125e-05
+	iters: 100, epoch: 7 | loss: 0.6127651
+	speed: 2.2839s/iter; left time: 2048.6708s
+	iters: 200, epoch: 7 | loss: 0.7294861
+	speed: 0.9193s/iter; left time: 732.6574s
+Epoch: 7 cost time: 228.46402525901794
+Epoch: 7, Steps: 249 | Train Loss: 0.7103528 Vali Loss: 1.4797479 Test Loss: 0.4976940
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : zero_shot_forecast_ETTh1_ETTh2_512_192_CSDI_ETTh1_ftM_sl512_ll48_pl192_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2689
+Test data: ETTh2.csv
+Test shape: (2689, 192, 7) (2689, 192, 7)
+Test shape: (2689, 192, 7) (2689, 192, 7)
+MSE: 0.4825851619243622, MAE: 0.5005965828895569, DTW: not calculated
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          zero_shot_forecast  Is Training:        1                   
+  Model ID:           ETTh1_ETTh2_512_336 Model:              CSDI                
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        32                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 1,357,063
+Total model parameters: 1,357,063
+>>>>>>>start training : zero_shot_forecast_ETTh1_ETTh2_512_336_CSDI_ETTh1_ftM_sl512_ll48_pl336_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7793
+val 2545
+test 2545
+Train data: ETTh1.csv
+Vali data: ETTh1.csv
+Test data: ETTh2.csv
+	iters: 100, epoch: 1 | loss: 0.7343037
+	speed: 1.1627s/iter; left time: 2721.8831s
+	iters: 200, epoch: 1 | loss: 0.7463436
+	speed: 1.1422s/iter; left time: 2559.6327s
+Epoch: 1 cost time: 280.5566654205322
+Epoch: 1, Steps: 244 | Train Loss: 0.8418275 Vali Loss: 1.6240444 Test Loss: 0.5183769
+Validation loss decreased (inf --> 1.624044).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh1_ETTh2_512_336_CSDI_ETTh1_ftM_sl512_ll48_pl336_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.7849152
+	speed: 2.3646s/iter; left time: 4958.6154s
+	iters: 200, epoch: 2 | loss: 0.7250975
+	speed: 0.9976s/iter; left time: 1992.1953s
+Epoch: 2 cost time: 241.5941698551178
+Epoch: 2, Steps: 244 | Train Loss: 0.7483352 Vali Loss: 1.6022615 Test Loss: 0.4802721
+Validation loss decreased (1.624044 --> 1.602262).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh1_ETTh2_512_336_CSDI_ETTh1_ftM_sl512_ll48_pl336_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.7342263
+	speed: 2.6277s/iter; left time: 4869.0436s
+	iters: 200, epoch: 3 | loss: 0.7296559
+	speed: 1.2001s/iter; left time: 2103.8148s
+Epoch: 3 cost time: 297.22078013420105
+Epoch: 3, Steps: 244 | Train Loss: 0.7419641 Vali Loss: 1.6196263 Test Loss: 0.4943219
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.7935305
+	speed: 2.8362s/iter; left time: 4563.5080s
+	iters: 200, epoch: 4 | loss: 0.7627897
+	speed: 1.2307s/iter; left time: 1857.1146s
+Epoch: 4 cost time: 301.6043219566345
+Epoch: 4, Steps: 244 | Train Loss: 0.7399737 Vali Loss: 1.6218716 Test Loss: 0.4983018
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 0.7851056
+	speed: 2.8798s/iter; left time: 3930.9897s
+	iters: 200, epoch: 5 | loss: 0.6791626
+	speed: 1.1731s/iter; left time: 1483.9333s
+Epoch: 5 cost time: 288.9559817314148
+Epoch: 5, Steps: 244 | Train Loss: 0.7389589 Vali Loss: 1.6085418 Test Loss: 0.5049743
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : zero_shot_forecast_ETTh1_ETTh2_512_336_CSDI_ETTh1_ftM_sl512_ll48_pl336_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2545
+Test data: ETTh2.csv
+Test shape: (2545, 336, 7) (2545, 336, 7)
+Test shape: (2545, 336, 7) (2545, 336, 7)
+MSE: 0.47697433829307556, MAE: 0.4960395395755768, DTW: not calculated
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          zero_shot_forecast  Is Training:        1                   
+  Model ID:           ETTh1_ETTh2_512_720 Model:              CSDI                
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        32                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 1,357,063
+Total model parameters: 1,357,063
+>>>>>>>start training : zero_shot_forecast_ETTh1_ETTh2_512_720_CSDI_ETTh1_ftM_sl512_ll48_pl720_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7409
+val 2161
+test 2161
+Train data: ETTh1.csv
+Vali data: ETTh1.csv
+Test data: ETTh2.csv
+	iters: 100, epoch: 1 | loss: 0.8514987
+	speed: 2.1689s/iter; left time: 4817.1750s
+	iters: 200, epoch: 1 | loss: 0.7963785
+	speed: 2.1983s/iter; left time: 4662.6167s
+Epoch: 1 cost time: 507.1132264137268
+Epoch: 1, Steps: 232 | Train Loss: 0.9342598 Vali Loss: 1.8374846 Test Loss: 0.5848840
+Validation loss decreased (inf --> 1.837485).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh1_ETTh2_512_720_CSDI_ETTh1_ftM_sl512_ll48_pl720_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.8462359
+	speed: 4.4157s/iter; left time: 8782.7872s
+	iters: 200, epoch: 2 | loss: 0.8888426
+	speed: 2.1433s/iter; left time: 4048.6796s
+Epoch: 2 cost time: 504.8427128791809
+Epoch: 2, Steps: 232 | Train Loss: 0.8287696 Vali Loss: 1.8728762 Test Loss: 0.5874606
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.7890257
+	speed: 3.9601s/iter; left time: 6957.8777s
+	iters: 200, epoch: 3 | loss: 0.8611634
+	speed: 2.1446s/iter; left time: 3553.5385s
+Epoch: 3 cost time: 475.45402431488037
+Epoch: 3, Steps: 232 | Train Loss: 0.8203387 Vali Loss: 1.8345263 Test Loss: 0.5794452
+Validation loss decreased (1.837485 --> 1.834526).  Saving model ...
+The current model save path is: ./checkpoints/zero_shot_forecast_ETTh1_ETTh2_512_720_CSDI_ETTh1_ftM_sl512_ll48_pl720_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.8634083
+	speed: 4.3479s/iter; left time: 6630.5959s
+	iters: 200, epoch: 4 | loss: 0.8211823
+	speed: 2.1993s/iter; left time: 3133.9914s
+Epoch: 4 cost time: 506.43031454086304
+Epoch: 4, Steps: 232 | Train Loss: 0.8174683 Vali Loss: 1.8497772 Test Loss: 0.5747635
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 0.8123336
+	speed: 4.2706s/iter; left time: 5521.8911s
+	iters: 200, epoch: 5 | loss: 0.8070844
+	speed: 1.9005s/iter; left time: 2267.3481s
+Epoch: 5 cost time: 458.6756694316864
+Epoch: 5, Steps: 232 | Train Loss: 0.8159301 Vali Loss: 1.8473531 Test Loss: 0.5739110
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 6.25e-05
+	iters: 100, epoch: 6 | loss: 0.8333155
+	speed: 4.2995s/iter; left time: 4561.7181s
+	iters: 200, epoch: 6 | loss: 0.7608066
+	speed: 2.1937s/iter; left time: 2108.1636s
+Epoch: 6 cost time: 510.4203815460205
+Epoch: 6, Steps: 232 | Train Loss: 0.8151042 Vali Loss: 1.8440521 Test Loss: 0.5825823
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : zero_shot_forecast_ETTh1_ETTh2_512_720_CSDI_ETTh1_ftM_sl512_ll48_pl720_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2161
+Test data: ETTh2.csv
+Test shape: (2161, 720, 7) (2161, 720, 7)
+Test shape: (2161, 720, 7) (2161, 720, 7)
+MSE: 0.5765048265457153, MAE: 0.5585943460464478, DTW: not calculated

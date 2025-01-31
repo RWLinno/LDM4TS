@@ -1,0 +1,1878 @@
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          short_term_forecast Is Training:        1                   
+  Model ID:           m4_Monthly          Model:              CSDI                
+
+[1mData Loader[0m
+  Data:               m4                  Root Path:          ./dataset/m4        
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             1                   Dec In:             1                   
+  C Out:              1                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         16                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               SMAPE               
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 1,349,377
+Total model parameters: 1,349,377
+>>>>>>>start training : short_term_forecast_m4_Monthly_CSDI_m4_ftM_sl36_ll18_pl18_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 48000
+val 48000
+	iters: 100, epoch: 1 | loss: 25.4264984
+	speed: 0.3381s/iter; left time: 10108.1859s
+	iters: 200, epoch: 1 | loss: 12.6940918
+	speed: 0.3222s/iter; left time: 9601.5203s
+	iters: 300, epoch: 1 | loss: 16.5729580
+	speed: 0.3224s/iter; left time: 9575.8889s
+	iters: 400, epoch: 1 | loss: 15.4491024
+	speed: 0.3216s/iter; left time: 9518.2972s
+	iters: 500, epoch: 1 | loss: 27.6855106
+	speed: 0.3205s/iter; left time: 9456.2801s
+	iters: 600, epoch: 1 | loss: 23.5532856
+	speed: 0.3238s/iter; left time: 9518.9523s
+	iters: 700, epoch: 1 | loss: 33.9821815
+	speed: 0.3219s/iter; left time: 9433.3192s
+	iters: 800, epoch: 1 | loss: 19.5997772
+	speed: 0.3227s/iter; left time: 9422.1134s
+	iters: 900, epoch: 1 | loss: 18.7130013
+	speed: 0.3206s/iter; left time: 9328.9005s
+	iters: 1000, epoch: 1 | loss: 21.2954044
+	speed: 0.3220s/iter; left time: 9336.9240s
+	iters: 1100, epoch: 1 | loss: 27.8314056
+	speed: 0.3224s/iter; left time: 9317.5006s
+	iters: 1200, epoch: 1 | loss: 30.3413830
+	speed: 0.3194s/iter; left time: 9198.0345s
+	iters: 1300, epoch: 1 | loss: 22.9690285
+	speed: 0.3190s/iter; left time: 9156.4963s
+	iters: 1400, epoch: 1 | loss: 17.4063034
+	speed: 0.3195s/iter; left time: 9137.2698s
+	iters: 1500, epoch: 1 | loss: 22.5539608
+	speed: 0.3198s/iter; left time: 9114.9796s
+	iters: 1600, epoch: 1 | loss: 11.3752890
+	speed: 0.3329s/iter; left time: 9455.7789s
+	iters: 1700, epoch: 1 | loss: 11.7227402
+	speed: 0.3373s/iter; left time: 9544.6110s
+	iters: 1800, epoch: 1 | loss: 25.8006840
+	speed: 0.3388s/iter; left time: 9554.5105s
+	iters: 1900, epoch: 1 | loss: 31.5140839
+	speed: 0.3316s/iter; left time: 9318.2613s
+	iters: 2000, epoch: 1 | loss: 20.4862309
+	speed: 0.3347s/iter; left time: 9373.0302s
+	iters: 2100, epoch: 1 | loss: 19.8751888
+	speed: 0.3487s/iter; left time: 9728.1438s
+	iters: 2200, epoch: 1 | loss: 25.1959057
+	speed: 0.3487s/iter; left time: 9693.6604s
+	iters: 2300, epoch: 1 | loss: 22.1433601
+	speed: 0.3267s/iter; left time: 9050.9390s
+	iters: 2400, epoch: 1 | loss: 16.3209248
+	speed: 0.3382s/iter; left time: 9334.0402s
+	iters: 2500, epoch: 1 | loss: 19.8697720
+	speed: 0.3404s/iter; left time: 9360.8894s
+	iters: 2600, epoch: 1 | loss: 24.0248165
+	speed: 0.3264s/iter; left time: 8945.0282s
+	iters: 2700, epoch: 1 | loss: 26.2912121
+	speed: 0.3312s/iter; left time: 9042.8464s
+	iters: 2800, epoch: 1 | loss: 18.4334183
+	speed: 0.3340s/iter; left time: 9086.1557s
+	iters: 2900, epoch: 1 | loss: 13.8080015
+	speed: 0.3402s/iter; left time: 9219.2706s
+	iters: 3000, epoch: 1 | loss: 14.2646255
+	speed: 0.3249s/iter; left time: 8773.5090s
+Epoch: 1 cost time: 987.2520687580109
+Epoch: 1, Steps: 3000 | Train Loss: 20.6879153 Vali Loss: 29.9143453 Test Loss: 29.9143453
+Validation loss decreased (inf --> 29.914345).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Monthly_CSDI_m4_ftM_sl36_ll18_pl18_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 14.2960281
+	speed: 0.5777s/iter; left time: 15541.3384s
+	iters: 200, epoch: 2 | loss: 14.0479059
+	speed: 0.3364s/iter; left time: 9016.7764s
+	iters: 300, epoch: 2 | loss: 11.9519434
+	speed: 0.3511s/iter; left time: 9375.2792s
+	iters: 400, epoch: 2 | loss: 36.5952339
+	speed: 0.3468s/iter; left time: 9225.4915s
+	iters: 500, epoch: 2 | loss: 16.8143234
+	speed: 0.3512s/iter; left time: 9307.1295s
+	iters: 600, epoch: 2 | loss: 13.7455282
+	speed: 0.3403s/iter; left time: 8984.2076s
+	iters: 700, epoch: 2 | loss: 19.6469707
+	speed: 0.3404s/iter; left time: 8954.0013s
+	iters: 800, epoch: 2 | loss: 16.9146137
+	speed: 0.3406s/iter; left time: 8925.3601s
+	iters: 900, epoch: 2 | loss: 14.1202736
+	speed: 0.3424s/iter; left time: 8935.9646s
+	iters: 1000, epoch: 2 | loss: 12.6373816
+	speed: 0.3447s/iter; left time: 8963.3767s
+	iters: 1100, epoch: 2 | loss: 24.2758961
+	speed: 0.3286s/iter; left time: 8511.3600s
+	iters: 1200, epoch: 2 | loss: 14.8099766
+	speed: 0.3211s/iter; left time: 8285.8817s
+	iters: 1300, epoch: 2 | loss: 10.2593737
+	speed: 0.3199s/iter; left time: 8221.2954s
+	iters: 1400, epoch: 2 | loss: 10.3381271
+	speed: 0.3205s/iter; left time: 8205.0995s
+	iters: 1500, epoch: 2 | loss: 23.5721378
+	speed: 0.3197s/iter; left time: 8152.4111s
+	iters: 1600, epoch: 2 | loss: 25.0349350
+	speed: 0.3207s/iter; left time: 8144.9794s
+	iters: 1700, epoch: 2 | loss: 25.0431423
+	speed: 0.3205s/iter; left time: 8108.0202s
+	iters: 1800, epoch: 2 | loss: 27.6819859
+	speed: 0.3207s/iter; left time: 8082.9892s
+	iters: 1900, epoch: 2 | loss: 24.1186543
+	speed: 0.3202s/iter; left time: 8037.0496s
+	iters: 2000, epoch: 2 | loss: 17.2383537
+	speed: 0.3208s/iter; left time: 8019.2610s
+	iters: 2100, epoch: 2 | loss: 17.9657936
+	speed: 0.3209s/iter; left time: 7989.7600s
+	iters: 2200, epoch: 2 | loss: 17.3343105
+	speed: 0.3202s/iter; left time: 7941.1710s
+	iters: 2300, epoch: 2 | loss: 26.0944748
+	speed: 0.3206s/iter; left time: 7920.3294s
+	iters: 2400, epoch: 2 | loss: 19.7720146
+	speed: 0.3209s/iter; left time: 7895.5841s
+	iters: 2500, epoch: 2 | loss: 20.9458332
+	speed: 0.3237s/iter; left time: 7931.4755s
+	iters: 2600, epoch: 2 | loss: 21.6306458
+	speed: 0.3205s/iter; left time: 7819.5428s
+	iters: 2700, epoch: 2 | loss: 13.1623106
+	speed: 0.3194s/iter; left time: 7760.5867s
+	iters: 2800, epoch: 2 | loss: 22.0010509
+	speed: 0.3184s/iter; left time: 7704.4105s
+	iters: 2900, epoch: 2 | loss: 25.6379395
+	speed: 0.3206s/iter; left time: 7726.9572s
+	iters: 3000, epoch: 2 | loss: 30.4021626
+	speed: 0.3196s/iter; left time: 7671.3900s
+Epoch: 2 cost time: 986.1582686901093
+Epoch: 2, Steps: 3000 | Train Loss: 20.5291945 Vali Loss: 29.9143453 Test Loss: 29.9143453
+Validation loss decreased (29.914345 --> 29.914345).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Monthly_CSDI_m4_ftM_sl36_ll18_pl18_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 16.0154114
+	speed: 0.5441s/iter; left time: 13004.2446s
+	iters: 200, epoch: 3 | loss: 16.3755131
+	speed: 0.3199s/iter; left time: 7613.6669s
+	iters: 300, epoch: 3 | loss: 31.3883419
+	speed: 0.3201s/iter; left time: 7586.7198s
+	iters: 400, epoch: 3 | loss: 29.6186295
+	speed: 0.3224s/iter; left time: 7609.8852s
+	iters: 500, epoch: 3 | loss: 18.2919941
+	speed: 0.3217s/iter; left time: 7559.4563s
+	iters: 600, epoch: 3 | loss: 17.4105473
+	speed: 0.3224s/iter; left time: 7545.5829s
+	iters: 700, epoch: 3 | loss: 16.9977913
+	speed: 0.3205s/iter; left time: 7467.8721s
+	iters: 800, epoch: 3 | loss: 19.1242485
+	speed: 0.3215s/iter; left time: 7459.1037s
+	iters: 900, epoch: 3 | loss: 10.9468393
+	speed: 0.3184s/iter; left time: 7354.9112s
+	iters: 1000, epoch: 3 | loss: 17.8799629
+	speed: 0.3139s/iter; left time: 7219.9708s
+	iters: 1100, epoch: 3 | loss: 14.7345562
+	speed: 0.3396s/iter; left time: 7776.3624s
+	iters: 1200, epoch: 3 | loss: 11.3131199
+	speed: 0.3472s/iter; left time: 7915.5847s
+	iters: 1300, epoch: 3 | loss: 21.4699001
+	speed: 0.3451s/iter; left time: 7833.9666s
+	iters: 1400, epoch: 3 | loss: 20.7708282
+	speed: 0.3387s/iter; left time: 7654.5828s
+	iters: 1500, epoch: 3 | loss: 23.9267483
+	speed: 0.3402s/iter; left time: 7654.8258s
+	iters: 1600, epoch: 3 | loss: 12.2008905
+	speed: 0.3419s/iter; left time: 7658.8882s
+	iters: 1700, epoch: 3 | loss: 30.8363857
+	speed: 0.3452s/iter; left time: 7698.6088s
+	iters: 1800, epoch: 3 | loss: 21.9354153
+	speed: 0.3508s/iter; left time: 7787.9635s
+	iters: 1900, epoch: 3 | loss: 19.5347614
+	speed: 0.3423s/iter; left time: 7564.8626s
+	iters: 2000, epoch: 3 | loss: 14.1122322
+	speed: 0.3339s/iter; left time: 7345.9049s
+	iters: 2100, epoch: 3 | loss: 15.6587706
+	speed: 0.3380s/iter; left time: 7401.9986s
+	iters: 2200, epoch: 3 | loss: 28.8654366
+	speed: 0.3448s/iter; left time: 7516.9160s
+	iters: 2300, epoch: 3 | loss: 18.1961784
+	speed: 0.3419s/iter; left time: 7418.5310s
+	iters: 2400, epoch: 3 | loss: 24.5395012
+	speed: 0.3472s/iter; left time: 7498.8150s
+	iters: 2500, epoch: 3 | loss: 22.7940769
+	speed: 0.3438s/iter; left time: 7391.8874s
+	iters: 2600, epoch: 3 | loss: 11.8500519
+	speed: 0.3439s/iter; left time: 7360.6315s
+	iters: 2700, epoch: 3 | loss: 30.5627022
+	speed: 0.3397s/iter; left time: 7235.9905s
+	iters: 2800, epoch: 3 | loss: 22.3654099
+	speed: 0.3385s/iter; left time: 7176.4939s
+	iters: 2900, epoch: 3 | loss: 18.9345264
+	speed: 0.3431s/iter; left time: 7239.4040s
+	iters: 3000, epoch: 3 | loss: 27.2557163
+	speed: 0.3429s/iter; left time: 7201.4459s
+Epoch: 3 cost time: 1005.3548829555511
+Epoch: 3, Steps: 3000 | Train Loss: 20.6156506 Vali Loss: 29.9143453 Test Loss: 29.9143453
+Validation loss decreased (29.914345 --> 29.914345).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Monthly_CSDI_m4_ftM_sl36_ll18_pl18_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 15.6607285
+	speed: 0.5588s/iter; left time: 11680.2967s
+	iters: 200, epoch: 4 | loss: 22.8629189
+	speed: 0.3377s/iter; left time: 7024.5312s
+	iters: 300, epoch: 4 | loss: 20.2134457
+	speed: 0.3237s/iter; left time: 6701.8928s
+	iters: 400, epoch: 4 | loss: 28.1401100
+	speed: 0.3293s/iter; left time: 6783.0490s
+	iters: 500, epoch: 4 | loss: 24.2465496
+	speed: 0.3254s/iter; left time: 6671.5133s
+	iters: 600, epoch: 4 | loss: 21.8870640
+	speed: 0.3158s/iter; left time: 6443.6297s
+	iters: 700, epoch: 4 | loss: 14.2460346
+	speed: 0.3150s/iter; left time: 6395.4663s
+	iters: 800, epoch: 4 | loss: 25.2604485
+	speed: 0.3152s/iter; left time: 6367.3529s
+	iters: 900, epoch: 4 | loss: 16.0710716
+	speed: 0.3158s/iter; left time: 6347.6966s
+	iters: 1000, epoch: 4 | loss: 34.7996635
+	speed: 0.3152s/iter; left time: 6303.6379s
+	iters: 1100, epoch: 4 | loss: 11.3298750
+	speed: 0.3156s/iter; left time: 6280.6813s
+	iters: 1200, epoch: 4 | loss: 12.9985228
+	speed: 0.3160s/iter; left time: 6257.6189s
+	iters: 1300, epoch: 4 | loss: 10.3130589
+	speed: 0.3162s/iter; left time: 6229.5541s
+	iters: 1400, epoch: 4 | loss: 19.5098438
+	speed: 0.3179s/iter; left time: 6230.3072s
+	iters: 1500, epoch: 4 | loss: 15.3678370
+	speed: 0.3163s/iter; left time: 6167.2338s
+	iters: 1600, epoch: 4 | loss: 17.4410172
+	speed: 0.3170s/iter; left time: 6150.5670s
+	iters: 1700, epoch: 4 | loss: 26.7284870
+	speed: 0.3185s/iter; left time: 6148.1111s
+	iters: 1800, epoch: 4 | loss: 18.0388660
+	speed: 0.3164s/iter; left time: 6074.7016s
+	iters: 1900, epoch: 4 | loss: 24.2288113
+	speed: 0.3193s/iter; left time: 6098.2188s
+	iters: 2000, epoch: 4 | loss: 34.4545631
+	speed: 0.3206s/iter; left time: 6091.0871s
+	iters: 2100, epoch: 4 | loss: 30.8384800
+	speed: 0.3201s/iter; left time: 6049.4291s
+	iters: 2200, epoch: 4 | loss: 29.8746548
+	speed: 0.3185s/iter; left time: 5988.7274s
+	iters: 2300, epoch: 4 | loss: 18.8941784
+	speed: 0.3151s/iter; left time: 5892.8197s
+	iters: 2400, epoch: 4 | loss: 25.5480442
+	speed: 0.3170s/iter; left time: 5896.4355s
+	iters: 2500, epoch: 4 | loss: 17.2856770
+	speed: 0.3160s/iter; left time: 5846.5350s
+	iters: 2600, epoch: 4 | loss: 31.1976109
+	speed: 0.3158s/iter; left time: 5811.2856s
+	iters: 2700, epoch: 4 | loss: 32.9217644
+	speed: 0.3166s/iter; left time: 5794.5548s
+	iters: 2800, epoch: 4 | loss: 9.2795630
+	speed: 0.3165s/iter; left time: 5759.7283s
+	iters: 2900, epoch: 4 | loss: 17.2919464
+	speed: 0.3175s/iter; left time: 5747.3055s
+	iters: 3000, epoch: 4 | loss: 24.1172695
+	speed: 0.3188s/iter; left time: 5737.9185s
+Epoch: 4 cost time: 958.612898349762
+Epoch: 4, Steps: 3000 | Train Loss: 20.7663027 Vali Loss: 29.9143453 Test Loss: 29.9143453
+Validation loss decreased (29.914345 --> 29.914345).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Monthly_CSDI_m4_ftM_sl36_ll18_pl18_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 26.1188335
+	speed: 0.5401s/iter; left time: 9667.7219s
+	iters: 200, epoch: 5 | loss: 21.3481121
+	speed: 0.3166s/iter; left time: 5636.3154s
+	iters: 300, epoch: 5 | loss: 17.0750294
+	speed: 0.3162s/iter; left time: 5596.2604s
+	iters: 400, epoch: 5 | loss: 23.0382404
+	speed: 0.3140s/iter; left time: 5527.0528s
+	iters: 500, epoch: 5 | loss: 21.5268650
+	speed: 0.3255s/iter; left time: 5697.3603s
+	iters: 600, epoch: 5 | loss: 12.2179699
+	speed: 0.3344s/iter; left time: 5819.5485s
+	iters: 700, epoch: 5 | loss: 26.2336521
+	speed: 0.3254s/iter; left time: 5629.5589s
+	iters: 800, epoch: 5 | loss: 29.7052326
+	speed: 0.3341s/iter; left time: 5747.3960s
+	iters: 900, epoch: 5 | loss: 20.3222828
+	speed: 0.3360s/iter; left time: 5745.2110s
+	iters: 1000, epoch: 5 | loss: 11.6953182
+	speed: 0.3303s/iter; left time: 5615.5346s
+	iters: 1100, epoch: 5 | loss: 8.4997034
+	speed: 0.3411s/iter; left time: 5764.5266s
+	iters: 1200, epoch: 5 | loss: 11.0720139
+	speed: 0.3444s/iter; left time: 5786.4421s
+	iters: 1300, epoch: 5 | loss: 19.9230404
+	speed: 0.3447s/iter; left time: 5757.5519s
+	iters: 1400, epoch: 5 | loss: 20.6965675
+	speed: 0.3345s/iter; left time: 5552.3126s
+	iters: 1500, epoch: 5 | loss: 16.4295006
+	speed: 0.3182s/iter; left time: 5251.4216s
+	iters: 1600, epoch: 5 | loss: 13.2813845
+	speed: 0.3343s/iter; left time: 5482.4241s
+	iters: 1700, epoch: 5 | loss: 19.2331028
+	speed: 0.3334s/iter; left time: 5435.1510s
+	iters: 1800, epoch: 5 | loss: 20.9173813
+	speed: 0.3112s/iter; left time: 5040.9775s
+	iters: 1900, epoch: 5 | loss: 11.8319082
+	speed: 0.3259s/iter; left time: 5247.4867s
+	iters: 2000, epoch: 5 | loss: 40.8440247
+	speed: 0.3354s/iter; left time: 5366.5281s
+	iters: 2100, epoch: 5 | loss: 17.4711761
+	speed: 0.3184s/iter; left time: 5063.0554s
+	iters: 2200, epoch: 5 | loss: 16.5310822
+	speed: 0.3354s/iter; left time: 5299.7228s
+	iters: 2300, epoch: 5 | loss: 26.7102280
+	speed: 0.3266s/iter; left time: 5127.6084s
+	iters: 2400, epoch: 5 | loss: 22.9894600
+	speed: 0.3234s/iter; left time: 5045.6200s
+	iters: 2500, epoch: 5 | loss: 30.0869293
+	speed: 0.3339s/iter; left time: 5175.2007s
+	iters: 2600, epoch: 5 | loss: 24.4149742
+	speed: 0.3355s/iter; left time: 5167.1078s
+	iters: 2700, epoch: 5 | loss: 18.6683941
+	speed: 0.3322s/iter; left time: 5083.1978s
+	iters: 2800, epoch: 5 | loss: 24.3115120
+	speed: 0.3214s/iter; left time: 4885.8317s
+	iters: 2900, epoch: 5 | loss: 17.4509220
+	speed: 0.3340s/iter; left time: 5043.4416s
+	iters: 3000, epoch: 5 | loss: 11.0119457
+	speed: 0.3368s/iter; left time: 5052.5171s
+Epoch: 5 cost time: 987.4554297924042
+Epoch: 5, Steps: 3000 | Train Loss: 20.6409650 Vali Loss: 29.9143453 Test Loss: 29.9143453
+Validation loss decreased (29.914345 --> 29.914345).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Monthly_CSDI_m4_ftM_sl36_ll18_pl18_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 6.25e-05
+	iters: 100, epoch: 6 | loss: 17.0693455
+	speed: 0.5446s/iter; left time: 8115.2380s
+	iters: 200, epoch: 6 | loss: 20.0059319
+	speed: 0.3198s/iter; left time: 4733.0154s
+	iters: 300, epoch: 6 | loss: 16.7139530
+	speed: 0.3236s/iter; left time: 4757.7502s
+	iters: 400, epoch: 6 | loss: 20.1370754
+	speed: 0.3175s/iter; left time: 4636.4273s
+	iters: 500, epoch: 6 | loss: 9.3658237
+	speed: 0.3144s/iter; left time: 4558.5901s
+	iters: 600, epoch: 6 | loss: 7.5236073
+	speed: 0.3151s/iter; left time: 4538.2570s
+	iters: 700, epoch: 6 | loss: 23.0131588
+	speed: 0.3174s/iter; left time: 4539.2655s
+	iters: 800, epoch: 6 | loss: 23.4647007
+	speed: 0.3160s/iter; left time: 4487.7698s
+	iters: 900, epoch: 6 | loss: 12.7331495
+	speed: 0.3154s/iter; left time: 4446.7760s
+	iters: 1000, epoch: 6 | loss: 20.8787975
+	speed: 0.3169s/iter; left time: 4437.4451s
+	iters: 1100, epoch: 6 | loss: 19.5037079
+	speed: 0.3137s/iter; left time: 4360.3166s
+	iters: 1200, epoch: 6 | loss: 30.9808102
+	speed: 0.3135s/iter; left time: 4327.0264s
+	iters: 1300, epoch: 6 | loss: 12.0420609
+	speed: 0.3130s/iter; left time: 4288.5782s
+	iters: 1400, epoch: 6 | loss: 20.6303635
+	speed: 0.3135s/iter; left time: 4264.0156s
+	iters: 1500, epoch: 6 | loss: 15.7882299
+	speed: 0.3143s/iter; left time: 4243.5120s
+	iters: 1600, epoch: 6 | loss: 30.1051292
+	speed: 0.3161s/iter; left time: 4235.6800s
+	iters: 1700, epoch: 6 | loss: 17.7870426
+	speed: 0.3138s/iter; left time: 4174.1706s
+	iters: 1800, epoch: 6 | loss: 18.8751278
+	speed: 0.3138s/iter; left time: 4142.2774s
+	iters: 1900, epoch: 6 | loss: 22.3134727
+	speed: 0.3149s/iter; left time: 4125.2630s
+	iters: 2000, epoch: 6 | loss: 23.8475895
+	speed: 0.3125s/iter; left time: 4062.8356s
+	iters: 2100, epoch: 6 | loss: 18.6578884
+	speed: 0.3131s/iter; left time: 4039.6141s
+	iters: 2200, epoch: 6 | loss: 19.7235966
+	speed: 0.3149s/iter; left time: 4031.6261s
+	iters: 2300, epoch: 6 | loss: 31.7214317
+	speed: 0.3184s/iter; left time: 4044.2824s
+	iters: 2400, epoch: 6 | loss: 15.0419579
+	speed: 0.3182s/iter; left time: 4009.0744s
+	iters: 2500, epoch: 6 | loss: 21.2783260
+	speed: 0.3218s/iter; left time: 4023.2080s
+	iters: 2600, epoch: 6 | loss: 25.6253777
+	speed: 0.3199s/iter; left time: 3967.4607s
+	iters: 2700, epoch: 6 | loss: 15.1860323
+	speed: 0.3164s/iter; left time: 3892.0733s
+	iters: 2800, epoch: 6 | loss: 15.8376007
+	speed: 0.3169s/iter; left time: 3866.0793s
+	iters: 2900, epoch: 6 | loss: 8.1132879
+	speed: 0.3180s/iter; left time: 3848.6374s
+	iters: 3000, epoch: 6 | loss: 32.0311813
+	speed: 0.3074s/iter; left time: 3688.7621s
+Epoch: 6 cost time: 948.4168713092804
+Epoch: 6, Steps: 3000 | Train Loss: 20.6007888 Vali Loss: 29.9143453 Test Loss: 29.9143453
+Validation loss decreased (29.914345 --> 29.914345).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Monthly_CSDI_m4_ftM_sl36_ll18_pl18_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 3.125e-05
+	iters: 100, epoch: 7 | loss: 18.0079041
+	speed: 0.5528s/iter; left time: 6578.4213s
+	iters: 200, epoch: 7 | loss: 17.9661369
+	speed: 0.3361s/iter; left time: 3966.1822s
+	iters: 300, epoch: 7 | loss: 23.7876034
+	speed: 0.3376s/iter; left time: 3950.8084s
+	iters: 400, epoch: 7 | loss: 28.8264694
+	speed: 0.3323s/iter; left time: 3854.8581s
+	iters: 500, epoch: 7 | loss: 10.8094959
+	speed: 0.3192s/iter; left time: 3671.2929s
+	iters: 600, epoch: 7 | loss: 20.7514248
+	speed: 0.3314s/iter; left time: 3778.4460s
+	iters: 700, epoch: 7 | loss: 19.6601944
+	speed: 0.3376s/iter; left time: 3814.9765s
+	iters: 800, epoch: 7 | loss: 25.8235874
+	speed: 0.3260s/iter; left time: 3651.0610s
+	iters: 900, epoch: 7 | loss: 14.1714067
+	speed: 0.3389s/iter; left time: 3762.6337s
+	iters: 1000, epoch: 7 | loss: 34.2172508
+	speed: 0.3393s/iter; left time: 3732.9497s
+	iters: 1100, epoch: 7 | loss: 27.6966267
+	speed: 0.3399s/iter; left time: 3704.8128s
+	iters: 1200, epoch: 7 | loss: 23.5108643
+	speed: 0.3370s/iter; left time: 3639.4281s
+	iters: 1300, epoch: 7 | loss: 13.9865932
+	speed: 0.3301s/iter; left time: 3532.2710s
+	iters: 1400, epoch: 7 | loss: 27.0361099
+	speed: 0.3411s/iter; left time: 3615.8374s
+	iters: 1500, epoch: 7 | loss: 17.4708214
+	speed: 0.3415s/iter; left time: 3586.5737s
+	iters: 1600, epoch: 7 | loss: 36.4852562
+	speed: 0.3447s/iter; left time: 3585.4594s
+	iters: 1700, epoch: 7 | loss: 27.4770164
+	speed: 0.3394s/iter; left time: 3496.3342s
+	iters: 1800, epoch: 7 | loss: 23.9156818
+	speed: 0.3311s/iter; left time: 3377.8776s
+	iters: 1900, epoch: 7 | loss: 15.1140194
+	speed: 0.3208s/iter; left time: 3240.4021s
+	iters: 2000, epoch: 7 | loss: 25.3946934
+	speed: 0.3346s/iter; left time: 3346.6250s
+	iters: 2100, epoch: 7 | loss: 23.3603268
+	speed: 0.3364s/iter; left time: 3330.8625s
+	iters: 2200, epoch: 7 | loss: 18.0428333
+	speed: 0.3228s/iter; left time: 3163.5943s
+	iters: 2300, epoch: 7 | loss: 33.8338394
+	speed: 0.3286s/iter; left time: 3187.9877s
+	iters: 2400, epoch: 7 | loss: 11.2624645
+	speed: 0.3323s/iter; left time: 3190.4062s
+	iters: 2500, epoch: 7 | loss: 33.5015335
+	speed: 0.3193s/iter; left time: 3033.6570s
+	iters: 2600, epoch: 7 | loss: 14.5600166
+	speed: 0.3240s/iter; left time: 3046.1169s
+	iters: 2700, epoch: 7 | loss: 19.4722137
+	speed: 0.3151s/iter; left time: 2931.1473s
+	iters: 2800, epoch: 7 | loss: 15.6661406
+	speed: 0.3164s/iter; left time: 2911.2595s
+	iters: 2900, epoch: 7 | loss: 15.2359591
+	speed: 0.3140s/iter; left time: 2857.4073s
+	iters: 3000, epoch: 7 | loss: 33.4300423
+	speed: 0.3133s/iter; left time: 2819.6376s
+Epoch: 7 cost time: 990.7240378856659
+Epoch: 7, Steps: 3000 | Train Loss: 20.6883463 Vali Loss: 29.9143453 Test Loss: 29.9143453
+Validation loss decreased (29.914345 --> 29.914345).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Monthly_CSDI_m4_ftM_sl36_ll18_pl18_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 1.5625e-05
+	iters: 100, epoch: 8 | loss: 23.8410683
+	speed: 0.5371s/iter; left time: 4780.7539s
+	iters: 200, epoch: 8 | loss: 16.0960159
+	speed: 0.3155s/iter; left time: 2776.4322s
+	iters: 300, epoch: 8 | loss: 25.2824421
+	speed: 0.3138s/iter; left time: 2730.0941s
+	iters: 400, epoch: 8 | loss: 11.5256395
+	speed: 0.3161s/iter; left time: 2718.9317s
+	iters: 500, epoch: 8 | loss: 9.5734463
+	speed: 0.3196s/iter; left time: 2716.9498s
+	iters: 600, epoch: 8 | loss: 23.1682205
+	speed: 0.3190s/iter; left time: 2680.2120s
+	iters: 700, epoch: 8 | loss: 12.7039385
+	speed: 0.3201s/iter; left time: 2657.3310s
+	iters: 800, epoch: 8 | loss: 21.3179913
+	speed: 0.3198s/iter; left time: 2623.0255s
+	iters: 900, epoch: 8 | loss: 40.6921806
+	speed: 0.3184s/iter; left time: 2579.5928s
+	iters: 1000, epoch: 8 | loss: 19.9691563
+	speed: 0.3171s/iter; left time: 2536.8435s
+	iters: 1100, epoch: 8 | loss: 14.5881310
+	speed: 0.3152s/iter; left time: 2490.2132s
+	iters: 1200, epoch: 8 | loss: 15.0635242
+	speed: 0.3154s/iter; left time: 2460.0474s
+	iters: 1300, epoch: 8 | loss: 32.0910263
+	speed: 0.3150s/iter; left time: 2425.7514s
+	iters: 1400, epoch: 8 | loss: 28.3253193
+	speed: 0.3157s/iter; left time: 2400.0087s
+	iters: 1500, epoch: 8 | loss: 35.3077393
+	speed: 0.3144s/iter; left time: 2358.4933s
+	iters: 1600, epoch: 8 | loss: 32.7327652
+	speed: 0.3140s/iter; left time: 2323.8878s
+	iters: 1700, epoch: 8 | loss: 21.5818710
+	speed: 0.3145s/iter; left time: 2295.8679s
+	iters: 1800, epoch: 8 | loss: 26.7251968
+	speed: 0.3162s/iter; left time: 2277.2274s
+	iters: 1900, epoch: 8 | loss: 34.9701118
+	speed: 0.3138s/iter; left time: 2228.1494s
+	iters: 2000, epoch: 8 | loss: 22.8172512
+	speed: 0.3166s/iter; left time: 2216.1873s
+	iters: 2100, epoch: 8 | loss: 23.2455730
+	speed: 0.3151s/iter; left time: 2174.4424s
+	iters: 2200, epoch: 8 | loss: 28.7083893
+	speed: 0.3165s/iter; left time: 2152.6817s
+	iters: 2300, epoch: 8 | loss: 17.2478867
+	speed: 0.3171s/iter; left time: 2125.1371s
+	iters: 2400, epoch: 8 | loss: 22.4593544
+	speed: 0.3183s/iter; left time: 2101.3343s
+	iters: 2500, epoch: 8 | loss: 21.6784344
+	speed: 0.3258s/iter; left time: 2117.7383s
+	iters: 2600, epoch: 8 | loss: 10.4891062
+	speed: 0.3381s/iter; left time: 2163.9984s
+	iters: 2700, epoch: 8 | loss: 17.3802910
+	speed: 0.3278s/iter; left time: 2065.6051s
+	iters: 2800, epoch: 8 | loss: 14.6076393
+	speed: 0.3433s/iter; left time: 2128.5492s
+	iters: 2900, epoch: 8 | loss: 12.5961781
+	speed: 0.3343s/iter; left time: 2039.4113s
+	iters: 3000, epoch: 8 | loss: 29.2701874
+	speed: 0.3273s/iter; left time: 1964.3712s
+Epoch: 8 cost time: 959.3050570487976
+Epoch: 8, Steps: 3000 | Train Loss: 20.6018501 Vali Loss: 29.9143453 Test Loss: 29.9143453
+Validation loss decreased (29.914345 --> 29.914345).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Monthly_CSDI_m4_ftM_sl36_ll18_pl18_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 7.8125e-06
+	iters: 100, epoch: 9 | loss: 25.5701485
+	speed: 0.5811s/iter; left time: 3429.1359s
+	iters: 200, epoch: 9 | loss: 25.8916893
+	speed: 0.3295s/iter; left time: 1911.6919s
+	iters: 300, epoch: 9 | loss: 18.3176441
+	speed: 0.3400s/iter; left time: 1938.1204s
+	iters: 400, epoch: 9 | loss: 22.2767735
+	speed: 0.3389s/iter; left time: 1897.9946s
+	iters: 500, epoch: 9 | loss: 26.3316040
+	speed: 0.3383s/iter; left time: 1860.8462s
+	iters: 600, epoch: 9 | loss: 13.5778008
+	speed: 0.3365s/iter; left time: 1817.3368s
+	iters: 700, epoch: 9 | loss: 22.2386627
+	speed: 0.3237s/iter; left time: 1715.8192s
+	iters: 800, epoch: 9 | loss: 19.7662659
+	speed: 0.3410s/iter; left time: 1773.4875s
+	iters: 900, epoch: 9 | loss: 16.6972542
+	speed: 0.3410s/iter; left time: 1739.6679s
+	iters: 1000, epoch: 9 | loss: 18.3280296
+	speed: 0.3291s/iter; left time: 1645.5899s
+	iters: 1100, epoch: 9 | loss: 31.1552906
+	speed: 0.3287s/iter; left time: 1611.1307s
+	iters: 1200, epoch: 9 | loss: 17.1392612
+	speed: 0.3379s/iter; left time: 1622.2673s
+	iters: 1300, epoch: 9 | loss: 24.0215092
+	speed: 0.3408s/iter; left time: 1602.1626s
+	iters: 1400, epoch: 9 | loss: 21.6634407
+	speed: 0.3350s/iter; left time: 1541.3881s
+	iters: 1500, epoch: 9 | loss: 25.3641338
+	speed: 0.3297s/iter; left time: 1484.0753s
+	iters: 1600, epoch: 9 | loss: 39.6222610
+	speed: 0.3398s/iter; left time: 1495.4628s
+	iters: 1700, epoch: 9 | loss: 24.5506191
+	speed: 0.3398s/iter; left time: 1461.3172s
+	iters: 1800, epoch: 9 | loss: 14.3852444
+	speed: 0.3397s/iter; left time: 1426.8999s
+	iters: 1900, epoch: 9 | loss: 9.9454966
+	speed: 0.3337s/iter; left time: 1368.4290s
+	iters: 2000, epoch: 9 | loss: 15.9350929
+	speed: 0.3346s/iter; left time: 1338.7802s
+	iters: 2100, epoch: 9 | loss: 16.4700775
+	speed: 0.3160s/iter; left time: 1232.7419s
+	iters: 2200, epoch: 9 | loss: 44.7709618
+	speed: 0.3169s/iter; left time: 1204.6096s
+	iters: 2300, epoch: 9 | loss: 22.5967026
+	speed: 0.3167s/iter; left time: 1172.0699s
+	iters: 2400, epoch: 9 | loss: 12.0193415
+	speed: 0.3163s/iter; left time: 1138.9459s
+	iters: 2500, epoch: 9 | loss: 12.1293411
+	speed: 0.3167s/iter; left time: 1108.7312s
+	iters: 2600, epoch: 9 | loss: 24.8113728
+	speed: 0.3171s/iter; left time: 1078.5631s
+	iters: 2700, epoch: 9 | loss: 25.6597900
+	speed: 0.3200s/iter; left time: 1056.4826s
+	iters: 2800, epoch: 9 | loss: 26.3404312
+	speed: 0.3164s/iter; left time: 1012.9293s
+	iters: 2900, epoch: 9 | loss: 17.7182045
+	speed: 0.3157s/iter; left time: 979.0879s
+	iters: 3000, epoch: 9 | loss: 21.8985157
+	speed: 0.3181s/iter; left time: 954.7584s
+Epoch: 9 cost time: 990.1756391525269
+Epoch: 9, Steps: 3000 | Train Loss: 20.6452982 Vali Loss: 29.9143453 Test Loss: 29.9143453
+Validation loss decreased (29.914345 --> 29.914345).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Monthly_CSDI_m4_ftM_sl36_ll18_pl18_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 3.90625e-06
+	iters: 100, epoch: 10 | loss: 12.9828110
+	speed: 0.5392s/iter; left time: 1564.2838s
+	iters: 200, epoch: 10 | loss: 17.8295174
+	speed: 0.3175s/iter; left time: 889.2357s
+	iters: 300, epoch: 10 | loss: 25.7294140
+	speed: 0.3171s/iter; left time: 856.3632s
+	iters: 400, epoch: 10 | loss: 11.7673960
+	speed: 0.3180s/iter; left time: 827.1542s
+	iters: 500, epoch: 10 | loss: 12.4972858
+	speed: 0.3180s/iter; left time: 795.2104s
+	iters: 600, epoch: 10 | loss: 20.1142349
+	speed: 0.3180s/iter; left time: 763.4596s
+	iters: 700, epoch: 10 | loss: 30.1559601
+	speed: 0.3186s/iter; left time: 733.1480s
+	iters: 800, epoch: 10 | loss: 18.2964096
+	speed: 0.3165s/iter; left time: 696.5377s
+	iters: 900, epoch: 10 | loss: 22.9743004
+	speed: 0.3168s/iter; left time: 665.6074s
+	iters: 1000, epoch: 10 | loss: 23.2925377
+	speed: 0.3165s/iter; left time: 633.2966s
+	iters: 1100, epoch: 10 | loss: 34.7017593
+	speed: 0.3179s/iter; left time: 604.3336s
+	iters: 1200, epoch: 10 | loss: 28.7316055
+	speed: 0.3166s/iter; left time: 570.2408s
+	iters: 1300, epoch: 10 | loss: 37.3698158
+	speed: 0.3174s/iter; left time: 539.9213s
+	iters: 1400, epoch: 10 | loss: 21.5056114
+	speed: 0.3171s/iter; left time: 507.6128s
+	iters: 1500, epoch: 10 | loss: 22.4610252
+	speed: 0.3140s/iter; left time: 471.3610s
+	iters: 1600, epoch: 10 | loss: 28.1437073
+	speed: 0.3131s/iter; left time: 438.6843s
+	iters: 1700, epoch: 10 | loss: 13.0752611
+	speed: 0.3137s/iter; left time: 408.1415s
+	iters: 1800, epoch: 10 | loss: 19.0183125
+	speed: 0.3138s/iter; left time: 376.8775s
+	iters: 1900, epoch: 10 | loss: 19.1827774
+	speed: 0.3144s/iter; left time: 346.1801s
+	iters: 2000, epoch: 10 | loss: 11.7685423
+	speed: 0.3135s/iter; left time: 313.8193s
+	iters: 2100, epoch: 10 | loss: 26.3084202
+	speed: 0.3312s/iter; left time: 298.4419s
+	iters: 2200, epoch: 10 | loss: 14.7794056
+	speed: 0.3390s/iter; left time: 271.5240s
+	iters: 2300, epoch: 10 | loss: 13.3799105
+	speed: 0.3374s/iter; left time: 236.5401s
+	iters: 2400, epoch: 10 | loss: 15.2695866
+	speed: 0.3293s/iter; left time: 197.9315s
+	iters: 2500, epoch: 10 | loss: 11.1230526
+	speed: 0.3382s/iter; left time: 169.4350s
+	iters: 2600, epoch: 10 | loss: 21.6278248
+	speed: 0.3384s/iter; left time: 135.6851s
+	iters: 2700, epoch: 10 | loss: 16.7500496
+	speed: 0.3286s/iter; left time: 98.9017s
+	iters: 2800, epoch: 10 | loss: 20.6294346
+	speed: 0.3199s/iter; left time: 64.3005s
+	iters: 2900, epoch: 10 | loss: 20.9346943
+	speed: 0.3325s/iter; left time: 33.5791s
+	iters: 3000, epoch: 10 | loss: 19.9266262
+	speed: 0.3113s/iter; left time: 0.3113s
+Epoch: 10 cost time: 963.4622764587402
+Epoch: 10, Steps: 3000 | Train Loss: 20.5588462 Vali Loss: 29.9143453 Test Loss: 29.9143453
+Validation loss decreased (29.914345 --> 29.914345).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Monthly_CSDI_m4_ftM_sl36_ll18_pl18_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 1.953125e-06
+>>>>>>>testing : short_term_forecast_m4_Monthly_CSDI_m4_ftM_sl36_ll18_pl18_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+train 48000
+test 48000
+0
+1000
+2000
+3000
+4000
+5000
+6000
+7000
+8000
+9000
+10000
+11000
+12000
+13000
+14000
+15000
+16000
+17000
+18000
+19000
+20000
+21000
+22000
+23000
+24000
+25000
+26000
+27000
+28000
+29000
+30000
+31000
+32000
+33000
+34000
+35000
+36000
+37000
+38000
+39000
+40000
+41000
+42000
+43000
+44000
+45000
+46000
+47000
+test shape: (48000, 18, 1)
+CSDI
+After all 6 tasks are finished, you can calculate the averaged index
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          short_term_forecast Is Training:        1                   
+  Model ID:           m4_Yearly           Model:              CSDI                
+
+[1mData Loader[0m
+  Data:               m4                  Root Path:          ./dataset/m4        
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Yearly              
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             1                   Dec In:             1                   
+  C Out:              1                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         16                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               SMAPE               
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 1,349,377
+Total model parameters: 1,349,377
+>>>>>>>start training : short_term_forecast_m4_Yearly_CSDI_m4_ftM_sl12_ll6_pl6_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 23000
+val 23000
+	iters: 100, epoch: 1 | loss: 8.5714388
+	speed: 0.3825s/iter; left time: 5462.8377s
+	iters: 200, epoch: 1 | loss: 18.6258736
+	speed: 0.3574s/iter; left time: 5067.8363s
+	iters: 300, epoch: 1 | loss: 4.9096189
+	speed: 0.3392s/iter; left time: 4776.0753s
+	iters: 400, epoch: 1 | loss: 13.3524685
+	speed: 0.3363s/iter; left time: 4701.3764s
+	iters: 500, epoch: 1 | loss: 12.7757311
+	speed: 0.3372s/iter; left time: 4680.8714s
+	iters: 600, epoch: 1 | loss: 21.5396748
+	speed: 0.3372s/iter; left time: 4646.3183s
+	iters: 700, epoch: 1 | loss: 16.4732571
+	speed: 0.3276s/iter; left time: 4482.2845s
+	iters: 800, epoch: 1 | loss: 9.5311661
+	speed: 0.3342s/iter; left time: 4538.7212s
+	iters: 900, epoch: 1 | loss: 14.1623135
+	speed: 0.3393s/iter; left time: 4573.9320s
+	iters: 1000, epoch: 1 | loss: 13.2980232
+	speed: 0.3341s/iter; left time: 4470.3428s
+	iters: 1100, epoch: 1 | loss: 9.4179440
+	speed: 0.3300s/iter; left time: 4382.8894s
+	iters: 1200, epoch: 1 | loss: 20.0539951
+	speed: 0.3328s/iter; left time: 4386.3985s
+	iters: 1300, epoch: 1 | loss: 12.5519934
+	speed: 0.3528s/iter; left time: 4615.1739s
+	iters: 1400, epoch: 1 | loss: 16.9568424
+	speed: 0.3587s/iter; left time: 4656.1996s
+Epoch: 1 cost time: 494.9036362171173
+Epoch: 1, Steps: 1438 | Train Loss: 14.8460552 Vali Loss: 20.2769773 Test Loss: 20.2769773
+Validation loss decreased (inf --> 20.276977).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Yearly_CSDI_m4_ftM_sl12_ll6_pl6_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 6.7689748
+	speed: 0.6284s/iter; left time: 8071.1467s
+	iters: 200, epoch: 2 | loss: 11.8072691
+	speed: 0.3687s/iter; left time: 4698.8308s
+	iters: 300, epoch: 2 | loss: 9.4081335
+	speed: 0.3628s/iter; left time: 4586.7246s
+	iters: 400, epoch: 2 | loss: 13.2865372
+	speed: 0.3681s/iter; left time: 4616.5689s
+	iters: 500, epoch: 2 | loss: 22.7387905
+	speed: 0.3724s/iter; left time: 4634.0284s
+	iters: 600, epoch: 2 | loss: 21.8706417
+	speed: 0.3501s/iter; left time: 4321.1364s
+	iters: 700, epoch: 2 | loss: 16.3294487
+	speed: 0.3331s/iter; left time: 4077.6848s
+	iters: 800, epoch: 2 | loss: 14.2002163
+	speed: 0.3335s/iter; left time: 4049.3665s
+	iters: 900, epoch: 2 | loss: 22.4375820
+	speed: 0.3362s/iter; left time: 4048.3514s
+	iters: 1000, epoch: 2 | loss: 11.5195532
+	speed: 0.3381s/iter; left time: 4037.8357s
+	iters: 1100, epoch: 2 | loss: 8.3313265
+	speed: 0.3310s/iter; left time: 3920.3615s
+	iters: 1200, epoch: 2 | loss: 16.7030029
+	speed: 0.3344s/iter; left time: 3926.9065s
+	iters: 1300, epoch: 2 | loss: 15.6272974
+	speed: 0.3326s/iter; left time: 3872.0427s
+	iters: 1400, epoch: 2 | loss: 10.7498283
+	speed: 0.3355s/iter; left time: 3872.8356s
+Epoch: 2 cost time: 500.08165407180786
+Epoch: 2, Steps: 1438 | Train Loss: 14.8519811 Vali Loss: 20.2769773 Test Loss: 20.2769773
+Validation loss decreased (20.276977 --> 20.276977).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Yearly_CSDI_m4_ftM_sl12_ll6_pl6_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 17.5029259
+	speed: 0.5737s/iter; left time: 6542.5393s
+	iters: 200, epoch: 3 | loss: 9.7330437
+	speed: 0.3519s/iter; left time: 3978.0362s
+	iters: 300, epoch: 3 | loss: 11.6300392
+	speed: 0.3666s/iter; left time: 4108.2780s
+	iters: 400, epoch: 3 | loss: 18.4218502
+	speed: 0.3603s/iter; left time: 4001.2914s
+	iters: 500, epoch: 3 | loss: 15.6680288
+	speed: 0.3713s/iter; left time: 4085.6187s
+	iters: 600, epoch: 3 | loss: 6.1454487
+	speed: 0.3761s/iter; left time: 4101.0237s
+	iters: 700, epoch: 3 | loss: 17.5586700
+	speed: 0.3676s/iter; left time: 3971.6390s
+	iters: 800, epoch: 3 | loss: 11.8924046
+	speed: 0.3698s/iter; left time: 3959.2209s
+	iters: 900, epoch: 3 | loss: 16.9273758
+	speed: 0.3583s/iter; left time: 3799.3489s
+	iters: 1000, epoch: 3 | loss: 18.8043957
+	speed: 0.3528s/iter; left time: 3706.2648s
+	iters: 1100, epoch: 3 | loss: 13.3240070
+	speed: 0.3304s/iter; left time: 3437.2938s
+	iters: 1200, epoch: 3 | loss: 10.0927429
+	speed: 0.3318s/iter; left time: 3419.4637s
+	iters: 1300, epoch: 3 | loss: 15.3061199
+	speed: 0.3343s/iter; left time: 3411.2194s
+	iters: 1400, epoch: 3 | loss: 10.9383841
+	speed: 0.3380s/iter; left time: 3415.7296s
+Epoch: 3 cost time: 508.1289117336273
+Epoch: 3, Steps: 1438 | Train Loss: 14.8728756 Vali Loss: 20.2769773 Test Loss: 20.2769773
+Validation loss decreased (20.276977 --> 20.276977).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Yearly_CSDI_m4_ftM_sl12_ll6_pl6_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 14.3927603
+	speed: 0.5710s/iter; left time: 5690.6970s
+	iters: 200, epoch: 4 | loss: 24.2413082
+	speed: 0.3359s/iter; left time: 3314.0353s
+	iters: 300, epoch: 4 | loss: 11.8611441
+	speed: 0.3333s/iter; left time: 3255.0238s
+	iters: 400, epoch: 4 | loss: 14.0205355
+	speed: 0.3346s/iter; left time: 3234.7976s
+	iters: 500, epoch: 4 | loss: 16.8690796
+	speed: 0.3376s/iter; left time: 3230.0406s
+	iters: 600, epoch: 4 | loss: 15.4872713
+	speed: 0.3628s/iter; left time: 3434.6150s
+	iters: 700, epoch: 4 | loss: 12.5634489
+	speed: 0.3613s/iter; left time: 3383.8962s
+	iters: 800, epoch: 4 | loss: 16.3790989
+	speed: 0.3694s/iter; left time: 3423.5604s
+	iters: 900, epoch: 4 | loss: 9.1442585
+	speed: 0.3685s/iter; left time: 3378.0941s
+	iters: 1000, epoch: 4 | loss: 12.8626432
+	speed: 0.3673s/iter; left time: 3330.2701s
+	iters: 1100, epoch: 4 | loss: 8.7276182
+	speed: 0.3689s/iter; left time: 3307.9029s
+	iters: 1200, epoch: 4 | loss: 8.0870790
+	speed: 0.3681s/iter; left time: 3264.1909s
+	iters: 1300, epoch: 4 | loss: 18.9970875
+	speed: 0.3746s/iter; left time: 3284.4382s
+	iters: 1400, epoch: 4 | loss: 15.3978910
+	speed: 0.3401s/iter; left time: 2947.6814s
+Epoch: 4 cost time: 509.29988288879395
+Epoch: 4, Steps: 1438 | Train Loss: 14.8271347 Vali Loss: 20.2769773 Test Loss: 20.2769773
+Validation loss decreased (20.276977 --> 20.276977).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Yearly_CSDI_m4_ftM_sl12_ll6_pl6_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 12.7449903
+	speed: 0.5624s/iter; left time: 4796.4580s
+	iters: 200, epoch: 5 | loss: 20.4712925
+	speed: 0.3342s/iter; left time: 2816.9402s
+	iters: 300, epoch: 5 | loss: 13.6124496
+	speed: 0.3322s/iter; left time: 2767.0800s
+	iters: 400, epoch: 5 | loss: 16.2207832
+	speed: 0.3389s/iter; left time: 2788.7241s
+	iters: 500, epoch: 5 | loss: 21.0855389
+	speed: 0.3378s/iter; left time: 2745.9543s
+	iters: 600, epoch: 5 | loss: 15.3501596
+	speed: 0.3400s/iter; left time: 2729.5566s
+	iters: 700, epoch: 5 | loss: 22.2111340
+	speed: 0.3343s/iter; left time: 2650.6155s
+	iters: 800, epoch: 5 | loss: 17.5088654
+	speed: 0.3364s/iter; left time: 2634.0603s
+	iters: 900, epoch: 5 | loss: 20.4562225
+	speed: 0.3342s/iter; left time: 2582.6763s
+	iters: 1000, epoch: 5 | loss: 7.8066254
+	speed: 0.3743s/iter; left time: 2855.7558s
+	iters: 1100, epoch: 5 | loss: 15.0635128
+	speed: 0.3713s/iter; left time: 2795.2320s
+	iters: 1200, epoch: 5 | loss: 8.9756489
+	speed: 0.3738s/iter; left time: 2776.8868s
+	iters: 1300, epoch: 5 | loss: 14.4178600
+	speed: 0.3712s/iter; left time: 2720.4825s
+	iters: 1400, epoch: 5 | loss: 12.2885790
+	speed: 0.3542s/iter; left time: 2560.2747s
+Epoch: 5 cost time: 500.94662737846375
+Epoch: 5, Steps: 1438 | Train Loss: 14.9326059 Vali Loss: 20.2769773 Test Loss: 20.2769773
+Validation loss decreased (20.276977 --> 20.276977).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Yearly_CSDI_m4_ftM_sl12_ll6_pl6_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 6.25e-05
+	iters: 100, epoch: 6 | loss: 18.1439514
+	speed: 0.6155s/iter; left time: 4364.5379s
+	iters: 200, epoch: 6 | loss: 14.0678091
+	speed: 0.3563s/iter; left time: 2490.8248s
+	iters: 300, epoch: 6 | loss: 17.1356583
+	speed: 0.3451s/iter; left time: 2378.3514s
+	iters: 400, epoch: 6 | loss: 15.6620245
+	speed: 0.3378s/iter; left time: 2293.7159s
+	iters: 500, epoch: 6 | loss: 12.3338985
+	speed: 0.3368s/iter; left time: 2253.8376s
+	iters: 600, epoch: 6 | loss: 13.4998207
+	speed: 0.3368s/iter; left time: 2220.1334s
+	iters: 700, epoch: 6 | loss: 8.3482237
+	speed: 0.3363s/iter; left time: 2182.6498s
+	iters: 800, epoch: 6 | loss: 21.9768486
+	speed: 0.3366s/iter; left time: 2151.2391s
+	iters: 900, epoch: 6 | loss: 16.7435513
+	speed: 0.3393s/iter; left time: 2134.4718s
+	iters: 1000, epoch: 6 | loss: 19.8795280
+	speed: 0.3392s/iter; left time: 2099.7591s
+	iters: 1100, epoch: 6 | loss: 10.7828541
+	speed: 0.3381s/iter; left time: 2059.6114s
+	iters: 1200, epoch: 6 | loss: 20.2987709
+	speed: 0.3421s/iter; left time: 2049.3729s
+	iters: 1300, epoch: 6 | loss: 22.2835712
+	speed: 0.3474s/iter; left time: 2046.7700s
+	iters: 1400, epoch: 6 | loss: 23.2056141
+	speed: 0.3667s/iter; left time: 2123.6255s
+Epoch: 6 cost time: 496.527108669281
+Epoch: 6, Steps: 1438 | Train Loss: 14.8307293 Vali Loss: 20.2769773 Test Loss: 20.2769773
+Validation loss decreased (20.276977 --> 20.276977).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Yearly_CSDI_m4_ftM_sl12_ll6_pl6_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 3.125e-05
+	iters: 100, epoch: 7 | loss: 7.4284925
+	speed: 0.6145s/iter; left time: 3473.9966s
+	iters: 200, epoch: 7 | loss: 17.1324501
+	speed: 0.3724s/iter; left time: 2068.1143s
+	iters: 300, epoch: 7 | loss: 20.1305485
+	speed: 0.3689s/iter; left time: 2011.3768s
+	iters: 400, epoch: 7 | loss: 11.5930185
+	speed: 0.3697s/iter; left time: 1979.0537s
+	iters: 500, epoch: 7 | loss: 8.5058708
+	speed: 0.3675s/iter; left time: 1930.6918s
+	iters: 600, epoch: 7 | loss: 9.7199440
+	speed: 0.3631s/iter; left time: 1871.3043s
+	iters: 700, epoch: 7 | loss: 18.0361004
+	speed: 0.3373s/iter; left time: 1704.5926s
+	iters: 800, epoch: 7 | loss: 16.5057812
+	speed: 0.3364s/iter; left time: 1666.3913s
+	iters: 900, epoch: 7 | loss: 12.5609140
+	speed: 0.3293s/iter; left time: 1598.3076s
+	iters: 1000, epoch: 7 | loss: 21.6909790
+	speed: 0.3352s/iter; left time: 1593.2782s
+	iters: 1100, epoch: 7 | loss: 12.5453205
+	speed: 0.3328s/iter; left time: 1548.4191s
+	iters: 1200, epoch: 7 | loss: 11.9621382
+	speed: 0.3394s/iter; left time: 1545.4194s
+	iters: 1300, epoch: 7 | loss: 13.7112427
+	speed: 0.3369s/iter; left time: 1500.2595s
+	iters: 1400, epoch: 7 | loss: 19.2294693
+	speed: 0.3367s/iter; left time: 1465.8266s
+Epoch: 7 cost time: 503.1974427700043
+Epoch: 7, Steps: 1438 | Train Loss: 14.8437408 Vali Loss: 20.2769773 Test Loss: 20.2769773
+Validation loss decreased (20.276977 --> 20.276977).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Yearly_CSDI_m4_ftM_sl12_ll6_pl6_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 1.5625e-05
+	iters: 100, epoch: 8 | loss: 15.3294935
+	speed: 0.5768s/iter; left time: 2431.3097s
+	iters: 200, epoch: 8 | loss: 13.0004435
+	speed: 0.3475s/iter; left time: 1429.8595s
+	iters: 300, epoch: 8 | loss: 20.7481117
+	speed: 0.3750s/iter; left time: 1505.8064s
+	iters: 400, epoch: 8 | loss: 17.7891216
+	speed: 0.3743s/iter; left time: 1465.4075s
+	iters: 500, epoch: 8 | loss: 20.2457714
+	speed: 0.3733s/iter; left time: 1424.0651s
+	iters: 600, epoch: 8 | loss: 19.4726906
+	speed: 0.3588s/iter; left time: 1332.7795s
+	iters: 700, epoch: 8 | loss: 15.5633316
+	speed: 0.3735s/iter; left time: 1350.2583s
+	iters: 800, epoch: 8 | loss: 9.6095905
+	speed: 0.3747s/iter; left time: 1317.2234s
+	iters: 900, epoch: 8 | loss: 18.1924152
+	speed: 0.3713s/iter; left time: 1267.8904s
+	iters: 1000, epoch: 8 | loss: 12.2227697
+	speed: 0.3286s/iter; left time: 1089.2009s
+	iters: 1100, epoch: 8 | loss: 15.0208235
+	speed: 0.2929s/iter; left time: 941.7876s
+	iters: 1200, epoch: 8 | loss: 17.5521755
+	speed: 0.2959s/iter; left time: 921.6792s
+	iters: 1300, epoch: 8 | loss: 11.3804750
+	speed: 0.2918s/iter; left time: 879.8765s
+	iters: 1400, epoch: 8 | loss: 21.0279465
+	speed: 0.2958s/iter; left time: 862.1222s
+Epoch: 8 cost time: 491.3927524089813
+Epoch: 8, Steps: 1438 | Train Loss: 14.8267490 Vali Loss: 20.2769773 Test Loss: 20.2769773
+Validation loss decreased (20.276977 --> 20.276977).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Yearly_CSDI_m4_ftM_sl12_ll6_pl6_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 7.8125e-06
+	iters: 100, epoch: 9 | loss: 13.2241230
+	speed: 0.5042s/iter; left time: 1400.2245s
+	iters: 200, epoch: 9 | loss: 13.4951916
+	speed: 0.2961s/iter; left time: 792.7010s
+	iters: 300, epoch: 9 | loss: 12.9373016
+	speed: 0.2966s/iter; left time: 764.2276s
+	iters: 400, epoch: 9 | loss: 7.0063167
+	speed: 0.2969s/iter; left time: 735.4226s
+	iters: 500, epoch: 9 | loss: 14.8596077
+	speed: 0.2952s/iter; left time: 701.6586s
+	iters: 600, epoch: 9 | loss: 15.5018721
+	speed: 0.2938s/iter; left time: 668.9171s
+	iters: 700, epoch: 9 | loss: 21.0849609
+	speed: 0.2941s/iter; left time: 640.3556s
+	iters: 800, epoch: 9 | loss: 11.8978004
+	speed: 0.2935s/iter; left time: 609.5612s
+	iters: 900, epoch: 9 | loss: 12.7479496
+	speed: 0.2915s/iter; left time: 576.3169s
+	iters: 1000, epoch: 9 | loss: 9.7857580
+	speed: 0.2890s/iter; left time: 542.3651s
+	iters: 1100, epoch: 9 | loss: 19.9518852
+	speed: 0.2958s/iter; left time: 525.6787s
+	iters: 1200, epoch: 9 | loss: 14.1581717
+	speed: 0.2933s/iter; left time: 491.8225s
+	iters: 1300, epoch: 9 | loss: 10.6083841
+	speed: 0.2873s/iter; left time: 453.1025s
+	iters: 1400, epoch: 9 | loss: 17.0898762
+	speed: 0.2867s/iter; left time: 423.4416s
+Epoch: 9 cost time: 422.1863179206848
+Epoch: 9, Steps: 1438 | Train Loss: 14.8513399 Vali Loss: 20.2769773 Test Loss: 20.2769773
+Validation loss decreased (20.276977 --> 20.276977).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Yearly_CSDI_m4_ftM_sl12_ll6_pl6_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 3.90625e-06
+	iters: 100, epoch: 10 | loss: 18.5653057
+	speed: 0.4998s/iter; left time: 669.2916s
+	iters: 200, epoch: 10 | loss: 13.4533720
+	speed: 0.2953s/iter; left time: 365.8465s
+	iters: 300, epoch: 10 | loss: 11.4823866
+	speed: 0.2984s/iter; left time: 339.9035s
+	iters: 400, epoch: 10 | loss: 17.0671024
+	speed: 0.2963s/iter; left time: 307.8240s
+	iters: 500, epoch: 10 | loss: 20.0188866
+	speed: 0.2952s/iter; left time: 277.1840s
+	iters: 600, epoch: 10 | loss: 11.7989168
+	speed: 0.2982s/iter; left time: 250.2127s
+	iters: 700, epoch: 10 | loss: 18.4390240
+	speed: 0.2952s/iter; left time: 218.1855s
+	iters: 800, epoch: 10 | loss: 21.7599602
+	speed: 0.2953s/iter; left time: 188.6924s
+	iters: 900, epoch: 10 | loss: 13.8946266
+	speed: 0.2958s/iter; left time: 159.4233s
+	iters: 1000, epoch: 10 | loss: 11.1475687
+	speed: 0.2956s/iter; left time: 129.7724s
+	iters: 1100, epoch: 10 | loss: 11.9155588
+	speed: 0.2947s/iter; left time: 99.8930s
+	iters: 1200, epoch: 10 | loss: 13.4495916
+	speed: 0.2960s/iter; left time: 70.7353s
+	iters: 1300, epoch: 10 | loss: 11.6314468
+	speed: 0.2983s/iter; left time: 41.4634s
+	iters: 1400, epoch: 10 | loss: 13.8455334
+	speed: 0.2800s/iter; left time: 10.9194s
+Epoch: 10 cost time: 425.7915835380554
+Epoch: 10, Steps: 1438 | Train Loss: 14.8409467 Vali Loss: 20.2769773 Test Loss: 20.2769773
+Validation loss decreased (20.276977 --> 20.276977).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Yearly_CSDI_m4_ftM_sl12_ll6_pl6_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 1.953125e-06
+>>>>>>>testing : short_term_forecast_m4_Yearly_CSDI_m4_ftM_sl12_ll6_pl6_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+train 23000
+test 23000
+0
+1000
+2000
+3000
+4000
+5000
+6000
+7000
+8000
+9000
+10000
+11000
+12000
+13000
+14000
+15000
+16000
+17000
+18000
+19000
+20000
+21000
+22000
+test shape: (23000, 6, 1)
+CSDI
+After all 6 tasks are finished, you can calculate the averaged index
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          short_term_forecast Is Training:        1                   
+  Model ID:           m4_Quarterly        Model:              CSDI                
+
+[1mData Loader[0m
+  Data:               m4                  Root Path:          ./dataset/m4        
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Quarterly           
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             1                   Dec In:             1                   
+  C Out:              1                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         16                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               SMAPE               
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 1,349,377
+Total model parameters: 1,349,377
+>>>>>>>start training : short_term_forecast_m4_Quarterly_CSDI_m4_ftM_sl16_ll8_pl8_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 24000
+val 24000
+	iters: 100, epoch: 1 | loss: 8.3611383
+	speed: 0.3107s/iter; left time: 4630.3214s
+	iters: 200, epoch: 1 | loss: 12.9238129
+	speed: 0.2962s/iter; left time: 4384.6166s
+	iters: 300, epoch: 1 | loss: 11.1462669
+	speed: 0.2948s/iter; left time: 4334.1351s
+	iters: 400, epoch: 1 | loss: 11.9647484
+	speed: 0.2956s/iter; left time: 4315.7288s
+	iters: 500, epoch: 1 | loss: 17.3294163
+	speed: 0.2963s/iter; left time: 4296.1422s
+	iters: 600, epoch: 1 | loss: 18.9491062
+	speed: 0.2965s/iter; left time: 4270.3913s
+	iters: 700, epoch: 1 | loss: 12.7693205
+	speed: 0.2947s/iter; left time: 4213.9454s
+	iters: 800, epoch: 1 | loss: 8.5401726
+	speed: 0.2940s/iter; left time: 4174.7520s
+	iters: 900, epoch: 1 | loss: 13.2446899
+	speed: 0.2916s/iter; left time: 4111.7254s
+	iters: 1000, epoch: 1 | loss: 16.5138378
+	speed: 0.2899s/iter; left time: 4058.8062s
+	iters: 1100, epoch: 1 | loss: 17.5257721
+	speed: 0.2942s/iter; left time: 4090.1725s
+	iters: 1200, epoch: 1 | loss: 9.7861700
+	speed: 0.2969s/iter; left time: 4096.8464s
+	iters: 1300, epoch: 1 | loss: 10.4554768
+	speed: 0.2918s/iter; left time: 3997.6377s
+	iters: 1400, epoch: 1 | loss: 9.9360876
+	speed: 0.2900s/iter; left time: 3944.2678s
+	iters: 1500, epoch: 1 | loss: 10.2547379
+	speed: 0.2879s/iter; left time: 3886.3588s
+Epoch: 1 cost time: 442.3170073032379
+Epoch: 1, Steps: 1500 | Train Loss: 12.8030924 Vali Loss: 18.2928586 Test Loss: 18.2928586
+Validation loss decreased (inf --> 18.292859).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Quarterly_CSDI_m4_ftM_sl16_ll8_pl8_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 6.5018492
+	speed: 0.3757s/iter; left time: 5035.3110s
+	iters: 200, epoch: 2 | loss: 13.2697363
+	speed: 0.2943s/iter; left time: 3914.8276s
+	iters: 300, epoch: 2 | loss: 14.4092503
+	speed: 0.2920s/iter; left time: 3854.8650s
+	iters: 400, epoch: 2 | loss: 7.7258863
+	speed: 0.2840s/iter; left time: 3721.0169s
+	iters: 500, epoch: 2 | loss: 18.9660797
+	speed: 0.2902s/iter; left time: 3772.3024s
+	iters: 600, epoch: 2 | loss: 10.4527559
+	speed: 0.2829s/iter; left time: 3650.1177s
+	iters: 700, epoch: 2 | loss: 6.5187225
+	speed: 0.2916s/iter; left time: 3733.0507s
+	iters: 800, epoch: 2 | loss: 12.7394457
+	speed: 0.2898s/iter; left time: 3680.7962s
+	iters: 900, epoch: 2 | loss: 12.2023220
+	speed: 0.2885s/iter; left time: 3635.1492s
+	iters: 1000, epoch: 2 | loss: 10.9063368
+	speed: 0.2829s/iter; left time: 3536.4026s
+	iters: 1100, epoch: 2 | loss: 5.1471992
+	speed: 0.2967s/iter; left time: 3679.8902s
+	iters: 1200, epoch: 2 | loss: 17.4657516
+	speed: 0.2971s/iter; left time: 3655.1027s
+	iters: 1300, epoch: 2 | loss: 16.5710926
+	speed: 0.3184s/iter; left time: 3884.3915s
+	iters: 1400, epoch: 2 | loss: 7.8542070
+	speed: 0.3454s/iter; left time: 4179.3835s
+	iters: 1500, epoch: 2 | loss: 8.4997969
+	speed: 0.2997s/iter; left time: 3596.4356s
+Epoch: 2 cost time: 444.9364502429962
+Epoch: 2, Steps: 1500 | Train Loss: 12.7773843 Vali Loss: 18.2928586 Test Loss: 18.2928586
+Validation loss decreased (18.292859 --> 18.292859).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Quarterly_CSDI_m4_ftM_sl16_ll8_pl8_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 13.4373665
+	speed: 0.3843s/iter; left time: 4573.6198s
+	iters: 200, epoch: 3 | loss: 11.7103491
+	speed: 0.3103s/iter; left time: 3661.9325s
+	iters: 300, epoch: 3 | loss: 14.1122561
+	speed: 0.3528s/iter; left time: 4128.5502s
+	iters: 400, epoch: 3 | loss: 15.8987026
+	speed: 0.3236s/iter; left time: 3753.6737s
+	iters: 500, epoch: 3 | loss: 14.1035633
+	speed: 0.2968s/iter; left time: 3413.0117s
+	iters: 600, epoch: 3 | loss: 9.0218496
+	speed: 0.2966s/iter; left time: 3382.0957s
+	iters: 700, epoch: 3 | loss: 4.8722548
+	speed: 0.3281s/iter; left time: 3708.1699s
+	iters: 800, epoch: 3 | loss: 10.9667187
+	speed: 0.3580s/iter; left time: 4010.0427s
+	iters: 900, epoch: 3 | loss: 20.6968193
+	speed: 0.3050s/iter; left time: 3385.8290s
+	iters: 1000, epoch: 3 | loss: 6.5480494
+	speed: 0.2957s/iter; left time: 3253.5030s
+	iters: 1100, epoch: 3 | loss: 16.5786247
+	speed: 0.3074s/iter; left time: 3351.4179s
+	iters: 1200, epoch: 3 | loss: 7.2142034
+	speed: 0.3412s/iter; left time: 3685.3419s
+	iters: 1300, epoch: 3 | loss: 13.0763502
+	speed: 0.3335s/iter; left time: 3568.5033s
+	iters: 1400, epoch: 3 | loss: 10.0503035
+	speed: 0.2881s/iter; left time: 3054.6011s
+	iters: 1500, epoch: 3 | loss: 19.3466606
+	speed: 0.2902s/iter; left time: 3046.9514s
+Epoch: 3 cost time: 473.0761432647705
+Epoch: 3, Steps: 1500 | Train Loss: 13.0024780 Vali Loss: 18.2928586 Test Loss: 18.2928586
+Validation loss decreased (18.292859 --> 18.292859).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Quarterly_CSDI_m4_ftM_sl16_ll8_pl8_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 18.1449146
+	speed: 0.3688s/iter; left time: 3835.9451s
+	iters: 200, epoch: 4 | loss: 9.6978722
+	speed: 0.2899s/iter; left time: 2986.1893s
+	iters: 300, epoch: 4 | loss: 21.4050140
+	speed: 0.2848s/iter; left time: 2904.8926s
+	iters: 400, epoch: 4 | loss: 17.1117096
+	speed: 0.2864s/iter; left time: 2893.3082s
+	iters: 500, epoch: 4 | loss: 13.6315479
+	speed: 0.2778s/iter; left time: 2778.5613s
+	iters: 600, epoch: 4 | loss: 13.5758581
+	speed: 0.2924s/iter; left time: 2895.4949s
+	iters: 700, epoch: 4 | loss: 11.8866463
+	speed: 0.3100s/iter; left time: 3038.6767s
+	iters: 800, epoch: 4 | loss: 15.5182390
+	speed: 0.2738s/iter; left time: 2656.4064s
+	iters: 900, epoch: 4 | loss: 16.8628464
+	speed: 0.2999s/iter; left time: 2879.3634s
+	iters: 1000, epoch: 4 | loss: 11.3991566
+	speed: 0.3023s/iter; left time: 2872.6011s
+	iters: 1100, epoch: 4 | loss: 6.0222497
+	speed: 0.2934s/iter; left time: 2757.8628s
+	iters: 1200, epoch: 4 | loss: 14.0880423
+	speed: 0.2969s/iter; left time: 2761.6419s
+	iters: 1300, epoch: 4 | loss: 8.9791374
+	speed: 0.2886s/iter; left time: 2655.4731s
+	iters: 1400, epoch: 4 | loss: 12.0119486
+	speed: 0.2599s/iter; left time: 2365.7917s
+	iters: 1500, epoch: 4 | loss: 12.9893007
+	speed: 0.2582s/iter; left time: 2323.7851s
+Epoch: 4 cost time: 430.7749836444855
+Epoch: 4, Steps: 1500 | Train Loss: 12.9756836 Vali Loss: 18.2928586 Test Loss: 18.2928586
+Validation loss decreased (18.292859 --> 18.292859).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Quarterly_CSDI_m4_ftM_sl16_ll8_pl8_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 7.1272316
+	speed: 0.3116s/iter; left time: 2773.8606s
+	iters: 200, epoch: 5 | loss: 19.4637508
+	speed: 0.2548s/iter; left time: 2242.2159s
+	iters: 300, epoch: 5 | loss: 16.8883305
+	speed: 0.2566s/iter; left time: 2233.0641s
+	iters: 400, epoch: 5 | loss: 13.1787968
+	speed: 0.2501s/iter; left time: 2150.9213s
+	iters: 500, epoch: 5 | loss: 5.8540845
+	speed: 0.2538s/iter; left time: 2157.3465s
+	iters: 600, epoch: 5 | loss: 17.2931099
+	speed: 0.2590s/iter; left time: 2176.1827s
+	iters: 700, epoch: 5 | loss: 11.9180346
+	speed: 0.2592s/iter; left time: 2151.9406s
+	iters: 800, epoch: 5 | loss: 15.0034609
+	speed: 0.2584s/iter; left time: 2118.8679s
+	iters: 900, epoch: 5 | loss: 13.6589737
+	speed: 0.2575s/iter; left time: 2086.1140s
+	iters: 1000, epoch: 5 | loss: 7.9291897
+	speed: 0.2577s/iter; left time: 2061.7436s
+	iters: 1100, epoch: 5 | loss: 5.0349960
+	speed: 0.2559s/iter; left time: 2021.8420s
+	iters: 1200, epoch: 5 | loss: 18.9551716
+	speed: 0.2487s/iter; left time: 1939.8894s
+	iters: 1300, epoch: 5 | loss: 21.5389881
+	speed: 0.2534s/iter; left time: 1951.3872s
+	iters: 1400, epoch: 5 | loss: 8.5242271
+	speed: 0.2590s/iter; left time: 1968.3321s
+	iters: 1500, epoch: 5 | loss: 9.0652380
+	speed: 0.2581s/iter; left time: 1935.8255s
+Epoch: 5 cost time: 383.8157546520233
+Epoch: 5, Steps: 1500 | Train Loss: 12.8842264 Vali Loss: 18.2928586 Test Loss: 18.2928586
+Validation loss decreased (18.292859 --> 18.292859).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Quarterly_CSDI_m4_ftM_sl16_ll8_pl8_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 6.25e-05
+	iters: 100, epoch: 6 | loss: 9.4910173
+	speed: 0.3197s/iter; left time: 2365.8351s
+	iters: 200, epoch: 6 | loss: 13.0961714
+	speed: 0.2588s/iter; left time: 1889.4740s
+	iters: 300, epoch: 6 | loss: 12.3599167
+	speed: 0.2569s/iter; left time: 1849.7725s
+	iters: 400, epoch: 6 | loss: 18.9951744
+	speed: 0.2532s/iter; left time: 1798.0712s
+	iters: 500, epoch: 6 | loss: 14.9099293
+	speed: 0.2576s/iter; left time: 1803.3412s
+	iters: 600, epoch: 6 | loss: 17.0536556
+	speed: 0.2522s/iter; left time: 1740.1288s
+	iters: 700, epoch: 6 | loss: 19.8721714
+	speed: 0.2562s/iter; left time: 1742.5159s
+	iters: 800, epoch: 6 | loss: 14.3391027
+	speed: 0.2505s/iter; left time: 1678.4767s
+	iters: 900, epoch: 6 | loss: 15.2303104
+	speed: 0.2573s/iter; left time: 1698.2072s
+	iters: 1000, epoch: 6 | loss: 10.5278950
+	speed: 0.2557s/iter; left time: 1661.9848s
+	iters: 1100, epoch: 6 | loss: 11.7375555
+	speed: 0.2566s/iter; left time: 1642.3400s
+	iters: 1200, epoch: 6 | loss: 9.3058949
+	speed: 0.2598s/iter; left time: 1637.3143s
+	iters: 1300, epoch: 6 | loss: 26.4972858
+	speed: 0.2566s/iter; left time: 1591.4665s
+	iters: 1400, epoch: 6 | loss: 4.3719382
+	speed: 0.2541s/iter; left time: 1550.4974s
+	iters: 1500, epoch: 6 | loss: 7.4230313
+	speed: 0.2473s/iter; left time: 1483.9141s
+Epoch: 6 cost time: 383.6442630290985
+Epoch: 6, Steps: 1500 | Train Loss: 13.0077547 Vali Loss: 18.2928586 Test Loss: 18.2928586
+Validation loss decreased (18.292859 --> 18.292859).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Quarterly_CSDI_m4_ftM_sl16_ll8_pl8_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 3.125e-05
+	iters: 100, epoch: 7 | loss: 9.5102596
+	speed: 0.3159s/iter; left time: 1864.3979s
+	iters: 200, epoch: 7 | loss: 6.6000543
+	speed: 0.2499s/iter; left time: 1449.6592s
+	iters: 300, epoch: 7 | loss: 16.0181370
+	speed: 0.2497s/iter; left time: 1423.7631s
+	iters: 400, epoch: 7 | loss: 10.5014372
+	speed: 0.2546s/iter; left time: 1425.9882s
+	iters: 500, epoch: 7 | loss: 15.0298090
+	speed: 0.2562s/iter; left time: 1409.5851s
+	iters: 600, epoch: 7 | loss: 10.6016865
+	speed: 0.2528s/iter; left time: 1365.3779s
+	iters: 700, epoch: 7 | loss: 8.4557295
+	speed: 0.2577s/iter; left time: 1366.0972s
+	iters: 800, epoch: 7 | loss: 22.8999729
+	speed: 0.2576s/iter; left time: 1339.6760s
+	iters: 900, epoch: 7 | loss: 13.5837765
+	speed: 0.2500s/iter; left time: 1275.0169s
+	iters: 1000, epoch: 7 | loss: 14.4092445
+	speed: 0.2570s/iter; left time: 1285.0851s
+	iters: 1100, epoch: 7 | loss: 9.2818727
+	speed: 0.2503s/iter; left time: 1226.8259s
+	iters: 1200, epoch: 7 | loss: 7.9698057
+	speed: 0.2482s/iter; left time: 1191.6704s
+	iters: 1300, epoch: 7 | loss: 8.3619175
+	speed: 0.2598s/iter; left time: 1221.5231s
+	iters: 1400, epoch: 7 | loss: 15.5841160
+	speed: 0.2557s/iter; left time: 1176.6853s
+	iters: 1500, epoch: 7 | loss: 12.2316685
+	speed: 0.2538s/iter; left time: 1142.4067s
+Epoch: 7 cost time: 381.39833641052246
+Epoch: 7, Steps: 1500 | Train Loss: 13.0008978 Vali Loss: 18.2928586 Test Loss: 18.2928586
+Validation loss decreased (18.292859 --> 18.292859).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Quarterly_CSDI_m4_ftM_sl16_ll8_pl8_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 1.5625e-05
+	iters: 100, epoch: 8 | loss: 13.4674654
+	speed: 0.3196s/iter; left time: 1406.6547s
+	iters: 200, epoch: 8 | loss: 18.1780434
+	speed: 0.2586s/iter; left time: 1112.4269s
+	iters: 300, epoch: 8 | loss: 17.2776260
+	speed: 0.2563s/iter; left time: 1076.5606s
+	iters: 400, epoch: 8 | loss: 17.6686859
+	speed: 0.2586s/iter; left time: 1060.4453s
+	iters: 500, epoch: 8 | loss: 11.7171202
+	speed: 0.2563s/iter; left time: 1025.4475s
+	iters: 600, epoch: 8 | loss: 7.3902311
+	speed: 0.2576s/iter; left time: 1004.7386s
+	iters: 700, epoch: 8 | loss: 13.5645628
+	speed: 0.2573s/iter; left time: 977.9546s
+	iters: 800, epoch: 8 | loss: 15.1862650
+	speed: 0.2514s/iter; left time: 930.5420s
+	iters: 900, epoch: 8 | loss: 16.9452896
+	speed: 0.2503s/iter; left time: 901.2287s
+	iters: 1000, epoch: 8 | loss: 12.6462507
+	speed: 0.2465s/iter; left time: 863.0620s
+	iters: 1100, epoch: 8 | loss: 13.2718000
+	speed: 0.2552s/iter; left time: 867.9420s
+	iters: 1200, epoch: 8 | loss: 15.9432592
+	speed: 0.2513s/iter; left time: 829.4897s
+	iters: 1300, epoch: 8 | loss: 10.1608973
+	speed: 0.2503s/iter; left time: 801.1759s
+	iters: 1400, epoch: 8 | loss: 25.6341705
+	speed: 0.2492s/iter; left time: 772.8103s
+	iters: 1500, epoch: 8 | loss: 10.5914927
+	speed: 0.2584s/iter; left time: 775.3740s
+Epoch: 8 cost time: 382.1006281375885
+Epoch: 8, Steps: 1500 | Train Loss: 12.9071385 Vali Loss: 18.2928586 Test Loss: 18.2928586
+Validation loss decreased (18.292859 --> 18.292859).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Quarterly_CSDI_m4_ftM_sl16_ll8_pl8_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 7.8125e-06
+	iters: 100, epoch: 9 | loss: 18.9773331
+	speed: 0.3196s/iter; left time: 927.0613s
+	iters: 200, epoch: 9 | loss: 10.7275600
+	speed: 0.2576s/iter; left time: 721.6350s
+	iters: 300, epoch: 9 | loss: 10.0786743
+	speed: 0.2579s/iter; left time: 696.6365s
+	iters: 400, epoch: 9 | loss: 17.2994080
+	speed: 0.2592s/iter; left time: 674.1380s
+	iters: 500, epoch: 9 | loss: 13.6289749
+	speed: 0.2576s/iter; left time: 644.2192s
+	iters: 600, epoch: 9 | loss: 10.4075193
+	speed: 0.2534s/iter; left time: 608.4167s
+	iters: 700, epoch: 9 | loss: 22.3244839
+	speed: 0.2520s/iter; left time: 579.7691s
+	iters: 800, epoch: 9 | loss: 11.8159552
+	speed: 0.2546s/iter; left time: 560.4209s
+	iters: 900, epoch: 9 | loss: 16.3320618
+	speed: 0.2571s/iter; left time: 540.1426s
+	iters: 1000, epoch: 9 | loss: 9.0151930
+	speed: 0.2598s/iter; left time: 519.7723s
+	iters: 1100, epoch: 9 | loss: 15.9135904
+	speed: 0.2580s/iter; left time: 490.4519s
+	iters: 1200, epoch: 9 | loss: 13.8527546
+	speed: 0.2545s/iter; left time: 458.4394s
+	iters: 1300, epoch: 9 | loss: 18.1700516
+	speed: 0.2595s/iter; left time: 441.3632s
+	iters: 1400, epoch: 9 | loss: 7.3404150
+	speed: 0.2566s/iter; left time: 410.8242s
+	iters: 1500, epoch: 9 | loss: 11.5819883
+	speed: 0.2584s/iter; left time: 387.8757s
+Epoch: 9 cost time: 385.96066308021545
+Epoch: 9, Steps: 1500 | Train Loss: 12.9670246 Vali Loss: 18.2928586 Test Loss: 18.2928586
+Validation loss decreased (18.292859 --> 18.292859).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Quarterly_CSDI_m4_ftM_sl16_ll8_pl8_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 3.90625e-06
+	iters: 100, epoch: 10 | loss: 16.8788738
+	speed: 0.3132s/iter; left time: 438.8126s
+	iters: 200, epoch: 10 | loss: 14.8379383
+	speed: 0.2556s/iter; left time: 332.5698s
+	iters: 300, epoch: 10 | loss: 14.6129608
+	speed: 0.2557s/iter; left time: 307.1148s
+	iters: 400, epoch: 10 | loss: 14.2261143
+	speed: 0.2458s/iter; left time: 270.6158s
+	iters: 500, epoch: 10 | loss: 9.2032804
+	speed: 0.2487s/iter; left time: 248.9987s
+	iters: 600, epoch: 10 | loss: 11.0190439
+	speed: 0.2492s/iter; left time: 224.5108s
+	iters: 700, epoch: 10 | loss: 6.0214767
+	speed: 0.2475s/iter; left time: 198.2874s
+	iters: 800, epoch: 10 | loss: 8.6399498
+	speed: 0.2514s/iter; left time: 176.2099s
+	iters: 900, epoch: 10 | loss: 15.0032282
+	speed: 0.2496s/iter; left time: 150.0091s
+	iters: 1000, epoch: 10 | loss: 15.0108366
+	speed: 0.2547s/iter; left time: 127.6285s
+	iters: 1100, epoch: 10 | loss: 10.0567646
+	speed: 0.2556s/iter; left time: 102.4781s
+	iters: 1200, epoch: 10 | loss: 5.9574432
+	speed: 0.2584s/iter; left time: 77.7835s
+	iters: 1300, epoch: 10 | loss: 11.9846487
+	speed: 0.2578s/iter; left time: 51.8101s
+	iters: 1400, epoch: 10 | loss: 7.7947750
+	speed: 0.2584s/iter; left time: 26.1034s
+	iters: 1500, epoch: 10 | loss: 11.9427376
+	speed: 0.2595s/iter; left time: 0.2595s
+Epoch: 10 cost time: 380.44143080711365
+Epoch: 10, Steps: 1500 | Train Loss: 12.8272562 Vali Loss: 18.2928586 Test Loss: 18.2928586
+Validation loss decreased (18.292859 --> 18.292859).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Quarterly_CSDI_m4_ftM_sl16_ll8_pl8_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 1.953125e-06
+>>>>>>>testing : short_term_forecast_m4_Quarterly_CSDI_m4_ftM_sl16_ll8_pl8_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+train 24000
+test 24000
+0
+1000
+2000
+3000
+4000
+5000
+6000
+7000
+8000
+9000
+10000
+11000
+12000
+13000
+14000
+15000
+16000
+17000
+18000
+19000
+20000
+21000
+22000
+23000
+test shape: (24000, 8, 1)
+CSDI
+After all 6 tasks are finished, you can calculate the averaged index
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          short_term_forecast Is Training:        1                   
+  Model ID:           m4_Daily            Model:              CSDI                
+
+[1mData Loader[0m
+  Data:               m4                  Root Path:          ./dataset/m4        
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Daily               
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             1                   Dec In:             1                   
+  C Out:              1                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         16                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               SMAPE               
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 1,349,377
+Total model parameters: 1,349,377
+>>>>>>>start training : short_term_forecast_m4_Daily_CSDI_m4_ftM_sl28_ll14_pl14_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 4227
+val 4227
+	iters: 100, epoch: 1 | loss: 3.5086684
+	speed: 0.2642s/iter; left time: 674.0829s
+	iters: 200, epoch: 1 | loss: 3.9161756
+	speed: 0.2485s/iter; left time: 609.1386s
+Epoch: 1 cost time: 67.70612215995789
+Epoch: 1, Steps: 265 | Train Loss: 4.1495378 Vali Loss: 4.5053849 Test Loss: 4.5053849
+Validation loss decreased (inf --> 4.505385).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Daily_CSDI_m4_ftM_sl28_ll14_pl14_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 2.7555845
+	speed: 0.4246s/iter; left time: 970.7293s
+	iters: 200, epoch: 2 | loss: 16.6935940
+	speed: 0.2441s/iter; left time: 533.6146s
+Epoch: 2 cost time: 65.67324566841125
+Epoch: 2, Steps: 265 | Train Loss: 5.1458568 Vali Loss: 6.6882811 Test Loss: 6.6882811
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 4.8202524
+	speed: 0.4302s/iter; left time: 869.3414s
+	iters: 200, epoch: 3 | loss: 5.9091673
+	speed: 0.2511s/iter; left time: 482.3118s
+Epoch: 3 cost time: 66.80944585800171
+Epoch: 3, Steps: 265 | Train Loss: 6.4278041 Vali Loss: 6.6882811 Test Loss: 6.6882811
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 4.4033117
+	speed: 0.4247s/iter; left time: 745.8076s
+	iters: 200, epoch: 4 | loss: 6.0477667
+	speed: 0.2489s/iter; left time: 412.1152s
+Epoch: 4 cost time: 65.67291736602783
+Epoch: 4, Steps: 265 | Train Loss: 6.5990248 Vali Loss: 6.6882811 Test Loss: 6.6882811
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : short_term_forecast_m4_Daily_CSDI_m4_ftM_sl28_ll14_pl14_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+train 4227
+test 4227
+0
+1000
+2000
+3000
+4000
+test shape: (4227, 14, 1)
+CSDI
+After all 6 tasks are finished, you can calculate the averaged index
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          short_term_forecast Is Training:        1                   
+  Model ID:           m4_Weekly           Model:              CSDI                
+
+[1mData Loader[0m
+  Data:               m4                  Root Path:          ./dataset/m4        
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Weekly              
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             1                   Dec In:             1                   
+  C Out:              1                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         16                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               SMAPE               
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 1,349,377
+Total model parameters: 1,349,377
+>>>>>>>start training : short_term_forecast_m4_Weekly_CSDI_m4_ftM_sl26_ll13_pl13_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 359
+val 359
+Epoch: 1 cost time: 7.234205722808838
+Epoch: 1, Steps: 23 | Train Loss: 14.2599150 Vali Loss: 15.2713234 Test Loss: 15.2713234
+Validation loss decreased (inf --> 15.271323).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Weekly_CSDI_m4_ftM_sl26_ll13_pl13_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+Epoch: 2 cost time: 6.279620170593262
+Epoch: 2, Steps: 23 | Train Loss: 13.0569412 Vali Loss: 13.3561191 Test Loss: 13.3561191
+Validation loss decreased (15.271323 --> 13.356119).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Weekly_CSDI_m4_ftM_sl26_ll13_pl13_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.0005
+Epoch: 3 cost time: 6.266612768173218
+Epoch: 3, Steps: 23 | Train Loss: 13.6720063 Vali Loss: 13.8060067 Test Loss: 13.8060067
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.00025
+Epoch: 4 cost time: 6.266881465911865
+Epoch: 4, Steps: 23 | Train Loss: 13.1127543 Vali Loss: 13.2498574 Test Loss: 13.2498574
+Validation loss decreased (13.356119 --> 13.249857).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Weekly_CSDI_m4_ftM_sl26_ll13_pl13_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.000125
+Epoch: 5 cost time: 6.089082479476929
+Epoch: 5, Steps: 23 | Train Loss: 13.0873835 Vali Loss: 12.8776897 Test Loss: 12.8776897
+Validation loss decreased (13.249857 --> 12.877690).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Weekly_CSDI_m4_ftM_sl26_ll13_pl13_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 6.25e-05
+Epoch: 6 cost time: 6.318763256072998
+Epoch: 6, Steps: 23 | Train Loss: 13.0152738 Vali Loss: 12.9341742 Test Loss: 12.9341742
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 3.125e-05
+Epoch: 7 cost time: 6.320414304733276
+Epoch: 7, Steps: 23 | Train Loss: 13.2928647 Vali Loss: 13.0925905 Test Loss: 13.0925905
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 1.5625e-05
+Epoch: 8 cost time: 6.290966033935547
+Epoch: 8, Steps: 23 | Train Loss: 12.7208389 Vali Loss: 13.0428858 Test Loss: 13.0428858
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : short_term_forecast_m4_Weekly_CSDI_m4_ftM_sl26_ll13_pl13_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+train 359
+test 359
+0
+test shape: (359, 13, 1)
+CSDI
+After all 6 tasks are finished, you can calculate the averaged index
+True
+Args in experiment:
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          short_term_forecast Is Training:        1                   
+  Model ID:           m4_Hourly           Model:              CSDI                
+
+[1mData Loader[0m
+  Data:               m4                  Root Path:          ./dataset/m4        
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Hourly              
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             1                   Dec In:             1                   
+  C Out:              1                   d model:            256                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        12                  Itr:                1                   
+  Train Epochs:       10                  Batch Size:         16                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                Exp                 Loss:               SMAPE               
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 1,349,377
+Total model parameters: 1,349,377
+>>>>>>>start training : short_term_forecast_m4_Hourly_CSDI_m4_ftM_sl96_ll48_pl48_dm256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 414
+val 414
+Epoch: 1 cost time: 8.170008420944214
+Epoch: 1, Steps: 26 | Train Loss: 59.1456798 Vali Loss: 64.8134630 Test Loss: 64.8134630
+Validation loss decreased (inf --> 64.813463).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Hourly_CSDI_m4_ftM_sl96_ll48_pl48_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+Epoch: 2 cost time: 6.937798261642456
+Epoch: 2, Steps: 26 | Train Loss: 60.2547091 Vali Loss: 64.8134630 Test Loss: 64.8134630
+Validation loss decreased (64.813463 --> 64.813463).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Hourly_CSDI_m4_ftM_sl96_ll48_pl48_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.0005
+Epoch: 3 cost time: 7.06644868850708
+Epoch: 3, Steps: 26 | Train Loss: 61.6421223 Vali Loss: 64.8134630 Test Loss: 64.8134630
+Validation loss decreased (64.813463 --> 64.813463).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Hourly_CSDI_m4_ftM_sl96_ll48_pl48_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+Epoch: 4 cost time: 7.077089309692383
+Epoch: 4, Steps: 26 | Train Loss: 61.1565260 Vali Loss: 64.8134630 Test Loss: 64.8134630
+Validation loss decreased (64.813463 --> 64.813463).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Hourly_CSDI_m4_ftM_sl96_ll48_pl48_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 0.000125
+Epoch: 5 cost time: 7.048464775085449
+Epoch: 5, Steps: 26 | Train Loss: 60.7410236 Vali Loss: 64.8134630 Test Loss: 64.8134630
+Validation loss decreased (64.813463 --> 64.813463).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Hourly_CSDI_m4_ftM_sl96_ll48_pl48_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 6.25e-05
+Epoch: 6 cost time: 7.042837142944336
+Epoch: 6, Steps: 26 | Train Loss: 60.6106848 Vali Loss: 64.8134630 Test Loss: 64.8134630
+Validation loss decreased (64.813463 --> 64.813463).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Hourly_CSDI_m4_ftM_sl96_ll48_pl48_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 3.125e-05
+Epoch: 7 cost time: 6.846191644668579
+Epoch: 7, Steps: 26 | Train Loss: 61.0863213 Vali Loss: 64.8134630 Test Loss: 64.8134630
+Validation loss decreased (64.813463 --> 64.813463).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Hourly_CSDI_m4_ftM_sl96_ll48_pl48_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 1.5625e-05
+Epoch: 8 cost time: 7.153378963470459
+Epoch: 8, Steps: 26 | Train Loss: 62.8821140 Vali Loss: 64.8134630 Test Loss: 64.8134630
+Validation loss decreased (64.813463 --> 64.813463).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Hourly_CSDI_m4_ftM_sl96_ll48_pl48_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 7.8125e-06
+Epoch: 9 cost time: 7.16156005859375
+Epoch: 9, Steps: 26 | Train Loss: 60.0596993 Vali Loss: 64.8134630 Test Loss: 64.8134630
+Validation loss decreased (64.813463 --> 64.813463).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Hourly_CSDI_m4_ftM_sl96_ll48_pl48_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 3.90625e-06
+Epoch: 10 cost time: 7.136274099349976
+Epoch: 10, Steps: 26 | Train Loss: 60.8687282 Vali Loss: 64.8134630 Test Loss: 64.8134630
+Validation loss decreased (64.813463 --> 64.813463).  Saving model ...
+The current model save path is: ./checkpoints/short_term_forecast_m4_Hourly_CSDI_m4_ftM_sl96_ll48_pl48_dm256_fs1_0/checkpoint.pth
+Updating learning rate to 1.953125e-06
+>>>>>>>testing : short_term_forecast_m4_Hourly_CSDI_m4_ftM_sl96_ll48_pl48_dm256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+train 414
+test 414
+0
+test shape: (414, 48, 1)
+CSDI
+smape: {'Yearly': 20.277, 'Quarterly': 18.293, 'Monthly': 29.914, 'Others': 10.099, 'Average': 23.918}
+mape: {'Yearly': 32.48, 'Quarterly': 33.33, 'Monthly': 24.099, 'Others': 10.787, 'Average': 27.577}
+mase: {'Yearly': 4.59, 'Quarterly': 2.152, 'Monthly': 2.631, 'Others': 5.909, 'Average': 3.131}
+owa: {'Yearly': 1.198, 'Quarterly': 1.615, 'Monthly': 2.274, 'Others': 1.994, 'Average': 1.7}
