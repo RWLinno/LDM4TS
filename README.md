@@ -3,7 +3,7 @@
 ### Environment
 Install Python 3.8 with Pytorch 1.4.4. For convenience, execute the following command.
 ```
-conda create -n LDM4TS python=3.8
+conda create -n LDM4TS python==3.8
 conda activate LDM4TS
 pip install -r requirements.txt
 ```
