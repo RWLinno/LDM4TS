@@ -653,6 +653,8 @@ class Model(nn.Module):
             images_seg = self.vision_encoder(x_enc_t, method='seg', save_images=self.config.save_images)
             images_gaf = self.vision_encoder(x_enc_t, method='gaf', save_images=self.config.save_images)
             images_rp = self.vision_encoder(x_enc_t, method='rp', save_images=self.config.save_images)
+            images_stft = self.vision_encoder(x_enc_t, method='stft', save_images=self.config.save_images)
+            images_wavelet = self.vision_encoder(x_enc_t, method='wavelet', save_images=self.config.save_images)
 
         if self.output_type == "without_seg":
             images_seg = torch.zeros_like(images_seg)
