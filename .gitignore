@@ -1,5 +1,7 @@
 dataset/
 backup/
+logs/
+tutorial/
 tutorial/vis_forecasting/
 *.pyc
 *.pth

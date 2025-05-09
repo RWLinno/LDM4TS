@@ -381,19 +381,22 @@ class LatentDiffusionModel(nn.Module):
         self.freq_embedding_projection = nn.Sequential(
             nn.Linear(config.freq_embedding_dim, self.d_ldm),
             nn.LayerNorm(self.d_ldm),
-            nn.ReLU()
+            # nn.ReLU()
+            nn.GELU()
         )
         
         self.text_projection = nn.Sequential(
             nn.Linear(self.d_ff, self.d_ldm),
             nn.LayerNorm(self.d_ldm),
-            nn.ReLU()
+            # nn.ReLU()
+            nn.GELU()
         )
         
         self.fusion_layer = nn.Sequential(
             nn.Linear(self.d_ldm * 2, self.d_ldm),
             nn.LayerNorm(self.d_ldm),
-            nn.ReLU()
+            # nn.ReLU()
+            nn.GELU()
         )
         
         if self.use_ddim:
@@ -653,8 +656,8 @@ class Model(nn.Module):
             images_seg = self.vision_encoder(x_enc_t, method='seg', save_images=self.config.save_images)
             images_gaf = self.vision_encoder(x_enc_t, method='gaf', save_images=self.config.save_images)
             images_rp = self.vision_encoder(x_enc_t, method='rp', save_images=self.config.save_images)
-            images_stft = self.vision_encoder(x_enc_t, method='stft', save_images=self.config.save_images)
-            images_wavelet = self.vision_encoder(x_enc_t, method='wavelet', save_images=self.config.save_images)
+            #images_stft = self.vision_encoder(x_enc_t, method='stft', save_images=self.config.save_images)
+            #images_wavelet = self.vision_encoder(x_enc_t, method='wavelet', save_images=self.config.save_images)
 
         if self.output_type == "without_seg":
             images_seg = torch.zeros_like(images_seg)
@@ -673,7 +676,7 @@ class Model(nn.Module):
 
         # Reconstruct the image using latent diffusion model => [B, 3, img_size, img_size]
         self.use_ddim = True
-        self.inference_steps = 20  # Reduce inference steps
+        self.inference_steps = 10
         
         if self.output_type == 'without_ldm':  # Whether to use LDM reconstructed image modality
             image_reconstructed = image_output
@@ -806,7 +809,8 @@ class OutputHead(nn.Module):
         self.conv1 = nn.Conv2d(3, config.pred_len, kernel_size=3, padding=1)
         self.conv2 = nn.Linear(config.image_size * config.image_size, self.out_dim)
         self.bn = nn.BatchNorm2d(self.pred_len)
-        self.relu = nn.LeakyReLU(0.1)
+        # self.relu = nn.LeakyReLU(0.1)
+        self.relu = nn.GELU()
 
     def forward(self, x):
         batch_size, channels, height, width = x.size()
