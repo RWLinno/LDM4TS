@@ -1,13 +1,3 @@
-'''
-Version: 1.30
-Framework Description:
-This framework transforms raw time series data into multiple image representations (including SEG, GAF, and RP). 
-After masking, the images are fed into an encoder to map the data into a latent space. 
-In the latent space, frequency domain information and descriptive text are used as conditional controls. 
-The data undergoes a diffusion process and denoising through a U-Net. 
-Finally, the reconstruction embeddings with temporal projection are fused to generate the final time series, achieving an end-to-end time series understanding and generation system.
-'''
-
 import os
 import sys
 import math
@@ -161,133 +151,6 @@ class TimeSeriesPixelEncoder(nn.Module):
                 img = Image.fromarray(img_tensor, mode='RGB')
             img.save(os.path.join(save_dir, f"image_{method}_{batch_idx}_{i}.png"))
 
-    def stft_spectrogram(self, x):
-        """
-        Convert time series to images using Short-Time Fourier Transform (STFT).
-        
-        Args:
-            x: Input tensor [B, L, D]
-            
-        Returns:
-            Tensor [B, 1, image_size, image_size]
-        """
-        B, L, D = x.shape
-        
-        # Parameters for STFT
-        n_fft = min(128, L)  # Number of FFT points
-        hop_length = max(1, n_fft // 4)  # Hop length between windows
-        win_length = n_fft  # Window length
-        
-        # Initialize output tensor
-        spectrograms = torch.zeros(B, D, n_fft//2+1, (L-1)//hop_length+1, device=x.device)
-        
-        # Calculate STFT for each sample and dimension
-        for b in range(B):
-            for d in range(D):
-                # Normalize the time series
-                ts = self.normalize_minmax(x[b, :, d])
-                
-                # Apply STFT
-                stft_result = torch.stft(
-                    ts, 
-                    n_fft=n_fft,
-                    hop_length=hop_length,
-                    win_length=win_length,
-                    window=torch.hann_window(win_length, device=x.device),
-                    return_complex=True
-                )
-                
-                # Calculate magnitude spectrum (log scale for better visualization)
-                magnitude = torch.log1p(torch.abs(stft_result))
-                spectrograms[b, d] = self.normalize_minmax(magnitude)
-        
-        # Average across dimensions
-        spectrograms = spectrograms.mean(dim=1, keepdim=True)
-        
-        # Resize to target dimensions
-        spectrograms = F.interpolate(
-            spectrograms, 
-            size=(self.image_size, self.image_size),
-            mode='bilinear',
-            align_corners=False
-        )
-            
-        return spectrograms
-
-    def wavelet_transform(self, x):
-        """
-        Convert time series to images using Wavelet Transform.
-        This is a simplified implementation - for production use, 
-        consider using PyWavelets library.
-        
-        Args:
-            x: Input tensor [B, L, D]
-            
-        Returns:
-            Tensor [B, 1, image_size, image_size]
-        """
-        B, L, D = x.shape
-        
-        # Initialize output tensor (use power of 2 for levels)
-        max_level = min(6, int(np.log2(L)))  # Maximum decomposition level
-        coeffs_size = 2**max_level  # Target size for coefficients
-        scalograms = torch.zeros(B, D, coeffs_size, coeffs_size, device=x.device)
-        
-        # For each batch and dimension
-        for b in range(B):
-            for d in range(D):
-                # Normalize the time series
-                ts = self.normalize_minmax(x[b, :, d])
-                
-                # Pad to power of 2 if needed
-                pad_len = 0
-                if L < 2**max_level:
-                    pad_len = 2**max_level - L
-                    ts = F.pad(ts, (0, pad_len), mode='constant', value=0)
-                
-                # Create a matrix to store coefficients at different scales
-                coeffs = torch.zeros(coeffs_size, coeffs_size, device=x.device)
-                
-                # Perform multi-level discrete wavelet transform (simplified version)
-                current_len = len(ts)
-                row_idx = 0
-                
-                for level in range(max_level):
-                    # Simple approximation of wavelet decomposition
-                    # Low-pass filter (average of adjacent values)
-                    lp = 0.5 * (ts[0::2] + ts[1::2])
-                    # High-pass filter (difference of adjacent values)
-                    hp = 0.5 * (ts[0::2] - ts[1::2])
-                    
-                    # Place coefficients in the matrix
-                    next_len = current_len // 2
-                    coeffs[row_idx, :next_len] = hp
-                    row_idx += 1
-                    
-                    # Continue with low-pass coefficients
-                    ts = lp
-                    current_len = next_len
-                
-                # Last approximation coefficients
-                coeffs[row_idx, :current_len] = ts
-                
-                # Apply log scaling for better visualization
-                coeffs = torch.log1p(torch.abs(coeffs))
-                scalograms[b, d] = self.normalize_minmax(coeffs)
-        
-        # Average across dimensions
-        scalograms = scalograms.mean(dim=1, keepdim=True)
-        
-        # Resize to target dimensions
-        scalograms = F.interpolate(
-            scalograms, 
-            size=(self.image_size, self.image_size),
-            mode='bilinear',
-            align_corners=False
-        )
-        
-        return scalograms
-
     def forward(self, x, method='seg', save_images=False):
         """
         Args:
@@ -304,12 +167,8 @@ class TimeSeriesPixelEncoder(nn.Module):
             output = self.gramian_angular_field(x)
         elif method == 'rp':
             output = self.recurrence_plot(x)
-        elif method == 'stft':
-            output = self.stft_spectrogram(x)
-        elif method == 'wavelet':
-            output = self.wavelet_transform(x)
         else:
-            raise ValueError(f"Unknown method: {method}. Choose from 'seg', 'gaf', 'rp', 'stft', or 'wavelet'")
+            raise ValueError(f"Unknown method: {method}. Choose from 'seg', 'gaf', 'rp'")
         
         output = self.norm(output)
 
@@ -381,22 +240,19 @@ class LatentDiffusionModel(nn.Module):
         self.freq_embedding_projection = nn.Sequential(
             nn.Linear(config.freq_embedding_dim, self.d_ldm),
             nn.LayerNorm(self.d_ldm),
-            # nn.ReLU()
-            nn.GELU()
+            nn.ReLU()
         )
         
         self.text_projection = nn.Sequential(
             nn.Linear(self.d_ff, self.d_ldm),
             nn.LayerNorm(self.d_ldm),
-            # nn.ReLU()
-            nn.GELU()
+            nn.ReLU()
         )
         
         self.fusion_layer = nn.Sequential(
             nn.Linear(self.d_ldm * 2, self.d_ldm),
             nn.LayerNorm(self.d_ldm),
-            # nn.ReLU()
-            nn.GELU()
+            nn.ReLU()
         )
         
         if self.use_ddim:
@@ -656,8 +512,6 @@ class Model(nn.Module):
             images_seg = self.vision_encoder(x_enc_t, method='seg', save_images=self.config.save_images)
             images_gaf = self.vision_encoder(x_enc_t, method='gaf', save_images=self.config.save_images)
             images_rp = self.vision_encoder(x_enc_t, method='rp', save_images=self.config.save_images)
-            #images_stft = self.vision_encoder(x_enc_t, method='stft', save_images=self.config.save_images)
-            #images_wavelet = self.vision_encoder(x_enc_t, method='wavelet', save_images=self.config.save_images)
 
         if self.output_type == "without_seg":
             images_seg = torch.zeros_like(images_seg)
@@ -676,7 +530,7 @@ class Model(nn.Module):
 
         # Reconstruct the image using latent diffusion model => [B, 3, img_size, img_size]
         self.use_ddim = True
-        self.inference_steps = 10
+        self.inference_steps = 20  # Reduce inference steps
         
         if self.output_type == 'without_ldm':  # Whether to use LDM reconstructed image modality
             image_reconstructed = image_output
@@ -809,8 +663,7 @@ class OutputHead(nn.Module):
         self.conv1 = nn.Conv2d(3, config.pred_len, kernel_size=3, padding=1)
         self.conv2 = nn.Linear(config.image_size * config.image_size, self.out_dim)
         self.bn = nn.BatchNorm2d(self.pred_len)
-        # self.relu = nn.LeakyReLU(0.1)
-        self.relu = nn.GELU()
+        self.relu = nn.LeakyReLU(0.1)
 
     def forward(self, x):
         batch_size, channels, height, width = x.size()

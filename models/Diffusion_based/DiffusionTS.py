@@ -121,6 +121,12 @@ class Model(nn.Module):
 
         register_buffer('loss_weight', torch.sqrt(alphas) * torch.sqrt(1. - alphas_cumprod) / betas / 100)
 
+        # Add probabilistic forecasting flags
+        self.prob_forecasting = False
+        self.num_samples = 100
+        self.uncertainty_method = 'diffusion'
+        self.pred_noise_level = 0.05
+
     def predict_noise_from_start(self, x_t, t, x0):
         return (
                 (extract(self.sqrt_recip_alphas_cumprod, t, x_t.shape) * x_t - x0) /
@@ -401,21 +407,110 @@ class Model(nn.Module):
         sample[~partial_mask] = input_embs_param.data[~partial_mask]
         return sample
 
+    def predict_samples(self, x_enc, x_mark_enc, x_dec, x_mark_dec, mask=None, num_samples=None):
+        """
+        Generate multiple samples for probabilistic forecasting.
+        
+        Args:
+            x_enc: Input sequence tensor [batch_size, seq_len, features]
+            x_mark_enc: Time encoding for input sequence [batch_size, seq_len, time_features]
+            x_dec: Decoder input tensor [batch_size, pred_len, features]
+            x_mark_dec: Time encoding for decoder [batch_size, pred_len, time_features]
+            mask: Optional mask for input sequence
+            num_samples: Number of samples to generate, defaults to self.num_samples
+            
+        Returns:
+            samples: Generated samples [batch_size, pred_len, features, num_samples]
+            pred: Point prediction [batch_size, pred_len, features]
+        """
+        if not num_samples:
+            num_samples = self.num_samples
+            
+        # First get point prediction
+        pred = self.forward(x_enc, x_mark_enc, x_dec, x_mark_dec, mask)
+        
+        # Use different uncertainty estimation methods
+        if self.uncertainty_method == 'diffusion':
+            # Generate samples using diffusion process
+            samples = []
+            for _ in range(num_samples):
+                # Create noise of the same shape as the prediction
+                shape = pred.shape
+                device = pred.device
+                
+                # Sample from diffusion model
+                x_start = torch.randn(shape, device=device)
+                
+                # Perform sampling (denoising)
+                for t in reversed(range(0, self.num_timesteps)):
+                    t_batch = torch.full((shape[0],), t, device=device, dtype=torch.long)
+                    noise_pred, _ = self.model_predictions(x_start, t_batch)
+                    
+                    # Update sample
+                    alpha = self.alphas_cumprod[t]
+                    alpha_prev = self.alphas_cumprod[t-1] if t > 0 else torch.tensor(1.0, device=device)
+                    
+                    sigma = self.eta * torch.sqrt((1 - alpha_prev) / (1 - alpha) * (1 - alpha / alpha_prev))
+                    c = torch.sqrt(1 - alpha_prev - sigma ** 2)
+                    
+                    noise = torch.randn_like(x_start) if t > 0 else 0
+                    
+                    x_start = torch.sqrt(alpha_prev) * (
+                        x_start - torch.sqrt(1 - alpha) * noise_pred
+                    ) / torch.sqrt(alpha) + c * noise_pred + sigma * noise
+                
+                samples.append(x_start.unsqueeze(-1))
+                
+            # Stack samples along new last dimension [batch, pred_len, features, num_samples]
+            samples = torch.cat(samples, dim=-1)
+            
+        elif self.uncertainty_method == 'dropout':
+            # Activate dropout layers during inference for MC Dropout
+            self.train()  # Set to train mode to enable dropout
+            
+            # Generate samples using dropout
+            samples = []
+            for _ in range(num_samples):
+                with torch.no_grad():
+                    # Forward pass with dropout activated
+                    sample = self.forward(x_enc, x_mark_enc, x_dec, x_mark_dec, mask)
+                    samples.append(sample.unsqueeze(-1))
+            
+            # Stack samples
+            samples = torch.cat(samples, dim=-1)
+            
+            # Reset to evaluation mode
+            self.eval()
+            
+        elif self.uncertainty_method == 'ensemble':
+            # Generate pseudo-ensemble by adding noise to input
+            samples = []
+            for _ in range(num_samples):
+                with torch.no_grad():
+                    # Add random noise to the encoder input
+                    noise_level = self.pred_noise_level
+                    x_enc_noisy = x_enc + torch.randn_like(x_enc) * noise_level * x_enc.std(dim=1, keepdim=True)
+                    
+                    # Forward pass with noisy input
+                    sample = self.forward(x_enc_noisy, x_mark_enc, x_dec, x_mark_dec, mask)
+                    samples.append(sample.unsqueeze(-1))
+            
+            # Stack samples
+            samples = torch.cat(samples, dim=-1)
+        
+        else:
+            raise ValueError(f"Unknown uncertainty method: {self.uncertainty_method}")
+        
+        return samples, pred
+
     def forward(self, x_enc, x_mark_enc, x_dec, x_mark_dec, mask=None):
-        """
-        Prediction function
-        Input: [batch_size, seq_len, in_dim]
-        Output: [batch_size, pred_len, out_dim]
-        """
-        pred = self.generate_mts(batch_size=x_enc.shape[0])
+        # shape: [Batch, Input length, Channel]
+        batch_size = x_enc.shape[0]
         
-        if pred.shape[1] < self.pred_len:
-            # Padding
-            padding = torch.zeros((pred.shape[0], self.pred_len - pred.shape[1], self.out_dim), 
-                                device=pred.device, requires_grad=True)  # Add requires_grad=True
-            pred = torch.cat([pred, padding], dim=1)
+        # Forward through model
+        diffuse_gen = self.sample((batch_size, self.pred_len, self.out_dim))
         
-        return pred[:, :self.pred_len, :self.out_dim]
+        return diffuse_gen
 
 
 def exists(x):

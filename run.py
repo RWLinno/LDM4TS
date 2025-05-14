@@ -9,6 +9,7 @@ from exp.exp_imputation import Exp_Imputation
 from exp.exp_short_term_forecasting import Exp_Short_Term_Forecast
 from exp.exp_anomaly_detection import Exp_Anomaly_Detection
 from exp.exp_classification import Exp_Classification
+from exp.exp_probabilistic_forecasting import Exp_Probabilistic_Forecast
 from utils.print_args import print_args
 import random
 import numpy as np
@@ -23,7 +24,7 @@ if __name__ == '__main__':
 
     # basic config
     parser.add_argument('--task_name', type=str, required=True, default='long_term_forecast',
-                        help='task name, options:[long_term_forecast, short_term_forecast, imputation, classification, anomaly_detection]')
+                        help='task name, options:[long_term_forecast, short_term_forecast, imputation, classification, anomaly_detection, probabilistic_forecast]')
     parser.add_argument('--is_training', type=int, required=True, default=1, help='status')
     parser.add_argument('--model_id', type=str, required=True, default='test', help='model id')
     parser.add_argument('--model', type=str, required=True, default='Autoformer',
@@ -141,6 +142,11 @@ if __name__ == '__main__':
     parser.add_argument('--discsdtw', default=False, action="store_true", help="Discrimitive shapeDTW warp preset augmentation")
     parser.add_argument('--extra_tag', type=str, default="", help="Anything extra")
 
+    # probabilistic forecasting
+    parser.add_argument('--num_samples', type=int, default=100, help='number of samples to generate for probabilistic forecasting')
+    parser.add_argument('--uncertainty_method', type=str, default='diffusion', help='uncertainty method: diffusion, dropout, ensemble')
+    parser.add_argument('--pred_noise_level', type=float, default=0.05, help='prediction noise level for ensemble method')
+
     args = parser.parse_args()
     # args.use_gpu = True if torch.cuda.is_available() and args.use_gpu else False
     args.use_gpu = True if torch.cuda.is_available() else False
@@ -170,6 +176,8 @@ if __name__ == '__main__':
         Exp = Exp_Zero_Shot_Forecast
     elif args.task_name == 'few_shot_forecast':
         Exp = Exp_Few_Shot_Forecast
+    elif args.task_name == 'probabilistic_forecast':
+        Exp = Exp_Probabilistic_Forecast
     else:
         print("Task name not found")
         Exp = Exp_Long_Term_Forecast
