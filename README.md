@@ -30,6 +30,7 @@ LDM4TS/
 │───scripts/
 │   │───long_term_forecast/
 │   │───short_term_forecast/
+│   │───prob_forecast/
 │   │───few_shot/
 │   │───zero_shot/
 │   │───ablation/
@@ -51,6 +52,8 @@ LDM4TS/
 ### Quick Start
 
 ```
+
+
 # 1. Long-term forecasting on ETTh1 dataset
 python run_ldm.py --task_name long_term_forecast \
     --is_training 1 \
