@@ -6,6 +6,7 @@ from exp.exp_imputation import Exp_Imputation
 from exp.exp_short_term_forecasting import Exp_Short_Term_Forecast
 from exp.exp_anomaly_detection import Exp_Anomaly_Detection
 from exp.exp_classification import Exp_Classification
+from exp.exp_few_shot_forecasting import Exp_Few_Shot_Forecast
 from utils.print_args import print_args
 from utils.tools import load_content
 import random
@@ -20,7 +21,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='LDM4TS')
 
     # basic config
-    parser.add_argument('--task_name', type=str, required=True, default='long_term_forecast',
+    parser.add_argument('--task_name', type=str, required=True, default='few_term_forecast',
                         help='task name, options:[long_term_forecast, short_term_forecast, imputation, classification, anomaly_detection]')
     parser.add_argument('--is_training', type=int, required=True, default=1, help='status')
     parser.add_argument('--model_id', type=str, required=True, default='test', help='model id')
@@ -186,6 +187,8 @@ if __name__ == '__main__':
         Exp = Exp_Anomaly_Detection
     elif args.task_name == 'classification':
         Exp = Exp_Classification
+    elif args.task_name == 'few_shot_forecast':
+        Exp = Exp_Few_Shot_Forecast
     else:
         Exp = Exp_Long_Term_Forecast
 

@@ -5,7 +5,7 @@ seq_len=96
 for pred_len in 96 192 336 720
 do
 
-python -u run.py \
+python -u run_few.py \
   --task_name few_shot_forecast \
   --is_training 1 \
   --root_path ./dataset/traffic/ \

@@ -259,8 +259,9 @@ class TimeSeriesPixelEncoder(nn.Module):
         for b in range(B):
             # Process all channels for this batch at once if possible
             for d in range(D):
-                # Normalize input
-                ts = self.normalize_minmax(x[b, :, d])
+                # Normalize input before STFT for better visualization
+                ts = x[b, :, d]
+                ts = (ts - ts.mean()) / (ts.std() + 1e-10)  # Standardize
                 
                 # Compute STFT
                 stft_result = torch.stft(
@@ -270,22 +271,18 @@ class TimeSeriesPixelEncoder(nn.Module):
                     win_length=win_length,
                     window=window,
                     return_complex=True,
-                    pad_mode='constant'
+                    pad_mode='reflect'  # Better padding for edge continuity
                 )
                 
                 # Calculate magnitude spectrum (log scale for better visualization)
-                magnitude = torch.log1p(torch.abs(stft_result))
+                magnitude = torch.abs(stft_result)
                 
-                # Handle dimension mismatch by reshaping if needed
-                if magnitude.shape != spectrograms[b, d].shape:
-                    # Resize the magnitude to match expected dimensions
-                    magnitude = F.interpolate(
-                        magnitude.unsqueeze(0).unsqueeze(0),
-                        size=spectrograms[b, d].shape,
-                        mode='bilinear',
-                        align_corners=False
-                    ).squeeze(0).squeeze(0)
+                # Apply log scaling for better visualization of dynamics
+                if self.use_log_scale:
+                    # Add small constant to avoid log(0)
+                    magnitude = torch.log1p(magnitude * 10)  # log(1+10x) enhances contrast
                 
+                # Normalize to [0, 1] range with better dynamic range preservation
                 spectrograms[b, d] = self.normalize_minmax(magnitude)
         
         # Average across dimensions
@@ -298,6 +295,10 @@ class TimeSeriesPixelEncoder(nn.Module):
             mode='bilinear',
             align_corners=False
         )
+        
+        # Ensure the spectrogram has proper orientation (frequency on Y-axis, time on X-axis)
+        # In typical spectrograms, low frequencies are at the bottom, high frequencies at top
+        spectrograms = torch.flip(spectrograms, [2])
         
         return spectrograms
 
@@ -666,6 +667,27 @@ class TimeSeriesPixelEncoder(nn.Module):
         save_dir = "image_visualization"
         os.makedirs(save_dir, exist_ok=True)
         
+        # Special handling for spectrograms to make them more visually appealing
+        if method == 'stft':
+            import matplotlib.pyplot as plt
+            import matplotlib.colors as colors
+            
+            for i, img_tensor in enumerate(images):
+                plt.figure(figsize=(6, 6))
+                img_np = img_tensor[0].cpu().numpy()
+                
+                # Apply colormap similar to the one in the reference image
+                plt.imshow(img_np, cmap='viridis', aspect='auto', origin='lower')
+                plt.colorbar(label='Magnitude')
+                plt.title(f"(c) Spectrogram - STFT")
+                plt.xlabel('Timestep')
+                plt.ylabel('Freq (Hz)')
+                plt.tight_layout()
+                plt.savefig(os.path.join(save_dir, f"image_{method}_{batch_idx}_{i}.png"), dpi=100)
+                plt.close()
+            return
+            
+        # Continue with the original image saving for other methods
         for i, img_tensor in enumerate(images):
             # Convert single channel image to colored image
             if img_tensor.shape[0] == 1:  # If single channel
@@ -699,7 +721,7 @@ class TimeSeriesPixelEncoder(nn.Module):
         
         Args:
             x: Input tensor [B, L, D]
-            method: Transformation method - 'seg', 'gaf', 'rp'
+            method: Transformation method - 'seg', 'gaf', 'rp', 'stft'
             save_images: Whether to save visualization
             
         Returns:
@@ -718,8 +740,10 @@ class TimeSeriesPixelEncoder(nn.Module):
                 output = self.gramian_angular_field(x)
             elif method == 'rp':
                 output = self.recurrence_plot(x)
+            elif method == 'stft':
+                output = self.stft_spectrogram(x)
             else:
-                raise ValueError(f"Unknown method: {method}. Choose from 'seg', 'gaf', 'rp'")
+                raise ValueError(f"Unknown method: {method}. Choose from 'seg', 'gaf', 'rp', 'stft'")
             
             # Ensure output has correct dimensions
             if output.dim() != 4 or output.size(1) != 1 or output.size(2) != self.image_size or output.size(3) != self.image_size:
@@ -761,13 +785,13 @@ class TimeSeriesPixelEncoder(nn.Module):
             
         except Exception as e:
             # Fall back to segmentation method which is most reliable
+            print(f"Error in {method} method: {e}. Falling back to segmentation.")
             output = self.segmentation(x)
             output = self.norm(output)
             return output
 
     @staticmethod
     def safe_resize(size, interpolation):
-        """Safely create a resize operation with or without antialias option"""
         signature = inspect.signature(Resize)
         params = signature.parameters
         if 'antialias' in params:
@@ -1233,16 +1257,19 @@ class Model(nn.Module):
         with self.timer("Vision Encoding"):
             # Use default transformation methods
             if one_transformation is None:
-                images_seg = self.vision_encoder(x_enc_t, method='seg', save_images=False)
-                images_gaf = self.vision_encoder(x_enc_t, method='gaf', save_images=False)
-                images_rp = self.vision_encoder(x_enc_t, method='rp', save_images=False)
+                images_seg = self.vision_encoder(x_enc_t, method='seg', save_images=self.config.save_images)
+                images_gaf = self.vision_encoder(x_enc_t, method='gaf', save_images=self.config.save_images)
+                images_rp = self.vision_encoder(x_enc_t, method='rp', save_images=self.config.save_images)
+                images_stft = self.vision_encoder(x_enc_t, method='stft', save_images=self.config.save_images)
+                images_wavelet = self.vision_encoder(x_enc_t, method='wavelet', save_images=self.config.save_images)
+
                 image_output = torch.cat([images_seg, images_gaf, images_rp], dim=1)
             else:
                 # Handle custom transformations if specified
                 if isinstance(one_transformation, list) and len(one_transformation) > 1:
                     all_channels = []
                     for method in one_transformation[:3]:  # Use up to 3 methods
-                        channel = self.vision_encoder(x_enc_t, method=method, save_images=False)
+                        channel = self.vision_encoder(x_enc_t, method=method, save_images=self.config.save_images)
                         all_channels.append(channel)
                     
                     # Ensure we have exactly 3 channels
@@ -1252,7 +1279,7 @@ class Model(nn.Module):
                 else:
                     # Single method - replicate to 3 channels
                     method = one_transformation[0] if isinstance(one_transformation, list) else one_transformation
-                    image_channel = self.vision_encoder(x_enc_t, method=method, save_images=False)
+                    image_channel = self.vision_encoder(x_enc_t, method=method, save_images=self.config.save_images)
                     image_output = torch.cat([image_channel, image_channel, image_channel], dim=1)
 
         # Apply ablation modes if specified
