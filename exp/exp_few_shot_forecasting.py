@@ -56,6 +56,7 @@ class Exp_Few_Shot_Forecast(Exp_Basic):
                         outputs = self.model(batch_x, batch_x_mark, dec_inp, batch_y_mark)
                 else:
                     outputs = self.model(batch_x, batch_x_mark, dec_inp, batch_y_mark)
+                
                 f_dim = -1 if self.args.features == 'MS' else 0
                 outputs = outputs[:, -self.args.pred_len:, f_dim:]
                 batch_y = batch_y[:, -self.args.pred_len:, f_dim:].to(self.device)
@@ -66,6 +67,12 @@ class Exp_Few_Shot_Forecast(Exp_Basic):
                 loss = criterion(pred, true)
 
                 total_loss.append(loss)
+        
+        # 检查是否有有效损失
+        if len(total_loss) == 0:
+            print("Warning: No valid batches in validation, returning high loss")
+            return 1e10  # 返回一个高损失值作为替代
+            
         total_loss = np.average(total_loss)
         self.model.train()
         return total_loss
@@ -113,6 +120,12 @@ class Exp_Few_Shot_Forecast(Exp_Basic):
                     with torch.cuda.amp.autocast():
                         outputs = self.model(batch_x, batch_x_mark, dec_inp, batch_y_mark)
 
+                        # 添加对outputs进行检查
+                        if outputs is None:
+                            print(f"Warning: Model returned None output at epoch {epoch + 1}, batch {i + 1}")
+                            print(f"Input shapes: batch_x={batch_x.shape}, batch_x_mark={batch_x_mark.shape}, dec_inp={dec_inp.shape}")
+                            continue  # 跳过这个批次
+
                         f_dim = -1 if self.args.features == 'MS' else 0
                         outputs = outputs[:, -self.args.pred_len:, f_dim:]
                         batch_y = batch_y[:, -self.args.pred_len:, f_dim:].to(self.device)
@@ -120,6 +133,12 @@ class Exp_Few_Shot_Forecast(Exp_Basic):
                         train_loss.append(loss.item())
                 else:
                     outputs = self.model(batch_x, batch_x_mark, dec_inp, batch_y_mark)
+                    
+                    # 添加对outputs进行检查
+                    if outputs is None:
+                        print(f"Warning: Model returned None output at epoch {epoch + 1}, batch {i + 1}")
+                        print(f"Input shapes: batch_x={batch_x.shape}, batch_x_mark={batch_x_mark.shape}, dec_inp={dec_inp.shape}")
+                        continue  # 跳过这个批次
 
                     f_dim = -1 if self.args.features == 'MS' else 0
                     outputs = outputs[:, -self.args.pred_len:, f_dim:]
@@ -172,7 +191,35 @@ class Exp_Few_Shot_Forecast(Exp_Basic):
         
         if test:
             print('loading model')
-            self.model.load_state_dict(torch.load(os.path.join('./checkpoints/' + setting, 'checkpoint.pth'), map_location=self.device))
+            try:
+                self.model.load_state_dict(torch.load(os.path.join('./checkpoints/' + setting, 'checkpoint.pth'), map_location=self.device))
+            except Exception as e:
+                print(f"Error loading model: {e}")
+                print("Attempting to load model without map_location...")
+                self.model.load_state_dict(torch.load(os.path.join('./checkpoints/' + setting, 'checkpoint.pth')))
+
+        # 额外添加一些调试信息
+        print(f"Model is on device: {next(self.model.parameters()).device}")
+        print(f"Test batch size: {next(iter(test_loader))[0].shape[0]}")
+        try:
+            # 检查模型对单个批次的处理是否成功
+            test_batch = next(iter(test_loader))
+            test_x, test_y = test_batch[0].float().to(self.device), test_batch[1].float().to(self.device)
+            test_x_mark, test_y_mark = test_batch[2].float().to(self.device), test_batch[3].float().to(self.device)
+            dec_inp = torch.zeros_like(test_y[:, -self.args.pred_len:, :]).float()
+            dec_inp = torch.cat([test_y[:, :self.args.label_len, :], dec_inp], dim=1).float().to(self.device)
+            
+            with torch.no_grad():
+                test_output = self.model(test_x, test_x_mark, dec_inp, test_y_mark)
+            if test_output is None:
+                print("Warning: Model returned None on test batch, check model implementation")
+            else:
+                print(f"Test output shape: {test_output.shape}")
+        except Exception as e:
+            print(f"Error during test batch prediction: {e}")
+        
+        # 模型恢复正常状态
+        self.model.eval()
 
         preds = []
         trues = []
@@ -180,7 +227,6 @@ class Exp_Few_Shot_Forecast(Exp_Basic):
         if not os.path.exists(folder_path):
             os.makedirs(folder_path)
 
-        self.model.eval()
         with torch.no_grad():
             for i, (batch_x, batch_y, batch_x_mark, batch_y_mark) in enumerate(test_loader):
                 batch_x = batch_x.float().to(self.device)
@@ -198,6 +244,12 @@ class Exp_Few_Shot_Forecast(Exp_Basic):
                         outputs = self.model(batch_x, batch_x_mark, dec_inp, batch_y_mark)
                 else:
                     outputs = self.model(batch_x, batch_x_mark, dec_inp, batch_y_mark)
+                
+                # 添加对outputs进行检查
+                if outputs is None:
+                    print(f"Warning: Model returned None output in testing, batch {i}")
+                    print(f"Input shapes: batch_x={batch_x.shape}, batch_x_mark={batch_x_mark.shape}, dec_inp={dec_inp.shape}")
+                    continue  # 跳过这个批次
 
                 f_dim = -1 if self.args.features == 'MS' else 0
                 outputs = outputs[:, -self.args.pred_len:, :]

@@ -8,6 +8,7 @@ from exp.exp_imputation import Exp_Imputation
 from exp.exp_short_term_forecasting import Exp_Short_Term_Forecast
 from exp.exp_anomaly_detection import Exp_Anomaly_Detection
 from exp.exp_classification import Exp_Classification
+from exp.exp_probabilistic_forecasting import Exp_Probabilistic_Forecast
 from utils.print_args import print_args
 from utils.tools import load_content
 import random
@@ -24,7 +25,7 @@ if __name__ == '__main__':
 
     # basic config
     parser.add_argument('--task_name', type=str, required=True, default='long_term_forecast',
-                        help='task name, options:[long_term_forecast, short_term_forecast, imputation, classification, anomaly_detection]')
+                        help='task name, options:[long_term_forecast, short_term_forecast, imputation, classification, anomaly_detection, probabilistic_forecast]')
     parser.add_argument('--is_training', type=int, required=True, default=1, help='status')
     parser.add_argument('--model_id', type=str, required=True, default='test', help='model id')
     parser.add_argument('--model', type=str, required=True, default='Autoformer',
@@ -61,6 +62,11 @@ if __name__ == '__main__':
 
     # anomaly detection task
     parser.add_argument('--anomaly_ratio', type=float, default=0.25, help='prior anomaly ratio (%)')
+
+    # probabilistic forecasting task
+    parser.add_argument('--uncertainty_method', type=str, default='diffusion', help='uncertainty estimation method (diffusion, dropout, ensemble)')
+    parser.add_argument('--num_samples', type=int, default=100, help='number of samples for probabilistic forecasting')
+    parser.add_argument('--pred_noise_level', type=float, default=0.0, help='noise level to add during prediction for uncertainty quantification')
 
     # model define
     #parser.add_argument('--grayscale', default=True, help="grayscale")
@@ -120,6 +126,7 @@ if __name__ == '__main__':
     parser.add_argument('--batch_size', type=int, default=32, help='batch size of train input data')
     parser.add_argument('--patience', type=int, default=3, help='early stopping patience')
     parser.add_argument('--learning_rate', type=float, default=0.001, help='optimizer learning rate')
+    parser.add_argument('--weight_decay', type=float, default=0.0001, help='weight decay')
     parser.add_argument('--des', type=str, default='test', help='exp description')
     parser.add_argument('--loss', type=str, default='MSE', help='loss function')
     parser.add_argument('--lradj', type=str, default='type1', help='adjust learning rate')
@@ -203,14 +210,19 @@ if __name__ == '__main__':
         Exp = Exp_Zero_Shot_Forecast
     elif args.task_name == 'few_shot_forecast':
         Exp = Exp_Few_Shot_Forecast
+    elif args.task_name == 'probabilistic_forecast':
+        Exp = Exp_Probabilistic_Forecast
+        # 使用model_prob.py进行概率预测
+        if 'LDM4TS' in args.model:
+            print("Using model_prob.py for probabilistic forecasting")
     else:
         Exp = Exp_Long_Term_Forecast
 
     accelerator = Accelerator()
     if args.use_amp:
         torch.backends.cudnn.benchmark = True
-    if torch.cuda.device_count() > 1:
-        args.use_multi_gpu = True
+    # if torch.cuda.device_count() > 1:
+    #     args.use_multi_gpu = True
 
     if args.is_training:
         for ii in range(args.itr):

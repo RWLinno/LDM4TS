@@ -10,3 +10,11 @@ logs/
 *.pth
 *.pt
 *.csv
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tiff
+*.ico
+*.txt

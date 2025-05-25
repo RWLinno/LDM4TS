@@ -48,6 +48,9 @@ class Exp_Basic(object):
         if args.model == 'LDM4TS':
             from src.LDM4TS import model as LDM4TS
             self.model_dict['LDM4TS'] = LDM4TS
+        if args.model == 'LDM4TS_prob':
+            from src.LDM4TS import model_prob as LDM4TS_prob
+            self.model_dict['LDM4TS_prob'] = LDM4TS_prob
 
         self.device = self._acquire_device()
         self.model = self._build_model().to(self.device)
