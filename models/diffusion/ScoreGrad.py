@@ -6,7 +6,6 @@ from typing import List, Optional
 from torchdiffeq import odeint
 
 def normalize_data(x):
-    # Normalize the input data to the range [-1, 1]
     max_vals = x.max(dim=1, keepdim=True)[0].detach()
     min_vals = x.min(dim=1, keepdim=True)[0].detach()
     data_range = max_vals - min_vals + 1e-5
@@ -14,7 +13,6 @@ def normalize_data(x):
     return x_normalized, min_vals, data_range
 
 def denormalize_data(x_normalized, min_vals, data_range):
-    # Denormalize the data back to the original scale
     return (x_normalized + 1) / 2 * data_range + min_vals
 
 class Model(nn.Module):
@@ -58,13 +56,13 @@ class Model(nn.Module):
             self.sigma_max = getattr(configs, "sigma_max", 50.0)
             self.sigma = lambda t: self.sigma_min * (self.sigma_max / self.sigma_min) ** t
 
-        # Numerical stability parameters
+        # 添加数值稳定性参数
         self.eps = 1e-5
         self.gradient_clip_val = 10.0
         self.noise_clip_val = 3.0
         self.diffusion_scale_max = 0.05
 
-        # ODE solver parameters consistent with the original paper
+        # 添加ODE求解器参数，与原始论文保持一致
         self.ode_tolerance = getattr(configs, "ode_tolerance", 1e-5)
         self.continuous = getattr(configs, "continuous", True)
         
@@ -118,7 +116,6 @@ class Model(nn.Module):
         dec_out = dec_out + \
                   (means[:, 0, :].unsqueeze(1).repeat(1, self.pred_len, 1))
 
-        # Uncomment the following lines for debugging purposes
         # print(score.shape)
         # print(score.isnan().any())
 
@@ -151,7 +148,7 @@ class Model(nn.Module):
         return mean, std
         
     def sample(self, feature, n_samples=1):
-        """Improved sampling method"""
+        """改进的采样方法"""
         try:
             x = torch.randn(n_samples, self.pred_len, self.num_feat, device=feature.device)
             x = torch.clamp(x, -1, 1)
@@ -166,7 +163,7 @@ class Model(nn.Module):
                 
                 t_batch = t.repeat(n_samples)
                 
-                # Add gradient checking and processing
+                # 添加梯度检查和处理
                 with torch.no_grad():
                     score = self.score_net(x, t_batch, feature)
                     score = torch.nan_to_num(score, nan=0.0)
@@ -174,11 +171,11 @@ class Model(nn.Module):
                 
                 drift, diffusion = self.get_drift_and_diffusion(x, t * torch.ones(n_samples, device=x.device))
                 
-                # Improved numerical stability handling
+                # 改进的数值稳定性处理
                 diffusion_term = torch.clamp(diffusion**2 * score, -self.gradient_clip_val, self.gradient_clip_val)
                 x_mean = x + (drift - diffusion_term) * dt
                 
-                # Improved noise addition
+                # 改进的噪声添加
                 noise_scale = torch.clamp(diffusion * torch.sqrt(torch.abs(dt) + self.eps), max=self.diffusion_scale_max)
                 noise = torch.randn_like(x)
                 noise = torch.clamp(noise, -self.noise_clip_val, self.noise_clip_val)
@@ -189,11 +186,11 @@ class Model(nn.Module):
             return x
             
         except Exception as e:
-            print(f"Sampling process error: {str(e)}")
+            print(f"采样过程出错: {str(e)}")
             return torch.zeros(n_samples, self.pred_len, self.num_feat, device=feature.device)
 
     def sample_with_ode(self, feature, n_samples=1):
-        """ODE-based sampling method as implemented in the original paper"""
+        """基于原始论文的ODE采样器实现"""
         try:
             x = torch.randn(n_samples, self.pred_len, self.num_feat, device=feature.device)
             x = torch.clamp(x, -1, 1)
@@ -227,11 +224,11 @@ class Model(nn.Module):
             return torch.clamp(x_final, -1, 1)
             
         except Exception as e:
-            print(f"ODE sampling process error: {str(e)}")
+            print(f"ODE采样过程出错: {str(e)}")
             return torch.zeros(n_samples, self.pred_len, self.num_feat, device=feature.device)
 
 class ScoreNetwork(nn.Module):
-    """Improved Score Network, maintaining the original structure"""
+    """改进的Score Network，保持原始结构"""
     def __init__(self, input_dim: int, hidden_dims: List[int], time_embedding_dim: int, feature_dim: int):
         super().__init__()
         self.input_norm = nn.BatchNorm1d(input_dim)
@@ -239,13 +236,13 @@ class ScoreNetwork(nn.Module):
         
         self.time_embed = SinusoidalTimeEmbedding(time_embedding_dim)
         
-        # Input projection
+        # 输入投影
         self.input_proj = nn.Conv1d(input_dim, hidden_dims[0], 1)
         
-        # Condition processing
+        # 条件处理
         self.cond_proj = nn.Linear(time_embedding_dim + feature_dim, hidden_dims[0])
         
-        # Residual blocks
+        # 残差块
         self.res_blocks = nn.ModuleList([
             ResidualBlock(
                 in_channels=hidden_dims[i],
@@ -255,7 +252,7 @@ class ScoreNetwork(nn.Module):
             for i in range(len(hidden_dims)-1)
         ])
         
-        # Output projection
+        # 输出投影
         self.output = nn.Conv1d(hidden_dims[-1], input_dim, 1)
         
     def forward(self, x, t, feature):
@@ -277,11 +274,11 @@ class ScoreNetwork(nn.Module):
         return score
 
 class ResidualBlock(nn.Module):
-    """Residual block implementation based on the original paper"""
+    """基于原始论文的残差块实现"""
     def __init__(self, in_channels: int, out_channels: int, dilation: int = 1):
         super().__init__()
         
-        # Main convolution path
+        # 主要卷积路径
         self.conv_path = nn.Sequential(
             nn.Conv1d(in_channels, out_channels, 3, padding=dilation, dilation=dilation),
             nn.BatchNorm1d(out_channels),
@@ -291,7 +288,7 @@ class ResidualBlock(nn.Module):
             nn.ReLU()
         )
         
-        # Residual connection
+        # 残差连接
         self.skip = nn.Sequential(
             nn.Conv1d(in_channels, out_channels, 1),
             nn.BatchNorm1d(out_channels)

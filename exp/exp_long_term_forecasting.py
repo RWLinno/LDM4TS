@@ -192,13 +192,14 @@ class Exp_Long_Term_Forecast(Exp_Basic):
     def test(self, setting, test=0):
         test_data, test_loader = self._get_data(flag='test')
         
-        if isinstance(test_data, torch.utils.data.Subset):
+        if isinstance(test_data, torch.utils.data.Subset): # for subset
             data_scaling = test_data.dataset.scale
         else:
             data_scaling = test_data.scale
         
         if test:
             print('loading model')
+            #self.model.load_state_dict(torch.load(os.path.join('./checkpoints/' + setting, 'checkpoint.pth')))
             self.model.load_state_dict(torch.load(os.path.join('./checkpoints/' + setting, 'checkpoint.pth')), strict=False)
 
         preds = []

@@ -15,9 +15,8 @@ class DiffusionEmbedding(nn.Module):
         self.projection = nn.Linear(dim * 2, projection_dim)
 
     def forward(self, diffusion_step):
-        # Ensure the tensor is on the same device as diffusion_step
-        x = torch.log(torch.tensor([1000.0], device=diffusion_step.device)).item()
-        step_idx = torch.arange(self.dim, device=diffusion_step.device)
+        x = torch.log(torch.tensor([1000.0])).item()
+        step_idx = torch.arange(self.dim).to(diffusion_step.device)
         embedding = diffusion_step.unsqueeze(-1) * torch.exp(-step_idx.unsqueeze(0) * x / self.dim)
         embedding = torch.cat([embedding.sin(), embedding.cos()], dim=-1)
         embedding = self.projection(embedding)
@@ -27,13 +26,12 @@ class ResidualBlock(nn.Module):
     def __init__(self, hidden_size, residual_channels, dilation):
         super().__init__()
         self.dilated_conv = nn.Conv1d(residual_channels, 2 * residual_channels, 
-                                      kernel_size=3, padding=dilation, dilation=dilation)
+                                    kernel_size=3, padding=dilation, dilation=dilation)
         self.diffusion_projection = nn.Linear(hidden_size, residual_channels * 2)
         self.output_projection = nn.Conv1d(residual_channels, 2 * residual_channels, 1)
         self.gate = nn.GLU(1)
 
     def forward(self, x, diffusion_step):
-        # Project diffusion step and ensure it matches the dimensions
         diffusion_step = self.diffusion_projection(diffusion_step).unsqueeze(-1)
         y = self.dilated_conv(x) + diffusion_step
         y = self.gate(y)
@@ -84,25 +82,25 @@ class Model(nn.Module):
     def forward_diffusion(self, x0, t):
         """Forward diffusion process"""
         noise = torch.randn_like(x0)
-        alphas_t = self.alphas_cumprod[t].view(-1, 1, 1).to(x0.device)
+        alphas_t = self.alphas_cumprod[t].view(-1, 1, 1)
         xt = torch.sqrt(alphas_t) * x0 + torch.sqrt(1 - alphas_t) * noise
         return xt, noise
 
     def forecast(self, x_enc, x_mark_enc, x_dec, x_mark_dec):
-        # Calculate the range of input data
+        # 计算输入数据的范围
         max_vals = x_enc.max(dim=1, keepdim=True)[0].detach()
         min_vals = x_enc.min(dim=1, keepdim=True)[0].detach()
         data_range = max_vals - min_vals
         
-        # Normalize data to the range [-1, 1]
+        # 将数据归一化到 [-1, 1] 范围
         x_normalized = 2 * (x_enc - min_vals) / (data_range + 1e-5) - 1
         
-        # Initialize prediction within the range [-1, 1]
-        x_t = torch.randn(x_normalized.shape[0], self.pred_len, self.enc_in, device=x_enc.device).clamp(-1, 1)
+        # 初始化预测，确保在 [-1, 1] 范围内
+        x_t = torch.randn(x_enc.shape[0], self.pred_len, self.enc_in).to(x_enc.device).clamp(-1, 1)
         
-        # Reverse diffusion process
+        # Reverse diffusion
         for t in range(self.num_steps - 1, -1, -1):
-            t_batch = torch.full((x_enc.shape[0],), t, dtype=torch.long, device=x_enc.device)
+            t_batch = torch.tensor([t]).repeat(x_enc.shape[0]).to(x_enc.device)
             
             # Get diffusion embedding
             diffusion_emb = self.diffusion_embedding(t_batch)
@@ -118,12 +116,12 @@ class Model(nn.Module):
                 
             x = skip.transpose(1, 2) / np.sqrt(len(self.residual_layers))
             
-            # Project back to original dimension
+            # Project to original dimension
             noise_pred = self.output_projection(x)
             
             # Update x_t
-            alpha = self.alphas[t].to(x_enc.device)
-            alpha_next = self.alphas[t-1].to(x_enc.device) if t > 0 else torch.tensor(1.0, device=x_enc.device)
+            alpha = self.alphas[t]
+            alpha_next = self.alphas[t-1] if t > 0 else torch.tensor(1.0)
             beta = 1 - alpha
             x_t = (1 / torch.sqrt(alpha)) * (x_t - (beta / torch.sqrt(1 - alpha)) * noise_pred)
             
@@ -132,75 +130,16 @@ class Model(nn.Module):
                 sigma = torch.sqrt(beta * (1 - alpha_next) / (1 - alpha))
                 x_t += sigma * noise
 
-            # Ensure values are within a reasonable range after each step
+            # 在每一步后确保值在合理范围内
             x_t = x_t.clamp(-1, 1)
 
-        # Convert the predictions back to the original data range
+        # 将预测结果转换回原始数据范围
         dec_out = (x_t + 1) / 2 * data_range[:, 0, :].unsqueeze(1) + min_vals[:, 0, :].unsqueeze(1)
         
         return dec_out
 
-    def imputation(self, x_enc, x_mark_enc, x_dec, x_mark_dec, mask):
-        """
-        Perform data imputation based on the mask
-        """
-        # Normalize the data
-        max_vals = x_enc.max(dim=1, keepdim=True)[0].detach()
-        min_vals = x_enc.min(dim=1, keepdim=True)[0].detach()
-        data_range = max_vals - min_vals
-        x_normalized = 2 * (x_enc - min_vals) / (data_range + 1e-5) - 1
-        
-        # Apply mask to get the initial noisy data
-        x_t = x_normalized * mask + torch.randn_like(x_normalized) * (1 - mask)
-        
-        # Reverse diffusion process
-        for t in range(self.num_steps - 1, -1, -1):
-            t_batch = torch.full((x_enc.shape[0],), t, dtype=torch.long, device=x_enc.device)
-            
-            # Get diffusion embedding
-            diffusion_emb = self.diffusion_embedding(t_batch)
-            
-            # Process through residual blocks
-            x = self.input_projection(x_t)
-            x = x.transpose(1, 2)
-            
-            skip = 0
-            for layer in self.residual_layers:
-                x, skip_connection = layer(x, diffusion_emb)
-                skip += skip_connection
-                
-            x = skip.transpose(1, 2) / np.sqrt(len(self.residual_layers))
-            
-            # Project back to original dimension
-            noise_pred = self.output_projection(x)
-            
-            # Update x_t
-            alpha = self.alphas[t].to(x_enc.device)
-            alpha_next = self.alphas[t-1].to(x_enc.device) if t > 0 else torch.tensor(1.0, device=x_enc.device)
-            beta = 1 - alpha
-            x_t = (1 / torch.sqrt(alpha)) * (x_t - (beta / torch.sqrt(1 - alpha)) * noise_pred)
-            
-            if t > 0:
-                noise = torch.randn_like(x_t)
-                sigma = torch.sqrt(beta * (1 - alpha_next) / (1 - alpha))
-                x_t += sigma * noise * (1 - mask)
-            
-            # Ensure values are within a reasonable range after each step
-            x_t = x_t.clamp(-1, 1)
-
-        # Convert the imputed data back to the original data range
-        imputed = (x_t + 1) / 2 * data_range + min_vals
-        return imputed
-
     def forward(self, x_enc, x_mark_enc, x_dec, x_mark_dec, mask=None):
-        if mask is not None:
-            # Perform data imputation
-            imputed = self.imputation(x_enc, x_mark_enc, x_dec, x_mark_dec, mask)
-            return imputed
-        elif self.task_name in ['long_term_forecast', 'short_term_forecast', 'few_shot_forecast','zero_shot_forecast']:
-            # Perform forecasting
+        if self.task_name == 'long_term_forecast' or self.task_name == 'short_term_forecast':
             dec_out = self.forecast(x_enc, x_mark_enc, x_dec, x_mark_dec)
             return dec_out[:, -self.pred_len:, :]  # [B, L, D]
-        else:
-            # Handle other tasks if necessary
-            return None
+        return None

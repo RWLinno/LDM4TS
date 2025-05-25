@@ -1,50 +1,40 @@
 import os
 import torch
-from models import Autoformer, Transformer, TimesNet, DLinear, FEDformer, \
-    Informer, LightTS, Reformer, Pyraformer, PatchTST, ETSformer,\
-    TiDE, TimeMixer, TSMixer, SegRNN, TemporalFusionTransformer, TimeXer, TimeLLM
-
-from models.Diffusion_based import ScoreGrad, CSDI, DiffusionTS
+# from models import Autoformer, Transformer, TimesNet, DLinear, FEDformer, \
+#     Informer, LightTS, Reformer, Pyraformer, PatchTST, ETSformer,\
+#     TiDE, TimeMixer, TSMixer, SegRNN, TemporalFusionTransformer, TimeXer, TimeLLM
+# from models.diffusion import ScoreGrad, CSDI, DiffusionTS, TimeGrad, TimeDiff, NsDiff, TMDM
 
 class Exp_Basic(object):
     def __init__(self, args):
         self.args = args
         self.model_dict = {
-            'TimeLLM': TimeLLM,
-            'TimesNet': TimesNet,
-            'Autoformer': Autoformer,
-            'Transformer': Transformer,
-            'DLinear': DLinear,
-            'ETSformer': ETSformer,
-            'FEDformer': FEDformer,
-            'Informer': Informer,
-            'LightTS': LightTS,
-            'Reformer': Reformer,
-            'PatchTST': PatchTST,
-            'Pyraformer': Pyraformer,
-            'TiDE': TiDE,
-            'TimeMixer': TimeMixer,
-            'TSMixer': TSMixer,
-            'SegRNN': SegRNN,
-            'TemporalFusionTransformer': TemporalFusionTransformer,
-            'TimeXer': TimeXer
+            # 'TimeLLM': TimeLLM,
+            # 'TimesNet': TimesNet,
+            # 'Autoformer': Autoformer,
+            # 'Transformer': Transformer,
+            # 'DLinear': DLinear,
+            # 'ETSformer': ETSformer,
+            # 'FEDformer': FEDformer,
+            # 'Informer': Informer,
+            # 'LightTS': LightTS,
+            # 'Reformer': Reformer,
+            # 'PatchTST': PatchTST,
+            # 'Pyraformer': Pyraformer,
+            # 'TiDE': TiDE,
+            # 'TimeMixer': TimeMixer,
+            # 'TSMixer': TSMixer,
+            # 'SegRNN': SegRNN,
+            # 'TemporalFusionTransformer': TemporalFusionTransformer,
+            # 'TimeXer': TimeXer,
+            # 'ScoreGrad': ScoreGrad,
+            # 'CSDI': CSDI,
+            # 'DiffusionTS': DiffusionTS,
+            # 'TimeGrad': TimeGrad,
+            # 'TimeDiff': TimeDiff,
+            # 'NsDiff': NsDiff,
+            # 'TMDM': TMDM
         }
-        if args.model == 'ScoreGrad':
-            from models.Diffusion_based import ScoreGrad
-            self.model_dict['ScoreGrad'] = ScoreGrad
-        if args.model == 'CSDI':
-            from models.Diffusion_based import CSDI
-            self.model_dict['CSDI'] = CSDI
-        if args.model == 'DiffusionTS':
-            from models.Diffusion_based import DiffusionTS
-            self.model_dict['DiffusionTS'] = DiffusionTS
-        if args.model == 'TimeGrad':
-            from models import TimeGrad
-            self.model_dict['TimeGrad'] = TimeGrad
-        if args.model == 'Mamba':
-            print('Please make sure you have successfully installed mamba_ssm')
-            from models import Mamba
-            self.model_dict['Mamba'] = Mamba
         if args.model == 'LDM4TS':
             from src.LDM4TS import model as LDM4TS
             self.model_dict['LDM4TS'] = LDM4TS
@@ -59,9 +49,6 @@ class Exp_Basic(object):
         
         
     def _log_model_parameters(self):
-        """
-        打印模型参数。
-        """
         def count_learnable_parameters(model):
             return sum(p.numel() for p in model.parameters() if p.requires_grad)
         

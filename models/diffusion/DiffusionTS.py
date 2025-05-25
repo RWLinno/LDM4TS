@@ -12,7 +12,7 @@ from functools import partial
 from einops import rearrange, reduce, repeat
 
 
-# Gaussian diffusion trainer class
+# gaussian diffusion trainer class
 
 def linear_beta_schedule(timesteps):
     scale = 100 / timesteps
@@ -20,9 +20,11 @@ def linear_beta_schedule(timesteps):
     beta_end = scale * 0.02
     return torch.linspace(beta_start, beta_end, timesteps, dtype=torch.float64)
 
+
 def cosine_beta_schedule(timesteps, s=0.008):
     """
-    Cosine schedule as proposed in https://openreview.net/forum?id=-NEXDKk8gZ
+    cosine schedule
+    as proposed in https://openreview.net/forum?id=-NEXDKk8gZ
     """
     steps = timesteps + 1
     x = torch.linspace(0, timesteps, steps, dtype=torch.float64)
@@ -43,16 +45,16 @@ class Model(nn.Module):
         self.out_dim = config.c_out
         self.ff_weight = default(None, math.sqrt(self.seq_len) / 5)
         self.beta_schedule = 'cosine'
-        # timesteps = config.num_timesteps
+        #timesteps = config.num_timesteps
         timesteps = 50
         kernel_size = None
         self.sampling_timesteps = None
         
         self.model = Transformer(
-            n_feat=self.in_dim,           # Input feature dimension
-            n_channel=self.seq_len,      # Input sequence length
-            n_out_feat=self.out_dim,      # Output feature dimension  
-            n_out_len=self.pred_len,      # Output sequence length
+            n_feat=self.in_dim,           # 输入特征维度
+            n_channel=self.seq_len,    # 输入序列长度
+            n_out_feat=self.out_dim,      # 输出特征维度  
+            n_out_len=self.pred_len,   # 输出序列长度
             n_layer_enc=config.e_layers,
             n_layer_dec=config.d_layers,
             n_heads=config.n_heads,
@@ -79,15 +81,15 @@ class Model(nn.Module):
         self.num_timesteps = int(timesteps)
         self.loss_type = 'l1'
 
-        # Sampling related parameters
+        # sampling related parameters
 
         self.sampling_timesteps = default(
-            self.sampling_timesteps, timesteps)  # Default number of sampling timesteps to number of timesteps at training
+            self.sampling_timesteps, timesteps)  # default num sampling timesteps to number of timesteps at training
 
         assert self.sampling_timesteps <= timesteps
         self.fast_sampling = self.sampling_timesteps < timesteps
 
-        # Helper function to register buffer from float64 to float32
+        # helper function to register buffer from float64 to float32
 
         register_buffer = lambda name, val: self.register_buffer(name, val.to(torch.float32))
 
@@ -95,7 +97,7 @@ class Model(nn.Module):
         register_buffer('alphas_cumprod', alphas_cumprod)
         register_buffer('alphas_cumprod_prev', alphas_cumprod_prev)
 
-        # Calculations for diffusion q(x_t | x_{t-1}) and others
+        # calculations for diffusion q(x_t | x_{t-1}) and others
 
         register_buffer('sqrt_alphas_cumprod', torch.sqrt(alphas_cumprod))
         register_buffer('sqrt_one_minus_alphas_cumprod', torch.sqrt(1. - alphas_cumprod))
@@ -103,29 +105,23 @@ class Model(nn.Module):
         register_buffer('sqrt_recip_alphas_cumprod', torch.sqrt(1. / alphas_cumprod))
         register_buffer('sqrt_recipm1_alphas_cumprod', torch.sqrt(1. / alphas_cumprod - 1))
 
-        # Calculations for posterior q(x_{t-1} | x_t, x_0)
+        # calculations for posterior q(x_{t-1} | x_t, x_0)
 
         posterior_variance = betas * (1. - alphas_cumprod_prev) / (1. - alphas_cumprod)
 
-        # Above: equal to 1. / (1. / (1. - alpha_cumprod_tm1) + alpha_t / beta_t)
+        # above: equal to 1. / (1. / (1. - alpha_cumprod_tm1) + alpha_t / beta_t)
 
         register_buffer('posterior_variance', posterior_variance)
 
-        # Below: log calculation clipped because the posterior variance is 0 at the beginning of the diffusion chain
+        # below: log calculation clipped because the posterior variance is 0 at the beginning of the diffusion chain
 
         register_buffer('posterior_log_variance_clipped', torch.log(posterior_variance.clamp(min=1e-20)))
         register_buffer('posterior_mean_coef1', betas * torch.sqrt(alphas_cumprod_prev) / (1. - alphas_cumprod))
         register_buffer('posterior_mean_coef2', (1. - alphas_cumprod_prev) * torch.sqrt(alphas) / (1. - alphas_cumprod))
 
-        # Calculate reweighting
-
+        # calculate reweighting
+        
         register_buffer('loss_weight', torch.sqrt(alphas) * torch.sqrt(1. - alphas_cumprod) / betas / 100)
-
-        # Add probabilistic forecasting flags
-        self.prob_forecasting = False
-        self.num_samples = 100
-        self.uncertainty_method = 'diffusion'
-        self.pred_noise_level = 0.05
 
     def predict_noise_from_start(self, x_t, t, x0):
         return (
@@ -175,7 +171,7 @@ class Model(nn.Module):
         batched_times = torch.full((x.shape[0],), t, device=x.device, dtype=torch.long)
         model_mean, _, model_log_variance, x_start = \
             self.p_mean_variance(x=x, t=batched_times, clip_denoised=clip_denoised)
-        noise = torch.randn_like(x) if t > 0 else 0.  # No noise if t == 0
+        noise = torch.randn_like(x) if t > 0 else 0.  # no noise if t == 0
         pred_img = model_mean + (0.5 * model_log_variance).exp() * noise
         return pred_img, x_start
 
@@ -246,7 +242,7 @@ class Model(nn.Module):
         if target is None:
             target = x_start
 
-        x = self.q_sample(x_start=x_start, t=t, noise=noise)  # Noise sample
+        x = self.q_sample(x_start=x_start, t=t, noise=noise)  # noise sample
         model_out = self.output(x, t, padding_masks)
 
         train_loss = self.loss_fn(model_out, target, reduction='none')
@@ -266,7 +262,7 @@ class Model(nn.Module):
         
     def return_components(self, x, t: int):
         b, c, n, device, in_dim, = *x.shape, x.device, self.in_dim
-        assert n == in_dim, f'number of variables must be {in_dim}'
+        assert n == in_dim, f'number of variable must be {in_dim}'
         t = torch.tensor([t])
         t = t.repeat(b).to(device)
         x = self.q_sample(x, t)
@@ -344,7 +340,7 @@ class Model(nn.Module):
         batched_times = torch.full((x.shape[0],), t, device=x.device, dtype=torch.long)
         model_mean, _, model_log_variance, _ = \
             self.p_mean_variance(x=x, t=batched_times, clip_denoised=clip_denoised)
-        noise = torch.randn_like(x) if t > 0 else 0.  # No noise if t == 0
+        noise = torch.randn_like(x) if t > 0 else 0.  # no noise if t == 0
         sigma = (0.5 * model_log_variance).exp()
         pred_img = model_mean + sigma * noise
 
@@ -406,112 +402,22 @@ class Model(nn.Module):
 
         sample[~partial_mask] = input_embs_param.data[~partial_mask]
         return sample
-
-    def predict_samples(self, x_enc, x_mark_enc, x_dec, x_mark_dec, mask=None, num_samples=None):
-        """
-        Generate multiple samples for probabilistic forecasting.
-        
-        Args:
-            x_enc: Input sequence tensor [batch_size, seq_len, features]
-            x_mark_enc: Time encoding for input sequence [batch_size, seq_len, time_features]
-            x_dec: Decoder input tensor [batch_size, pred_len, features]
-            x_mark_dec: Time encoding for decoder [batch_size, pred_len, time_features]
-            mask: Optional mask for input sequence
-            num_samples: Number of samples to generate, defaults to self.num_samples
-            
-        Returns:
-            samples: Generated samples [batch_size, pred_len, features, num_samples]
-            pred: Point prediction [batch_size, pred_len, features]
-        """
-        if not num_samples:
-            num_samples = self.num_samples
-            
-        # First get point prediction
-        pred = self.forward(x_enc, x_mark_enc, x_dec, x_mark_dec, mask)
-        
-        # Use different uncertainty estimation methods
-        if self.uncertainty_method == 'diffusion':
-            # Generate samples using diffusion process
-            samples = []
-            for _ in range(num_samples):
-                # Create noise of the same shape as the prediction
-                shape = pred.shape
-                device = pred.device
-                
-                # Sample from diffusion model
-                x_start = torch.randn(shape, device=device)
-                
-                # Perform sampling (denoising)
-                for t in reversed(range(0, self.num_timesteps)):
-                    t_batch = torch.full((shape[0],), t, device=device, dtype=torch.long)
-                    noise_pred, _ = self.model_predictions(x_start, t_batch)
-                    
-                    # Update sample
-                    alpha = self.alphas_cumprod[t]
-                    alpha_prev = self.alphas_cumprod[t-1] if t > 0 else torch.tensor(1.0, device=device)
-                    
-                    sigma = self.eta * torch.sqrt((1 - alpha_prev) / (1 - alpha) * (1 - alpha / alpha_prev))
-                    c = torch.sqrt(1 - alpha_prev - sigma ** 2)
-                    
-                    noise = torch.randn_like(x_start) if t > 0 else 0
-                    
-                    x_start = torch.sqrt(alpha_prev) * (
-                        x_start - torch.sqrt(1 - alpha) * noise_pred
-                    ) / torch.sqrt(alpha) + c * noise_pred + sigma * noise
-                
-                samples.append(x_start.unsqueeze(-1))
-                
-            # Stack samples along new last dimension [batch, pred_len, features, num_samples]
-            samples = torch.cat(samples, dim=-1)
-            
-        elif self.uncertainty_method == 'dropout':
-            # Activate dropout layers during inference for MC Dropout
-            self.train()  # Set to train mode to enable dropout
-            
-            # Generate samples using dropout
-            samples = []
-            for _ in range(num_samples):
-                with torch.no_grad():
-                    # Forward pass with dropout activated
-                    sample = self.forward(x_enc, x_mark_enc, x_dec, x_mark_dec, mask)
-                    samples.append(sample.unsqueeze(-1))
-            
-            # Stack samples
-            samples = torch.cat(samples, dim=-1)
-            
-            # Reset to evaluation mode
-            self.eval()
-            
-        elif self.uncertainty_method == 'ensemble':
-            # Generate pseudo-ensemble by adding noise to input
-            samples = []
-            for _ in range(num_samples):
-                with torch.no_grad():
-                    # Add random noise to the encoder input
-                    noise_level = self.pred_noise_level
-                    x_enc_noisy = x_enc + torch.randn_like(x_enc) * noise_level * x_enc.std(dim=1, keepdim=True)
-                    
-                    # Forward pass with noisy input
-                    sample = self.forward(x_enc_noisy, x_mark_enc, x_dec, x_mark_dec, mask)
-                    samples.append(sample.unsqueeze(-1))
-            
-            # Stack samples
-            samples = torch.cat(samples, dim=-1)
-        
-        else:
-            raise ValueError(f"Unknown uncertainty method: {self.uncertainty_method}")
-        
-        return samples, pred
-
+    
     def forward(self, x_enc, x_mark_enc, x_dec, x_mark_dec, mask=None):
-        # shape: [Batch, Input length, Channel]
-        batch_size = x_enc.shape[0]
+        """
+        预测函数
+        输入: [batch_size, seq_len, in_dim]
+        输出: [batch_size, pred_len, out_dim]
+        """
+        pred = self.generate_mts(batch_size=x_enc.shape[0])
         
-        # Forward through model
-        diffuse_gen = self.sample((batch_size, self.pred_len, self.out_dim))
+        if pred.shape[1] < self.pred_len:
+            #print("padding!!!")
+            padding = torch.zeros((pred.shape[0], self.pred_len - pred.shape[1], self.out_dim), 
+                                device=pred.device, requires_grad=True)  # 添加 requires_grad=True
+            pred = torch.cat([pred, padding], dim=1)
         
-        return diffuse_gen
-
+        return pred[:, :self.pred_len, :self.out_dim]
 
 def exists(x):
     return x is not None
@@ -539,7 +445,7 @@ def Downsample(dim, dim_out=None):
     return nn.Conv1d(dim, default(dim_out, dim), 4, 2, 1)
 
 
-# Normalization functions
+# normalization functions
 
 def normalize_to_neg_one_to_one(x):
     return x * 2 - 1
@@ -548,7 +454,7 @@ def unnormalize_to_zero_to_one(x):
     return (x + 1) * 0.5
 
 
-# Sinusoidal positional embeddings
+# sinusoidal positional embeds
 
 class SinusoidalPosEmb(nn.Module):
     def __init__(self, dim):
@@ -565,7 +471,7 @@ class SinusoidalPosEmb(nn.Module):
         return emb
 
 
-# Learnable positional embeddings
+# learnable positional embeds
 
 class LearnablePositionalEncoding(nn.Module):
     def __init__(self, d_model, dropout=0.1, max_len=1024):
@@ -599,8 +505,8 @@ class moving_avg(nn.Module):
         self.avg = nn.AvgPool1d(kernel_size=kernel_size, stride=stride, padding=0)
 
     def forward(self, x):
-        # Padding on both ends of time series
-        front = x[:, 0:1, :].repeat(1, self.kernel_size - 1 - math.floor((self.kernel_size - 1) // 2), 1)
+        # padding on the both ends of time series
+        front = x[:, 0:1, :].repeat(1, self.kernel_size - 1-math.floor((self.kernel_size - 1) // 2), 1)
         end = x[:, -1:, :].repeat(1, math.floor((self.kernel_size - 1) // 2), 1)
         x = torch.cat([front, x, end], dim=1)
         x = self.avg(x.permute(0, 2, 1))
@@ -637,7 +543,7 @@ class series_decomp_multi(nn.Module):
             moving_avg = func(x)
             moving_mean.append(moving_avg.unsqueeze(-1))
         moving_mean=torch.cat(moving_mean,dim=-1)
-        moving_mean = torch.sum(moving_mean * nn.Softmax(-1)(self.layer(x.unsqueeze(-1))),dim=-1)
+        moving_mean = torch.sum(moving_mean*nn.Softmax(-1)(self.layer(x.unsqueeze(-1))),dim=-1)
         res = x - moving_mean
         return res, moving_mean 
 
@@ -704,7 +610,7 @@ class AdaLayerNorm(nn.Module):
         scale, shift = torch.chunk(emb, 2, dim=2)
         x = self.layernorm(x) * (1 + scale) + shift
         return x
-
+    
 
 class AdaInsNorm(nn.Module):
     def __init__(self, n_embd):
@@ -722,7 +628,6 @@ class AdaInsNorm(nn.Module):
         scale, shift = torch.chunk(emb, 2, dim=2)
         x = self.instancenorm(x.transpose(-1, -2)).transpose(-1,-2) * (1 + scale) + shift
         return x
-
 
 class TrendBlock(nn.Module):
     """
@@ -810,7 +715,7 @@ class FourierLayer(nn.Module):
         index_tuple = (mesh_a.unsqueeze(1), indices, mesh_b.unsqueeze(1))
         x_freq = x_freq[index_tuple]
         return x_freq, index_tuple
-
+    
 
 class SeasonBlock(nn.Module):
     """
@@ -837,22 +742,22 @@ class SeasonBlock(nn.Module):
 
 class FullAttention(nn.Module):
     def __init__(self,
-                 n_embd, # The embed dim
-                 n_head, # The number of heads
-                 attn_pdrop=0.1, # Attention dropout probability
-                 resid_pdrop=0.1, # Residual attention dropout probability
+                 n_embd, # the embed dim
+                 n_head, # the number of heads
+                 attn_pdrop=0.1, # attention dropout prob
+                 resid_pdrop=0.1, # residual attention dropout prob
     ):
         super().__init__()
         assert n_embd % n_head == 0
-        # Key, query, value projections for all heads
+        # key, query, value projections for all heads
         self.key = nn.Linear(n_embd, n_embd)
         self.query = nn.Linear(n_embd, n_embd)
         self.value = nn.Linear(n_embd, n_embd)
 
-        # Regularization
+        # regularization
         self.attn_drop = nn.Dropout(attn_pdrop)
         self.resid_drop = nn.Dropout(resid_pdrop)
-        # Output projection
+        # output projection
         self.proj = nn.Linear(n_embd, n_embd)
         self.n_head = n_head
 
@@ -866,40 +771,40 @@ class FullAttention(nn.Module):
         att = F.softmax(att, dim=-1) # (B, nh, T, T)
         att = self.attn_drop(att)
         y = att @ v # (B, nh, T, T) x (B, nh, T, hs) -> (B, nh, T, hs)
-        y = y.transpose(1, 2).contiguous().view(B, T, C) # Reassemble all head outputs side by side, (B, T, C)
+        y = y.transpose(1, 2).contiguous().view(B, T, C) # re-assemble all head outputs side by side, (B, T, C)
         att = att.mean(dim=1, keepdim=False) # (B, T, T)
 
-        # Output projection
+        # output projection
         y = self.resid_drop(self.proj(y))
         return y, att
 
 
 class CrossAttention(nn.Module):
     def __init__(self,
-                 n_embd, # The embed dim
-                 condition_embd, # Condition dimension
-                 n_head, # The number of heads
-                 attn_pdrop=0.1, # Attention dropout probability
-                 resid_pdrop=0.1, # Residual attention dropout probability
+                 n_embd, # the embed dim
+                 condition_embd, # condition dim
+                 n_head, # the number of heads
+                 attn_pdrop=0.1, # attention dropout prob
+                 resid_pdrop=0.1, # residual attention dropout prob
     ):
         super().__init__()
         assert n_embd % n_head == 0
-        # Key, query, value projections for all heads
+        # key, query, value projections for all heads
         self.key = nn.Linear(condition_embd, n_embd)
         self.query = nn.Linear(n_embd, n_embd)
         self.value = nn.Linear(condition_embd, n_embd)
         
-        # Regularization
+        # regularization
         self.attn_drop = nn.Dropout(attn_pdrop)
         self.resid_drop = nn.Dropout(resid_pdrop)
-        # Output projection
+        # output projection
         self.proj = nn.Linear(n_embd, n_embd)
         self.n_head = n_head
 
     def forward(self, x, encoder_output, mask=None):
         B, T, C = x.size()
         B, T_E, _ = encoder_output.size()
-        # Calculate query, key, values for all heads in batch and move head forward to be the batch dim
+        # calculate query, key, values for all heads in batch and move head forward to be the batch dim
         k = self.key(encoder_output).view(B, T_E, self.n_head, C // self.n_head).transpose(1, 2) # (B, nh, T, hs)
         q = self.query(x).view(B, T, self.n_head, C // self.n_head).transpose(1, 2) # (B, nh, T, hs)
         v = self.value(encoder_output).view(B, T_E, self.n_head, C // self.n_head).transpose(1, 2) # (B, nh, T, hs)
@@ -908,16 +813,16 @@ class CrossAttention(nn.Module):
         att = F.softmax(att, dim=-1) # (B, nh, T, T)
         att = self.attn_drop(att)
         y = att @ v # (B, nh, T, T) x (B, nh, T, hs) -> (B, nh, T, hs)
-        y = y.transpose(1, 2).contiguous().view(B, T, C) # Reassemble all head outputs side by side, (B, T, C)
+        y = y.transpose(1, 2).contiguous().view(B, T, C) # re-assemble all head outputs side by side, (B, T, C)
         att = att.mean(dim=1, keepdim=False) # (B, T, T)
 
-        # Output projection
+        # output projection
         y = self.resid_drop(self.proj(y))
         return y, att
-
+    
 
 class EncoderBlock(nn.Module):
-    """ An unassuming Transformer block """
+    """ an unassuming Transformer block """
     def __init__(self,
                  n_embd=1024,
                  n_head=16,
@@ -950,7 +855,7 @@ class EncoderBlock(nn.Module):
     def forward(self, x, timestep, mask=None, label_emb=None):
         a, att = self.attn(self.ln1(x, timestep, label_emb), mask=mask)
         x = x + a
-        x = x + self.mlp(self.ln2(x))   # Only one uses encoder_output
+        x = x + self.mlp(self.ln2(x))   # only one really use encoder_output
         return x, att
 
 
@@ -984,7 +889,7 @@ class Encoder(nn.Module):
 
 
 class DecoderBlock(nn.Module):
-    """ An unassuming Transformer block """
+    """ an unassuming Transformer block """
     def __init__(self,
                  n_channel,
                  n_feat,
