@@ -1,6 +1,7 @@
 dataset/
 tutorial/
 scripts/
+test_results/
 results/
 checkpoints/
 logs/
