@@ -81,6 +81,8 @@ python run_ldm.py --task_name long_term_forecast \
     --d_model 256 \
     --d_fusion 256 \
     --model_id ETTh1_test
+...
+```
 
 ### Forecasting
 ```
