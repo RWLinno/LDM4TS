@@ -88,11 +88,6 @@ python run_ldm.py --task_name long_term_forecast \
 bash ./scripts/long_term_forecast/ETT_script/LDM4TS_ETTm2.sh
 nohup bash ./scripts/long_term_forecast/Weather_script/LDM4TS.sh > ./logs/LDM4TS_weather.txt 2>&1 &
 
-# Short-term Forecasting 
-# Note: this task is still being optimized and may not currently perform as well as a dedicated short-term prediction model
-nohup bash ./scripts/short_term_forecast/LDM4TS_M4.sh > ./logs/LDM4TS_M4.txt 2>&1 &
-...
-
 # Few-shot Forecasting
 bash ./scripts/few_shot/LDM4TS_ETTh1_few_shot.sh
 nohup bash ./scripts/few_shot_forecast/Traffic_script/DLinear.sh > ./logs/DLinear_Traffic_few.txt 2>&1 &
