@@ -34,6 +34,7 @@ class Transpose(nn.Module):
             return x.transpose(*self.dims).contiguous()
         else: 
             return x.transpose(*self.dims)
+
 class TimeSeriesPixelEncoder(nn.Module):
     def __init__(self, config):
         super(TimeSeriesPixelEncoder, self).__init__()
@@ -84,14 +85,14 @@ class TimeSeriesPixelEncoder(nn.Module):
         return (x - x_min) / (x_max - x_min + eps)
 
     def segmentation(self, x):
+        """Convert time series to segmented image representation"""
         B, L, D = x.shape
-        x = einops.rearrange(x, 'b s d -> b d s')  # [B, D, L]
+        x = einops.rearrange(x, 'b s d -> b d s')
         pad_left = 0
         if L % self.periodicity != 0:
             pad_left = self.periodicity - L % self.periodicity
         x_pad = F.pad(x, (pad_left, 0), mode='replicate')
         
-        # Reshape into 2D grid efficiently using einops
         x_2d = einops.rearrange(
             x_pad,
             'b d (p f) -> b d f p',
@@ -99,7 +100,6 @@ class TimeSeriesPixelEncoder(nn.Module):
             f=self.periodicity
         )
         
-        # Interpolate to desired image size
         x_resize = F.interpolate(
             x_2d,
             size=(self.image_size, self.image_size),
@@ -107,19 +107,15 @@ class TimeSeriesPixelEncoder(nn.Module):
             align_corners=False
         )
         
-        # Process all channels in batch for better efficiency
         x_channels = torch.zeros(B, D, 1, self.image_size, self.image_size, device=x.device)
         
-        # Vectorize channel processing where possible
         for i in range(D):
-            channel = x_resize[:, i:i+1]  # [B, 1, H, W]
+            channel = x_resize[:, i:i+1]
             channel = self.normalize_minmax(channel)
             x_channels[:, i] = channel
         
-        # Average across channels
         x_combined = torch.mean(x_channels, dim=1)
         
-        # Apply grid pattern using slicing for efficiency
         grid_size = self.image_size // 8
         grid_mask = torch.ones_like(x_combined)
         grid_mask[:, :, ::grid_size] = 0.95
@@ -132,36 +128,24 @@ class TimeSeriesPixelEncoder(nn.Module):
         """Convert time series to Gramian Angular Field images"""
         B, L, D = x.shape
         
-        # Step 1: Normalize time series to [-1,1] for angular conversion
         x_norm = self.normalize_minmax(x) * 2 - 1 
-        
-        # Step 2: Convert to angular space (arccos)
-        # Add small epsilon to avoid numerical issues at boundaries
         theta = torch.arccos(x_norm.clamp(-1 + 1e-6, 1 - 1e-6))
-        
-        # Pre-allocate output tensor
         gaf = torch.zeros(B, D, L, L, device=x.device)
         
-        # Step 3: Calculate GAF for each batch/dimension efficiently
         for b in range(B):
             for d in range(D):
-                # Vectorized outer operation using broadcasting
-                angle_i = theta[b, :, d].unsqueeze(1)  # [L, 1]
-                angle_j = theta[b, :, d].unsqueeze(0)  # [1, L]
+                angle_i = theta[b, :, d].unsqueeze(1)
+                angle_j = theta[b, :, d].unsqueeze(0)
                 
-                if self.gaf_method == 'summation':  # GASF
-                    # cos(θi + θj) = GAF summation method
+                if self.gaf_method == 'summation':
                     gaf_matrix = torch.cos(angle_i + angle_j)
-                else:  # GADF
-                    # sin(θi - θj) = GAF difference method
+                else:
                     gaf_matrix = torch.sin(angle_i - angle_j)
                     
                 gaf[b, d] = self.normalize_minmax(gaf_matrix)
         
-        # Average across dimensions (channels)
-        gaf = gaf.mean(dim=1, keepdim=True)  # [B, 1, L, L]
+        gaf = gaf.mean(dim=1, keepdim=True)
         
-        # Resize to target dimensions
         gaf = F.interpolate(
             gaf, 
             size=(self.image_size, self.image_size),
@@ -176,32 +160,25 @@ class TimeSeriesPixelEncoder(nn.Module):
         B, L, D = x.shape
         rp = torch.zeros(B, 1, L, L, device=x.device)
         
-        # Implement threshold calculation based on rp_threshold parameter
         for b in range(B):
-            # Compute pairwise distances more efficiently
-            x_b = x[b]  # [L, D]
-            x_i = x_b.unsqueeze(1)  # [L, 1, D]
-            x_j = x_b.unsqueeze(0)  # [1, L, D]
+            x_b = x[b]
+            x_i = x_b.unsqueeze(1)
+            x_j = x_b.unsqueeze(0)
             
-            # Compute distance matrix in one vectorized operation
             distances = torch.norm(x_i - x_j, dim=2)
             
             if self.rp_threshold == 'point':
-                # Use percentage threshold
                 threshold = torch.quantile(distances, self.rp_percentage / 100.0)
                 binary_matrix = (distances <= threshold).float()
                 rp[b, 0] = binary_matrix
             elif self.rp_threshold == 'distance':
-                # Use fixed distance threshold
                 threshold = self.rp_percentage / 100.0
                 binary_matrix = (distances <= threshold).float()
                 rp[b, 0] = binary_matrix
             else:
-                # Use Gaussian kernel (continuous RP)
                 sigma = torch.std(distances)
                 rp[b, 0] = torch.exp(-distances**2 / (2 * sigma**2))
         
-        # Resize to target dimensions
         rp = F.interpolate(
             rp, 
             size=(self.image_size, self.image_size),
@@ -276,9 +253,7 @@ class TimeSeriesPixelEncoder(nn.Module):
             mode='bilinear',
             align_corners=False
         )
-        
-        # Ensure the spectrogram has proper orientation (frequency on Y-axis, time on X-axis)
-        # In typical spectrograms, low frequencies are at the bottom, high frequencies at top
+    
         spectrograms = torch.flip(spectrograms, [2])
         
         return spectrograms
@@ -295,97 +270,68 @@ class TimeSeriesPixelEncoder(nn.Module):
         """
         B, L, D = x.shape
         
-        # 选择合适的小波类型
-        wavelet_type = self.wavelet_type  # 默认'morl'
+        wavelet_type = self.wavelet_type
         
-        # 计算适当的尺度范围，使用对数间隔以覆盖不同频率
         scales = torch.logspace(0, np.log10(L/2), 32, base=10, device=x.device)
         
-        # 预分配输出张量
         scalograms = torch.zeros(B, D, int(len(scales)), L, device=x.device)
         
         for b in range(B):
             for d in range(D):
-                # 归一化时间序列
                 ts = self.normalize_minmax(x[b, :, d])
                 
-                # 将张量转换为NumPy以使用PyWavelets库
                 ts_np = ts.cpu().numpy()
                 
-                # 使用连续小波变换(CWT)而不是离散小波变换(DWT)
-                # 这更适合视觉表示
                 try:
                     import pywt
                     
-                    # 计算CWT
                     coeffs, _ = pywt.cwt(ts_np, scales.cpu().numpy(), wavelet_type)
                     
-                    # 转换回张量
                     coeff_tensor = torch.tensor(coeffs, device=x.device)
                     
-                    # 应用幅度变换并归一化以增强可视化效果
                     if self.use_log_scale:
                         coeff_tensor = torch.log1p(torch.abs(coeff_tensor))
                     else:
                         coeff_tensor = torch.abs(coeff_tensor)
                     
-                    # 归一化到[0,1]范围
                     scalograms[b, d] = self.normalize_minmax(coeff_tensor)
                     
                 except ImportError:
-                    # 如果PyWavelets不可用，使用简化实现
-                    print("PyWavelets库不可用，使用简化的小波变换实现")
+                    print("PyWavelets library not available, using simplified wavelet transform implementation")
                     
-                    # 使用简单的正弦波作为小波(简化模拟)
                     for i, scale in enumerate(scales):
                         scale_val = scale.item()
                         wavelet = torch.zeros(L, device=x.device)
                         
-                        # 创建具有不同比例的小波
                         t = torch.arange(L, device=x.device)
                         center = L / 2
                         
-                        # 创建高斯调制的正弦波
                         sigma = scale_val
                         wavelet = torch.sin(2 * np.pi * t / scale_val) * torch.exp(-(t - center)**2 / (2 * sigma**2))
                         
-                        # 归一化小波
                         wavelet = wavelet / torch.norm(wavelet)
                         
-                        # 计算卷积(相关性)
                         for j in range(L):
-                            # 确保索引在范围内
                             indices = torch.arange(L, device=x.device)
                             valid_idx = (indices >= 0) & (indices < L)
                             
-                            # 卷积计算
                             if j + wavelet.shape[0] <= L:
                                 scalograms[b, d, i, j] = torch.sum(ts[j:j+wavelet.shape[0]] * wavelet[valid_idx])
                             else:
-                                # 边界处理
                                 overlap = L - j
                                 scalograms[b, d, i, j] = torch.sum(ts[j:] * wavelet[:overlap])
                 
-                # 应用颜色映射增强视觉效果
-                # 选择"jet"或"rainbow"色彩映射(模拟matplotlib效果)
-                # 这种方法创建类似热图的彩色表示
                 scalogram = scalograms[b, d]
                 
-                # 确保亮度足够 - 这是解决黑屏问题的关键
                 if scalogram.max() - scalogram.min() < 1e-6:
-                    # 如果几乎是恒定的，添加一些噪声以提高可见度
                     scalogram = scalogram + 0.1 * torch.rand_like(scalogram)
                 
-                # 将范围拉伸到[0.2, 1.0]，避免太暗
                 scalogram = 0.2 + 0.8 * self.normalize_minmax(scalogram)
                 
-                # 更新原始张量
                 scalograms[b, d] = scalogram
         
-        # 按通道平均
         scalograms = scalograms.mean(dim=1, keepdim=True)
         
-        # 调整为目标尺寸
         scalograms = F.interpolate(
             scalograms,
             size=(self.image_size, self.image_size),
@@ -393,8 +339,7 @@ class TimeSeriesPixelEncoder(nn.Module):
             align_corners=False
         )
         
-        # 最终确保输出可见且标准化
-        scalograms = torch.clamp(scalograms, 0.05, 1.0)  # 防止全黑
+        scalograms = torch.clamp(scalograms, 0.05, 1.0)
         
         return scalograms
     
@@ -551,8 +496,6 @@ class TimeSeriesPixelEncoder(nn.Module):
         """
         B, L, D = x.shape
         mtf = torch.zeros(B, D, L, L, device=x.device)
-        
-        # 下采样因子，对于大的L，可以考虑下采样以加速计算
         downsample_factor = 1
         if L > self.mtf_downsample_threshold and self.use_fast_mode:
             downsample_factor = L // self.mtf_downsample_threshold + 1
@@ -563,21 +506,17 @@ class TimeSeriesPixelEncoder(nn.Module):
         
         for b in range(B):
             for d in range(D):
-                # 归一化时间序列
                 ts = self.normalize_minmax(x[b, :, d])
-                
-                # 下采样（如果需要）
+
                 if downsample_factor > 1:
                     ts = ts[::downsample_factor]
                     curr_L = len(ts)
                 else:
                     curr_L = L
                 
-                # 量化为n_bins个箱子
                 bins = torch.linspace(0, 1, n_bins + 1, device=x.device)
                 digitized = torch.zeros(curr_L, dtype=torch.long, device=x.device)
                 
-                # 向量化量化操作
                 for i in range(n_bins):
                     if i < n_bins - 1:
                         mask = (ts >= bins[i]) & (ts < bins[i + 1])
@@ -585,27 +524,20 @@ class TimeSeriesPixelEncoder(nn.Module):
                         mask = (ts >= bins[i])
                     digitized[mask] = i
                 
-                # 创建一阶马尔可夫链转移矩阵
                 transitions = torch.zeros(n_bins, n_bins, device=x.device)
                 
-                # 向量化计算转移概率
                 for i in range(curr_L - 1):
                     transitions[digitized[i], digitized[i+1]] += 1
                 
-                # 按行归一化
                 row_sums = transitions.sum(dim=1, keepdim=True)
-                row_sums[row_sums == 0] = 1  # 避免除零
+                row_sums[row_sums == 0] = 1
                 transitions = transitions / row_sums
                 
-                # 向量化创建MTF
-                # 创建digitized值的外积以一次性索引所有组合
                 i_indices = digitized.unsqueeze(1).expand(curr_L, curr_L)
                 j_indices = digitized.unsqueeze(0).expand(curr_L, curr_L)
                 
-                # 使用提前计算的索引直接创建MTF
                 mtf_small = transitions[i_indices, j_indices]
                 
-                # 如果下采样了，需要调整大小回原始大小
                 if downsample_factor > 1:
                     mtf_resized = F.interpolate(
                         mtf_small.unsqueeze(0).unsqueeze(0),
@@ -617,10 +549,8 @@ class TimeSeriesPixelEncoder(nn.Module):
                 else:
                     mtf[b, d] = mtf_small
         
-        # 跨维度平均
         mtf = mtf.mean(dim=1, keepdim=True)
         
-        # 调整为目标尺寸
         mtf = F.interpolate(
             mtf,
             size=(self.image_size, self.image_size),
@@ -648,27 +578,6 @@ class TimeSeriesPixelEncoder(nn.Module):
         save_dir = "image_visualization"
         os.makedirs(save_dir, exist_ok=True)
         
-        # # Special handling for spectrograms to make them more visually appealing
-        # if method == 'stft':
-        #     import matplotlib.pyplot as plt
-        #     import matplotlib.colors as colors
-            
-        #     for i, img_tensor in enumerate(images):
-        #         plt.figure(figsize=(6, 6))
-        #         img_np = img_tensor[0].cpu().numpy()
-                
-        #         # Apply colormap similar to the one in the reference image
-        #         plt.imshow(img_np, cmap='viridis', aspect='auto', origin='lower')
-        #         plt.colorbar(label='Magnitude')
-        #         plt.title(f"(c) Spectrogram - STFT")
-        #         plt.xlabel('Timestep')
-        #         plt.ylabel('Freq (Hz)')
-        #         plt.tight_layout()
-        #         plt.savefig(os.path.join(save_dir, f"image_{method}_{batch_idx}_{i}.png"), dpi=100)
-        #         plt.close()
-        #     return
-            
-        # Continue with the original image saving for other methods
         for i, img_tensor in enumerate(images):
             # Convert single channel image to colored image
             if img_tensor.shape[0] == 1:  # If single channel
@@ -1113,10 +1022,10 @@ class Model(nn.Module):
             images_seg = self.vision_encoder(x_enc_t, method='seg', save_images=self.config.save_images)
             images_gaf = self.vision_encoder(x_enc_t, method='gaf', save_images=self.config.save_images)
             images_rp = self.vision_encoder(x_enc_t, method='rp', save_images=self.config.save_images)
-            images_stft = self.vision_encoder(x_enc_t, method='stft', save_images=self.config.save_images)
-            images_wavelet = self.vision_encoder(x_enc_t, method='wavelet', save_images=self.config.save_images)
-            images_mel = self.vision_encoder(x_enc_t, method='mel', save_images=self.config.save_images)
-            images_mtf = self.vision_encoder(x_enc_t, method='mtf', save_images=self.config.save_images)
+            # images_stft = self.vision_encoder(x_enc_t, method='stft', save_images=self.config.save_images)
+            # images_wavelet = self.vision_encoder(x_enc_t, method='wavelet', save_images=self.config.save_images)
+            # images_mel = self.vision_encoder(x_enc_t, method='mel', save_images=self.config.save_images)
+            # images_mtf = self.vision_encoder(x_enc_t, method='mtf', save_images=self.config.save_images)
 
         if self.output_type == "without_seg":
             images_seg = torch.zeros_like(images_seg)

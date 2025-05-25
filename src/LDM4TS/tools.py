@@ -38,6 +38,16 @@ def print_trainable_parameters(model, detail=False, nn_name=""):
     return trainable_params, all_param
 
 def check_numerical_stability(tensor, name=""):
+    """
+    Checks if tensor contains NaN or Inf values and prints warning if found.
+    
+    Args:
+        tensor (torch.Tensor): The tensor to check.
+        name (str): Name for identification in warning message.
+        
+    Returns:
+        bool: True if tensor is stable (no NaN/Inf), False otherwise.
+    """
     if torch.isnan(tensor).any() or torch.isinf(tensor).any():
         print(f"Warning: {name} contains NaN or Inf values")
         print(f"Shape: {tensor.shape}")
@@ -53,14 +63,14 @@ def test(tensor):
     Args:
         tensor (torch.Tensor): The tensor to analyze.
     """
-    print("Shape:", tensor.shape)  # Output the shape of the tensor
-    print("Average:", tensor.mean())  # Compute the mean value of the tensor
-    print("Standard Deviation:", tensor.std())  # Compute the standard deviation of the tensor
-    print("Minimum:", tensor.min())  # Find the minimum value in the tensor
-    print("Maximum:", tensor.max())  # Find the maximum value in the tensor
-    print("Contains NaN?", torch.isnan(tensor).any())  # Check for NaN values in the tensor
-    print("Contains Inf?", torch.isinf(tensor).any())  # Check for infinite values in the tensor
-    print("Gradient:", tensor.grad)  # View the gradient of the tensor
+    print("Shape:", tensor.shape)
+    print("Average:", tensor.mean())
+    print("Standard Deviation:", tensor.std())
+    print("Minimum:", tensor.min())
+    print("Maximum:", tensor.max())
+    print("Contains NaN?", torch.isnan(tensor).any())
+    print("Contains Inf?", torch.isinf(tensor).any())
+    print("Gradient:", tensor.grad)
 
 def safe_resize(size, interpolation):
     """
@@ -80,7 +90,17 @@ def safe_resize(size, interpolation):
     else:
         return Resize(size, interpolation)
 
-def Normalization(x, norm_const=1.):
+def normalization(x, norm_const=1.):
+    """
+    Normalizes time series data using mean and standard deviation.
+    
+    Args:
+        x (torch.Tensor): Input tensor.
+        norm_const (float): Normalization constant.
+        
+    Returns:
+        tuple: (normalized_x, means, std)
+    """
     means = x.mean(1, keepdim=True).detach()
     x = x - means
     std = torch.sqrt(torch.var(x, dim=1, keepdim=True, unbiased=False) + 1e-5)
@@ -88,7 +108,19 @@ def Normalization(x, norm_const=1.):
     x = x / std
     return (x - means) / std, means, std
 
-def Denormalization(y, means, std, padding=0):
+def denormalization(y, means, std, padding=0):
+    """
+    Reverses the normalization process.
+    
+    Args:
+        y (torch.Tensor): Normalized tensor.
+        means (torch.Tensor): Mean values used in normalization.
+        std (torch.Tensor): Standard deviation values used in normalization.
+        padding (int): Padding length.
+        
+    Returns:
+        torch.Tensor: Denormalized tensor.
+    """
     y = y * (std.repeat(1, padding, 1))
     y = y + (means.repeat(1, padding, 1))
     return y
@@ -158,12 +190,11 @@ def generate_description(x_enc, description, pred_len, seq_len, top_k=5):
     Returns:
         list: List of generated textual prompts for each batch.
     """
-    # Calculate input statistics
     min_values = torch.min(x_enc, dim=1)[0]
     max_values = torch.max(x_enc, dim=1)[0]
     medians = torch.median(x_enc, dim=1).values
     lags = calculate_lags(x_enc, top_k)
-    trends = x_enc.diff(dim=1).sum(dim=1)   # Calculate overall trend
+    trends = x_enc.diff(dim=1).sum(dim=1)
 
     prompts = []
     for b in range(x_enc.shape[0]):
@@ -171,7 +202,7 @@ def generate_description(x_enc, description, pred_len, seq_len, top_k=5):
         max_values_str = str(max_values[b].tolist()[0])
         median_values_str = str(medians[b].tolist()[0])
         lags_values_str = str(lags[b].tolist())
-        trend_direction = "upward" if trends[b].mean() > 0 else "downward"  # Determine trend direction based on mean
+        trend_direction = "upward" if trends[b].mean() > 0 else "downward"
         
         prompt = (
             f"<|start_prompt|>Dataset description: {description}"
@@ -197,7 +228,7 @@ def save_images(save_dir, images, batch_idx):
         batch_idx (int): Index of the batch.
     """
     for i, img_tensor in enumerate(images):
-        img_tensor = img_tensor.cpu().numpy().transpose(1, 2, 0) * 255  # Convert to [H, W, C] and scale to [0, 255]
+        img_tensor = img_tensor.cpu().numpy().transpose(1, 2, 0) * 255
         img_tensor = img_tensor.astype(np.uint8)
         img = Image.fromarray(img_tensor)
         img.save(os.path.join(save_dir, f"image_{batch_idx}_{i}.png"))

@@ -1,18 +1,12 @@
-'''
-Code Prompt:
-### Title
-LDM4TS: Multi-View Vision Transformation and Multi-Modal
+"""
+LDM4TS: Multi-View Vision Transformation and Multi-Modal 
 Conditional-Guided Latent Diffusion for Time Series Forecasting
 
-### Methods
-1. Multi-view Vision Transformation for Time Series
-首先实现了多种方法把时序数据转化为多视角图像的Vision Encoder(frozen)，这些图像通过多种组合策略，去构造带有历史时序信息的彩色图像。
-2. Multi-modal Conditional-Guided Latent Diffusion Model
-然后我们提出了一个LDM模型，使用预训练stable-diffusion的权重(frozen)+生成的多模态条件embedding+交叉注意力注意力融合，去重建带全局时序信息的图像。
-3. Temporal Projection and Multi-modal Fusion
-最后，将多模态重建的图像投影成低维embedding，跟原始时序的embedding进行Gated融合，得到预测结果。
-'''
-
+This module implements a latent diffusion model for time series forecasting with:
+1. Multi-view vision transformation for time series to image conversion
+2. Multi-modal conditional-guided latent diffusion model using pre-trained stable diffusion
+3. Temporal projection and multi-modal fusion for final predictions
+"""
 
 import os
 import sys
@@ -69,6 +63,18 @@ class TimeSeriesPixelEncoder(nn.Module):
         # STFT parameters
         self.stft_window_size = getattr(config, 'stft_window_size', 128)
         self.stft_hop_length = getattr(config, 'stft_hop_length', 32)
+        self.use_log_scale = getattr(config, 'use_log_scale', True)
+        
+        # Wavelet parameters
+        self.wavelet_type = getattr(config, 'wavelet_type', 'morl')
+        
+        # Mel filterbank parameters
+        self.use_mel = getattr(config, 'use_mel', False)
+        self.num_filters = getattr(config, 'num_filters', 32)
+        
+        # MTF parameters
+        self.mtf_downsample_threshold = getattr(config, 'mtf_downsample_threshold', 256)
+        self.use_fast_mode = getattr(config, 'use_fast_mode', False)
         
         # Performance optimization flags
         self.method_times = {}
@@ -314,97 +320,68 @@ class TimeSeriesPixelEncoder(nn.Module):
         """
         B, L, D = x.shape
         
-        # 选择合适的小波类型
-        wavelet_type = self.wavelet_type  # 默认'morl'
+        wavelet_type = self.wavelet_type
         
-        # 计算适当的尺度范围，使用对数间隔以覆盖不同频率
         scales = torch.logspace(0, np.log10(L/2), 32, base=10, device=x.device)
         
-        # 预分配输出张量
         scalograms = torch.zeros(B, D, int(len(scales)), L, device=x.device)
         
         for b in range(B):
             for d in range(D):
-                # 归一化时间序列
                 ts = self.normalize_minmax(x[b, :, d])
                 
-                # 将张量转换为NumPy以使用PyWavelets库
                 ts_np = ts.cpu().numpy()
                 
-                # 使用连续小波变换(CWT)而不是离散小波变换(DWT)
-                # 这更适合视觉表示
                 try:
                     import pywt
                     
-                    # 计算CWT
                     coeffs, _ = pywt.cwt(ts_np, scales.cpu().numpy(), wavelet_type)
                     
-                    # 转换回张量
                     coeff_tensor = torch.tensor(coeffs, device=x.device)
                     
-                    # 应用幅度变换并归一化以增强可视化效果
                     if self.use_log_scale:
                         coeff_tensor = torch.log1p(torch.abs(coeff_tensor))
                     else:
                         coeff_tensor = torch.abs(coeff_tensor)
                     
-                    # 归一化到[0,1]范围
                     scalograms[b, d] = self.normalize_minmax(coeff_tensor)
                     
                 except ImportError:
-                    # 如果PyWavelets不可用，使用简化实现
-                    print("PyWavelets库不可用，使用简化的小波变换实现")
+                    print("PyWavelets library not available, using simplified wavelet transform implementation")
                     
-                    # 使用简单的正弦波作为小波(简化模拟)
                     for i, scale in enumerate(scales):
                         scale_val = scale.item()
                         wavelet = torch.zeros(L, device=x.device)
                         
-                        # 创建具有不同比例的小波
                         t = torch.arange(L, device=x.device)
                         center = L / 2
                         
-                        # 创建高斯调制的正弦波
                         sigma = scale_val
                         wavelet = torch.sin(2 * np.pi * t / scale_val) * torch.exp(-(t - center)**2 / (2 * sigma**2))
                         
-                        # 归一化小波
                         wavelet = wavelet / torch.norm(wavelet)
                         
-                        # 计算卷积(相关性)
                         for j in range(L):
-                            # 确保索引在范围内
                             indices = torch.arange(L, device=x.device)
                             valid_idx = (indices >= 0) & (indices < L)
                             
-                            # 卷积计算
                             if j + wavelet.shape[0] <= L:
                                 scalograms[b, d, i, j] = torch.sum(ts[j:j+wavelet.shape[0]] * wavelet[valid_idx])
                             else:
-                                # 边界处理
                                 overlap = L - j
                                 scalograms[b, d, i, j] = torch.sum(ts[j:] * wavelet[:overlap])
                 
-                # 应用颜色映射增强视觉效果
-                # 选择"jet"或"rainbow"色彩映射(模拟matplotlib效果)
-                # 这种方法创建类似热图的彩色表示
                 scalogram = scalograms[b, d]
                 
-                # 确保亮度足够 - 这是解决黑屏问题的关键
                 if scalogram.max() - scalogram.min() < 1e-6:
-                    # 如果几乎是恒定的，添加一些噪声以提高可见度
                     scalogram = scalogram + 0.1 * torch.rand_like(scalogram)
                 
-                # 将范围拉伸到[0.2, 1.0]，避免太暗
                 scalogram = 0.2 + 0.8 * self.normalize_minmax(scalogram)
                 
-                # 更新原始张量
                 scalograms[b, d] = scalogram
         
-        # 按通道平均
         scalograms = scalograms.mean(dim=1, keepdim=True)
         
-        # 调整为目标尺寸
         scalograms = F.interpolate(
             scalograms,
             size=(self.image_size, self.image_size),
@@ -412,8 +389,7 @@ class TimeSeriesPixelEncoder(nn.Module):
             align_corners=False
         )
         
-        # 最终确保输出可见且标准化
-        scalograms = torch.clamp(scalograms, 0.05, 1.0)  # 防止全黑
+        scalograms = torch.clamp(scalograms, 0.05, 1.0)
         
         return scalograms
     
@@ -571,7 +547,6 @@ class TimeSeriesPixelEncoder(nn.Module):
         B, L, D = x.shape
         mtf = torch.zeros(B, D, L, L, device=x.device)
         
-        # 下采样因子，对于大的L，可以考虑下采样以加速计算
         downsample_factor = 1
         if L > self.mtf_downsample_threshold and self.use_fast_mode:
             downsample_factor = L // self.mtf_downsample_threshold + 1
@@ -582,21 +557,17 @@ class TimeSeriesPixelEncoder(nn.Module):
         
         for b in range(B):
             for d in range(D):
-                # 归一化时间序列
                 ts = self.normalize_minmax(x[b, :, d])
                 
-                # 下采样（如果需要）
                 if downsample_factor > 1:
                     ts = ts[::downsample_factor]
                     curr_L = len(ts)
                 else:
                     curr_L = L
                 
-                # 量化为n_bins个箱子
                 bins = torch.linspace(0, 1, n_bins + 1, device=x.device)
                 digitized = torch.zeros(curr_L, dtype=torch.long, device=x.device)
                 
-                # 向量化量化操作
                 for i in range(n_bins):
                     if i < n_bins - 1:
                         mask = (ts >= bins[i]) & (ts < bins[i + 1])
@@ -604,27 +575,20 @@ class TimeSeriesPixelEncoder(nn.Module):
                         mask = (ts >= bins[i])
                     digitized[mask] = i
                 
-                # 创建一阶马尔可夫链转移矩阵
                 transitions = torch.zeros(n_bins, n_bins, device=x.device)
                 
-                # 向量化计算转移概率
                 for i in range(curr_L - 1):
                     transitions[digitized[i], digitized[i+1]] += 1
                 
-                # 按行归一化
                 row_sums = transitions.sum(dim=1, keepdim=True)
-                row_sums[row_sums == 0] = 1  # 避免除零
+                row_sums[row_sums == 0] = 1
                 transitions = transitions / row_sums
                 
-                # 向量化创建MTF
-                # 创建digitized值的外积以一次性索引所有组合
                 i_indices = digitized.unsqueeze(1).expand(curr_L, curr_L)
                 j_indices = digitized.unsqueeze(0).expand(curr_L, curr_L)
                 
-                # 使用提前计算的索引直接创建MTF
                 mtf_small = transitions[i_indices, j_indices]
                 
-                # 如果下采样了，需要调整大小回原始大小
                 if downsample_factor > 1:
                     mtf_resized = F.interpolate(
                         mtf_small.unsqueeze(0).unsqueeze(0),
@@ -636,10 +600,8 @@ class TimeSeriesPixelEncoder(nn.Module):
                 else:
                     mtf[b, d] = mtf_small
         
-        # 跨维度平均
         mtf = mtf.mean(dim=1, keepdim=True)
         
-        # 调整为目标尺寸
         mtf = F.interpolate(
             mtf,
             size=(self.image_size, self.image_size),
@@ -1035,21 +997,16 @@ class LatentDiffusionModel(nn.Module):
         # Set timesteps
         self.scheduler.set_timesteps(num_inference_steps, device=device)
         
-        # Initialize random latents with noise that changes across time frames
-        # 这样可以确保不同时间步具有不同的起始点
+        # Generate initial latent noise
         base_noise = torch.randn(latent_shape, device=device)
         
-        # 添加时间相关的梯度
         batch_size, channels, height, width = latent_shape
         
-        # 创建时间梯度掩码，确保不同时间帧有不同的开始噪声
         time_mask = torch.linspace(0.8, 1.2, height, device=device).view(1, 1, height, 1).repeat(batch_size, 1, 1, width)
         extra_noise = torch.randn(batch_size, channels, 1, width, device=device).repeat(1, 1, height, 1) * 0.3
         
-        # 合并基础噪声和时间相关噪声
         latents = base_noise * time_mask + extra_noise
         
-        # 存储中间状态噪声，用于动态噪声调整
         noise_history = [latents.clone()]
         
         # Denoise latents
@@ -1057,18 +1014,14 @@ class LatentDiffusionModel(nn.Module):
             # Expand timesteps for batch dimension
             timestep = t.expand(latent_shape[0])
             
-            # 根据步骤随机调整条件
             if i > 0 and i % 5 == 0:
-                # 每隔几步添加些随机性
-                noise_scale = 0.05 * (1.0 - i / len(self.scheduler.timesteps))  # 随着去噪过程降低噪声
+                noise_scale = 0.05 * (1.0 - i / len(self.scheduler.timesteps))
                 conditioning = conditioning + torch.randn_like(conditioning) * noise_scale
             
             # Predict noise
             noise_pred = self.unet(latents, timestep, encoder_hidden_states=conditioning).sample
             
-            # 保持一定的时间连续性
             if i > 0 and i < len(self.scheduler.timesteps) - 5:
-                # 添加历史噪声的影响
                 prev_noise = noise_history[-1]
                 history_weight = 0.1 * (1.0 - i / len(self.scheduler.timesteps))
                 noise_pred = noise_pred * (1 - history_weight) + prev_noise * history_weight
@@ -1077,10 +1030,8 @@ class LatentDiffusionModel(nn.Module):
             scheduler_output = self.scheduler.step(noise_pred, t, latents)
             latents = scheduler_output.prev_sample
             
-            # 记录历史噪声
             if i % 3 == 0 and i < len(self.scheduler.timesteps) - 5:
                 noise_history.append(noise_pred.clone())
-                # 只保留最近几个，防止内存占用过大
                 if len(noise_history) > 3:
                     noise_history.pop(0)
             
@@ -1392,7 +1343,7 @@ class Model(nn.Module):
         Returns:
             Predicted samples [B, pred_len, D, num_samples] and point prediction [B, pred_len, D]
         """
-        # 确保概率预测被启用
+        # Ensure probabilistic forecasting is enabled
         if not hasattr(self, 'prob_forecasting'):
             self.prob_forecasting = True
             
@@ -1407,7 +1358,7 @@ class Model(nn.Module):
             
         print(f"Predicting with {self.uncertainty_method} method, {self.num_samples} samples")
         
-        # 使用probabilistic_forecast生成样本
+        # Use probabilistic_forecast to generate samples
         return self.probabilistic_forecast(x_enc, x_mark_enc, x_dec, x_mark_dec)
         
     @torch.no_grad()
@@ -1431,39 +1382,80 @@ class Model(nn.Module):
             
         B, L, D = x_enc.shape
         
-        # 1. 获取基准点预测
+        # Extract trend and seasonality information from historical time series
+        def extract_trends(x, pred_len):
+            """Extract simple linear trends and seasonality"""
+            # Extract last time window as reference
+            last_window = x[:, -min(48, x.shape[1]):, :]
+            
+            # Calculate simple linear trend (last segment data)
+            if last_window.shape[1] >= 3:
+                slopes = (last_window[:, -1] - last_window[:, 0]) / (last_window.shape[1] - 1)
+                slopes = slopes.unsqueeze(1)  # [B, 1, D]
+            else:
+                slopes = torch.zeros((x.shape[0], 1, x.shape[2]), device=x.device)
+            
+            # Create trend prediction
+            trend = torch.stack([slopes * t for t in range(pred_len)], dim=1)  # [B, pred_len, D]
+            
+            # Extract simple periodicity (if data is long enough)
+            if x.shape[1] >= 24:
+                # Try to detect daily periodicity (assuming data granularity is less than a day)
+                day_pattern = None
+                for period in [24, 12, 8, 6]:
+                    if x.shape[1] >= 2 * period:
+                        # Take average of last two cycles
+                        p1 = x[:, -2*period:-period, :]
+                        p2 = x[:, -period:, :]
+                        pattern = (p1 + p2) / 2
+                        # Calculate difference between cycle start and end to judge if periodicity exists
+                        if torch.norm(pattern[:, 0, :] - pattern[:, -1, :]) < torch.norm(pattern[:, 0, :] - pattern[:, period//2, :]):
+                            day_pattern = pattern
+                            break
+                
+                if day_pattern is not None:
+                    # Generate seasonal prediction based on detected cycle
+                    seasonality = torch.cat([day_pattern] * (pred_len // day_pattern.shape[1] + 1), dim=1)
+                    seasonality = seasonality[:, :pred_len, :]
+                    return trend, seasonality
+                
+            # If no significant cycle detected, return zero seasonality
+            seasonality = torch.zeros((x.shape[0], pred_len, x.shape[2]), device=x.device)
+            return trend, seasonality
+        
+        # 1. Get baseline point prediction
         baseline_pred = self.forward(x_enc, x_mark_enc, x_dec, x_mark_dec, mask)
         
-        # 分析历史数据中的季节性和时间模式
+        # Analyze seasonality and temporal patterns in historical data
         x_flat = x_enc.reshape(B, -1)
         fft_features = torch.abs(torch.fft.rfft(x_flat, dim=1))
-        # 获取主要频率的索引（除了DC分量）
+        # Get indices of main frequencies (excluding DC component)
         _, top_freqs = torch.topk(fft_features[:, 1:], k=min(5, fft_features.shape[1]-1), dim=1)
-        top_freqs = top_freqs + 1  # 调整索引（因为跳过了DC分量）
+        top_freqs = top_freqs + 1  # Adjust indices (skipped DC component)
         
-        # 预分配内存
+        # Pre-allocate memory
         samples = torch.zeros((B, self.pred_len, self.out_dim, num_samples), device=x_enc.device)
         
-        # 2. 根据不确定性估计方法生成样本
+        # 2. Generate samples based on uncertainty estimation method
         if self.uncertainty_method == 'diffusion':
-            # --- 基于扩散模型的采样 ---
+            # --- Diffusion model-based sampling ---
             
-            # 归一化输入（所有样本共用）
+            # Normalize input (shared across all samples)
             x_enc_norm, means, stdev = Normalization(x_enc)
             x_enc_t = x_enc_norm.permute(0, 2, 1)
             
-            # 创建补丁和多视图图像（确定性组件）
+            # Create patches and multi-view images (deterministic components)
             patches, n_vars = self.patch_embedding(x_enc_t)
             images_seg = self.vision_encoder(x_enc_t, method='seg', save_images=False)
             images_gaf = self.vision_encoder(x_enc_t, method='gaf', save_images=False)
             images_rp = self.vision_encoder(x_enc_t, method='rp', save_images=False)
             image_output = torch.cat([images_seg, images_gaf, images_rp], dim=1)
             
-            # 生成条件（确定性组件）
+            # Generate conditions (deterministic components)
             freq_embedding = self.fft_transformer(x_enc_norm.view(B, -1))
             prompt = generate_description(x_enc, self.config.description, self.pred_len, self.seq_len)
             
-            # 准备扩散模型的条件嵌入
+            # Prepare diffusion model conditioning embeddings
             tokenized = self.diffusion_encoder.tokenizer(
                 prompt, return_tensors="pt", padding=True, truncation=True
             ).to(x_enc.device)
@@ -1471,99 +1463,58 @@ class Model(nn.Module):
             text_embeddings = self.diffusion_encoder.text_projection(text_embeddings)
             freq_embeddings = self.diffusion_encoder.freq_embedding_projection(freq_embedding)
             
-            # 合并条件
+            # Combine conditions
             combined_embeddings = torch.cat([text_embeddings, freq_embeddings], dim=1)
             conditioning = self.diffusion_encoder.fusion_layer(combined_embeddings).unsqueeze(1)
             
-            # 处理时间特征（确定性部分）
+            # Process temporal features (deterministic part)
             temporal_features, _ = self.temporal_encoder(patches)
             temporal_features = temporal_features.view(B, D, temporal_features.size(-2), temporal_features.size(-1))
             temporal_features = temporal_features.permute(0, 1, 3, 2)
             temporal_output = self.temporal_head(temporal_features).permute(0, 2, 1)
-            
-            # 提取历史时间序列中的趋势和季节性信息
-            def extract_trends(x, pred_len):
-                """提取简单的线性趋势和季节性"""
-                # 提取最后一段时间作为参考
-                last_window = x[:, -min(48, x.shape[1]):, :]
                 
-                # 计算简单线性趋势（最后一段数据）
-                if last_window.shape[1] >= 3:
-                    slopes = (last_window[:, -1] - last_window[:, 0]) / (last_window.shape[1] - 1)
-                    slopes = slopes.unsqueeze(1)  # [B, 1, D]
-                else:
-                    slopes = torch.zeros((x.shape[0], 1, x.shape[2]), device=x.device)
-                
-                # 创建趋势预测
-                trend = torch.stack([slopes * t for t in range(pred_len)], dim=1)  # [B, pred_len, D]
-                
-                # 提取简单周期性（如果数据足够长）
-                if x.shape[1] >= 24:
-                    # 尝试检测日周期性（假设数据粒度小于一天）
-                    day_pattern = None
-                    for period in [24, 12, 8, 6]:
-                        if x.shape[1] >= 2 * period:
-                            # 取最后两个周期平均
-                            p1 = x[:, -2*period:-period, :]
-                            p2 = x[:, -period:, :]
-                            pattern = (p1 + p2) / 2
-                            # 计算周期开始和结束的差异，判断是否存在周期性
-                            if torch.norm(pattern[:, 0, :] - pattern[:, -1, :]) < torch.norm(pattern[:, 0, :] - pattern[:, period//2, :]):
-                                day_pattern = pattern
-                                break
-                    
-                    if day_pattern is not None:
-                        # 根据检测到的周期生成季节性预测
-                        seasonality = torch.cat([day_pattern] * (pred_len // day_pattern.shape[1] + 1), dim=1)
-                        seasonality = seasonality[:, :pred_len, :]
-                        return trend, seasonality
-                    
-                # 如果没有检测到显著周期，返回零季节性
-                seasonality = torch.zeros((x.shape[0], pred_len, x.shape[2]), device=x.device)
-                return trend, seasonality
-                
-            # 提取趋势和季节性成分
+            # Extract trend and seasonal components
             trend, seasonality = extract_trends(x_enc, self.pred_len)
             
-            # 获取潜变量形状
+            # Get latent variable shape
             with torch.no_grad():
                 latent_dist = self.diffusion_encoder.autoencoder.encode(image_output).latent_dist
                 latent = latent_dist.sample()
                 latent = latent * 0.18215
                 latent_shape = latent.shape
                 
-            # 针对每个样本
+            # For each sample
             for s in range(num_samples):
-                # 为每个样本生成不同的噪声和扩散策略
+                # Generate different noise and diffusion strategies for each sample
                 
-                # 使用更多随机性初始化噪声
-                noise_scale = 1.0 + 0.2 * torch.randn(1, device=x_enc.device).item()  # 随机噪声系数
+                # Initialize noise with more randomness
+                noise_scale = 1.0 + 0.2 * torch.randn(1, device=x_enc.device).item()  # Random noise coefficient
                 
-                # 创建更复杂的初始噪声，包含时间渐变
+                # Create more complex initial noise with temporal gradients
                 base_noise = torch.randn(latent_shape, device=x_enc.device)
                 time_gradient = torch.linspace(0.8, 1.2, latent_shape[2], device=x_enc.device)
                 time_gradient = time_gradient.view(1, 1, -1, 1).repeat(latent_shape[0], latent_shape[1], 1, latent_shape[3])
                 latents = base_noise * time_gradient * noise_scale
                 
-                # 更复杂的时间步设置
+                # More complex timestep settings
                 num_timesteps = getattr(self.config, 'num_timesteps', 300)
                 self.diffusion_encoder.scheduler.set_timesteps(num_timesteps, device=x_enc.device)
                 timesteps = self.diffusion_encoder.scheduler.timesteps
                 
-                # 引入更多随机性，对不同样本使用不同的时间步序列
+                # Introduce more randomness, use different timestep sequences for different samples
                 if s > 0:
-                    step_skip = s % 3  # 每个样本使用不同的步骤集
-                    curr_timesteps = timesteps[step_skip::3]  # 加快不同样本的计算过程
+                    step_skip = s % 3  # Each sample uses different step sets
+                    curr_timesteps = timesteps[step_skip::3]  # Speed up computation for different samples
                 else:
-                    curr_timesteps = timesteps  # 第一个样本使用完整时间步
+                    curr_timesteps = timesteps  # First sample uses full timesteps
                 
-                # 条件的时间变化
+                # Temporal variation of conditions
                 current_cond = conditioning.clone()
                 
-                # 为扩散添加趋势和季节性调整
-                trend_factor = 0.1 + 0.2 * (s / num_samples)  # 不同样本有不同的趋势权重
+                # Add trend and seasonal adjustments for diffusion
+                trend_factor = 0.1 + 0.2 * (s / num_samples)  # Different samples have different trend weights
                 
-                # 添加时间相关偏置到条件中
+                # Add time-related bias to conditions
                 if s > 0 and trend.shape[0] == B:
                     trend_embed = trend.reshape(B, -1).float()  # [B, pred_len*D]
                     if trend_embed.shape[1] > current_cond.shape[-1]:
@@ -1574,75 +1525,75 @@ class Model(nn.Module):
                     trend_embed = trend_embed.unsqueeze(1)  # [B, 1, embed_dim]
                     current_cond = current_cond + trend_embed * trend_factor
                 
-                # 去噪潜变量
+                # Denoise latent variables
                 for t in curr_timesteps:
-                    # 扩展时间步为批量维度
+                    # Expand timesteps for batch dimension
                     timestep = t.expand(latent_shape[0])
                     
-                    # 添加随机扰动到条件
+                    # Add random perturbation to conditions
                     current_step_cond = current_cond
                     if s > 0:
                         noise_level = 0.02 * (1.0 - timestep.float() / num_timesteps)
                         current_step_cond = current_step_cond + torch.randn_like(current_step_cond) * noise_level
                     
-                    # 预测噪声
+                    # Predict noise
                     noise_pred = self.diffusion_encoder.unet(
                         latents, timestep, encoder_hidden_states=current_step_cond
                     ).sample
                     
-                    # 调度器步骤
+                    # Scheduler step
                     scheduler_output = self.diffusion_encoder.scheduler.step(noise_pred, t, latents)
                     latents = scheduler_output.prev_sample
                 
-                # 解码潜变量到图像
+                # Decode latent variables to images
                 with torch.no_grad():
                     sampled_image = self.diffusion_encoder.autoencoder.decode(latents / 0.18215).sample
                 
-                # 处理视觉输出
+                # Process visual output
                 visual_output_flat = self.output_head(sampled_image)
                 visual_output = visual_output_flat.view(B, self.pred_len, self.out_dim)  # [B, pred_len, out_dim]
                 
-                # 合并时间和视觉输出
+                # Combine temporal and visual outputs
                 gate_input = torch.cat([temporal_output, visual_output], dim=-1)
                 gate_weights = self.gate(gate_input)
                 output = gate_weights[:, :, 0:1] * temporal_output + gate_weights[:, :, 1:2] * visual_output
                 
-                # 根据历史趋势进行调整
+                # Adjust based on historical trends
                 if s > 0:
-                    # 对部分样本添加可检测到的趋势和季节性影响
+                    # Add detectable trend and seasonal influences to some samples
                     trend_weight = 0.5 * torch.rand(1, device=x_enc.device).item()
                     seasonal_weight = 0.3 * torch.rand(1, device=x_enc.device).item()
                     output = output + trend * trend_weight + seasonality * seasonal_weight
                 
-                # 反归一化
+                # Denormalize
                 output = output * (stdev[:, 0, :].unsqueeze(1).repeat(1, self.pred_len, 1))
                 output = output + (means[:, 0, :].unsqueeze(1).repeat(1, self.pred_len, 1))
                 
-                # 添加随机性来增加多样性
-                if s > 0:  # 保留第一个样本的干净预测
-                    # 根据预测大小和样本索引调整噪声系数
-                    # 索引越高，噪声越大
+                # Add randomness to increase diversity
+                if s > 0:  # Keep first sample's clean prediction
+                    # Adjust noise coefficient based on prediction size and sample index
+                    # Higher index means more noise
                     noise_factor = self.pred_noise_level * (0.5 + s / num_samples)
                     
-                    # 时间相关的噪声
+                    # Time-related noise
                     time_varying_noise = torch.randn(B, self.pred_len, 1, device=x_enc.device)
                     time_varying_noise = torch.cat([time_varying_noise[:, 0:1, :], 
                                                   time_varying_noise[:, :-1, :] + torch.randn_like(time_varying_noise[:, :-1, :]) * 0.5], 
-                                                  dim=1)  # 随机游走噪声
+                                                  dim=1)  # Random walk noise
                     
-                    # 应用时间变化噪声
+                    # Apply time-varying noise
                     noise = time_varying_noise * torch.randn_like(output) * noise_factor * torch.abs(output) + 1e-6
                     output = output + noise
                     
-                    # 确保初始点与历史一致（减少不连续跳变）
+                    # Ensure initial point is consistent with history (reduce discontinuous jumps)
                     first_step_adjust = 0.5 * (1.0 - s / num_samples)
                     output[:, 0, :] = output[:, 0, :] * (1 - first_step_adjust) + x_enc[:, -1, :] * first_step_adjust
                 
-                # 存储样本
+                # Store sample
                 samples[:, :, :, s] = output
                 
         elif self.uncertainty_method == 'dropout':
-            # --- 基于蒙特卡洛Dropout的采样 ---
+            # --- Monte Carlo Dropout-based sampling ---
             
             def enable_dropout(model):
                 for module in model.modules():
@@ -1651,74 +1602,74 @@ class Model(nn.Module):
             
             enable_dropout(self)
             
-            # 提取趋势和季节性
+            # Extract trends and seasonality
             trend, seasonality = extract_trends(x_enc, self.pred_len)
             
             for s in range(num_samples):
-                # 在dropout启用的情况下进行前向传播
+                # Forward pass with dropout enabled
                 output = self.forward(x_enc, x_mark_enc, x_dec, x_mark_dec, mask)
                 
-                # 添加趋势和季节性影响
+                # Add trend and seasonal effects
                 if s > 0:
                     trend_weight = 0.2 * torch.rand(1, device=x_enc.device).item() * (s / num_samples)
                     seasonal_weight = 0.1 * torch.rand(1, device=x_enc.device).item() * (s / num_samples)
                     output = output + trend * trend_weight + seasonality * seasonal_weight
                 
-                # 添加随机性以增加样本间多样性
-                if s > 0:  # 保留第一个样本的干净预测
-                    # 时间相关的噪声
+                # Add randomness to increase inter-sample diversity
+                if s > 0:  # Keep first sample's clean prediction
+                    # Time-related noise
                     time_varying_factor = torch.zeros(B, self.pred_len, 1, device=x_enc.device)
                     for t in range(1, self.pred_len):
                         time_varying_factor[:, t, :] = time_varying_factor[:, t-1, :] + 0.02 * torch.randn_like(time_varying_factor[:, t-1, :])
                     
-                    # 应用时间变化的噪声
+                    # Apply time-varying noise
                     noise_factor = self.pred_noise_level * (0.5 + 0.5 * s / num_samples)
                     noise = time_varying_factor * torch.randn_like(output) * noise_factor * torch.abs(output) + 1e-6
                     output = output + noise
                     
-                    # 确保初始点与历史连续
+                    # Ensure initial point is continuous with history
                     output[:, 0, :] = output[:, 0, :] * 0.8 + x_enc[:, -1, :] * 0.2
                 
                 samples[:, :, :, s] = output
                 
         elif self.uncertainty_method == 'ensemble':
-            # --- 增强的集成方法，具有更好的多样性 ---
+            # --- Enhanced ensemble method with better diversity ---
             
-            # 提取趋势和季节性
+            # Extract trends and seasonality
             trend, seasonality = extract_trends(x_enc, self.pred_len)
             
             for s in range(num_samples):
                 if s == 0:
-                    # 第一个样本是基准预测
+                    # First sample is baseline prediction
                     output = baseline_pred.clone()
                 else:
-                    # 创建"虚拟集成成员"，通过扰动输入和模型行为
+                    # Create "virtual ensemble members" by perturbing inputs and model behavior
                     
-                    # 1. 稍微扰动输入（模拟不同集成模型的视图）
+                    # 1. Slightly perturb input (simulate different ensemble model views)
                     perturbation_scale = 0.02 + 0.03 * (s / num_samples)
                     
-                    # 添加时间相关的输入扰动
+                    # Add time-related input perturbation
                     time_pattern = torch.zeros(B, L, 1, device=x_enc.device)
                     for t in range(1, L):
-                        # 使用随机游走创建时间模式
+                        # Use random walk to create time patterns
                         time_pattern[:, t, :] = time_pattern[:, t-1, :] + 0.05 * torch.randn_like(time_pattern[:, t-1, :])
                     
-                    # 应用时间相关扰动
+                    # Apply time-related perturbation
                     input_noise = time_pattern * torch.randn_like(x_enc) * perturbation_scale * torch.abs(x_enc) + 1e-6
                     perturbed_input = x_enc + input_noise
                     
-                    # 2. 使用扰动输入生成预测
+                    # 2. Generate prediction using perturbed input
                     output = self.forward(perturbed_input, x_mark_enc, x_dec, x_mark_dec, mask)
                     
-                    # 3. 添加趋势和季节性影响
+                    # 3. Add trend and seasonal effects
                     trend_weight = 0.3 * torch.rand(1, device=x_enc.device).item() * (s / num_samples)
                     seasonal_weight = 0.2 * torch.rand(1, device=x_enc.device).item() * (s / num_samples)
                     output = output + trend * trend_weight + seasonality * seasonal_weight
                     
-                    # 4. 添加代表模型参数差异的预测比例噪声
-                    noise_scale = 0.02 + 0.06 * (s / num_samples)  # 按样本索引缩放
+                    # 4. Add prediction proportional noise representing model parameter differences
+                    noise_scale = 0.02 + 0.06 * (s / num_samples)  # Scale by sample index
                     
-                    # 时间相关的噪声模式
+                    # Time-related noise patterns
                     time_pattern = torch.zeros(B, self.pred_len, 1, device=x_enc.device)
                     for t in range(1, self.pred_len):
                         time_pattern[:, t, :] = time_pattern[:, t-1, :] + 0.1 * torch.randn_like(time_pattern[:, t-1, :])
@@ -1726,14 +1677,14 @@ class Model(nn.Module):
                     pred_noise = time_pattern * torch.randn_like(output) * noise_scale * torch.abs(output) + 1e-6
                     output = output + pred_noise
                     
-                    # 确保初始点与历史连续
+                    # Ensure initial point is continuous with history
                     output[:, 0, :] = output[:, 0, :] * 0.7 + x_enc[:, -1, :] * 0.3
                 
                 samples[:, :, :, s] = output
         
-        # 确保点预测是样本的中位数，以获得更好的鲁棒性
-        # 这使得点预测与概率视图更加一致
-        if num_samples >= 5:  # 只有在有足够样本以进行有意义的统计时
+        # Ensure point prediction is median of samples for better robustness
+        # This makes point prediction more consistent with probabilistic view
+        if num_samples >= 5:  # Only when there are enough samples for meaningful statistics
             point_prediction = torch.median(samples, dim=-1)[0]
         else:
             point_prediction = baseline_pred
@@ -1808,59 +1759,59 @@ class OutputHead(nn.Module):
         self.out_dim = config.c_out
         self.image_size = config.image_size
         
-        # 使用分层卷积网络处理时间信息
+        # Use hierarchical convolutional network to process temporal information
         self.conv1 = nn.Conv2d(3, 16, kernel_size=3, padding=1)
         self.bn1 = nn.BatchNorm2d(16)
         self.act1 = nn.GELU()
         
-        # 添加第二层卷积以增加特征提取能力
+        # Add second convolutional layer to increase feature extraction capability
         self.conv2 = nn.Conv2d(16, 32, kernel_size=3, padding=1)
         self.bn2 = nn.BatchNorm2d(32)
         self.act2 = nn.GELU()
         
-        # 添加第三层卷积，并保持时间序列信息
+        # Add third convolutional layer while maintaining time series information
         self.conv3 = nn.Conv2d(32, self.pred_len, kernel_size=3, padding=1)
         self.bn3 = nn.BatchNorm2d(self.pred_len)
         self.act3 = nn.GELU()
         
-        # 添加自注意力机制以捕获时间步之间的依赖关系
+        # Add self-attention mechanism to capture dependencies between time steps
         self.time_attn = nn.MultiheadAttention(
             embed_dim=self.image_size*self.image_size,
             num_heads=4,
             batch_first=True
         )
         
-        # 投影到输出维度
+        # Project to output dimensions
         self.fc = nn.Sequential(
             nn.Linear(self.image_size * self.image_size, self.image_size),
             nn.GELU(),
             nn.Linear(self.image_size, self.out_dim)
         )
         
-        # 确保不同时间步有不同的偏置
+        # Ensure different time steps have different biases
         self.time_bias = nn.Parameter(torch.randn(self.pred_len, 1, self.out_dim) * 0.02)
 
     def forward(self, x):
         batch_size, channels, height, width = x.size()
         
-        # 增强的特征提取
+        # Enhanced feature extraction
         x = self.act1(self.bn1(self.conv1(x)))  # [B, 16, H, W]
         x = self.act2(self.bn2(self.conv2(x)))  # [B, 32, H, W]
         x = self.act3(self.bn3(self.conv3(x)))  # [B, pred_len, H, W]
         
-        # 将每个预测步长看作一个特征图
+        # Treat each prediction step as a feature map
         x = x.view(batch_size, self.pred_len, height * width)  # [B, pred_len, H*W]
         
-        # 应用自注意力，使各时间步能够相互影响
+        # Apply self-attention to allow time steps to influence each other
         attn_output, _ = self.time_attn(x, x, x)  # [B, pred_len, H*W]
         
-        # 添加残差连接
+        # Add residual connection
         x = x + attn_output
         
-        # 投影到输出维度
+        # Project to output dimensions
         x = self.fc(x)  # [B, pred_len, out_dim]
         
-        # 添加时间偏置，确保每个时间步都有不同的基线预测
+        # Add time bias to ensure each time step has different baseline predictions
         x = x + self.time_bias
         
         return x
