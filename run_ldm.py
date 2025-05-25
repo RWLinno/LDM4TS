@@ -212,9 +212,7 @@ if __name__ == '__main__':
         Exp = Exp_Few_Shot_Forecast
     elif args.task_name == 'probabilistic_forecast':
         Exp = Exp_Probabilistic_Forecast
-        # 使用model_prob.py进行概率预测
-        if 'LDM4TS' in args.model:
-            print("Using model_prob.py for probabilistic forecasting")
+        print("Using model_prob.py for probabilistic forecasting")
     else:
         Exp = Exp_Long_Term_Forecast
 
@@ -226,7 +224,6 @@ if __name__ == '__main__':
 
     if args.is_training:
         for ii in range(args.itr):
-            # setting record of experiments
             exp = Exp(args)  # set experiments
             setting = '{}_{}_{}_{}_ft{}_sl{}_ll{}_pl{}_dm{}_df{}_fs{}_{}'.format(
                 args.task_name,

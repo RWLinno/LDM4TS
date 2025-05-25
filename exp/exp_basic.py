@@ -2,7 +2,7 @@ import os
 import torch
 # from models import Autoformer, Transformer, TimesNet, DLinear, FEDformer, \
 #     Informer, LightTS, Reformer, Pyraformer, PatchTST, ETSformer,\
-#     TiDE, TimeMixer, TSMixer, SegRNN, TemporalFusionTransformer, TimeXer, TimeLLM
+#     TiDE, TimeMixer, TSMixer, SegRNN, TemporalFusionTransformer, TimeXer, TimeLLM, NonstationaryTransformer
 # from models.diffusion import ScoreGrad, CSDI, DiffusionTS, TimeGrad, TimeDiff, NsDiff, TMDM
 
 class Exp_Basic(object):

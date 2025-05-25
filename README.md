@@ -79,38 +79,6 @@ python run_ldm.py --task_name long_term_forecast \
     --d_fusion 256 \
     --model_id ETTh1_test
 
-# 3. Run baseline models with run.py (following Time-Series-Library conventions)
-python run.py --task_name long_term_forecast \
-    --is_training 1 \
-    --model Autoformer \
-    --data ETTh1 \
-    --features M \
-    --seq_len 96 \
-    --label_len 48 \
-    --pred_len 96 \
-    --d_model 512 \
-    --learning_rate 0.0001 \
-    --batch_size 32 \
-    --model_id autoformer_test
-
-# 4. or we can run the script
-bash ./scripts/test.sh
-nohup bash ./scripts/test.sh > ./logs/test.txt 2>&1 &
-```
-Key Arguments Explanation
-- `task_name`: Type of forecasting task [long_term_forecast, few_shot_forecast, zero_shot_forecast, etc.]
-- `is_training`: 1 for training, 0 for testing only
-- `model`: Model name [LDM4TS, Transformer, Autoformer, etc.]
-- `data`: Dataset name [ETTh1, ETTh2, Weather, etc.]
-- `features`: Forecasting task type [M: multivariate, S: univariate]
-- `seq_len`: Input sequence length
-- `pred_len`: Prediction sequence length
-- `d_model`: Model dimension
-- `d_fusion`: Fusion dimension (LDM4TS only)
-- `learning_rate`: Learning rate
-- `batch_size`: Batch size
-- `model_id`: Model ID for saving and logging
-
 ### Forecasting
 ```
 # Long-term Forecasting
@@ -143,22 +111,27 @@ nohup bash ./scripts/ablation/LDM4TS_weather_without_VE.sh > ./logs/LDM4TS_weath
 nohup bash ./scripts/ablation/LDM4TS_weather_without_SEG.sh > ./logs/LDM4TS_weather_without_SEG.txt 2>&1 &
 nohup bash ./scripts/ablation/LDM4TS_weather_without_GAF.sh > ./logs/LDM4TS_weather_without_GAF.txt 2>&1 &
 nohup bash ./scripts/ablation/LDM4TS_weather_without_RP.sh > ./logs/LDM4TS_weather_without_RP.txt 2>&1 &
+...
 
 # Hyper-parameter tuning
 nohup bash ./scripts/ablation/LDM4TS_ETTh1_seqlen.sh > ./logs/LDM4TS_ETTh1_seqlen.txt 2>&1 &
 nohup bash ./scripts/ablation/LDM4TS_ETTh1_dmodel.sh > ./logs/LDM4TS_ETTh1_dmodel.txt 2>&1 &
 nohup bash ./scripts/ablation/LDM4TS_ETTh1_dfusion.sh > ./logs/LDM4TS_ETTh1_dfusion.txt 2>&1 &
+...
 ```
 
 ### Tutorial
 1. Visualization of the Reconstructed Images
-We provide a Jupyter notebook `./tutorial/Vis_Images.ipynb` to visualize the reconstructed multi-view vision representations. You can find the reconstructed images in the folder `./image_visualization/` after running the LDM4TS model if turning on the `save_images` option in the config file.
+We provide a Jupyter notebook `./tutorial/Vis_Images.ipynb` to visualize the reconstructed multi-view vision representations. You can find the reconstructed images in the folder `./image_visualization/` after running the LDM4TS model if turning on the `save_images` option in the config file. You can also run `test.py` to sample the results of all the conversion methods.
 
 2. Visualization of the Forecasting Results
 We provide a Jupyter notebook `./tutorial/Vis_Forecasting.ipynb` to visualize the forecasting results. The notebook will load prediction and ground truth data from `./vis_forecasting/{dataset}/` folder.
 
 3. Visualization of Hyper-parameter Tuning
 We provide a Jupyter notebook `./tutorial/Vis_Hyperparameter.ipynb` to visualize the hyper-parameter tuning results. The notebook will load the results from the `./exp/ablation/` folder to draw the curves.
+
+4. Visualization of Baselines Forecasting
+You can use `Vis_Showcases.ipynb` to visualize the forecasting results of the baseline models compared with our LDM4TS. The notebook will load the results from the `pred_{model_name}.npy` files to draw the plots.
 ...
 
 ## Future work

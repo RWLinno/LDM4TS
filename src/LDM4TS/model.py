@@ -42,33 +42,25 @@ class TimeSeriesPixelEncoder(nn.Module):
         self.interpolation = config.interpolation
         self.save_debug_images = getattr(config, 'save_debug_images', False)
 
-        # GAF parameters
         self.gaf_method = getattr(config, 'gaf_method', 'summation')
         
-        # RP parameters
         self.rp_threshold = getattr(config, 'rp_threshold', 'point')
         self.rp_percentage = getattr(config, 'rp_percentage', 10)
         
-        # STFT parameters
         self.stft_window_size = getattr(config, 'stft_window_size', 128)
         self.stft_hop_length = getattr(config, 'stft_hop_length', 32)
         self.use_log_scale = getattr(config, 'use_log_scale', True)
         
-        # Wavelet parameters
         self.wavelet_type = getattr(config, 'wavelet_type', 'morl')
         
-        # Mel parameters
         self.use_mel = getattr(config, 'use_mel', False)
         self.num_filters = getattr(config, 'num_filters', 32)
         
-        # MTF parameters
         self.mtf_downsample_threshold = getattr(config, 'mtf_downsample_threshold', 256)
         self.use_fast_mode = getattr(config, 'use_fast_mode', False)
         
-        # Performance optimization flags
         self.method_times = {}
         
-        # Initialize resizing function
         interpolation = {
             "bilinear": Image.BILINEAR,
             "nearest": Image.NEAREST,
@@ -87,19 +79,13 @@ class TimeSeriesPixelEncoder(nn.Module):
         x_min = x.min()
         x_max = x.max()
         
-        # Check if range is too small (effectively constant)
         if x_max - x_min < eps:
             return torch.zeros_like(x)
-            
-        # Scale to [0,1] range
         return (x - x_min) / (x_max - x_min + eps)
 
     def segmentation(self, x):
-        """Convert time series to segmented image representation"""
         B, L, D = x.shape
         x = einops.rearrange(x, 'b s d -> b d s')  # [B, D, L]
-        
-        # Calculate padding if needed for periodicity
         pad_left = 0
         if L % self.periodicity != 0:
             pad_left = self.periodicity - L % self.periodicity
