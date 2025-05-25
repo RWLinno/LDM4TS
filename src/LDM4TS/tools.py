@@ -38,16 +38,6 @@ def print_trainable_parameters(model, detail=False, nn_name=""):
     return trainable_params, all_param
 
 def check_numerical_stability(tensor, name=""):
-    """
-    Checks the numerical stability of a tensor.
-
-    Args:
-        tensor (torch.Tensor): The tensor to check.
-        name (str): Name of the tensor for reporting.
-
-    Returns:
-        bool: False if tensor contains NaN or Inf, True otherwise.
-    """
     if torch.isnan(tensor).any() or torch.isinf(tensor).any():
         print(f"Warning: {name} contains NaN or Inf values")
         print(f"Shape: {tensor.shape}")
