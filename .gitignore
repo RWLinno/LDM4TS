@@ -6,6 +6,9 @@ tutorial/image_visualization/
 models/
 scripts/
 logs/
+/src/LDM4TS/prob/configs/
+/src/LDM4TS/prob/results/
+/src/LDM4TS/prob/src/
 
 test_results/
 results/

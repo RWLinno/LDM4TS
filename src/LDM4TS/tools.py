@@ -232,3 +232,14 @@ def save_images(save_dir, images, batch_idx):
         img_tensor = img_tensor.astype(np.uint8)
         img = Image.fromarray(img_tensor)
         img.save(os.path.join(save_dir, f"image_{batch_idx}_{i}.png"))
+
+class Transpose(nn.Module):
+    def __init__(self, *dims, contiguous=False): 
+        super().__init__()
+        self.dims, self.contiguous = dims, contiguous
+
+    def forward(self, x):
+        if self.contiguous: 
+            return x.transpose(*self.dims).contiguous()
+        else: 
+            return x.transpose(*self.dims)
