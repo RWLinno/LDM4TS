@@ -67,11 +67,11 @@ class LDM4TSForecast(ProbForecastExp, LDM4TSParameters):
         self.model = self.model.to(self.device)
     
     def _init_optimizer_and_scheduler(self):
-        """重写父类的优化器初始化方法，使用兼容参数方法"""
-        # 使用模型的get_optimizer_compatible_parameters方法获取兼容的参数列表
+        """Override parent class optimizer initialization method using compatible parameter approach"""
+        # Use model's get_optimizer_compatible_parameters method to get compatible parameter list
         if hasattr(self.model, 'get_optimizer_compatible_parameters'):
             params = self.model.get_optimizer_compatible_parameters()
-            print(f"使用LDM4TS兼容参数初始化优化器，参数数量：{len(params)}")
+            print(f"Initialized optimizer with LDM4TS compatible parameters, parameter count: {len(params)}")
         else:
             params = self.model.parameters()
             
@@ -79,7 +79,7 @@ class LDM4TSForecast(ProbForecastExp, LDM4TSParameters):
             params, **self.optimizer_args
         )
         
-        # 初始化学习率调度器（如果需要）
+        # Initialize learning rate scheduler (if needed)
         if hasattr(self, 'scheduler') and self.scheduler is not None:
             self.scheduler = getattr(
                 torch.optim.lr_scheduler, self.scheduler
@@ -146,7 +146,7 @@ class LDM4TSForecast(ProbForecastExp, LDM4TSParameters):
         # - pred: (B, S, O, N) - shape for probabilistic forecasting
         # - label: (B, O, N)
         
-        # 获取样本数量（使用配置中的值或默认值）
+        # Get sample count (use value from config or default)
         sample_count = getattr(self, "num_samples", 100)
         
         # Generate probabilistic forecasts
@@ -156,17 +156,17 @@ class LDM4TSForecast(ProbForecastExp, LDM4TSParameters):
         # Need to reshape to [B, pred_len, D, sample_times] for metrics
         samples = samples.permute(0, 2, 3, 1)
         
-        # 确保样本维度正确
+        # Ensure sample dimension is correct
         if samples.shape[3] != sample_count:
             print(f"Warning: Expected {sample_count} samples, but got {samples.shape[3]}. Adjusting...")
-            # 如果样本数量不匹配，可能需要调整
+            # If sample count doesn't match, adjustment may be needed
             if samples.shape[3] < sample_count:
-                # 如果样本太少，复制现有样本
+                # If too few samples, replicate existing samples
                 repeat_times = math.ceil(sample_count / samples.shape[3])
                 samples_repeated = samples.repeat(1, 1, 1, repeat_times)
                 samples = samples_repeated[:, :, :, :sample_count]
             else:
-                # 如果样本太多，只取需要的数量
+                # If too many samples, take only needed amount
                 samples = samples[:, :, :, :sample_count]
         
         assert (samples.shape[1], samples.shape[2], samples.shape[3]) == (

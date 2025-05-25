@@ -29,8 +29,8 @@ import torch.multiprocessing as mp
 
 try:
     import wandb
-except:
-    print("Warning: wandb is not installed, some funtionality may not work.")
+except ImportError:
+    print("Warning: wandb is not installed, some functionality may not work.")
 
 
 
@@ -341,15 +341,15 @@ class ProbForecastExp(ForecastExp):
         else:
             print(f"result directory exists: {self.run_save_dir}")
         
-        # 创建可序列化的配置字典
+        # Create serializable configuration dictionary
         config_dict = asdict(self)
         
-        # 处理不可序列化的对象
+        # Handle non-serializable objects
         if "device" in config_dict:
             if isinstance(config_dict["device"], torch.device):
                 config_dict["device"] = str(config_dict["device"])
         
-        # 检查并转换所有可能的torch.device对象
+        # Check and convert all possible torch.device objects
         for key, value in list(config_dict.items()):
             if isinstance(value, torch.device):
                 config_dict[key] = str(value)
@@ -383,21 +383,21 @@ class ProbForecastExp(ForecastExp):
             print(time, *args, flush=True, file=f)
 
     def _resume_run(self, seed):
-        # only train loader rshould be checkedpoint to keep the validation and test consistency
+        # Only train loader should be checkpointed to keep validation and test consistency
         run_checkpoint_filepath = os.path.join(self.run_save_dir, f"run_checkpoint.pth")
         print(f"resuming from {run_checkpoint_filepath}")
 
         check_point = torch.load(run_checkpoint_filepath, map_location=self.device)
 
-        # 加载模型参数，允许部分加载
+        # Load model parameters with partial loading allowed
         self.model.load_state_dict(check_point["model"], strict=False)
         
-        # 处理优化器参数不匹配的情况
+        # Handle optimizer parameter mismatch
         try:
             self.model_optim.load_state_dict(check_point["optimizer"])
         except ValueError as e:
-            print(f"Warning: 优化器状态加载失败，使用当前优化器状态: {str(e)}")
-            # 不加载优化器状态，使用当前初始化的优化器
+            print(f"Warning: Failed to load optimizer state, using current optimizer state: {str(e)}")
+            # Do not load optimizer state, use current initialized optimizer
             pass
             
         self.current_epoch = check_point["current_epoch"]

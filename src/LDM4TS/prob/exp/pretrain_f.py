@@ -1,5 +1,5 @@
 # import codecs
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 import datetime
 import hashlib
 import json
@@ -32,8 +32,6 @@ from torch_timeseries.dataloader import SlidingWindowTS, ETTHLoader, ETTMLoader
 from torch_timeseries.experiments import ForecastExp
 from torch_timeseries.utils import asdict_exc
 import torch.multiprocessing as mp
-
-
 
 @dataclass
 class NsDiffFParameters:

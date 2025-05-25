@@ -1,5 +1,5 @@
 # import codecs
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 import datetime
 import hashlib
 import json
@@ -34,8 +34,6 @@ from torch_timeseries.experiments import ForecastExp
 from torch_timeseries.utils import asdict_exc
 import torch.multiprocessing as mp
 from src.utils.sigma import wv_sigma, wv_sigma_trailing
-
-
 
 @dataclass
 class NsDiffFParameters:
