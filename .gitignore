@@ -1,6 +1,10 @@
 dataset/
-backup/
-tutorial/vis_forecasting/
+tutorial/
+scripts/
+results/
+checkpoints/
+logs/
+*backup*
 *.pyc
 *.pth
 *.pt
