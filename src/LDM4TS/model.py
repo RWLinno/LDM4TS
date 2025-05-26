@@ -325,8 +325,8 @@ class Model(nn.Module):
         B, L, D = x_enc.shape  # [B, L, D] => [32, 96, 7]
 
         # Normalize time series data
-        with self.timer("Normalization"):
-            x_enc, means, stdev = Normalization(x_enc)
+        with self.timer("normalization"):
+            x_enc, means, stdev = normalization(x_enc)
             
         # Patching and embedding
         x_enc_t = x_enc.permute(0, 2, 1)  # [B, D, L] => [32, 7, 96]
