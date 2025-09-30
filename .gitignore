@@ -6,7 +6,7 @@ tutorial/
 models/
 scripts/
 logs/
-/src/LDM4TS/prob/
+src/LDM4TS/prob/
 
 test_results/
 results/
@@ -15,6 +15,7 @@ checkpoints/
 env/
 venv/
 
+.DS_Store
 *.log
 *backup*
 *.pyc
