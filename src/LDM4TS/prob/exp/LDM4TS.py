@@ -2,7 +2,6 @@ from dataclasses import dataclass, field
 import sys
 from typing import List, Dict
 import os
-
 import torch
 from dataclasses import dataclass, asdict, field
 from torch_timeseries.nn.embedding import freq_map
@@ -21,7 +20,6 @@ from tqdm import tqdm
 import concurrent.futures
 from types import SimpleNamespace
 import math
-
 
 @dataclass
 class LDM4TSParameters:

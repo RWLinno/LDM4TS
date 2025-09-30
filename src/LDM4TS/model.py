@@ -13,6 +13,7 @@ import inspect
 import time
 import torch.cuda as cuda
 from contextlib import contextmanager
+import warnings
 
 from layers.models_mae import *
 from layers.Embed import DataEmbedding
@@ -26,9 +27,9 @@ from transformers import BertModel, BertTokenizer
 from diffusers import StableDiffusionPipeline, AutoencoderKL, UNet2DConditionModel
 from diffusers import DDPMScheduler, DDIMScheduler, DPMSolverMultistepScheduler
 
-class LatentDiffusionModel(nn.Module):
+class MMCGUNet(nn.Module):
     def __init__(self, config):
-        super(LatentDiffusionModel, self).__init__()
+        super(MMCGUNet, self).__init__()
         self.config = config
         self.d_ff = config.d_ff
         self.d_ldm = config.d_ldm
@@ -36,50 +37,63 @@ class LatentDiffusionModel(nn.Module):
         self.image_size = config.image_size
         self.use_ddim = getattr(config, 'use_ddim', False)
         self.autoencoder = AutoencoderKL.from_pretrained(
-            "CompVis/stable-diffusion-v1-4", subfolder="vae"
-        ) 
-        self.text_encoder = BertModel.from_pretrained("bert-base-uncased")
-        self.tokenizer = BertTokenizer.from_pretrained("bert-base-uncased")
+            "CompVis/stable-diffusion-v1-4", subfolder="vae", torch_dtype=torch.float16
+        )
+
+        self.text_encoder = None
+        self.tokenizer = None
+        try:
+            self.text_encoder = BertModel.from_pretrained("bert-base-uncased")
+            self.tokenizer = BertTokenizer.from_pretrained("bert-base-uncased")
+        except (RuntimeError, torch.cuda.OutOfMemoryError) as e:
+            warnings.warn(f"BERT initialization failed due to OOM: {e}. Text encoder set to None.")
+            torch.cuda.empty_cache()
 
         if config.freeze_ldm:
             for param in self.autoencoder.parameters():
-                param.requires_grad = False  # Freeze Autoencoder parameters
-            
-            for param in self.text_encoder.parameters():
-                param.requires_grad = False  # Freeze Text Encoder parameters
-        
+                param.requires_grad = False
+            if self.text_encoder is not None:
+                for param in self.text_encoder.parameters():
+                    param.requires_grad = False
+
         self.unet = UNet2DConditionModel(
             sample_size=self.image_size,
             in_channels=4,
             out_channels=4,
-            layers_per_block=self.unet_layers, 
-            #block_out_channels=(32,64,128), # we do previous experiments using this
-            block_out_channels=(8,24,32), 
+            layers_per_block=self.unet_layers,
+            block_out_channels=(8, 24, 32),
             down_block_types=("DownBlock2D", "AttnDownBlock2D", "AttnDownBlock2D"),
             up_block_types=("AttnUpBlock2D", "AttnUpBlock2D", "UpBlock2D"),
             attention_head_dim=4,
             use_linear_projection=True,
-            cross_attention_dim=256,
+            cross_attention_dim=self.d_ldm,
             norm_num_groups=8
         )
-        
         self.freq_embedding_projection = nn.Sequential(
             nn.Linear(config.freq_embedding_dim, self.d_ldm),
             nn.LayerNorm(self.d_ldm),
-            nn.ReLU()
+            nn.GELU(),
+            nn.Dropout(0.1)
         )
-        
-        self.text_projection = nn.Sequential(
-            nn.Linear(self.d_ff, self.d_ldm),
-            nn.LayerNorm(self.d_ldm),
-            nn.ReLU()
-        )
-        
+        if self.text_encoder is not None:
+            self.text_projection = nn.Sequential(
+                nn.Linear(self.d_ff, self.d_ldm),
+                nn.LayerNorm(self.d_ldm),
+                nn.GELU(),
+                nn.Dropout(0.1)
+            )
+        else:
+            self.text_projection = None
         self.fusion_layer = nn.Sequential(
+            nn.Linear(self.d_ldm * 2, self.d_ldm * 2),
+            nn.LayerNorm(self.d_ldm * 2),
+            nn.GELU(),
+            nn.Dropout(0.1),
             nn.Linear(self.d_ldm * 2, self.d_ldm),
             nn.LayerNorm(self.d_ldm),
-            nn.ReLU()
+            nn.GELU()
         )
+        self.auxiliary_weight = nn.Parameter(torch.tensor(0.1))
         
         if self.use_ddim:
             self.scheduler = DDIMScheduler(
@@ -99,9 +113,44 @@ class LatentDiffusionModel(nn.Module):
                 prediction_type="epsilon"
             )
         self.inference_steps = getattr(config, 'inference_steps', 50)
+    
+    def _create_autoencoder(self):
+        class Autoencoder(nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.encoder = nn.Sequential(
+                    nn.Conv2d(3, 32, 4, 2, 1),
+                    nn.ReLU(),
+                    nn.Conv2d(32, 64, 4, 2, 1),
+                    nn.ReLU(),
+                    nn.Conv2d(64, 4, 3, 1, 1)
+                )
+                self.decoder = nn.Sequential(
+                    nn.Conv2d(4, 64, 3, 1, 1),
+                    nn.ReLU(),
+                    nn.ConvTranspose2d(64, 32, 4, 2, 1),
+                    nn.ReLU(),
+                    nn.ConvTranspose2d(32, 3, 4, 2, 1),
+                    nn.Sigmoid()
+                )
+            
+            def encode(self, x):
+                class LatentDist:
+                    def __init__(self, latent):
+                        self.latent = latent
+                    def sample(self):
+                        return self.latent
+                return LatentDist(self.encoder(x))
+            
+            def decode(self, x):
+                class Sample:
+                    def __init__(self, sample):
+                        self.sample = sample
+                return Sample(self.decoder(x))
+        
+        return Autoencoder()
 
     def _initialize_buffers(self, device):
-        """Initialize or update cached tensors"""
         if not hasattr(self, 'alphas') or self.alphas.device != device:
             self.scheduler.alphas_cumprod = self.scheduler.alphas_cumprod.to(device)
             timesteps = torch.arange(self.scheduler.num_train_timesteps, device=device)
@@ -122,18 +171,28 @@ class LatentDiffusionModel(nn.Module):
             self._initialize_buffers(device)
         
         with torch.no_grad():
-            latent_dist = self.autoencoder.encode(image_input).latent_dist
-            latent = latent_dist.sample()
-            latent = latent * 0.18215
-
-        if TC is not None:
-            tokenized = self.tokenizer(TC, return_tensors="pt", padding=True, truncation=True).to(device)
-            text_inputs = self.text_encoder(**tokenized).last_hidden_state
-            text_embeddings = torch.mean(text_inputs, dim=1)
-            text_embeddings = self.text_projection(text_embeddings)
+            if hasattr(self.autoencoder, 'encode'):
+                latent_dist = self.autoencoder.encode(image_input).latent_dist
+                latent = latent_dist.sample()
+                latent = latent * 0.18215
+            else:
+                latent = self.autoencoder.encoder(image_input)
+        if TC is not None and self.text_encoder is not None and self.tokenizer is not None and self.text_projection is not None:
+            try:
+                with torch.no_grad():
+                    tokenized = self.tokenizer(TC, return_tensors="pt", padding=True, truncation=True).to(device)
+                    text_inputs = self.text_encoder(**tokenized).last_hidden_state
+                    text_embeddings = torch.mean(text_inputs, dim=1)
+                    if text_embeddings.size(-1) != self.d_ff:
+                        if not hasattr(self, 'bert_adapter'):
+                            self.bert_adapter = nn.Linear(text_embeddings.size(-1), self.d_ff).to(device)
+                        text_embeddings = self.bert_adapter(text_embeddings)
+                    text_embeddings = self.text_projection(text_embeddings)
+            except Exception as e:
+                warnings.warn(f"Text processing failed: {e}. Using zero embeddings.")
+                text_embeddings = torch.zeros(B, self.d_ldm, device=device)
         else:
             text_embeddings = torch.zeros(B, self.d_ldm, device=device)
-
         if FC is not None:
             freq_embeddings = self.freq_embedding_projection(FC)
         else:
@@ -141,13 +200,11 @@ class LatentDiffusionModel(nn.Module):
     
         if text_embeddings.size(0) == 1 and freq_embeddings.size(0) > 1:
             text_embeddings = text_embeddings.repeat(freq_embeddings.size(0), 1)
-        
         combined_embeddings = torch.cat([text_embeddings, freq_embeddings], dim=1)
         combined_embeddings = self.fusion_layer(combined_embeddings)
         conditioning = combined_embeddings.unsqueeze(1)
         
         latents = latent.clone()
-
         if self.use_ddim:
             self.scheduler.set_timesteps(self.inference_steps, device=device)
             timesteps = torch.randint(0, self.inference_steps, size=(B,), device=device).long()
@@ -161,9 +218,10 @@ class LatentDiffusionModel(nn.Module):
 
         noise = torch.randn_like(latents)
         noisy_latents = self.scheduler.add_noise(latents, noise, timesteps)
-        
         noise_pred = self.unet(noisy_latents, timesteps, encoder_hidden_states=conditioning).sample
-        
+        auxiliary_loss = 0.0
+        if self.training:
+            auxiliary_loss = F.mse_loss(noise_pred, noise) * self.auxiliary_weight
         result_latents = []
         for i in range(B):
             step_output = self.scheduler.step(
@@ -174,10 +232,14 @@ class LatentDiffusionModel(nn.Module):
             result_latents.append(step_output.prev_sample)
         
         latents = torch.cat(result_latents, dim=0)
-        
         with torch.no_grad():
-            reconstructed_image = self.autoencoder.decode(latents / 0.18215).sample
+            if hasattr(self.autoencoder, 'decode'):
+                reconstructed_image = self.autoencoder.decode(latents / 0.18215).sample
+            else:
+                reconstructed_image = self.autoencoder.decoder(latents)
         
+        if self.training:
+            return reconstructed_image, auxiliary_loss
         return reconstructed_image
 
 class Model(nn.Module):
@@ -188,20 +250,16 @@ class Model(nn.Module):
         self.seq_len = config.seq_len
         self.out_dim = config.c_out
         self.align_const = config.align_const
-        
-        self.enable_memory_tracking = False  # Enable memory tracking
-        self.output_type = "full" # for ablation
-
+        self.enable_memory_tracking = False
+        self.output_type = "without_TC"
         config.description = config.content
-        print("Dataset description:", config.description)
-        config.freq_embedding_dim = config.enc_in * config.seq_len + 2
+        print("MMVC Framework - Dataset description:", config.description)
+        config.freq_embedding_dim = config.enc_in * config.seq_len + 4
         self.config = config
         
         self.mapping = nn.Linear(config.enc_in, self.out_dim)
-        self.vision_encoder = TimeSeriesPixelEncoder(config)
-
+        self.mt2v_encoder = MT2VEncoder(config)
         self.output_head = OutputHead(config)
-
         self.temporal_encoder = Encoder(
             [
                 EncoderLayer(
@@ -228,53 +286,51 @@ class Model(nn.Module):
         self.temporal_head = FlattenHead(
             self.out_dim, self.head_nf, config.pred_len, head_dropout=config.dropout
         )
-
-        # Description text of the data
-        self.text_transformer = BertModel.from_pretrained('bert-base-uncased')
-
-        # FFT Transformer for frequency domain
-        self.fft_transformer = FFTTransformer(config)
-
-        # Initialize diffusion model encoder
-        self.diffusion_encoder = LatentDiffusionModel(config)
-
-        # Patching and embedding
+        self.text_transformer = None
+        try:
+            self.text_transformer = BertModel.from_pretrained('bert-base-uncased')
+        except (RuntimeError, torch.cuda.OutOfMemoryError) as e:
+            warnings.warn(f"Text transformer initialization failed due to OOM: {e}. Text transformer set to None.")
+            self.text_transformer = None
+            torch.cuda.empty_cache()
+        
+        self.ocd_frequency_processor = FFTTransformer(config)
+        self.diffusion_encoder = MMCGUNet(config)
         self.patch_embedding = PatchEmbedding(
             config.d_model, config.patch_len, config.stride, config.padding, config.dropout
         )
-
+        
         self.gate_dim = config.d_fusion
-        self.gate = nn.Sequential(
+        self.uagf_gate = nn.Sequential(
             nn.Linear(config.c_out * 2, self.gate_dim),
             nn.LayerNorm(self.gate_dim),
             nn.GELU(),
             nn.Dropout(0.1),
-            nn.Linear(self.gate_dim, self.gate_dim),
-            nn.LayerNorm(self.gate_dim), 
+            nn.Linear(self.gate_dim, self.gate_dim // 2),
+            nn.LayerNorm(self.gate_dim // 2),
             nn.GELU(),
             nn.Dropout(0.1),
-            nn.Linear(self.gate_dim, 2),
-            nn.Sigmoid()
+            nn.Linear(self.gate_dim // 2, 2)
         )
-
+        num_heads = 1
+        if config.c_out >= 8:
+            for i in range(min(8, config.c_out), 0, -1):
+                if config.c_out % i == 0:
+                    num_heads = i
+                    break
+        
+        self.cross_view_attention = nn.MultiheadAttention(
+            embed_dim=config.c_out,
+            num_heads=num_heads,
+            dropout=0.1
+        )
+        
+        self._init_uagf_weights()
         self._init_weights()
         self._freeze_components()
 
-        # self.timing_stats = {}
-        # self.memory_stats = {}
-        # print_trainable_parameters(self.diffusion_encoder, nn="diffusion_encoder")
-        # print_trainable_parameters(self.vision_encoder, nn="vision_encoder")
-        # print_trainable_parameters(self.output_head, nn="output_head")
-        # print_trainable_parameters(self.temporal_encoder, nn="temporal_encoder")
-        # print_trainable_parameters(self.temporal_head, nn="temporal_head")
-        # print_trainable_parameters(self.text_transformer, nn="text_transformer")
-        # print_trainable_parameters(self.fft_transformer, nn="fft_transformer")
-        # print_trainable_parameters(self.fusion_layer, nn="fusion_layer")
-        # print_trainable_parameters(self.gate, nn="gate")
-
     @contextmanager
     def timer(self, name):
-        """Timer context manager"""
         if not self.enable_memory_tracking:
             yield
             return
@@ -286,15 +342,12 @@ class Model(nn.Module):
         finally:
             end = time.time()
             end_mem = cuda.memory_allocated()
-            
             if name not in self.timing_stats:
                 self.timing_stats[name] = []
                 self.memory_stats[name] = []
-                
             self.timing_stats[name].append(end - start)
-            self.memory_stats[name].append((end_mem - start_mem) / 1024**2)  # MB
-            
-            print(f"{name}: Time={end-start:.3f}s, Memory={self.memory_stats[name][-1]:.1f}MB")
+            self.memory_stats[name].append((end_mem - start_mem) / 1024**2)
+            print(f"LDM4TS {name}: Time={end-start:.3f}s, Memory={self.memory_stats[name][-1]:.1f}MB")
 
     @staticmethod
     def safe_resize(size, interpolation):
@@ -309,40 +362,43 @@ class Model(nn.Module):
         for m in self.modules():
             if isinstance(m, nn.Linear):
                 try:
-                    nn.init.xavier_normal_(m.weight)
+                    nn.init.xavier_uniform_(m.weight)
                     if m.bias is not None:
-                        nn.init.constant_(m.bias, 0)
+                        nn.init.zeros_(m.bias)
                 except:
-                    print(m, "xavier_normal_ failed")
+                    print(m, "xavier_uniform_ failed")
             elif isinstance(m, nn.LayerNorm):
-                nn.init.constant_(m.weight, 1)
-                nn.init.constant_(m.bias, 0)
+                nn.init.ones_(m.weight)
+                nn.init.zeros_(m.bias)
+            elif isinstance(m, nn.Conv2d):
+                nn.init.kaiming_normal_(m.weight, mode='fan_out', nonlinearity='relu')
+                if m.bias is not None:
+                    nn.init.zeros_(m.bias)
+                    
+    def _init_uagf_weights(self):
+        for module in self.uagf_gate:
+            if isinstance(module, nn.Linear):
+                nn.init.xavier_uniform_(module.weight)
+                if module.bias is not None:
+                    nn.init.zeros_(module.bias)
 
     def forecast(self, x_enc, x_mark_enc, x_dec, x_mark_dec):
         return self.forward(x_enc, x_mark_enc, x_dec, x_mark_dec)
 
     def forward(self, x_enc, x_mark_enc=None, x_dec=None, x_mark_dec=None, mask=None):
-        B, L, D = x_enc.shape  # [B, L, D] => [32, 96, 7]
-
-        # Normalize time series data
-        with self.timer("Normalization"):
-            x_enc, means, stdev = Normalization(x_enc)
+        B, L, D = x_enc.shape
+        with self.timer("normalization"):
+            means = x_enc.mean(1, keepdim=True).detach()
+            x_enc = x_enc - means
+            stdev = torch.sqrt(torch.var(x_enc, dim=1, keepdim=True, unbiased=False) + 1e-5)
+            x_enc = x_enc / stdev
             
-        # Patching and embedding
-        x_enc_t = x_enc.permute(0, 2, 1)  # [B, D, L] => [32, 7, 96]
-        patches, n_vars = self.patch_embedding(x_enc_t)  # [BxD=224, n_vars=12, d_model=256]
-
-        # Convert time series data to image data
-        # [B, 1, img_size, img_size]
-        with self.timer("Vision Encoding"):
-            images_seg = self.vision_encoder(x_enc_t, method='seg', save_images=self.config.save_images)
-            images_gaf = self.vision_encoder(x_enc_t, method='gaf', save_images=self.config.save_images)
-            images_rp = self.vision_encoder(x_enc_t, method='rp', save_images=self.config.save_images)
-            # images_stft = self.vision_encoder(x_enc_t, method='stft', save_images=self.config.save_images)
-            # images_wavelet = self.vision_encoder(x_enc_t, method='wavelet', save_images=self.config.save_images)
-            # images_mel = self.vision_encoder(x_enc_t, method='mel', save_images=self.config.save_images)
-            # images_mtf = self.vision_encoder(x_enc_t, method='mtf', save_images=self.config.save_images)
-
+        x_enc_t = x_enc.permute(0, 2, 1)
+        patches, n_vars = self.patch_embedding(x_enc_t)
+        with self.timer("mt2v_transformation"):
+            images_seg = self.mt2v_encoder(x_enc_t, method='seg', save_images=self.config.save_images)
+            images_gaf = self.mt2v_encoder(x_enc_t, method='gaf', save_images=self.config.save_images)
+            images_rp = self.mt2v_encoder(x_enc_t, method='rp', save_images=self.config.save_images)
         if self.output_type == "without_seg":
             images_seg = torch.zeros_like(images_seg)
         if self.output_type == "without_gaf":
@@ -350,77 +406,83 @@ class Model(nn.Module):
         if self.output_type == "without_rp":
             images_rp = torch.zeros_like(images_rp)
 
-        # Overlap the channels of images and transform the image to latent space
-        # [B, 3, img_size, img_size]        
-        image_output = torch.cat([images_seg, images_gaf, images_rp], dim=1)  # [32, 27, 64, 64]
+        multi_view_images = torch.cat([images_seg, images_gaf, images_rp], dim=1)
         
-        # Generate the condition of the diffusion model
-        freq_embedding = self.fft_transformer(x_enc.view(B, -1))  # [B, 2*DL+2] => [32, 674]
-        prompt = generate_description(x_enc, self.config.description, self.pred_len, self.seq_len)
-
-        # Reconstruct the image using latent diffusion model => [B, 3, img_size, img_size]
-        self.use_ddim = True
-        self.inference_steps = 20  # Reduce inference steps
-        
-        if self.output_type == 'without_ldm':  # Whether to use LDM reconstructed image modality
-            image_reconstructed = image_output
-        else:
-            with torch.no_grad():
-                if self.output_type == 'without_FC':
-                    image_reconstructed = self.diffusion_encoder(image_output, TC=prompt, FC=None)
-                elif self.output_type == 'without_TC':
-                    image_reconstructed = self.diffusion_encoder(image_output, TC=None, FC=freq_embedding)
-                else:
-                    image_reconstructed = self.diffusion_encoder(image_output, TC=prompt, FC=freq_embedding)
-        
-        # Forecast time series data using the reconstructed image => [B, D, pred_len]
-        visual_output_flat = self.output_head(image_reconstructed)  # [B, pred_len * out_dim]
-        visual_output = visual_output_flat.view(B, self.pred_len, self.out_dim)  # [B, pred_len, out_dim]
-
-        # temporal projection
-        temporal_features, attns = self.temporal_encoder(patches)  # [BxD=224, channels=12, d_dim=256]
-        temporal_features = temporal_features.view(-1, n_vars, temporal_features.size(-2), temporal_features.size(-1))  # [32, 7, 12, 256]
-        temporal_features = temporal_features.permute(0, 1, 3, 2)  # [32, 7, 256, 12]
-        temporal_output = self.temporal_head(temporal_features).permute(0, 2, 1)  # [32, 7, 96] => [B=32, pred_len=96, out_dim=7]
+        with self.timer("ocd_processing"):
+            freq_conditioning = self.ocd_frequency_processor(x_enc.view(B, -1))
             
-        if self.output_type == 'without_TE':
-            output = visual_output
-        elif self.output_type == 'without_VE':
-            output = temporal_output
-        elif self.output_type == 'whathappen':
-            output = visual_output + temporal_output
-        else:
-            # we only use this, outside of the ablation
-            gate_input = torch.cat([temporal_output, visual_output], dim=-1)
-            gate_weights = self.gate(gate_input)
-            output = gate_weights[:, :, 0:1] * temporal_output + gate_weights[:, :, 1:2] * visual_output
-    
-        # Denormalize the output        
-        output = output * (stdev[:, 0, :].unsqueeze(1).repeat(1, self.pred_len, 1))
-        output = output + (means[:, 0, :].unsqueeze(1).repeat(1, self.pred_len, 1))
+            if self.output_type == "without_FC":
+                text_conditioning = generate_description(x_enc, self.config.description, self.pred_len, self.seq_len)
+            else:
+                text_conditioning = None
 
-        return output  # [batch, pred_len, c_out]
+        with self.timer("ldm_completion"):
+            auxiliary_loss = 0.0
+            if self.output_type == 'without_ldm':
+                completed_visual_features = multi_view_images
+            else:
+                if self.training:
+                    if self.output_type == 'without_FC':
+                        completed_visual_features, auxiliary_loss = self.diffusion_encoder(multi_view_images, TC=text_conditioning, FC=None)
+                    elif self.output_type == 'without_TC':
+                        completed_visual_features, auxiliary_loss = self.diffusion_encoder(multi_view_images, TC=None, FC=freq_conditioning)
+                    else:
+                        completed_visual_features, auxiliary_loss = self.diffusion_encoder(multi_view_images, TC=text_conditioning, FC=freq_conditioning)
+                else:
+                    with torch.no_grad():
+                        if self.output_type == 'without_FC':
+                            completed_visual_features = self.diffusion_encoder(multi_view_images, TC=text_conditioning, FC=None)
+                        elif self.output_type == 'without_TC':
+                            completed_visual_features = self.diffusion_encoder(multi_view_images, TC=None, FC=freq_conditioning)
+                        else:
+                            completed_visual_features = self.diffusion_encoder(multi_view_images, TC=text_conditioning, FC=freq_conditioning)
+        
+        visual_output_flat = self.output_head(completed_visual_features)
+        visual_predictions = visual_output_flat.view(B, self.pred_len, self.out_dim)
+
+        temporal_features, attns = self.temporal_encoder(patches)
+        temporal_features = temporal_features.view(-1, n_vars, temporal_features.size(-2), temporal_features.size(-1))
+        temporal_features = temporal_features.permute(0, 1, 3, 2)
+        temporal_predictions = self.temporal_head(temporal_features).permute(0, 2, 1)
+        with self.timer("uagf_fusion"):
+            if self.output_type == 'without_TE':
+                final_predictions = visual_predictions
+            elif self.output_type == 'without_VE':
+                final_predictions = temporal_predictions
+            elif self.output_type == 'simple_add':
+                final_predictions = visual_predictions + temporal_predictions
+            else:
+                temporal_enhanced, _ = self.cross_view_attention(temporal_predictions, temporal_predictions, temporal_predictions)
+                visual_enhanced, _ = self.cross_view_attention(visual_predictions, visual_predictions, visual_predictions)
+                temporal_cross, _ = self.cross_view_attention(temporal_enhanced, visual_enhanced, visual_enhanced)
+                visual_cross, _ = self.cross_view_attention(visual_enhanced, temporal_enhanced, temporal_enhanced)
+                temporal_final = temporal_predictions + 0.1 * temporal_cross
+                visual_final = visual_predictions + 0.1 * visual_cross
+                gate_input = torch.cat([temporal_final, visual_final], dim=-1)
+                gate_logits = self.uagf_gate(gate_input)
+                gate_weights = F.softmax(gate_logits, dim=-1)
+                final_predictions = gate_weights[:, :, 0:1] * temporal_final + gate_weights[:, :, 1:2] * visual_final
+        final_predictions = final_predictions * (stdev[:, 0, :].unsqueeze(1).repeat(1, self.pred_len, 1))
+        final_predictions = final_predictions + (means[:, 0, :].unsqueeze(1).repeat(1, self.pred_len, 1))
+
+        if self.training and hasattr(self, 'auxiliary_loss') and auxiliary_loss > 0:
+            return final_predictions, auxiliary_loss
+        return final_predictions
 
     def _freeze_components(self):
-        """Freeze pretrained model components that are not required to be trained"""
-        # 1. Freeze most components in the Diffusion model
         if hasattr(self.diffusion_encoder, 'autoencoder'):
             for param in self.diffusion_encoder.autoencoder.parameters():
                 param.requires_grad = False
-        if hasattr(self.diffusion_encoder, 'text_encoder'):
+        if hasattr(self.diffusion_encoder, 'text_encoder') and self.diffusion_encoder.text_encoder is not None:
             for param in self.diffusion_encoder.text_encoder.parameters():
                 param.requires_grad = False
-        # Only train UNet attention layers
         for name, param in self.diffusion_encoder.unet.named_parameters():
             if "attn" not in name:
                 param.requires_grad = False
-            
-        # 2. Freeze other pretrained models
-        for param in self.text_transformer.parameters():
-            param.requires_grad = False
-        
-        # 3. Freeze specific layers in the vision encoder
-        for name, param in self.vision_encoder.named_parameters():
+        if self.text_transformer is not None:
+            for param in self.text_transformer.parameters():
+                param.requires_grad = False
+        for name, param in self.mt2v_encoder.named_parameters():
             if "input_resize" in name or "normalize" in name:
                 param.requires_grad = False
 
@@ -429,13 +491,29 @@ class FlattenHead(nn.Module):
         super().__init__()
         self.n_vars = n_vars
         self.flatten = nn.Flatten(start_dim=-2)
-        self.linear = nn.Linear(nf, target_window)
-        self.dropout = nn.Dropout(head_dropout)
+        hidden_dim = max(nf // 2, target_window)
+        self.projection = nn.Sequential(
+            nn.Linear(nf, hidden_dim),
+            nn.LayerNorm(hidden_dim),
+            nn.GELU(),
+            nn.Dropout(head_dropout),
+            nn.Linear(hidden_dim, target_window)
+        )
+        self._init_weights()
+        
+    def _init_weights(self):
+        for m in self.modules():
+            if isinstance(m, nn.Linear):
+                nn.init.xavier_uniform_(m.weight)
+                if m.bias is not None:
+                    nn.init.zeros_(m.bias)
+            elif isinstance(m, nn.LayerNorm):
+                nn.init.ones_(m.weight)
+                nn.init.zeros_(m.bias)
 
-    def forward(self, x):  # x: [bs x nvars x d_model x patch_num]
+    def forward(self, x):
         x = self.flatten(x)
-        x = self.linear(x)
-        x = self.dropout(x)
+        x = self.projection(x)
         return x
 
 class OutputHead(nn.Module):
@@ -443,16 +521,38 @@ class OutputHead(nn.Module):
         super(OutputHead, self).__init__()
         self.pred_len = config.pred_len
         self.out_dim = config.c_out
-        self.conv1 = nn.Conv2d(3, config.pred_len, kernel_size=3, padding=1)
-        self.conv2 = nn.Linear(config.image_size * config.image_size, self.out_dim)
-        self.bn = nn.BatchNorm2d(self.pred_len)
-        self.relu = nn.LeakyReLU(0.1)
+        self.conv1 = nn.Conv2d(3, config.pred_len, kernel_size=3, padding=1, bias=False)
+        self.bn1 = nn.BatchNorm2d(config.pred_len)
+        hidden_dim = config.image_size * config.image_size // 4
+        self.feature_proj = nn.Sequential(
+            nn.Linear(config.image_size * config.image_size, hidden_dim),
+            nn.LayerNorm(hidden_dim),
+            nn.GELU(),
+            nn.Dropout(0.1),
+            nn.Linear(hidden_dim, self.out_dim)
+        )
+        self.activation = nn.GELU()
+        self.dropout = nn.Dropout(0.1)
+        self._init_weights()
+
+    def _init_weights(self):
+        for m in self.modules():
+            if isinstance(m, nn.Conv2d):
+                nn.init.kaiming_normal_(m.weight, mode='fan_out', nonlinearity='relu')
+            elif isinstance(m, nn.Linear):
+                nn.init.xavier_uniform_(m.weight)
+                if m.bias is not None:
+                    nn.init.zeros_(m.bias)
+            elif isinstance(m, (nn.BatchNorm2d, nn.LayerNorm)):
+                nn.init.ones_(m.weight)
+                nn.init.zeros_(m.bias)
 
     def forward(self, x):
         batch_size, channels, height, width = x.size()
         x = self.conv1(x)
-        x = self.bn(x)
-        x = self.relu(x)
-        x = self.conv2(x.view(batch_size, self.pred_len, -1))
-        x = self.relu(x)
+        x = self.bn1(x)
+        x = self.activation(x)
+        x = self.dropout(x)
+        x = x.view(batch_size, self.pred_len, -1)
+        x = self.feature_proj(x)
         return x

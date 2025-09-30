@@ -1,4 +1,3 @@
-# import codecs
 from dataclasses import asdict, dataclass
 import datetime
 import hashlib
@@ -35,7 +34,6 @@ except ImportError:
 
 
 def update_metrics(preds, truths, metrics):
-    """Function to update metrics in a separate process."""
     metrics.update(preds, truths)
 
 

@@ -1,14 +1,12 @@
 __pycache__/
 
 dataset/
-tutorial/image_visualization/
+tutorial/
 
 models/
 scripts/
 logs/
-/src/LDM4TS/prob/configs/
-/src/LDM4TS/prob/results/
-/src/LDM4TS/prob/src/
+/src/LDM4TS/prob/
 
 test_results/
 results/
