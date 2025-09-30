@@ -1,5 +1,7 @@
 # LDM4TS: Vision-Enhanced Time Series Forecasting via Latent Diffusion Models
 
+🔥🔥🔥 We updated the **V2** branch as the core code for the under review phase of the paper. The latest code is exposed after the article is accepted. 🔥🔥🔥
+
 ### Environment
 We implement the experiments on a Linux Server with CUDA 12.2 equipped with 4x A6000 GPUs.
 Install Python>=3.8 with Pytorch>=1.4.4. For convenience, execute the following command.
