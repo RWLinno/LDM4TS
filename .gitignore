@@ -1,12 +1,12 @@
 __pycache__/
 
 dataset/
-tutorial/
+./tutorial/
 
-models/
-scripts/
-logs/
-src/LDM4TS/prob/
+/models/
+/scripts/
+/logs/
+/src/LDM4TS/prob/
 
 test_results/
 results/
