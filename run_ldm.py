@@ -83,7 +83,7 @@ if __name__ == '__main__':
     parser.add_argument('--unet_layers', type=int, default=1, help='number of layers in unet') # ablation
     parser.add_argument('--d_ldm', type=int, default=256, help='hidden dimension of ldm') # ablation
     parser.add_argument('--d_fusion', type=int, default=256, help='hidden dimension of ldm') # ablation
-    parser.add_argument('--d_model', type=int, default=256, help='dimension of model') # ablation
+    parser.add_argument('--d_model', type=int, default=128, help='dimension of model') # ablation
     
     parser.add_argument('--output_type', type=str, default='full', help='output type using for ablation study')
     parser.add_argument('--expand', type=int, default=2, help='expansion factor for Mamba')
@@ -93,7 +93,7 @@ if __name__ == '__main__':
     parser.add_argument('--enc_in', type=int, default=7, help='encoder input size')
     parser.add_argument('--dec_in', type=int, default=7, help='decoder input size')
     parser.add_argument('--c_out', type=int, default=7, help='output size')
-    parser.add_argument('--n_heads', type=int, default=8, help='num of heads')
+    parser.add_argument('--n_heads', type=int, default=2, help='num of heads')
     parser.add_argument('--e_layers', type=int, default=2, help='num of encoder layers')
     parser.add_argument('--d_layers', type=int, default=1, help='num of decoder layers')
     parser.add_argument('--d_ff', type=int, default=768, help='dimension of fcn') # for each llm
