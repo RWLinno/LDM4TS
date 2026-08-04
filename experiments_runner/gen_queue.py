@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Generate experiment queue JSONL for the LDM4TS scheduler.
+
+Emits P0.1 (full model, ETTh1+Weather, 4 horizons) and P1.1 (main tables, 3 seeds,
+all 6 datasets, 4 horizons) that need NO new code. VAE/TC controls (P0.3/P0.4) are
+added later once their model variants are implemented.
+"""
+import json
+import sys
+
+# dataset: (data_flag, root_path, data_file, enc_in/c_out)
+DATASETS = {
+    "ETTh1": ("ETTh1", "./dataset/ETT-small/", "ETTh1.csv", 7),
+    "ETTh2": ("ETTh2", "./dataset/ETT-small/", "ETTh2.csv", 7),
+    "ETTm1": ("ETTm1", "./dataset/ETT-small/", "ETTm1.csv", 7),
+    "ETTm2": ("ETTm2", "./dataset/ETT-small/", "ETTm2.csv", 7),
+    "Weather": ("custom", "./dataset/weather/", "weather.csv", 21),
+    "Exchange": ("custom", "./dataset/exchange_rate/", "exchange_rate.csv", 8),
+    "ECL": ("custom", "./dataset/electricity/", "electricity.csv", 321),
+    "Traffic": ("custom", "./dataset/traffic/", "traffic.csv", 862),
+    "ILI": ("custom", "./dataset/illness/", "national_illness.csv", 7),
+}
+
+# ILI uses shorter horizons by convention
+HORIZONS = {"ILI": [24, 36, 48, 60]}
+DEFAULT_HORIZONS = [96, 192, 336, 720]
+DEFAULT_SEQ = 96
+ILI_SEQ = 36
+
+
+def base_args(name, pred_len, seq_len, seed, output_type="full", extra=None):
+    flag, root, dfile, cin = DATASETS[name]
+    args = [
+        "--task_name", "long_term_forecast", "--is_training", "1",
+        "--model_id", f"{name}_{seq_len}_{pred_len}_s{seed}_{output_type}",
+        "--model", "LDM4TS", "--data", flag,
+        "--root_path", root, "--data_path", dfile, "--features", "M",
+        "--seq_len", str(seq_len), "--label_len", str(seq_len // 2),
+        "--pred_len", str(pred_len),
+        "--enc_in", str(cin), "--dec_in", str(cin), "--c_out", str(cin),
+        "--d_model", "128", "--d_ldm", "256", "--d_fusion", "256",
+        "--e_layers", "2", "--n_heads", "2",
+        "--train_epochs", "10", "--batch_size", "32", "--num_workers", "4",
+        "--itr", "1", "--des", "IF", "--output_type", output_type,
+        "--inference_steps", "20", "--seed", str(seed),
+    ]
+    if extra:
+        args += extra
+    return args
+
+
+def emit(f, exp_id, purpose, reviewers, seed, data_file, args):
+    f.write(json.dumps({
+        "exp_id": exp_id, "purpose": purpose, "reviewers": reviewers,
+        "seed": seed, "data_file": data_file, "args": args,
+    }) + "\n")
+
+
+def main():
+    which = sys.argv[1] if len(sys.argv) > 1 else "p01"
+    out = sys.argv[2] if len(sys.argv) > 2 else f"experiments_runner/queue_{which}.jsonl"
+
+    with open(out, "w") as f:
+        if which == "p01":
+            # P0.1: full model sanity, ETTh1 + Weather, 4 horizons, seed 1
+            for name in ["ETTh1", "Weather"]:
+                seq = DEFAULT_SEQ
+                for pl in DEFAULT_HORIZONS:
+                    _, root, dfile, _ = DATASETS[name]
+                    emit(f, f"p01_{name}_pl{pl}_s1",
+                         "P0.1 full-path main run", "R1.6,R1.7,R7.2", 1,
+                         root + dfile, base_args(name, pl, seq, 1))
+        elif which == "p11":
+            # P1.1: main tables, 3 seeds, all datasets, 4 horizons
+            for name in DATASETS:
+                seq = ILI_SEQ if name == "ILI" else DEFAULT_SEQ
+                horizons = HORIZONS.get(name, DEFAULT_HORIZONS)
+                _, root, dfile, _ = DATASETS[name]
+                for seed in [1, 2, 3]:
+                    for pl in horizons:
+                        emit(f, f"p11_{name}_pl{pl}_s{seed}",
+                             "P1.1 main table multi-seed", "R1.12,R5.3,R7.9", seed,
+                             root + dfile, base_args(name, pl, seq, seed))
+    print(f"wrote {out}")
+
+
+if __name__ == "__main__":
+    main()
