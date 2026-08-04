@@ -93,7 +93,6 @@ class MMCGUNet(nn.Module):
             nn.LayerNorm(self.d_ldm),
             nn.GELU()
         )
-        self.auxiliary_weight = nn.Parameter(torch.tensor(0.1))
         
         if self.use_ddim:
             self.scheduler = DDIMScheduler(
@@ -219,9 +218,6 @@ class MMCGUNet(nn.Module):
         noise = torch.randn_like(latents)
         noisy_latents = self.scheduler.add_noise(latents, noise, timesteps)
         noise_pred = self.unet(noisy_latents, timesteps, encoder_hidden_states=conditioning).sample
-        auxiliary_loss = 0.0
-        if self.training:
-            auxiliary_loss = F.mse_loss(noise_pred, noise) * self.auxiliary_weight
         result_latents = []
         for i in range(B):
             step_output = self.scheduler.step(
@@ -232,14 +228,15 @@ class MMCGUNet(nn.Module):
             result_latents.append(step_output.prev_sample)
         
         latents = torch.cat(result_latents, dim=0)
-        with torch.no_grad():
-            if hasattr(self.autoencoder, 'decode'):
-                reconstructed_image = self.autoencoder.decode(latents / 0.18215).sample
-            else:
-                reconstructed_image = self.autoencoder.decoder(latents)
-        
-        if self.training:
-            return reconstructed_image, auxiliary_loss
+        # NOTE: decode is intentionally NOT wrapped in torch.no_grad(). VAE weights are
+        # frozen (requires_grad=False), but the gradient from the prediction MSE must flow
+        # THROUGH the frozen VAE decoder back to the trainable U-Net denoiser (D0.4 + D0.5:
+        # denoiser is end-to-end trained by the forecasting loss, no separate diffusion loss).
+        if hasattr(self.autoencoder, 'decode'):
+            reconstructed_image = self.autoencoder.decode(latents / 0.18215).sample
+        else:
+            reconstructed_image = self.autoencoder.decoder(latents)
+
         return reconstructed_image
 
 class Model(nn.Module):
@@ -409,33 +406,21 @@ class Model(nn.Module):
         multi_view_images = torch.cat([images_seg, images_gaf, images_rp], dim=1)
         
         with self.timer("ocd_processing"):
-            freq_conditioning = self.ocd_frequency_processor(x_enc.view(B, -1))
-            
-            if self.output_type == "without_FC":
+            use_fc = self.output_type != "without_FC"
+            use_tc = self.output_type != "without_TC"
+            freq_conditioning = self.ocd_frequency_processor(x_enc.view(B, -1)) if use_fc else None
+            if use_tc:
                 text_conditioning = generate_description(x_enc, self.config.description, self.pred_len, self.seq_len)
             else:
                 text_conditioning = None
 
         with self.timer("ldm_completion"):
-            auxiliary_loss = 0.0
             if self.output_type == 'without_ldm':
                 completed_visual_features = multi_view_images
             else:
-                if self.training:
-                    if self.output_type == 'without_FC':
-                        completed_visual_features, auxiliary_loss = self.diffusion_encoder(multi_view_images, TC=text_conditioning, FC=None)
-                    elif self.output_type == 'without_TC':
-                        completed_visual_features, auxiliary_loss = self.diffusion_encoder(multi_view_images, TC=None, FC=freq_conditioning)
-                    else:
-                        completed_visual_features, auxiliary_loss = self.diffusion_encoder(multi_view_images, TC=text_conditioning, FC=freq_conditioning)
-                else:
-                    with torch.no_grad():
-                        if self.output_type == 'without_FC':
-                            completed_visual_features = self.diffusion_encoder(multi_view_images, TC=text_conditioning, FC=None)
-                        elif self.output_type == 'without_TC':
-                            completed_visual_features = self.diffusion_encoder(multi_view_images, TC=None, FC=freq_conditioning)
-                        else:
-                            completed_visual_features = self.diffusion_encoder(multi_view_images, TC=text_conditioning, FC=freq_conditioning)
+                completed_visual_features = self.diffusion_encoder(
+                    multi_view_images, TC=text_conditioning, FC=freq_conditioning
+                )
         
         visual_output_flat = self.output_head(completed_visual_features)
         visual_predictions = visual_output_flat.view(B, self.pred_len, self.out_dim)
@@ -465,8 +450,6 @@ class Model(nn.Module):
         final_predictions = final_predictions * (stdev[:, 0, :].unsqueeze(1).repeat(1, self.pred_len, 1))
         final_predictions = final_predictions + (means[:, 0, :].unsqueeze(1).repeat(1, self.pred_len, 1))
 
-        if self.training and hasattr(self, 'auxiliary_loss') and auxiliary_loss > 0:
-            return final_predictions, auxiliary_loss
         return final_predictions
 
     def _freeze_components(self):
@@ -476,12 +459,10 @@ class Model(nn.Module):
         if hasattr(self.diffusion_encoder, 'text_encoder') and self.diffusion_encoder.text_encoder is not None:
             for param in self.diffusion_encoder.text_encoder.parameters():
                 param.requires_grad = False
-        for name, param in self.diffusion_encoder.unet.named_parameters():
-            if "attn" not in name:
-                param.requires_grad = False
-        if self.text_transformer is not None:
-            for param in self.text_transformer.parameters():
-                param.requires_grad = False
+        # D0.4: the conditional denoiser (U-Net) is FULLY trainable. It is trained
+        # end-to-end by the forecasting MSE (no separate diffusion loss, D0.5).
+        for param in self.diffusion_encoder.unet.parameters():
+            param.requires_grad = True
         for name, param in self.mt2v_encoder.named_parameters():
             if "input_resize" in name or "normalize" in name:
                 param.requires_grad = False
