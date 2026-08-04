@@ -29,8 +29,17 @@ trained end-to-end by the forecasting loss. Must be stated in revised method + r
 - Method is X-only (D0.3), objective is prediction-MSE-only (D0.5), full=TC+FC with trainable
   denoiser (D0.4), BERT default kept (D0.6).
 
-## Pending (Phase 4)
+## Batch 2 (Phase 4, answered 2026-08-04)
 
-- Final experiment queue + compute budget confirmation (see EXPERIMENT_PLAN.md).
-- Confirm HF dataset mirror acceptable for final tables (D0.2b).
+| ID | Question | Answer | Note |
+|----|----------|--------|------|
+| D4.1 | Experiment queue | CONFIRMED | Approve full P0->P1 queue. Begin Phase 5. |
+| D4.2 | Seed count for main tables | CONFIRMED | 3 seeds (mean+/-std + paired tests on 3). |
+| D4.3 | P2 scope | CONFIRMED | ALL P2 in scope (robustness + fusion taxonomy + TS-FM zero-shot + ViTime), budget permitting. |
+| D4.4 | New baselines | CONFIRMED | Adopt all: VisionTS, VisionTS++ (point+prob), iTransformer, TimeMixer, TimeXer; RERUN NsDiff (metric-orientation caveat) + vendored prob baselines. |
+| D4.5 | Dataset mirror | CONFIRMED | Accept HF thuml/Time-Series-Library mirror for final tables. |
+
+## Still pending
+
 - Title/framing change multi-source -> multi-view (needs explicit author OK; R3.1/R4.1/R7.1).
+  To be raised in Phase 7 with evidence.
