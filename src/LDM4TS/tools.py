@@ -84,7 +84,10 @@ def calculate_lags(x_enc, top_k):
     _, lags = torch.topk(mean_value, top_k, dim=-1)
     return lags
 
-def generate_description(x_enc, description, pred_len, seq_len, top_k=5):
+def generate_description(x_enc, description, pred_len, seq_len, top_k=5, numeric_only=False):
+    """Build per-window text prompts from the OBSERVED input window only (no target -> no
+    leakage, R1.4). numeric_only=True (P0.4 R1.3/R7.7) strips all natural language and keeps
+    only the numeric statistics, to test whether the signal is semantic or numeric."""
     min_values = torch.min(x_enc, dim=1)[0]
     max_values = torch.max(x_enc, dim=1)[0]
     medians = torch.median(x_enc, dim=1).values
@@ -98,20 +101,40 @@ def generate_description(x_enc, description, pred_len, seq_len, top_k=5):
         median_values_str = str(medians[b].tolist()[0])
         lags_values_str = str(lags[b].tolist())
         trend_direction = "upward" if trends[b].mean() > 0 else "downward"
-        
-        prompt = (
-            f"<|start_prompt|>Dataset description: {description}"
-            f"Task description: forecast the next {str(pred_len)} steps given the previous {str(seq_len)} steps information; "
-            "Input statistics: "
-            f"min value {min_values_str}, "
-            f"max value {max_values_str}, "
-            f"median value {median_values_str}, "
-            f"the trend of input is {trend_direction}, "
-            f"top {top_k} lags are: {lags_values_str}<|<end_prompt>|>"
-        )
+
+        if numeric_only:
+            # No natural-language semantics: numbers + minimal tokens only.
+            prompt = (
+                f"{min_values_str} {max_values_str} {median_values_str} "
+                f"{1 if trends[b].mean() > 0 else 0} {lags_values_str} "
+                f"{seq_len} {pred_len}"
+            )
+        else:
+            prompt = (
+                f"<|start_prompt|>Dataset description: {description}"
+                f"Task description: forecast the next {str(pred_len)} steps given the previous {str(seq_len)} steps information; "
+                "Input statistics: "
+                f"min value {min_values_str}, "
+                f"max value {max_values_str}, "
+                f"median value {median_values_str}, "
+                f"the trend of input is {trend_direction}, "
+                f"top {top_k} lags are: {lags_values_str}<|<end_prompt>|>"
+            )
         prompts.append(prompt)
-    
+
     return prompts
+
+
+def numeric_statistics(x_enc, top_k=5):
+    """Return a per-sample numeric feature vector [B, F] of the SAME statistics used in the
+    text prompt (min/max/median/trend/top-k lags), for the numeric-MLP TC control (R7.7)."""
+    min_v = torch.min(x_enc, dim=1)[0]           # [B, D]
+    max_v = torch.max(x_enc, dim=1)[0]
+    med_v = torch.median(x_enc, dim=1).values
+    trend = x_enc.diff(dim=1).sum(dim=1)          # [B, D]
+    lags = calculate_lags(x_enc, top_k).float()   # [B, top_k]
+    feats = torch.cat([min_v, max_v, med_v, trend, lags], dim=1)
+    return feats
 
 def save_images(save_dir, images, batch_idx):
     for i, img_tensor in enumerate(images):

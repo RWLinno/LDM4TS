@@ -86,6 +86,8 @@ if __name__ == '__main__':
     parser.add_argument('--d_model', type=int, default=128, help='dimension of model') # ablation
     
     parser.add_argument('--output_type', type=str, default='full', help='output type using for ablation study')
+    parser.add_argument('--vae_mode', type=str, default='frozen', help='VAE control (P0.3): frozen|trainable|ts_ae|direct')
+    parser.add_argument('--tc_mode', type=str, default='bert', help='text-conditioning control (P0.4): bert|numeric_text|numeric_mlp|none')
     parser.add_argument('--expand', type=int, default=2, help='expansion factor for Mamba')
     parser.add_argument('--d_conv', type=int, default=4, help='conv kernel size for Mamba')
     parser.add_argument('--top_k', type=int, default=5, help='for TimesBlock')

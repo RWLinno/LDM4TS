@@ -36,9 +36,20 @@ class MMCGUNet(nn.Module):
         self.unet_layers = config.unet_layers
         self.image_size = config.image_size
         self.use_ddim = getattr(config, 'use_ddim', False)
-        self.autoencoder = AutoencoderKL.from_pretrained(
-            "CompVis/stable-diffusion-v1-4", subfolder="vae", torch_dtype=torch.float16
-        )
+        # P0.3 VAE control (R1.2/R5.1/R7.5): vae_mode in
+        #   'frozen'   : pretrained SD-VAE, frozen (default / paper).
+        #   'trainable': pretrained SD-VAE, fine-tuned end-to-end.
+        #   'ts_ae'    : lightweight time-series conv autoencoder, trained.
+        #   'direct'   : no VAE; project image directly to latent (bypass encode/decode).
+        self.vae_mode = getattr(config, 'vae_mode', 'frozen')
+        if self.vae_mode in ('frozen', 'trainable'):
+            self.autoencoder = AutoencoderKL.from_pretrained(
+                "CompVis/stable-diffusion-v1-4", subfolder="vae", torch_dtype=torch.float16
+            )
+        elif self.vae_mode == 'ts_ae':
+            self.autoencoder = self._create_autoencoder()
+        else:  # 'direct'
+            self.autoencoder = self._create_autoencoder()  # used only as latent shaper
 
         self.text_encoder = None
         self.tokenizer = None
@@ -50,8 +61,10 @@ class MMCGUNet(nn.Module):
             torch.cuda.empty_cache()
 
         if config.freeze_ldm:
-            for param in self.autoencoder.parameters():
-                param.requires_grad = False
+            # Freeze the autoencoder ONLY in 'frozen' mode; 'trainable'/'ts_ae' train it.
+            if self.vae_mode == 'frozen':
+                for param in self.autoencoder.parameters():
+                    param.requires_grad = False
             if self.text_encoder is not None:
                 for param in self.text_encoder.parameters():
                     param.requires_grad = False
@@ -84,6 +97,9 @@ class MMCGUNet(nn.Module):
             )
         else:
             self.text_projection = None
+        # P0.4 numeric-MLP TC control (R7.7): projects numeric statistics directly, no BERT.
+        # enc_in*4 (min/max/med/trend) + 5 (top-k lags). Lazily sized on first use.
+        self.numeric_projection = None
         self.fusion_layer = nn.Sequential(
             nn.Linear(self.d_ldm * 2, self.d_ldm * 2),
             nn.LayerNorm(self.d_ldm * 2),
@@ -160,7 +176,7 @@ class MMCGUNet(nn.Module):
             self.register_buffer('sqrt_one_minus_alphas', 
                 torch.sqrt(1 - self.alphas))
 
-    def forward(self, image_input, TC=None, FC=None, stochastic=False):
+    def forward(self, image_input, TC=None, FC=None, stochastic=False, TC_numeric=None):
         B = image_input.size(0)
         device = image_input.device
         
@@ -169,14 +185,30 @@ class MMCGUNet(nn.Module):
                 self.scheduler.alphas_cumprod = self.scheduler.alphas_cumprod.to(device)
             self._initialize_buffers(device)
         
-        with torch.no_grad():
-            if hasattr(self.autoencoder, 'encode'):
+        import contextlib
+        # Gradient flows through the encoder only when the VAE is trainable/ts_ae.
+        enc_ctx = torch.no_grad() if self.vae_mode == 'frozen' else contextlib.nullcontext()
+        with enc_ctx:
+            if self.vae_mode == 'direct':
+                # Bypass VAE: use the ts-AE conv encoder as a plain (trainable) projector,
+                # no SD scaling. Decoder side mirrors this (see below).
+                latent = self.autoencoder.encoder(image_input)
+            elif hasattr(self.autoencoder, 'encode') and self.vae_mode in ('frozen', 'trainable'):
                 latent_dist = self.autoencoder.encode(image_input).latent_dist
                 latent = latent_dist.sample()
                 latent = latent * 0.18215
-            else:
-                latent = self.autoencoder.encoder(image_input)
-        if TC is not None and self.text_encoder is not None and self.tokenizer is not None and self.text_projection is not None:
+            else:  # ts_ae (lightweight conv AE: encode() returns a LatentDist with .sample())
+                latent = self.autoencoder.encode(image_input).sample()
+        if TC_numeric is not None:
+            # P0.4 numeric-MLP control: project numeric statistics directly (no BERT).
+            if self.numeric_projection is None:
+                self.numeric_projection = nn.Sequential(
+                    nn.Linear(TC_numeric.size(-1), self.d_ldm),
+                    nn.LayerNorm(self.d_ldm), nn.GELU(), nn.Dropout(0.1),
+                    nn.Linear(self.d_ldm, self.d_ldm), nn.LayerNorm(self.d_ldm), nn.GELU(),
+                ).to(device)
+            text_embeddings = self.numeric_projection(TC_numeric.to(device).float())
+        elif TC is not None and self.text_encoder is not None and self.tokenizer is not None and self.text_projection is not None:
             try:
                 with torch.no_grad():
                     tokenized = self.tokenizer(TC, return_tensors="pt", padding=True, truncation=True).to(device)
@@ -229,14 +261,14 @@ class MMCGUNet(nn.Module):
             for t in self.scheduler.timesteps:
                 noise_pred = self.unet(latents, t, encoder_hidden_states=conditioning).sample
                 latents = self.scheduler.step(noise_pred, t, latents).prev_sample
-        # NOTE: decode is intentionally NOT wrapped in torch.no_grad(). VAE weights are
-        # frozen (requires_grad=False), but the gradient from the prediction MSE must flow
-        # THROUGH the frozen VAE decoder back to the trainable U-Net denoiser (D0.4 + D0.5:
-        # denoiser is end-to-end trained by the forecasting loss, no separate diffusion loss).
-        if hasattr(self.autoencoder, 'decode'):
-            reconstructed_image = self.autoencoder.decode(latents / 0.18215).sample
-        else:
+        # decode is NOT under torch.no_grad(): even for a frozen VAE the prediction-MSE
+        # gradient must flow THROUGH the frozen decoder to the trainable U-Net (D0.4+D0.5).
+        if self.vae_mode == 'direct':
             reconstructed_image = self.autoencoder.decoder(latents)
+        elif self.vae_mode in ('frozen', 'trainable'):
+            reconstructed_image = self.autoencoder.decode(latents / 0.18215).sample
+        else:  # ts_ae (decode() returns a Sample with .sample)
+            reconstructed_image = self.autoencoder.decode(latents).sample
 
         return reconstructed_image
 
@@ -406,10 +438,17 @@ class Model(nn.Module):
             use_fc = self.output_type != "without_FC"
             use_tc = self.output_type != "without_TC"
             freq_conditioning = self.ocd_frequency_processor(x_enc.view(B, -1)) if use_fc else None
-            if use_tc:
-                text_conditioning = generate_description(x_enc, self.config.description, self.pred_len, self.seq_len)
-            else:
-                text_conditioning = None
+            # P0.4 TC control (tc_mode): bert | numeric_text | numeric_mlp | none.
+            tc_mode = getattr(self.config, 'tc_mode', 'bert')
+            text_conditioning = None
+            tc_numeric = None
+            if use_tc and tc_mode != 'none':
+                if tc_mode == 'numeric_mlp':
+                    tc_numeric = numeric_statistics(x_enc)  # [B, F], bypass text encoder
+                else:
+                    text_conditioning = generate_description(
+                        x_enc, self.config.description, self.pred_len, self.seq_len,
+                        numeric_only=(tc_mode == 'numeric_text'))
 
         with self.timer("ldm_completion"):
             if self.output_type == 'without_ldm':
@@ -417,7 +456,7 @@ class Model(nn.Module):
             else:
                 completed_visual_features = self.diffusion_encoder(
                     multi_view_images, TC=text_conditioning, FC=freq_conditioning,
-                    stochastic=stochastic
+                    stochastic=stochastic, TC_numeric=tc_numeric
                 )
         
         visual_output_flat = self.output_head(completed_visual_features)
