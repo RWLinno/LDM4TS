@@ -251,7 +251,7 @@ class Model(nn.Module):
         self.out_dim = config.c_out
         self.align_const = config.align_const
         self.enable_memory_tracking = False
-        self.output_type = "without_TC"
+        self.output_type = getattr(config, "output_type", "full")
         config.description = config.content
         print("MMVC Framework - Dataset description:", config.description)
         config.freq_embedding_dim = config.enc_in * config.seq_len + 4
