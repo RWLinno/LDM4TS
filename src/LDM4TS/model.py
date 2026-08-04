@@ -454,6 +454,31 @@ class Model(nn.Module):
 
         return final_predictions
 
+    @torch.no_grad()
+    def predict_samples(self, x_enc, x_mark_enc=None, x_dec=None, x_mark_dec=None,
+                        mask=None, num_samples=None):
+        """Probabilistic forecasting: draw S stochastic reverse-diffusion trajectories.
+
+        Returns:
+            samples: [B, pred_len, D, S] empirical predictive samples.
+            mean:    [B, pred_len, D] sample mean (point forecast).
+        Uses the diffusion sampler's stochasticity (R7.11). Point training objective is
+        MSE (D0.5); stochasticity here comes from re-noising the latent at t=T and the
+        reverse trajectory, forming an empirical predictive distribution.
+        """
+        was_training = self.training
+        self.eval()
+        S = num_samples if num_samples is not None else getattr(self.config, 'num_samples', 100)
+        sample_list = []
+        for _ in range(S):
+            pred = self.forward(x_enc, x_mark_enc, x_dec, x_mark_dec, mask, stochastic=True)
+            sample_list.append(pred.unsqueeze(-1))
+        samples = torch.cat(sample_list, dim=-1)
+        mean = samples.mean(dim=-1)
+        if was_training:
+            self.train()
+        return samples, mean
+
     def _freeze_components(self):
         if hasattr(self.diffusion_encoder, 'autoencoder'):
             for param in self.diffusion_encoder.autoencoder.parameters():
