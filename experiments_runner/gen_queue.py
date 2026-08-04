@@ -70,6 +70,24 @@ def main():
                     emit(f, f"p01_{name}_pl{pl}_s1",
                          "P0.1 full-path main run", "R1.6,R1.7,R7.2", 1,
                          root + dfile, base_args(name, pl, seq, 1))
+        elif which == "p03":
+            # P0.3 VAE control: 4 modes x {ETTh1, Weather} x pred_len 96, seed 1.
+            for name in ["ETTh1", "Weather"]:
+                _, root, dfile, _ = DATASETS[name]
+                for vm in ["frozen", "trainable", "ts_ae", "direct"]:
+                    args = base_args(name, 96, DEFAULT_SEQ, 1, extra=["--vae_mode", vm])
+                    emit(f, f"p03_{name}_vae_{vm}_s1",
+                         f"P0.3 VAE control vae_mode={vm}", "R1.2,R5.1,R7.5", 1,
+                         root + dfile, args)
+        elif which == "p04":
+            # P0.4 TC control: 4 modes x {ETTh1, Weather} x pred_len 96, seed 1.
+            for name in ["ETTh1", "Weather"]:
+                _, root, dfile, _ = DATASETS[name]
+                for tm in ["bert", "numeric_text", "numeric_mlp", "none"]:
+                    args = base_args(name, 96, DEFAULT_SEQ, 1, extra=["--tc_mode", tm])
+                    emit(f, f"p04_{name}_tc_{tm}_s1",
+                         f"P0.4 TC control tc_mode={tm}", "R1.3,R4.8,R7.7", 1,
+                         root + dfile, args)
         elif which == "p11":
             # P1.1: main tables, 3 seeds, all datasets, 4 horizons
             for name in DATASETS:
