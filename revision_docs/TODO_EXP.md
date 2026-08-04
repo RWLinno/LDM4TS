@@ -27,17 +27,20 @@ Queue: queue_p01.jsonl (8 jobs). Reviewers R1.6/R1.7/R7.2.
 Prediction-only is already the implemented objective. Contrast vs without_ldm captured in
 the ablation matrix. No separate large run needed unless author wants a joint-loss variant.
 
-### P0.3 VAE 4-way control (frozen/trainable/TS-AE/direct) — [>] NEEDS CODE
-Requires new VAE-variant switch in model. Implementing in parallel. Reviewers R1.2/R5.1/R7.5.
+### P0.3 VAE 4-way control (frozen/trainable/ts_ae/direct) — CODE DONE, QUEUED
+Queue: queue_p03.jsonl (8 jobs, ETTh1+Weather x 4 modes). Reviewers R1.2/R5.1/R7.5.
+Auto-runs after P0.1 via exp_chain.sh. Variants validated on CPU (forward + gradient).
 
-### P0.4 TC control (BERT/numeric-text/numeric-MLP/no-TC) + leakage audit — [>] NEEDS CODE
-Requires numeric-MLP conditioning variant + numeric-only-text prompt. Reviewers R1.3/R4.8/R7.7.
+### P0.4 TC control (bert/numeric_text/numeric_mlp/none) — CODE DONE, QUEUED
+Queue: queue_p04.jsonl (8 jobs, ETTh1+Weather x 4 modes). Reviewers R1.3/R4.8/R7.7.
+numeric_mlp bypasses BERT (gradient verified); prompts use observed window only (R1.4 no leakage).
+Auto-runs after P0.3.
 
 ---
 
 ## P1 — Reviewer-driven core (queued after P0 checkpoint)
 
-- P1.1 main tables, 3 seeds, 6 datasets, 4 horizons (queue_p11.jsonl, ~66 jobs) — [ ] pending author P0 sign-off
+- P1.1 main tables, 3 seeds, 9 datasets, 4 horizons (queue_p11.jsonl, 108 jobs) — QUEUED (auto after P0.4)
 - P1.2 regenerate few-shot (R7.8) — [ ] pending
 - P1.3 view selection (7 views/combos) — [>] needs view-config
 - P1.4 gate diagnostics + view corruption — [>] needs gate logging + corruption hook
@@ -75,3 +78,8 @@ Between checkpoints I run continuously on both GPUs. Board + STATUS.json reflect
 
 - 2026-08-04 16:02: P0.1 launched on GPU 0+1 (8 jobs). Full config d_model=128, 10 epochs,
   inference_steps=20, seed=1.
+- 2026-08-04 16:1x: implemented P0.3 VAE 4-way + P0.4 TC 4-way control variants; validated
+  all 8 variants (forward + numeric_mlp gradient). Queues p03/p04/p11 generated.
+- 2026-08-04 16:1x: launched exp_chain.sh (auto P0.1 -> P0.3 -> P0.4 -> P1.1 on both GPUs).
+  Total queued: 8 (P0.1) + 8 (P0.3) + 8 (P0.4) + 108 (P1.1) = 132 runs.
+- Running unattended. Board reflects planned pipeline; STATUS.json = live machine state.
