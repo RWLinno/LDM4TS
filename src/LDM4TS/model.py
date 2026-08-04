@@ -160,7 +160,7 @@ class MMCGUNet(nn.Module):
             self.register_buffer('sqrt_one_minus_alphas', 
                 torch.sqrt(1 - self.alphas))
 
-    def forward(self, image_input, TC=None, FC=None):
+    def forward(self, image_input, TC=None, FC=None, stochastic=False):
         B = image_input.size(0)
         device = image_input.device
         
@@ -204,30 +204,31 @@ class MMCGUNet(nn.Module):
         conditioning = combined_embeddings.unsqueeze(1)
         
         latents = latent.clone()
-        if self.use_ddim:
-            self.scheduler.set_timesteps(self.inference_steps, device=device)
-            timesteps = torch.randint(0, self.inference_steps, size=(B,), device=device).long()
-        else:
+        if self.training:
+            # Training: single random-timestep denoise step (matches Algorithm 1's
+            # z_0 estimation). Fast, short gradient path; the U-Net is trained
+            # end-to-end via the downstream forecasting MSE (D0.5).
             timesteps = torch.randint(
-                low=0, 
-                high=self.scheduler.num_train_timesteps, 
-                size=(B,),
-                device=device
+                low=0, high=self.scheduler.config.num_train_timesteps,
+                size=(B,), device=device
             ).long()
-
-        noise = torch.randn_like(latents)
-        noisy_latents = self.scheduler.add_noise(latents, noise, timesteps)
-        noise_pred = self.unet(noisy_latents, timesteps, encoder_hidden_states=conditioning).sample
-        result_latents = []
-        for i in range(B):
-            step_output = self.scheduler.step(
-                model_output=noise_pred[i:i+1],
-                sample=noisy_latents[i:i+1],
-                timestep=timesteps[i].unsqueeze(0)
-            )
-            result_latents.append(step_output.prev_sample)
-        
-        latents = torch.cat(result_latents, dim=0)
+            noise = torch.randn_like(latents)
+            noisy_latents = self.scheduler.add_noise(latents, noise, timesteps)
+            noise_pred = self.unet(noisy_latents, timesteps, encoder_hidden_states=conditioning).sample
+            alpha_bar = self.scheduler.alphas_cumprod.to(device)[timesteps].view(B, 1, 1, 1)
+            latents = (noisy_latents - torch.sqrt(1 - alpha_bar) * noise_pred) / torch.sqrt(alpha_bar)
+        else:
+            # Inference: proper iterative reverse diffusion over the scheduler schedule.
+            # deterministic DDIM by default; add noise at t=T if stochastic (probabilistic
+            # sampling, R7.11). Starts from clean latent optionally re-noised.
+            self.scheduler.set_timesteps(self.inference_steps, device=device)
+            if stochastic:
+                init_t = self.scheduler.timesteps[0]
+                noise = torch.randn_like(latents)
+                latents = self.scheduler.add_noise(latents, noise, init_t.repeat(B))
+            for t in self.scheduler.timesteps:
+                noise_pred = self.unet(latents, t, encoder_hidden_states=conditioning).sample
+                latents = self.scheduler.step(noise_pred, t, latents).prev_sample
         # NOTE: decode is intentionally NOT wrapped in torch.no_grad(). VAE weights are
         # frozen (requires_grad=False), but the gradient from the prediction MSE must flow
         # THROUGH the frozen VAE decoder back to the trainable U-Net denoiser (D0.4 + D0.5:
@@ -382,7 +383,7 @@ class Model(nn.Module):
     def forecast(self, x_enc, x_mark_enc, x_dec, x_mark_dec):
         return self.forward(x_enc, x_mark_enc, x_dec, x_mark_dec)
 
-    def forward(self, x_enc, x_mark_enc=None, x_dec=None, x_mark_dec=None, mask=None):
+    def forward(self, x_enc, x_mark_enc=None, x_dec=None, x_mark_dec=None, mask=None, stochastic=False):
         B, L, D = x_enc.shape
         with self.timer("normalization"):
             means = x_enc.mean(1, keepdim=True).detach()
@@ -419,7 +420,8 @@ class Model(nn.Module):
                 completed_visual_features = multi_view_images
             else:
                 completed_visual_features = self.diffusion_encoder(
-                    multi_view_images, TC=text_conditioning, FC=freq_conditioning
+                    multi_view_images, TC=text_conditioning, FC=freq_conditioning,
+                    stochastic=stochastic
                 )
         
         visual_output_flat = self.output_head(completed_visual_features)
