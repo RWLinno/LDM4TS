@@ -1,0 +1,31 @@
+export CUDA_VISIBLE_DEVICES=1
+model_name=LDM4TS
+seq_len=512
+d_fusion=64
+d_model=128
+
+for pred_len in 96 192 336 720
+do
+
+python -u run_ldm.py \
+  --task_name long_term_forecast \
+  --is_training 1 \
+  --root_path ./dataset/ETT-small/ \
+  --data_path ETTm1.csv \
+  --model_id ETTm1_$pred_len'_'$pred_len \
+  --model $model_name \
+  --data ETTm1 \
+  --features M \
+  --seq_len $pred_len \
+  --pred_len $pred_len \
+  --factor 3 \
+  --enc_in 7 \
+  --dec_in 7 \
+  --c_out 7 \
+  --d_fusion $d_fusion \
+  --d_model $d_model \
+  --des 'Exp' \
+  --periodicity 96 \
+  --itr 3
+
+done
