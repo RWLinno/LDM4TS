@@ -1,0 +1,1 @@
+The Electricity Transformer Temperature (ETT) dataset records oil temperature and six power-load features of electricity transformers. It exhibits hourly and daily periodicity driven by electricity consumption cycles.

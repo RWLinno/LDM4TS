@@ -1,0 +1,1 @@
+The Traffic dataset records hourly road occupancy rates from sensors on San Francisco Bay area freeways. It shows strong daily and weekly periodicity related to commuting patterns.
