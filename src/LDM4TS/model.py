@@ -284,14 +284,10 @@ class Model(nn.Module):
         self.temporal_head = FlattenHead(
             self.out_dim, self.head_nf, config.pred_len, head_dropout=config.dropout
         )
-        self.text_transformer = None
-        try:
-            self.text_transformer = BertModel.from_pretrained('bert-base-uncased')
-        except (RuntimeError, torch.cuda.OutOfMemoryError) as e:
-            warnings.warn(f"Text transformer initialization failed due to OOM: {e}. Text transformer set to None.")
-            self.text_transformer = None
-            torch.cuda.empty_cache()
-        
+        # NOTE: the actual text encoder used for conditioning lives inside MMCGUNet
+        # (self.diffusion_encoder.text_encoder). A second BERT was previously loaded
+        # here as self.text_transformer but never used in forward - removed to save
+        # ~110M params of dead weights. (R7.7, METHOD_DIFF Row 9)
         self.ocd_frequency_processor = FFTTransformer(config)
         self.diffusion_encoder = MMCGUNet(config)
         self.patch_embedding = PatchEmbedding(
