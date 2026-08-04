@@ -15,6 +15,21 @@ checkpoints/
 env/
 venv/
 
+# --- IF revision: secret/credential protection (Phase 0) ---
+.env
+.env.local
+.secrets.env
+*.secret
+*secret*.env
+.hf_cache/
+.cache/huggingface/
+wandb/
+.netrc
+*token*.txt
+*.key
+*.pem
+id_rsa*
+
 .DS_Store
 *.log
 *backup*
