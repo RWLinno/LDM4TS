@@ -67,6 +67,15 @@ I will notify you for acceptance at these milestones:
 
 Between checkpoints I run continuously on both GPUs. Board + STATUS.json reflect live state.
 
+## Writing progress (parallel to experiments)
+
+- Response letter draft for ALL 60 items: RESPONSE_LETTER_DRAFT.md (+_part2). Code-verified/
+  decided items DRAFTED (R1.4,1.6,1.7,1.10,2.1,3.8,3.9,4.1,4.8,5.1,7.2,7.6,7.13,R6.*); rest
+  marked [EVIDENCE PENDING] tied to their PID.
+- Revised paper: paper_working/revised/. Method edits applied: X-only framing (R7.2/D0.3),
+  MSE-only objective (R1.6/R3.8/D0.5). Tracked copy in revision_docs/paper_edits/.
+- P1.5 probabilistic metrics implemented (coverage/width, reliability, NLL) + validated.
+
 ## Progress log
 
 - 2026-08-04 16:02: P0.1 launched on GPU 0+1 (8 jobs). Full config d_model=128, 10 epochs,
