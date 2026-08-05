@@ -94,8 +94,12 @@ def main():
                          f"P0.4 TC control tc_mode={tm}", "R1.3,R4.8,R7.7", 1,
                          root + dfile, args)
         elif which == "p11":
-            # P1.1: main tables, 3 seeds, all datasets, 4 horizons
-            for name in DATASETS:
+            # P1.1: main tables, 3 seeds, all datasets, 4 horizons.
+            # ORDER cheap->expensive so the bulk of the evidence base finishes fast;
+            # the huge-variate datasets (ECL 321, Traffic 862) run last.
+            order = ["ETTh1", "ETTh2", "Exchange", "ILI", "ETTm1", "ETTm2",
+                     "Weather", "ECL", "Traffic"]
+            for name in order:
                 seq = ILI_SEQ if name == "ILI" else DEFAULT_SEQ
                 horizons = HORIZONS.get(name, DEFAULT_HORIZONS)
                 _, root, dfile, _ = DATASETS[name]
