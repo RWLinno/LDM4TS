@@ -28,11 +28,16 @@ DEFAULT_SEQ = 96
 ILI_SEQ = 36
 
 
-def base_args(name, pred_len, seq_len, seed, output_type="full", extra=None):
+def base_args(name, pred_len, seq_len, seed, output_type="full", extra=None, tag=""):
     flag, root, dfile, cin = DATASETS[name]
+    # model_id MUST be unique per variant, otherwise checkpoint paths collide (the setting
+    # string in run_ldm.py is built from model_id + dims and drives ./checkpoints/<setting>/).
+    mid = f"{name}_{seq_len}_{pred_len}_s{seed}_{output_type}"
+    if tag:
+        mid += f"_{tag}"
     args = [
         "--task_name", "long_term_forecast", "--is_training", "1",
-        "--model_id", f"{name}_{seq_len}_{pred_len}_s{seed}_{output_type}",
+        "--model_id", mid,
         "--model", "LDM4TS", "--data", flag,
         "--root_path", root, "--data_path", dfile, "--features", "M",
         "--seq_len", str(seq_len), "--label_len", str(seq_len // 2),
@@ -75,7 +80,7 @@ def main():
             for name in ["ETTh1", "Weather"]:
                 _, root, dfile, _ = DATASETS[name]
                 for vm in ["frozen", "trainable", "ts_ae", "direct"]:
-                    args = base_args(name, 96, DEFAULT_SEQ, 1, extra=["--vae_mode", vm])
+                    args = base_args(name, 96, DEFAULT_SEQ, 1, extra=["--vae_mode", vm], tag=f"vae{vm}")
                     emit(f, f"p03_{name}_vae_{vm}_s1",
                          f"P0.3 VAE control vae_mode={vm}", "R1.2,R5.1,R7.5", 1,
                          root + dfile, args)
@@ -84,7 +89,7 @@ def main():
             for name in ["ETTh1", "Weather"]:
                 _, root, dfile, _ = DATASETS[name]
                 for tm in ["bert", "numeric_text", "numeric_mlp", "none"]:
-                    args = base_args(name, 96, DEFAULT_SEQ, 1, extra=["--tc_mode", tm])
+                    args = base_args(name, 96, DEFAULT_SEQ, 1, extra=["--tc_mode", tm], tag=f"tc{tm}")
                     emit(f, f"p04_{name}_tc_{tm}_s1",
                          f"P0.4 TC control tc_mode={tm}", "R1.3,R4.8,R7.7", 1,
                          root + dfile, args)
