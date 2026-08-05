@@ -1,0 +1,119 @@
+\section{Methodology}
+\label{sec:method}
+As illustrated in Figure~\ref{fig:framework}, \model follows a staged conditional-fusion design for time series forecasting under incomplete information.
+Rather than treating fusion as a single concatenation operation, the framework assigns a distinct role, input, and output to each stage.
+The framework consists of: \ding{182} \textbf{multi-view visual encoding}, which maps raw sequences to complementary visual structural views; \ding{183} \textbf{conditional latent fusion}, which reconstructs latent visual states in a shared latent space via diffusion with spectral and semantic guidance; and \ding{184} \textbf{gated temporal-visual prediction}, which adaptively combines reconstructed visual features with temporal features for forecasting.
+This organization clarifies where heterogeneous information sources enter the pipeline, how they interact, and which uncertainty each stage is designed to reduce.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figure/LDM4TS_framework_v3.png}
+  \caption{The framework of \model as a staged conditional-fusion pipeline. Time series data is first transformed into complementary visual representations (SEG: Segmentation, GAF: Gramian Angular Field, RP: Recurrence Plot) that encode structural temporal patterns. A conditional latent diffusion model then reconstructs latent visual states in a shared latent space through iterative denoising guided by frequency conditioning (FC) and textual conditioning (TC). Finally, reconstructed visual features are combined with temporal projections to produce calibrated forecasts.}
+\label{fig:framework}
+\end{figure*}
+
+\subsection{Multi-view Visual Structural Encoding}
+
+Time series data exhibits complex temporal patterns across multiple views, from local fluctuations to long-term trends, making structural modeling challenging.
+Multi-view visual encoding is introduced to expose these patterns before any generative reconstruction is applied.
+We transform time series into multiple complementary visual representations, each capturing unique temporal characteristics through a T2V vision encoder (VE) integrated with multiple transformation strategies and a multi-scale convolution combination.
+Given an input sequence $X \in \mathbb{R}^{B \times L \times D}$, where $B$ denotes the batch size, $L$ represents the sequence length, and $D$ indicates the feature dimension, we construct a multi-channel image representation $I_{\phi}$ through complementary encoding methods $\phi(\cdot)$. The technical details of all transformation processes are presented in~\ref{appx:transformation}.
+
+We implement eight different transformation strategies in the full framework.
+For illustrative and evaluation purposes, we generate three visual channels with strong complementary properties to validate our approach.
+Specifically, one combination of the T2V encoder transformation process is composed of (i) the Segmentation representation (SEG)~\cite{chen2024visionts} that employs periodic restructuring to preserve local temporal structures, enabling the detection of recurring patterns across multiple time scales; (ii) the Gramian Angular Field (GAF)~\cite{zheng2014time,wang2015encoding} that transforms temporal correlations into spatial patterns through polar coordinate mapping, effectively capturing long-range dependencies; and (iii) the Recurrence Plot (RP)~\cite{eckmann1995recurrence,marwan2007recurrence} that constructs similarity matrices between time points to reveal both cyclical behaviors and temporal anomalies, providing a complementary view of the underlying structure.
+As demonstrated in Figure~\ref{fig:method_comparison}~(b), these three visual encoding strategies convert temporal dynamics into structured spatial patterns.
+This visual encoding stage therefore supplies the diffusion model with multiple geometric views of the same temporal evidence, reducing the risk that a single representation misses periodicity, correlation, or recurrence.
+The transformation process is formulated as:
+\begin{align}
+\tilde{X} &= \frac{X - \min(X)}{\max(X) - \min(X) + \epsilon}, \\
+I_{\phi}^{'} &= \mathcal{F}(\mathcal{R}(\mathcal{P}(\tilde{X}^T), \lceil\frac{L+p}{P}\rceil, P)), \\
+I_{\phi}^{''} &= \mathcal{F}(\frac{1}{D}\sum_{d=1}^D \cos(\theta_d \oplus \theta_d^T)),  \\
+I_{\phi}^{'''} &= \mathcal{F}(\exp(-\frac{\|X_i - X_j\|_2^2}{2\sigma^2})), \\
+I_{\phi} &= \text{VE}(X,\phi) = \text{Multi-Conv}(\text{Concat}[I_{\phi}^{'};I_{\phi}^{''};I_{\phi}^{'''}]),
+\end{align}
+
+where $\epsilon=1e^{-8}$ is a small constant to prevent division by zero during normalization; $\mathcal{P}(\cdot)$ represents the padding operation that ensures the sequence length is divisible by periodicity $P$ and $p$ is the padding length; $\mathcal{R}(\cdot)$ restructures the padded sequence into a 2D matrix with dimensions determined by $T$; $\mathcal{F}(\cdot)$ performs bilinear interpolation to the target size $(H,W)$ and normalizes to $[0,1]$; $\theta_d = \arccos(2\tilde{X}_{:,:,d}-1)$ represents the angular coordinates of the normalized time series mapped to $[-1,1]$; $\oplus$ denotes the outer sum operation generating pairwise temporal correlations; $X_i$ and $X_j$ refer to phase space vectors at time points $i$ and $j$ respectively; and $\sigma$ is the standard deviation of these distances. The final multi-channel image $I_{\phi}\in \mathbb{R}^{B \times 3 \times H \times W}$ integrates three complementary views of temporal dynamics.
+
+\subsection{Conditional Latent Fusion for Diffusion Reconstruction}
+Traditional diffusion models operate in high-dimensional pixel space, making them computationally intensive for time series.
+Conditional latent fusion is introduced to guide reconstruction with external temporal evidence rather than denoising visual states in isolation.
+We reconstruct the structured 2D encodings of the \emph{observed} input window in a low-dimensional space via a lightweight latent diffusion model; the future values are then produced by a separate forecasting projection, so no future information enters the visual pipeline.
+Beyond standard latent diffusion~\cite{rombach2022high}, we specifically build Multi-modal Conditional-Guided U-Net \textbf{(MMCG-UNet)} as the denoiser that projects heterogeneous conditions (frequency/text) into a shared guidance space with fusion and normalization to preserve global structures.
+The denoiser yields stronger structure completion and better calibration at a few sampling steps because spectral cues stabilize periodic components while semantic descriptors summarize statistical context.
+Algorithm details are provided in~\ref{appx:ldm_algorithm}.
+
+\paragraph{Multi-conditional Generation Framework}
+To guide accurate temporal feature reconstruction, we implement a cross-modal conditioning mechanism that integrates both frequency domain information and semantic descriptions. Given a visual representation $I \in \mathbb{R}^{B \times 3 \times H \times W}$, we first encode it into latent space and derive conditional signals as:
+\begin{equation}
+c_{freq} = \text{FFTEncoder}(X),\quad
+c_{text} = \text{TextEncoder}(X),
+\end{equation}
+\begin{equation}
+    z_0 = \mathcal{E}(I_\phi) \cdot \mathbf{s},\quad c_m^{(t)} = \text{CrossAttn}(\text{MLP}([c_{text}; c_{freq}]), z_t),
+\end{equation}
+where $\mathcal{E}(\cdot)$ represents the frozen pre-trained VAE, $\mathbf{s}$ is the latent space scaling factor (see~\ref{latent_space_scaling} for detailed derivation). $c_{freq}\in \mathbb{R}^{B \times (2DL+2)}$ captures periodic patterns through frequency analysis while $c_{text}\in \mathbb{R}^{B \times d_{model}}$ encodes statistical properties and domain knowledge through natural language descriptions. For inference step $t$, condition $c_m$ is updated with the denoised $z_t$. Our framework provides flexibility for integrating multi-modal conditional embeddings. The detailed implementations of the FFTEncoder and TextEncoder are provided in~\ref{appx:conditional_generation}.
+
+\paragraph{Forward Diffusion Process}
+Our forward process implements a variance-preserving Markov chain that gradually injects Gaussian noise into the latent representations.
+By operating in compressed latent space rather than pixel space, this approach enables efficient learning of temporal patterns across different scales while preserving the intrinsic information from vision transformations.
+For a given initial latent representation $z_0$, we define the forward diffusion process distribution $q$ as:
+\begin{equation}
+    q(z_t|z_{t-1}, I_{\phi}) = \mathcal{N}(z_t; \sqrt{\alpha_t}z_{t-1}, (1-\alpha_t)\mathbf{I}),
+\end{equation}
+\begin{equation}
+    q(z_t|z_0, I_{\phi}) = \mathcal{N}(z_t; \sqrt{\bar{\alpha}_t}z_0, (1-\bar{\alpha}_t)\mathbf{I}),
+\end{equation}
+\begin{equation}
+    \bar{\alpha}_t = \prod_{s=1}^t \alpha_s, \quad t \in \{1,...,T\},
+\end{equation}
+where $\{\alpha_t\}_{t=1}^T$ defines a scaled linear noise schedule, and $\bar{\alpha}_t$ controls the cumulative noise level across $t$ timesteps. $\mathcal{N}$ denotes a multivariate Gaussian distribution.
+
+\paragraph{MMCG-UNet Denoising Process}
+The reverse process employs a parameterized U-Net architecture to denoise the representations, exploiting cross-modal conditioning mechanisms. By incorporating frequency and semantic embeddings, this process captures complex temporal dynamics while maintaining coherent long-term dependencies.
+The denoising process is formulated as:
+\begin{equation}
+p_\theta(z_{t-1}\mid z_t,c_m^{(t)})=\mathcal{N}\!\big(z_{t-1};\,\mu_\theta(z_t,t,c_m^{(t)}),\,\Sigma_\theta(z_t,t)\big),
+\end{equation}
+\begin{equation}
+\mu_\theta(z_t,t,c_m^{(t)})=\frac{1}{\sqrt{\alpha_t}}\!\left(z_t-\frac{1-\alpha_t}{\sqrt{1-\bar\alpha_t}}\,
+\epsilon_\theta(z_t,t,c_m^{(t)})\right),
+\end{equation}
+where $\epsilon_\theta$ is the MMCG-UNet that predicts the noise sample given the noisy latent $z_t$, timestep $t$, and cross-modal condition embedding $c_m$. We pre-compute and cache diffusion parameters including $\alpha_t$, $\sqrt{\alpha_t}$, cumulative products $\bar{\alpha}_t$ to improve training and inference efficiency. The reconstructed image $\hat{I}_t = \mathcal{D}(z_t/s)$ is obtained by decoding the denoised latent representation through the VAE decoder $\mathcal{D}(\cdot)$, and the visual feature $z_v=\text{MMCG}(\hat{I}_0)$ is computed via up/downsampling followed by GeLU.
+
+\subsection{Gated Temporal-Visual Prediction and Optimization}
+
+\paragraph{Multi-modal Feature Fusion} While the latent diffusion model captures global patterns effectively, local temporal dynamics and distribution shifts require explicit modeling.
+The gated prediction step therefore weighs reconstructed visual evidence against temporal features extracted directly from the original sequence.
+As shown in Fig.~\ref{fig:forward}, we utilize a temporal projection (TP) that complements the diffusion process through three key components: patch embedding, attention-based projection, and multi-modal gated fusion.
+Given input sequence $X \in \mathbb{R}^{B \times L \times D}$, we adopt the patch embedding strategy~\cite{dosovitskiy2020image,nie2023patchtst} to encode temporal hidden states, which are then processed through $l$ layer encoders, where $X_{norm} = \text{LN}(X)$. The resulting embeddings are constructed as follows:
+\begin{align}
+    h_0 &= \text{Embed}(X_{norm})\in \mathbb{R}^{B \times N_p \times d}, \\
+    h'_l &= h_{l-1} + \text{MSA}(\text{LN}(h_{l-1})), \\
+    h_l &= h'_l + \text{MLP}(\text{LN}(h'_l)), \\
+    z_{h} &= \text{Linear}(h_l) \in \mathbb{R}^{B \times L_{pred} \times D},
+\end{align}
+
+where $N_p$ denotes patch count, $h$ is hidden states and $d$ is the hidden dimension. $\text{MSA}(\cdot)$ and $\text{LN}(\cdot)$ represent multi-head self-attention and layer normalization respectively.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figure/LDM4TS_forward_v3.png}
+  \caption{The forward process of LDM4TS. The input time series undergoes normalization and multi-view transformation. The Vision Encoder extracts visual features, while encoders provide frequency and semantic conditions for the latent diffusion reconstruction. A Gated Fusion mechanism combines reconstructed features with temporal projections to generate predictions.}
+\label{fig:forward}
+\end{figure}
+
+\paragraph{Forecasting and Optimization Objective}
+We employ a gated fusion mechanism to combine temporal features $z_h$ and visual features $z_v$ derived from the reconstruction $\hat{I}$ for point predictions:
+\begin{equation}
+z_v = \text{Linear}(\text{Flatten}(\mathcal{\hat{F}}(\hat{I}))),
+\end{equation}
+\begin{equation}
+g = \sigma(\text{MLP}([z_h; z_v])),
+\end{equation}
+\begin{equation}
+    \hat{Y} = g \odot z_h + (1-g) \odot z_v,
+\end{equation}
+where $\sigma$ denotes the activation function, $\odot$ represents element-wise multiplication, and $g$ are learnable gating weights that dynamically balance the contributions from each modality. The operator $\mathcal{\hat{F}}(\cdot)$ denotes the inverse of $\mathcal{F}(\cdot)$, a V2T decoder that maps visual representations back to the original value range of the normalized time series. This gate is essential for conditional fusion under imperfect observations because it lets the model rely more on temporal projection when reconstructed visual evidence is uncertain and rely more on visual reconstruction when structured patterns are stable.
+
+The model is trained end-to-end with a single mean squared error (MSE) objective on the point forecast; there is no separate diffusion-denoising loss term. The conditional denoiser (MMCG-UNet) therefore acts as a trainable, condition-guided feature extractor whose gradients arise entirely from the forecasting loss, while the Stable-Diffusion VAE and the text encoder remain frozen.
+For probabilistic forecasting (~\ref{appx:prob}), we exploit the inherent stochasticity of the reverse-diffusion sampler to generate a prediction set $\{\hat{Y}^{(s)}\}_{s=1}^S$ by drawing $S$ latent trajectories, and evaluate the resulting empirical predictive distribution with proper scoring rules and calibration diagnostics rather than assuming calibration a priori.
