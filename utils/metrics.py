@@ -105,11 +105,55 @@ def QICE(samples, targets, n_bins=10):
     return qice
 
 
+def _to_np(x):
+    return x.detach().cpu().numpy() if isinstance(x, torch.Tensor) else x
+
+
+def coverage_width(samples, targets, alpha=0.1):
+    """Prediction-interval coverage (PICP) and mean interval width (MPIW) at level 1-alpha.
+    samples: [..., S]; targets broadcastable to [...]. (R7.11)"""
+    samples = _to_np(samples); targets = _to_np(targets)
+    S = samples.shape[-1]
+    flat = samples.reshape(-1, S); tgt = targets.reshape(-1)
+    lo = np.percentile(flat, 100 * (alpha / 2), axis=1)
+    hi = np.percentile(flat, 100 * (1 - alpha / 2), axis=1)
+    covered = ((tgt >= lo) & (tgt <= hi)).mean()
+    width = (hi - lo).mean()
+    return float(covered), float(width)
+
+
+def reliability(samples, targets, levels=(0.1, 0.25, 0.5, 0.75, 0.9)):
+    """Empirical coverage of central quantile levels for a reliability diagram. (R3.3/R7.11)
+    Returns dict {nominal: empirical}."""
+    samples = _to_np(samples); targets = _to_np(targets)
+    S = samples.shape[-1]
+    flat = samples.reshape(-1, S); tgt = targets.reshape(-1)
+    out = {}
+    for q in levels:
+        thr = np.percentile(flat, 100 * q, axis=1)
+        out[float(q)] = float((tgt <= thr).mean())  # P(y <= q-quantile) should ~= q
+    return out
+
+
+def gaussian_nll(samples, targets, eps=1e-6):
+    """NLL under a Gaussian fit to the sample mean/std (empirical). (R7.11)"""
+    samples = _to_np(samples); targets = _to_np(targets)
+    S = samples.shape[-1]
+    flat = samples.reshape(-1, S); tgt = targets.reshape(-1)
+    mu = flat.mean(axis=1); sigma = flat.std(axis=1) + eps
+    nll = 0.5 * np.log(2 * np.pi * sigma ** 2) + (tgt - mu) ** 2 / (2 * sigma ** 2)
+    return float(nll.mean())
+
+
 def probabilistic_metrics(samples, targets):
-    crps_value = CRPS(samples, targets)
-    qice_value = QICE(samples, targets)
-    
+    """Full probabilistic evaluation (R3.2/R3.3/R7.11): CRPS, QICE, coverage/width at 90%,
+    reliability diagram points, and Gaussian NLL."""
+    cov, width = coverage_width(samples, targets, alpha=0.1)
     return {
-        'crps': crps_value,
-        'qice': qice_value
+        'crps': CRPS(samples, targets),
+        'qice': QICE(samples, targets),
+        'picp_90': cov,
+        'mpiw_90': width,
+        'reliability': reliability(samples, targets),
+        'nll': gaussian_nll(samples, targets),
     }
