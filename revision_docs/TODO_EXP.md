@@ -12,24 +12,17 @@ Legend: [ ] queued  [~] running  [x] done  [!] failed  [>] needs-code (blocked o
 
 ## P0 — Method-defining (RUN FIRST)
 
-### P0.1 full-path main run (ETTh1+Weather, 4 horizons, seed 1) — LAUNCHED
-Queue: queue_p01.jsonl (8 jobs). Reviewers R1.6/R1.7/R7.2.
-- [~] p01_ETTh1_pl96_s1
-- [~] p01_ETTh1_pl192_s1
-- [ ] p01_ETTh1_pl336_s1
-- [ ] p01_ETTh1_pl720_s1
-- [ ] p01_Weather_pl96_s1
-- [ ] p01_Weather_pl192_s1
-- [ ] p01_Weather_pl336_s1
-- [ ] p01_Weather_pl720_s1
+### P0.1 full-path main run (ETTh1+Weather, 4 horizons, seed 1) — [x] COMPLETE (8/8)
+Results in P0_RESULTS.md. All MAE<=sqrt(MSE); sensible/competitive. Sanity PASS.
+- [x] all 8 jobs done (ETTh1 & Weather x {96,192,336,720}).
 
 ### P0.2 objective control (prediction-only confirmed D0.5) — folded into P0.1/ablation
 Prediction-only is already the implemented objective. Contrast vs without_ldm captured in
 the ablation matrix. No separate large run needed unless author wants a joint-loss variant.
 
-### P0.3 VAE 4-way control (frozen/trainable/ts_ae/direct) — CODE DONE, QUEUED
-Queue: queue_p03.jsonl (8 jobs, ETTh1+Weather x 4 modes). Reviewers R1.2/R5.1/R7.5.
-Auto-runs after P0.1 via exp_chain.sh. Variants validated on CPU (forward + gradient).
+### P0.3 VAE 4-way control (frozen/trainable/ts_ae/direct) — [~] RERUNNING
+Queue: queue_p03.jsonl (8 jobs). Reviewers R1.2/R5.1/R7.5. First run hit a checkpoint-collision
+bug (shared model_id); fixed (unique model_id per variant, commit 3c38fad), relaunched clean.
 
 ### P0.4 TC control (bert/numeric_text/numeric_mlp/none) — CODE DONE, QUEUED
 Queue: queue_p04.jsonl (8 jobs, ETTh1+Weather x 4 modes). Reviewers R1.3/R4.8/R7.7.
@@ -83,3 +76,6 @@ Between checkpoints I run continuously on both GPUs. Board + STATUS.json reflect
 - 2026-08-04 16:1x: launched exp_chain.sh (auto P0.1 -> P0.3 -> P0.4 -> P1.1 on both GPUs).
   Total queued: 8 (P0.1) + 8 (P0.3) + 8 (P0.4) + 108 (P1.1) = 132 runs.
 - Running unattended. Board reflects planned pipeline; STATUS.json = live machine state.
+- 2026-08-05 ~12:15: P0.1 COMPLETE (8/8, valid). P0.3 first run INVALID (checkpoint-collision
+  bug: variants shared model_id). Stopped chain, fixed model_id uniqueness (3c38fad), deleted
+  contaminated P0.3/P0.4 runs, relaunched chain P0.3->P0.4->P1.1. P0.1 results -> P0_RESULTS.md.
