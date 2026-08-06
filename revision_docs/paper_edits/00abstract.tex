@@ -1,0 +1,8 @@
+\begin{abstract}
+Most deep forecasters process a time series as a single one-dimensional signal, leaving the complementary structural, spectral, and statistical views of the same sequence only implicitly modeled.
+We propose \model, a latent-diffusion forecaster built on \emph{single-origin multi-view} fusion: from one observed input window we derive several complementary visual encodings (segmentation, Gramian angular field, and recurrence plot) and organize forecasting into three coupled stages.
+Multi-view visual encoding maps the observed window to complementary 2D structures; a conditional latent diffusion model, guided by frequency and compact numerical descriptors, reconstructs the latent representation of the \emph{observed} window in a shared latent space; and a gated head adaptively combines the reconstructed visual features with a temporal projection to produce the forecast, so no future information enters the visual pipeline.
+The diffusion denoiser is trained end-to-end by the point-forecasting objective, and we use its sampling stochasticity to obtain a predictive distribution that we evaluate with proper scoring rules and calibration diagnostics rather than assuming calibration.
+On the standard long-term, few-shot, zero-shot, probabilistic, and non-stationary benchmarks, \model attains accuracy competitive with recent state-of-the-art forecasters over multiple seeds with reported variability, and we analyze the conditions—and limits—under which each view and condition helps.
+%The source code is available at: \url{https://anonymous.4open.science/r/LDM4TS-53FB/}.
+\end{abstract}
