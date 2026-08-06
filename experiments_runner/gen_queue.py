@@ -93,6 +93,37 @@ def main():
                     emit(f, f"p04_{name}_tc_{tm}_s1",
                          f"P0.4 TC control tc_mode={tm}", "R1.3,R4.8,R7.7", 1,
                          root + dfile, args)
+        elif which == "p12":
+            # P1.2 few-shot (R7.8): regenerate few-shot tables at 5% and 10% on ETT+Weather+ECL.
+            # cheap datasets first. 3 seeds. task_name=few_shot_forecast, --percent 0.05/0.10.
+            fs_sets = ["ETTh1", "ETTh2", "ETTm1", "ETTm2", "Weather", "ECL"]
+            for name in fs_sets:
+                _, root, dfile, _ = DATASETS[name]
+                for pct in [0.10, 0.05]:
+                    for seed in [1, 2, 3]:
+                        for pl in DEFAULT_HORIZONS:
+                            args = base_args(name, pl, DEFAULT_SEQ, seed,
+                                             tag=f"fs{int(pct*100)}",
+                                             extra=["--percent", str(pct)])
+                            # switch task
+                            args[args.index("long_term_forecast")] = "few_shot_forecast"
+                            emit(f, f"p12_{name}_pl{pl}_p{int(pct*100)}_s{seed}",
+                                 "P1.2 few-shot regenerate", "R7.8,C8", seed,
+                                 root + dfile, args)
+        elif which == "p15":
+            # P1.5 probabilistic (R3.2/R7.11): CRPS/QICE/coverage/reliability/NLL on 3 ETT sets,
+            # 3 seeds, pred_len 96/192. Uses LDM4TS_prob + task probabilistic_forecast.
+            for name in ["ETTh1", "ETTh2", "ETTm2"]:
+                _, root, dfile, _ = DATASETS[name]
+                for seed in [1, 2, 3]:
+                    for pl in [96, 192]:
+                        args = base_args(name, pl, DEFAULT_SEQ, seed, tag="prob",
+                                         extra=["--num_samples", "100"])
+                        args[args.index("long_term_forecast")] = "probabilistic_forecast"
+                        args[args.index("LDM4TS")] = "LDM4TS_prob"
+                        emit(f, f"p15_{name}_pl{pl}_s{seed}",
+                             "P1.5 probabilistic", "R3.2,R3.3,R7.11", seed,
+                             root + dfile, args)
         elif which == "p11":
             # P1.1: main tables, 3 seeds, all datasets, 4 horizons.
             # ORDER cheap->expensive so the bulk of the evidence base finishes fast;
