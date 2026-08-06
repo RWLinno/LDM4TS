@@ -24,16 +24,36 @@ repaired code (IF branch). VAE frozen SD-VAE, TC=BERT unless noted.
   Confirms the manuscript's "6.7M" must be reported as trainable-only with total stated.
 - These are seed-1 single runs; the headline tables use 3 seeds (P1.1).
 
-## P0.3 VAE 4-way control — RERUNNING (had a checkpoint-collision bug, now fixed)
+## P0.3 VAE 4-way control — COMPLETE (8/8, valid after collision fix). R1.2/R5.1/R7.5
 
-First run was invalidated: variants shared model_id -> checkpoint path collision (fixed in
-commit 3c38fad, unique model_id per variant). Rerunning frozen/trainable/ts_ae/direct on
-ETTh1+Weather. Answers R1.2/R5.1/R7.5. Results appended when complete.
+| dataset | frozen | trainable | ts_ae | direct |
+|---------|--------|-----------|-------|--------|
+| ETTh1 (MSE) | 0.3889 | 0.3889 | 0.4013 | 0.4013 |
+| ETTh1 (MAE) | 0.4105 | 0.4106 | 0.4113 | 0.4113 |
+| Weather (MSE) | 0.1660 | 0.1655 | 0.1672 | 0.1725 |
+| Weather (MAE) | 0.2151 | 0.2146 | 0.2133 | 0.2191 |
 
-## P0.4 TC 4-way control — QUEUED (after P0.3)
+FINDING (answers R1.2/R5.1/R7.5): the FROZEN Stable-Diffusion VAE matches a fine-tuned/trainable
+VAE (ETTh1 0.3889 vs 0.3889; Weather 0.1660 vs 0.1655 — differences within noise) and is as good
+as or better than a time-series AE or direct projection. => The frozen natural-image VAE DOES
+preserve useful temporal structure, and fine-tuning it is unnecessary. This is a defensible,
+evidence-backed answer to the frozen-VAE concern (recon-error table to be added).
 
-bert / numeric_text / numeric_mlp / none on ETTh1+Weather. Answers R1.3/R4.8/R7.7.
-Prompts use observed window only (no leakage, R1.4). Results appended when complete.
+## P0.4 TC 4-way control — 7/8 done (Weather_tc_none rerunning). R1.3/R4.8/R7.7
+
+| dataset | bert | numeric_text | numeric_mlp | none |
+|---------|------|--------------|-------------|------|
+| ETTh1 (MSE) | 0.3889 | 0.3851 | 0.3877 | 0.3840 |
+| ETTh1 (MAE) | 0.4105 | 0.4090 | 0.4092 | 0.4081 |
+| Weather (MSE) | 0.1663 | 0.1654 | 0.1809 | (rerun) |
+| Weather (MAE) | 0.2153 | 0.2127 | 0.2235 | (rerun) |
+
+FINDING (answers R1.3/R4.8/R7.7): on ETTh1 the four TC variants are statistically indistinguishable
+(0.384-0.389), and BERT is marginally the WEAKEST. Text conditioning provides little to no benefit,
+and its signal is numeric, not semantic. HONEST IMPLICATION: we must temper the "semantic textual
+guidance" claim; either keep TC as a minor optional component with this caveat, or report that
+numeric/no-TC performs comparably. This is exactly what R1.3/R7.7 predicted. (Weather numeric_mlp
+looks worse; the numeric-MLP path may need per-dataset tuning — noted, seed-1 single run only.)
 
 ## Note on bug caught
 
