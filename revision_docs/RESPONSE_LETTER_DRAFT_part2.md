@@ -159,9 +159,14 @@ MAE<=sqrt(MSE) (smoke-tested). [P1.2]
 ### R7.10 [EVIDENCE PENDING] Rerun baselines under identical protocol; no placeholder rankings. [P1.6]
 ### R7.11 [EVIDENCE PENDING] Full probabilistic eval (coverage/reliability/NLL/seed) + sampler explanation. [P1.5]
 ### R7.12 [EVIDENCE PENDING] Robustness suite; stop calling Exchange irregular. [P2.1]
-### R7.13 [DRAFTED + EVIDENCE PENDING]
+### R7.13 [DRAFTED + EVIDENCE]
 Comment: Efficiency excludes frozen components (6.7M).
-Response: We report BOTH trainable (~7.5-12M measured) and total (~200M incl. frozen BERT+VAE)
-parameters, plus size/FLOPs/peak-mem/train-time/latency (1-sample & 100-sample). [P1.7]
-Evidence: P0_RESULTS.md (trainable vs total confirmed).
+Response: We now report the full breakdown. On ETTh1 the model has 200.63M TOTAL parameters but
+only 7.5M TRAINABLE; the remainder is the frozen BERT text encoder (109.5M) and the frozen
+Stable-Diffusion VAE (83.7M). We report total+trainable params, model size (805MB), peak forward
+memory (954MB), preprocessing cost (~115ms/batch), one-sample point latency (~310ms), and
+100-sample probabilistic latency (~30s, since probabilistic forecasting runs 100 iterative
+reverse-diffusion samples), all on an A800-80GB in fp32. We explicitly state the previous "6.7M"
+referred to trainable parameters only.
+Evidence: experiments_runner/profile_efficiency.py; revision_docs/efficiency/efficiency_ETTh1.json.
 ### R7.14 [EVIDENCE PENDING] Cross-dataset ablation + isolate gate/VAE/numeric/fusion/steps; fix dataset-count reporting. [P1.8/P1.4]
