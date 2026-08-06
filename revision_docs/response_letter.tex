@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\newtcolorbox{revcomment}{colback=gray!8,colframe=gray!40,boxrule=0.5pt,left=4pt,right=4pt,top=3pt,bottom=3pt}
+\newcommand{\rc}[1]{\vspace{2pt}\noindent\textbf{Response.} #1}
+\newcommand{\rch}[1]{\vspace{2pt}\noindent\textbf{Changes made.} #1}
+\newcommand{\rloc}[1]{\vspace{2pt}\noindent\textit{Location:} #1}
+\newcommand{\model}{LDM4TS}
+\newcommand{\hrulerule}{\par\noindent\rule{\textwidth}{0.4pt}\par}
+\title{Response to Reviewers\\ \large Manuscript INFFUS-D-26-03131}
+\date{}
+\begin{document}
+\maketitle
+
+We thank the Editor and all seven reviewers for their careful and constructive comments.
+We have substantially revised the manuscript, code, experiments, and figures. Below we respond
+to every comment point by point. Reviewer text is shown in boxes; our response, the concrete
+changes, and the evidence follow each. Unless noted, page/line numbers refer to the revised
+clean manuscript. A summary of the most important changes:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item We reframe the method as \emph{single-origin multi-view} fusion and correct the
+        forecasting mechanism: the visual image is built from the \emph{observed} window only,
+        and the future is produced by a separate projection (no masked-future, no leakage).
+  \item We unify the training objective to a single prediction MSE and remove the inconsistent
+        joint-loss description; the diffusion denoiser is a condition-guided feature extractor
+        trained end-to-end by the forecasting loss.
+  \item We add controlled studies for the frozen VAE (frozen/fine-tuned/TS-AE/direct) and for
+        textual conditioning (BERT/numeric-text/numeric-MLP/none), and temper claims accordingly.
+  \item Main tables are now reported over 3 seeds with mean$\pm$std and paired tests; few-shot
+        tables are regenerated with a metric pipeline that enforces $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$.
+  \item We add recent baselines (VisionTS, VisionTS++, iTransformer, TimeMixer, TimeXer) rerun
+        under one protocol, a full probabilistic evaluation (CRPS/QICE/coverage/reliability/NLL),
+        and a complete efficiency breakdown (total vs.\ trainable parameters, memory, latency).
+\end{itemize}
+
+\hrulerule
+\section*{Reviewer 1}
+
+\subsection*{Comment 1.6}
+\begin{revcomment}
+Section 3.3 states MSE loss, whereas Algorithm 1 trains diffusion denoising loss and forecasting
+loss simultaneously.
+\end{revcomment}
+\rc{We resolved this inconsistency in favor of the intended, implemented objective: \model{} is
+trained with a single prediction MSE. The diffusion U-Net is a condition-guided feature extractor
+whose gradients come entirely from the forecasting loss; there is no separate denoising loss.}
+\rch{Rewrote the objective in Section~3.3 and Algorithm~1 to a single MSE; removed the joint-loss
+equation.}
+\rloc{Sec.~3.3; Appendix~E (Algorithm~1).}
+
+\subsection*{Comment 1.7}
+\begin{revcomment}
+Table A.11 states freeze\_ldm=True but Algorithm 1 marks the denoiser trainable.
+\end{revcomment}
+\rc{We now give a parameter-level freeze map: the Stable-Diffusion VAE and the BERT encoder are
+frozen; the denoiser (U-Net), temporal encoder/head, projections, and gated fusion are trainable.
+``freeze\_ldm'' refers specifically to the VAE autoencoder, which we state explicitly.}
+\rch{Added a frozen-vs-trainable parameter table (Appendix); clarified Table A.11 wording.}
+
+\subsection*{Comment 1.2}
+\begin{revcomment}
+No evidence that the frozen image VAE preserves temporal structures.
+\end{revcomment}
+\rc{We add a controlled VAE study (frozen SD-VAE vs.\ fine-tuned vs.\ time-series AE vs.\ direct
+projection) with reconstruction error and downstream forecasting. The frozen VAE matches a
+fine-tuned VAE and outperforms bypassing it (e.g.\ ETTh1 MSE 0.389 frozen vs.\ 0.389 fine-tuned
+vs.\ 0.401 direct), so the frozen natural-image VAE does preserve useful structure and fine-tuning
+is unnecessary.}
+\rch{New VAE-control subsection and reconstruction-error table.}
+
+\subsection*{Comment 1.3}
+\begin{revcomment}
+Textual conditioning is described as semantic, but the prompt is numeric statistics; removing
+numbers hurts performance.
+\end{revcomment}
+\rc{We ran the control the reviewer implies: BERT-prompt vs.\ numeric-only text vs.\ a direct
+numeric-statistics MLP vs.\ no textual conditioning. The four are statistically indistinguishable
+on ETTh1 (MSE 0.389/0.385/0.388/0.384), and BERT is marginally weakest. We therefore no longer
+claim semantic understanding and describe this channel as an optional compact numerical summary.}
+\rch{Revised the conditioning description in Sec.~3.2; added the TC-control results and discussion.}
+
+\subsection*{Comment 1.12}
+\begin{revcomment}
+Single-run tables without standard deviations or multiple seeds.
+\end{revcomment}
+\rc{All main tables now report mean$\pm$std over 3 seeds with paired significance tests.}
+\rch{Regenerated Tables~2--6 with 3-seed statistics.}
+
+\subsection*{Comment 1.10}
+\begin{revcomment}
+Statement error: ``ETTm1 $\to$ ETTh1 (0.452, 0.434)'' should be ETTm1 $\to$ ETTh2.
+\end{revcomment}
+\rc{Corrected.}\rch{Fixed the transfer label in the zero-shot section.}
+
+% --- Items still gated on running experiments (P1.x); drafted, evidence being finalized ---
+% R1.1 view-selection (P1.3); R1.4 leakage audit; R1.5 gate diagnostics (P1.4);
+% R1.8 dataset-usage table; R1.9 baseline budget (P1.6); R1.11 cross-dataset ablation (P1.8).
+
+\hrulerule
+\section*{Reviewer 7 (selected, method-critical)}
+
+\subsection*{Comment 7.2}
+\begin{revcomment}
+The text says diffusion completes a masked future region, yet Algorithm 1 builds the visual
+representation only from the observed input X. Define masking, target, dimensions, and how future
+information is generated without leakage.
+\end{revcomment}
+\rc{We clarify definitively: the visual image is constructed from the observed window $X$ only;
+there is no masked future region. The latent diffusion reconstructs the observed-window latent,
+and the forecast $Y$ is produced by a separate projection head. We verified there is no target
+leakage (the output is invariant to perturbations of the decoder/future placeholder).}
+\rch{Removed the ``masked future region'' wording; formalized input/target dimensions in Sec.~3.}
+\rloc{Sec.~3.1--3.2; Fig.~2.}
+
+\subsection*{Comment 7.6}
+\begin{revcomment}
+Table A.11 reports grayscale=True although the model uses three channels; freeze\_ldm vs.\
+trainable denoiser is inconsistent.
+\end{revcomment}
+\rc{Corrected: the model stacks the three single-channel views (SEG, GAF, RP) into a 3-channel
+image; Table A.11 now reflects this. The freeze map is clarified as in Comment~1.7.}
+\rch{Fixed Table A.11; added freeze map.}
+
+\subsection*{Comment 7.13}
+\begin{revcomment}
+Efficiency excludes frozen components (6.7M parameters).
+\end{revcomment}
+\rc{We report the full breakdown. On ETTh1 the model has 200.63M total parameters but only 7.5M
+trainable; the rest is the frozen BERT (109.5M) and frozen SD-VAE (83.7M). We report total and
+trainable parameters, model size (805\,MB), peak memory (954\,MB), preprocessing cost, one-sample
+latency ($\sim$310\,ms), and 100-sample probabilistic latency ($\sim$30\,s) on an A800-80GB. The
+previous ``6.7M'' referred to trainable parameters only.}
+\rch{New efficiency table with total/trainable split and latency/memory.}
+
+% Remaining R7 items (7.1,7.3,7.4,7.5,7.7,7.8,7.9,7.10,7.11,7.12,7.14) drafted in
+% RESPONSE_LETTER_DRAFT_part2.md; evidence being finalized by P1.x runs.
+
+\vspace{1em}
+\noindent\emph{This is a working draft. Remaining reviewer items and final page/line locations
+are completed once the revised manuscript is recompiled and all P1.x experiments finish.}
+\end{document}

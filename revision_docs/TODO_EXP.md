@@ -67,6 +67,19 @@ I will notify you for acceptance at these milestones:
 
 Between checkpoints I run continuously on both GPUs. Board + STATUS.json reflect live state.
 
+## PERF BREAKTHROUGH (2026-08-06): VE vectorized -> P1.1 7.8d -> 1.3d
+
+Root cause of slowness was the visual encoding (SEG/GAF/RP), NOT BERT: GAF looped over B*D,
+RP over B, SEG over D. Vectorized all three (commit). Measured: ETTh1 epoch 243s->70s (~3.5x
+end-to-end); VE itself 40-230x. Revised remaining-P1.1 estimate: ~1.3 wall-days on 2 GPUs
+(Traffic 90h->11h, ECL 48h->7h, Weather 17h->3h). This is why we optimize code before cutting
+experiments. Restarted the pipeline so all new jobs use the fast VE.
+
+## DISK (2026-08-06): auto-cleanup deployed
+
+Each checkpoint was 769MB (frozen BERT+VAE saved); runner now deletes each job's own checkpoint
+after evidence is recorded. checkpoints/ stays <2GB. 41GB free maintained.
+
 ## RESILIENCE NOTE (2026-08-06)
 
 Experiment processes were killed twice by the environment (high load / external cleanup;
