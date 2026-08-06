@@ -173,6 +173,30 @@ def main():
     with open(os.path.join(out_dir, "evidence.yaml"), "w") as f:
         f.write(yaml_dump(record) + "\n")
 
+    # DISK MANAGEMENT: each checkpoint is ~769MB (saves frozen BERT+VAE too). We only need
+    # the metrics/evidence, not the weights (author confirmed no checkpoints needed for tables,
+    # D0.2). Delete ONLY THIS job's own checkpoint dir (matched by --model_id) so we never touch
+    # a concurrently-running job's checkpoint on the other GPU.
+    if status == "completed":
+        model_id = None
+        for i, a in enumerate(run_args):
+            if a == "--model_id" and i + 1 < len(run_args):
+                model_id = run_args[i + 1]; break
+        ckpt_root = os.path.join(REPO_DIR, "checkpoints")
+        removed = 0
+        if model_id and os.path.isdir(ckpt_root):
+            for d in os.listdir(ckpt_root):
+                # setting dir embeds model_id: long_term_forecast_<model_id>_LDM4TS_...
+                if f"_{model_id}_" in f"_{d}_":
+                    pth = os.path.join(ckpt_root, d, "checkpoint.pth")
+                    if os.path.exists(pth):
+                        try:
+                            os.remove(pth); removed += 1
+                        except OSError:
+                            pass
+        if removed:
+            print(f"[cleanup] removed {removed} own checkpoint(s) for {args.exp_id}")
+
     print(f"[{status}] {args.exp_id} | elapsed {elapsed:.0f}s | metrics={metrics}")
     sys.exit(proc.returncode)
 
