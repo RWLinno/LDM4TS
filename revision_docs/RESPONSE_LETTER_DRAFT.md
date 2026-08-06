@@ -29,12 +29,15 @@ preserve useful structure and fine-tuning is unnecessary. Full recon-error table
 Changes made: new VAE-control subsection + reconstruction analysis.
 Evidence: experiments_runner/runs/p03_* ; P0_RESULTS.md.
 
-### R1.3 [EVIDENCE PENDING]
+### R1.3 [DRAFTED + EVIDENCE]
 Comment: Textual conditioning is claimed semantic but the prompt is numeric statistics.
-Response: We compare BERT-prompt vs numeric-only text vs a direct numeric-statistics MLP vs
-no-TC (P0.4). This isolates whether the benefit is semantic or numeric. We soften the
-"semantic guidance" wording per the evidence.
-Evidence: P0.4 (running).
+Response: We ran the requested control (P0.4): BERT-prompt vs numeric-only text vs a direct
+numeric-statistics MLP vs no-TC. On ETTh1 the four are statistically indistinguishable (MSE
+0.389/0.385/0.388/0.384) and BERT is marginally the weakest. This confirms the reviewer's point:
+the effective information is numeric, not semantic. We accordingly temper the "semantic guidance"
+wording and present textual conditioning as an optional numeric-summary channel, reporting that
+removing it or replacing it with a numeric MLP performs comparably.
+Evidence: P0_RESULTS.md P0.4; experiments_runner/runs/p04_*.
 
 ### R1.4 [DRAFTED]
 Comment: Zero-shot prompt scope unclear (leakage risk).
