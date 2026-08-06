@@ -81,14 +81,11 @@ class MT2VEncoder(nn.Module):
             align_corners=False
         )
         
-        x_channels = torch.zeros(B, D, 1, self.image_size, self.image_size, device=x.device)
-        
-        for i in range(D):
-            channel = x_resize[:, i:i+1]
-            channel = self.normalize_minmax(channel)
-            x_channels[:, i] = channel
-        
-        x_combined = torch.mean(x_channels, dim=1)
+        # x_resize: [B, D, H, W]. Per-channel min-max normalize, vectorized (was a D-loop).
+        cmin = x_resize.amin(dim=(-2, -1), keepdim=True)
+        cmax = x_resize.amax(dim=(-2, -1), keepdim=True)
+        x_norm = (x_resize - cmin) / (cmax - cmin + 1e-8)
+        x_combined = x_norm.mean(dim=1, keepdim=True)   # [B, 1, H, W]
         
         grid_size = self.image_size // 8
         grid_mask = torch.ones_like(x_combined)
@@ -100,23 +97,21 @@ class MT2VEncoder(nn.Module):
 
     def gramian_angular_field(self, x):
         B, L, D = x.shape
-        
-        x_norm = self.normalize_minmax(x) * 2 - 1 
-        theta = torch.arccos(x_norm.clamp(-1 + 1e-6, 1 - 1e-6))
-        gaf = torch.zeros(B, D, L, L, device=x.device)
-        
-        for b in range(B):
-            for d in range(D):
-                angle_i = theta[b, :, d].unsqueeze(1)
-                angle_j = theta[b, :, d].unsqueeze(0)
-                
-                if self.gaf_method == 'summation':
-                    gaf_matrix = torch.cos(angle_i + angle_j)
-                else:
-                    gaf_matrix = torch.sin(angle_i - angle_j)
-                    
-                gaf[b, d] = self.normalize_minmax(gaf_matrix)
-        
+
+        x_norm = self.normalize_minmax(x) * 2 - 1
+        theta = torch.arccos(x_norm.clamp(-1 + 1e-6, 1 - 1e-6))  # [B, L, D]
+        # Vectorized over batch and channels (was a double python loop over B*D).
+        t = theta.permute(0, 2, 1)                     # [B, D, L]
+        angle_i = t.unsqueeze(-1)                       # [B, D, L, 1]
+        angle_j = t.unsqueeze(-2)                       # [B, D, 1, L]
+        if self.gaf_method == 'summation':
+            gaf = torch.cos(angle_i + angle_j)          # [B, D, L, L]
+        else:
+            gaf = torch.sin(angle_i - angle_j)
+        # per-(b,d) min-max normalize over the LxL matrix
+        gmin = gaf.amin(dim=(-2, -1), keepdim=True)
+        gmax = gaf.amax(dim=(-2, -1), keepdim=True)
+        gaf = (gaf - gmin) / (gmax - gmin + 1e-8)
         gaf = gaf.mean(dim=1, keepdim=True)
         
         gaf = F.interpolate(
@@ -130,27 +125,22 @@ class MT2VEncoder(nn.Module):
 
     def recurrence_plot(self, x):
         B, L, D = x.shape
-        rp = torch.zeros(B, 1, L, L, device=x.device)
-        
-        for b in range(B):
-            x_b = x[b]
-            x_i = x_b.unsqueeze(1)
-            x_j = x_b.unsqueeze(0)
-            
-            distances = torch.norm(x_i - x_j, dim=2)
-            
-            if self.rp_threshold == 'point':
-                threshold = torch.quantile(distances, self.rp_percentage / 100.0)
-                binary_matrix = (distances <= threshold).float()
-                rp[b, 0] = binary_matrix
-            elif self.rp_threshold == 'distance':
-                threshold = self.rp_percentage / 100.0
-                binary_matrix = (distances <= threshold).float()
-                rp[b, 0] = binary_matrix
-            else:
-                sigma = torch.std(distances)
-                rp[b, 0] = torch.exp(-distances**2 / (2 * sigma**2))
-        
+        # Vectorized pairwise distances over batch (was a python loop over B).
+        # x: [B, L, D] -> distances [B, L, L] using the D-dim feature vector per timestep.
+        diff = x.unsqueeze(2) - x.unsqueeze(1)          # [B, L, L, D]
+        distances = torch.norm(diff, dim=3)             # [B, L, L]
+        if self.rp_threshold == 'point':
+            thr = torch.quantile(distances.reshape(B, -1), self.rp_percentage / 100.0,
+                                 dim=1).view(B, 1, 1)
+            rp = (distances <= thr).float()
+        elif self.rp_threshold == 'distance':
+            thr = self.rp_percentage / 100.0
+            rp = (distances <= thr).float()
+        else:
+            sigma = distances.std(dim=(-2, -1), keepdim=True)
+            rp = torch.exp(-distances ** 2 / (2 * sigma ** 2 + 1e-8))
+        rp = rp.unsqueeze(1)                             # [B, 1, L, L]
+
         rp = F.interpolate(
             rp, 
             size=(self.image_size, self.image_size),

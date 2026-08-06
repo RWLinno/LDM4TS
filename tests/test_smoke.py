@@ -100,10 +100,10 @@ def test_tc_fc_coexist_in_full():
     # Instrument diffusion_encoder to capture TC/FC actually passed
     captured = {}
     orig = m.diffusion_encoder.forward
-    def spy(image_input, TC=None, FC=None, stochastic=False):
+    def spy(image_input, TC=None, FC=None, stochastic=False, TC_numeric=None):
         captured["TC"] = TC
         captured["FC"] = FC
-        return orig(image_input, TC=TC, FC=FC, stochastic=stochastic)
+        return orig(image_input, TC=TC, FC=FC, stochastic=stochastic, TC_numeric=TC_numeric)
     m.diffusion_encoder.forward = spy
     _ = m(*x)
     assert captured["TC"] is not None, "full mode must pass TC"
