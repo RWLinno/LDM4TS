@@ -117,8 +117,11 @@ def main():
     for t in threads:
         t.join()
     write_status()
-    done = sum(1 for s in _status.values() if s.get("state") == "done")
+    done = sum(1 for s in _status.values() if s.get("state") in ("done", "skipped(done)"))
     print(f"Scheduler finished: {done}/{len(jobs)} done")
+    # Signal the watchdog to stop respawning once every job is complete.
+    if done == len(jobs):
+        open("/root/exp_all_done.flag", "w").close()
 
 
 if __name__ == "__main__":
