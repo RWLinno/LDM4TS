@@ -67,6 +67,22 @@ I will notify you for acceptance at these milestones:
 
 Between checkpoints I run continuously on both GPUs. Board + STATUS.json reflect live state.
 
+## RESILIENCE NOTE (2026-08-06)
+
+Experiment processes were killed twice by the environment (high load / external cleanup;
+same phenomenon that deleted files earlier). Recovery: scheduler is idempotent (skips jobs
+whose evidence.yaml shows completed), so relaunching resumes safely. Now run DETACHED via
+`setsid nohup ... < /dev/null` to survive session/parent death. Single unified scheduler over
+queue_remaining.jsonl (p04-last + p11) across GPUs 0,1 — no double-scheduling race.
+Live log: /root/sched_remaining.log ; state: experiments_runner/STATUS.json.
+
+## P0 STATUS: COMPLETE (validated) — 验收点1 ready
+
+- P0.1 (8/8), P0.3 (8/8), P0.4 (8/8 after last rerun). Findings in P0_RESULTS.md:
+  * VAE: frozen == trainable >= ts_ae/direct (frozen VAE preserves structure; R1.2/R5.1/R7.5).
+  * TC: bert ~= numeric ~= none, BERT marginally weakest (text adds little; R1.3/R7.7).
+- Paper edits applied + compiles (34pp): X-only (R7.2), MSE-only (R1.6/R3.8), TC tempered (R1.3).
+
 ## Writing progress (parallel to experiments)
 
 - Response letter draft for ALL 60 items: RESPONSE_LETTER_DRAFT.md (+_part2). Code-verified/
