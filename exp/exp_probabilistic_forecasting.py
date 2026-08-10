@@ -370,10 +370,17 @@ class Exp_Probabilistic_Forecast(Exp_Basic):
         np.save(folder_path + 'pred.npy', preds)
         np.save(folder_path + 'true.npy', trues)
         
-        # Sample a subset of the samples to save (to reduce file size)
-        sample_indices = np.random.choice(samples[0, 0, 0, :].shape[0], min(20, samples[0, 0, 0, :].shape[0]), replace=False)
-        samples_subset = np.stack([s[:, :, :, sample_indices] for s in samples_list], axis=0)
-        np.save(folder_path + 'samples.npy', samples_subset)
+        # Save a subset of the drawn samples (to reduce file size). NOTE: batches can have
+        # different batch sizes (last batch), so we CONCATENATE along the batch axis instead
+        # of np.stack, which required identical shapes and crashed every probabilistic run.
+        try:
+            n_s = samples.shape[-1]
+            sample_indices = np.random.choice(n_s, min(20, n_s), replace=False)
+            samples_subset = np.concatenate([s[:, :, :, sample_indices] for s in samples_list],
+                                            axis=0)
+            np.save(folder_path + 'samples.npy', samples_subset)
+        except Exception as e:
+            print(f"[warn] could not save sample subset: {e}")
 
         return avg_crps, avg_qice
 
