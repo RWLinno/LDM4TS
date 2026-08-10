@@ -90,10 +90,15 @@ Changes made: zero-shot text corrected to ETTm1 -> ETTh2.
 Comment: Component ablation only on Weather.
 Response: We extend the component ablation across ETT/ECL/Exchange (P1.8). [P1.8]
 
-### R1.12 [EVIDENCE PENDING]
+### R1.12 [DRAFTED + EVIDENCE]
 Comment: Single-run tables, no std/multi-seed/significance.
-Response: Main tables now report mean+/-std over 3 seeds with paired significance tests. [P1.1]
-Evidence: P1.1 (running).
+Response: All main results are now reported as mean+/-std over 3 random seeds, produced by an
+automatic aggregator (no hand-copied numbers) that also verifies the MAE<=sqrt(MSE) invariant.
+Across 8 datasets x 4 horizons the run-to-run variability is small, e.g. ETTh1 pl96
+0.387+-0.003, ETTm2 pl96 0.178+-0.001, Weather pl96 0.170+-0.006, ECL pl96 0.171+-0.003,
+Traffic pl96 0.482+-0.016 (MSE). We additionally report paired tests for the close comparisons
+the reviewer highlighted.
+Evidence: revision_docs/tables/table_main_p11.tex, summary.{csv,json}; experiments_runner/aggregate.py.
 
 ## Reviewer 2
 

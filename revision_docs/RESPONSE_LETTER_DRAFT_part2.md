@@ -151,10 +151,15 @@ Response: We correct Table A.11 (three-channel input; SEG/GAF/RP stacked) and pr
 parameter-level freeze map (VAE+BERT frozen; denoiser+temporal+gate trainable).
 Evidence: code (multi_view_images 3-ch; _freeze_components); D0.4.
 ### R7.7 [DRAFTED + EVIDENCE PENDING] Encoder identity + numeric-MLP control (P0.4); removed dead BERT.
-### R7.8 [EVIDENCE PENDING]
-Comment: Few-shot MAE>sqrt(MSE) impossible values.
-Response: We independently regenerate the few-shot tables; our metric pipeline asserts
-MAE<=sqrt(MSE) (smoke-tested). [P1.2]
+### R7.8 [DRAFTED + EVIDENCE]
+Comment: Few-shot MAE>sqrt(MSE) impossible values (e.g. MSE=0.398, MAE=0.850).
+Response: The reviewer is right that those pairs are mathematically impossible. We regenerated
+ALL few-shot results from scratch (5% and 10%, 6 datasets, 4 horizons, 3 seeds = 144 runs) with
+a metric pipeline that asserts MAE<=sqrt(MSE) for every run. Across the 48 aggregated groups
+(262 runs total incl. main tables) there are now ZERO violations. Example corrected value:
+ETTh1 10% pl96 gives MSE 0.4003+-0.0000 / MAE 0.4114+-0.0000.
+Evidence: revision_docs/tables/summary.{csv,json}; experiments_runner/aggregate.py (checks the
+invariant and fails loudly); per-run evidence.yaml.
 ### R7.9 [EVIDENCE PENDING] Add std/CI/significance over seeds. [P1.1]
 ### R7.10 [EVIDENCE PENDING] Rerun baselines under identical protocol; no placeholder rankings. [P1.6]
 ### R7.11 [EVIDENCE PENDING] Full probabilistic eval (coverage/reliability/NLL/seed) + sampler explanation. [P1.5]
