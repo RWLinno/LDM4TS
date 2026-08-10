@@ -61,7 +61,8 @@ def env_info():
     return info
 
 
-METRIC_RE = re.compile(r"mse:([0-9.]+),\s*mae:([0-9.]+)")
+# Accept both "mse:0.19, mae:0.28" (long-term exp) and "mse: 0.19, mae: 0.28" (few-shot exp).
+METRIC_RE = re.compile(r"mse:\s*([0-9.]+),\s*mae:\s*([0-9.]+)")
 
 
 def parse_metrics(log_text):
