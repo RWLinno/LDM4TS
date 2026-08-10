@@ -1,0 +1,906 @@
+[
+  {
+    "phase": "p01",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 1,
+    "mse_mean": 0.3889,
+    "mse_std": 0.0,
+    "mae_mean": 0.4106,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p01",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 1,
+    "mse_mean": 0.4415,
+    "mse_std": 0.0,
+    "mae_mean": 0.4384,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p01",
+    "dataset": "ETTh1",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 1,
+    "mse_mean": 0.5008,
+    "mse_std": 0.0,
+    "mae_mean": 0.4694,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p01",
+    "dataset": "ETTh1",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 1,
+    "mse_mean": 0.5679,
+    "mse_std": 0.0,
+    "mae_mean": 0.5075,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p01",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 1,
+    "mse_mean": 0.1657,
+    "mse_std": 0.0,
+    "mae_mean": 0.2156,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p01",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 1,
+    "mse_mean": 0.2152,
+    "mse_std": 0.0,
+    "mae_mean": 0.2554,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p01",
+    "dataset": "Weather",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 1,
+    "mse_mean": 0.2718,
+    "mse_std": 0.0,
+    "mae_mean": 0.2972,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p01",
+    "dataset": "Weather",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 1,
+    "mse_mean": 0.3493,
+    "mse_std": 0.0,
+    "mae_mean": 0.3473,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p03",
+    "dataset": "ETTh1",
+    "pred_len": 0,
+    "variant": "vae_direct",
+    "n_seeds": 1,
+    "mse_mean": 0.4013,
+    "mse_std": 0.0,
+    "mae_mean": 0.4113,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p03",
+    "dataset": "ETTh1",
+    "pred_len": 0,
+    "variant": "vae_frozen",
+    "n_seeds": 1,
+    "mse_mean": 0.3889,
+    "mse_std": 0.0,
+    "mae_mean": 0.4105,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p03",
+    "dataset": "ETTh1",
+    "pred_len": 0,
+    "variant": "vae_trainable",
+    "n_seeds": 1,
+    "mse_mean": 0.3889,
+    "mse_std": 0.0,
+    "mae_mean": 0.4106,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p03",
+    "dataset": "ETTh1",
+    "pred_len": 0,
+    "variant": "vae_ts_ae",
+    "n_seeds": 1,
+    "mse_mean": 0.4013,
+    "mse_std": 0.0,
+    "mae_mean": 0.4113,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p03",
+    "dataset": "Weather",
+    "pred_len": 0,
+    "variant": "vae_direct",
+    "n_seeds": 1,
+    "mse_mean": 0.1725,
+    "mse_std": 0.0,
+    "mae_mean": 0.2191,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p03",
+    "dataset": "Weather",
+    "pred_len": 0,
+    "variant": "vae_frozen",
+    "n_seeds": 1,
+    "mse_mean": 0.166,
+    "mse_std": 0.0,
+    "mae_mean": 0.2151,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p03",
+    "dataset": "Weather",
+    "pred_len": 0,
+    "variant": "vae_trainable",
+    "n_seeds": 1,
+    "mse_mean": 0.1655,
+    "mse_std": 0.0,
+    "mae_mean": 0.2146,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p03",
+    "dataset": "Weather",
+    "pred_len": 0,
+    "variant": "vae_ts_ae",
+    "n_seeds": 1,
+    "mse_mean": 0.1672,
+    "mse_std": 0.0,
+    "mae_mean": 0.2133,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p04",
+    "dataset": "ETTh1",
+    "pred_len": 0,
+    "variant": "tc_bert",
+    "n_seeds": 1,
+    "mse_mean": 0.3889,
+    "mse_std": 0.0,
+    "mae_mean": 0.4105,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p04",
+    "dataset": "ETTh1",
+    "pred_len": 0,
+    "variant": "tc_none",
+    "n_seeds": 1,
+    "mse_mean": 0.384,
+    "mse_std": 0.0,
+    "mae_mean": 0.4081,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p04",
+    "dataset": "ETTh1",
+    "pred_len": 0,
+    "variant": "tc_numeric_mlp",
+    "n_seeds": 1,
+    "mse_mean": 0.3877,
+    "mse_std": 0.0,
+    "mae_mean": 0.4092,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p04",
+    "dataset": "ETTh1",
+    "pred_len": 0,
+    "variant": "tc_numeric_text",
+    "n_seeds": 1,
+    "mse_mean": 0.3851,
+    "mse_std": 0.0,
+    "mae_mean": 0.409,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p04",
+    "dataset": "Weather",
+    "pred_len": 0,
+    "variant": "tc_bert",
+    "n_seeds": 1,
+    "mse_mean": 0.1663,
+    "mse_std": 0.0,
+    "mae_mean": 0.2153,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p04",
+    "dataset": "Weather",
+    "pred_len": 0,
+    "variant": "tc_none",
+    "n_seeds": 1,
+    "mse_mean": 0.1676,
+    "mse_std": 0.0,
+    "mae_mean": 0.2163,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p04",
+    "dataset": "Weather",
+    "pred_len": 0,
+    "variant": "tc_numeric_mlp",
+    "n_seeds": 1,
+    "mse_mean": 0.1809,
+    "mse_std": 0.0,
+    "mae_mean": 0.2235,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p04",
+    "dataset": "Weather",
+    "pred_len": 0,
+    "variant": "tc_numeric_text",
+    "n_seeds": 1,
+    "mse_mean": 0.1654,
+    "mse_std": 0.0,
+    "mae_mean": 0.2127,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ECL",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.1714,
+    "mse_std": 0.0032,
+    "mae_mean": 0.2687,
+    "mae_std": 0.0028,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ECL",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.1819,
+    "mse_std": 0.0057,
+    "mae_mean": 0.2753,
+    "mae_std": 0.0045,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ECL",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.1999,
+    "mse_std": 0.0018,
+    "mae_mean": 0.2937,
+    "mae_std": 0.0008,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ECL",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.2508,
+    "mse_std": 0.0089,
+    "mae_mean": 0.3389,
+    "mae_std": 0.0086,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.3873,
+    "mse_std": 0.0028,
+    "mae_mean": 0.4095,
+    "mae_std": 0.0018,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.4449,
+    "mse_std": 0.0057,
+    "mae_mean": 0.4403,
+    "mae_std": 0.0031,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTh1",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.5017,
+    "mse_std": 0.0023,
+    "mae_mean": 0.4689,
+    "mae_std": 0.0006,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTh1",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.5603,
+    "mse_std": 0.0129,
+    "mae_mean": 0.5073,
+    "mae_std": 0.0001,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTh2",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.3014,
+    "mse_std": 0.0006,
+    "mae_mean": 0.3529,
+    "mae_std": 0.0012,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTh2",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.3799,
+    "mse_std": 0.0019,
+    "mae_mean": 0.4037,
+    "mae_std": 0.002,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTh2",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.4257,
+    "mse_std": 0.0066,
+    "mae_mean": 0.4362,
+    "mae_std": 0.0057,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTh2",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.455,
+    "mse_std": 0.0007,
+    "mae_mean": 0.4613,
+    "mae_std": 0.0005,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTm1",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.3351,
+    "mse_std": 0.0,
+    "mae_mean": 0.3705,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTm1",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.3725,
+    "mse_std": 0.0005,
+    "mae_mean": 0.39,
+    "mae_std": 0.0004,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTm1",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.4025,
+    "mse_std": 0.0002,
+    "mae_mean": 0.4152,
+    "mae_std": 0.0002,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTm1",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.4536,
+    "mse_std": 0.0008,
+    "mae_mean": 0.4461,
+    "mae_std": 0.0002,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTm2",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.1784,
+    "mse_std": 0.0014,
+    "mae_mean": 0.2634,
+    "mae_std": 0.0012,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTm2",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.2501,
+    "mse_std": 0.0023,
+    "mae_mean": 0.3128,
+    "mae_std": 0.002,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTm2",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.3189,
+    "mse_std": 0.0048,
+    "mae_mean": 0.3537,
+    "mae_std": 0.0044,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTm2",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.413,
+    "mse_std": 0.005,
+    "mae_mean": 0.4108,
+    "mae_std": 0.0041,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ILI",
+    "pred_len": 24,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 2.4717,
+    "mse_std": 0.0005,
+    "mae_mean": 0.9669,
+    "mae_std": 0.0001,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ILI",
+    "pred_len": 36,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 2.2689,
+    "mse_std": 0.0005,
+    "mae_mean": 0.9273,
+    "mae_std": 0.0001,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ILI",
+    "pred_len": 48,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 2.3349,
+    "mse_std": 0.0006,
+    "mae_mean": 0.9498,
+    "mae_std": 0.0001,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ILI",
+    "pred_len": 60,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 2.2008,
+    "mse_std": 0.0002,
+    "mae_mean": 0.9498,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Traffic",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.4819,
+    "mse_std": 0.0162,
+    "mae_mean": 0.3264,
+    "mae_std": 0.0216,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Traffic",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.4775,
+    "mse_std": 0.0009,
+    "mae_mean": 0.3087,
+    "mae_std": 0.0011,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Traffic",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.5054,
+    "mse_std": 0.0003,
+    "mae_mean": 0.3382,
+    "mae_std": 0.0052,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Traffic",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.5782,
+    "mse_std": 0.0081,
+    "mae_mean": 0.3816,
+    "mae_std": 0.0088,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.1696,
+    "mse_std": 0.006,
+    "mae_mean": 0.2181,
+    "mae_std": 0.006,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.2155,
+    "mse_std": 0.0013,
+    "mae_mean": 0.257,
+    "mae_std": 0.0009,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Weather",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.2731,
+    "mse_std": 0.0006,
+    "mae_mean": 0.2979,
+    "mae_std": 0.0005,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Weather",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.3488,
+    "mse_std": 0.0016,
+    "mae_mean": 0.3485,
+    "mae_std": 0.0007,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  }
+]
