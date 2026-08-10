@@ -8,6 +8,7 @@ import torch.nn as nn
 from torch import optim
 
 import os
+import json
 import time
 import warnings
 import numpy as np
@@ -226,6 +227,9 @@ class Exp_Probabilistic_Forecast(Exp_Basic):
         # Probabilistic metrics
         all_crps = []
         all_qice = []
+        # R7.11 calibration diagnostics
+        all_picp, all_mpiw, all_nll = [], [], []
+        all_rel = {}
         
         # Point forecast metrics
         preds = []
@@ -311,6 +315,12 @@ class Exp_Probabilistic_Forecast(Exp_Basic):
                     
                     all_crps.append(dim_metrics['crps'])
                     all_qice.append(dim_metrics['qice'])
+                    # R7.11: also collect calibration diagnostics (coverage/width/NLL/reliability)
+                    all_picp.append(dim_metrics.get('picp_90', float('nan')))
+                    all_mpiw.append(dim_metrics.get('mpiw_90', float('nan')))
+                    all_nll.append(dim_metrics.get('nll', float('nan')))
+                    for lvl, emp in (dim_metrics.get('reliability') or {}).items():
+                        all_rel.setdefault(lvl, []).append(emp)
 
                 preds.append(pred)
                 trues.append(true)
@@ -338,6 +348,11 @@ class Exp_Probabilistic_Forecast(Exp_Basic):
         # Calculate average CRPS and QICE
         avg_crps = np.mean(all_crps)
         avg_qice = np.mean(all_qice)
+        # R7.11: averaged calibration diagnostics
+        avg_picp = float(np.nanmean(all_picp)) if all_picp else float('nan')
+        avg_mpiw = float(np.nanmean(all_mpiw)) if all_mpiw else float('nan')
+        avg_nll = float(np.nanmean(all_nll)) if all_nll else float('nan')
+        avg_rel = {float(k): float(np.nanmean(v)) for k, v in sorted(all_rel.items())}
         
         # Process point forecast metrics (same as in original implementation)
         preds = np.concatenate(preds, axis=0)
@@ -357,6 +372,8 @@ class Exp_Probabilistic_Forecast(Exp_Basic):
         
         # Print and save results
         print('MSE: {:.4f}, MAE: {:.4f}, CRPS: {:.4f}, QICE: {:.4f}'.format(mse, mae, avg_crps, avg_qice))
+        print('PICP90: {:.4f}, MPIW90: {:.4f}, NLL: {:.4f}'.format(avg_picp, avg_mpiw, avg_nll))
+        print('RELIABILITY: ' + json.dumps(avg_rel))
         
         f = open("result_probabilistic_forecast.txt", 'a')
         f.write(setting + "  \n")

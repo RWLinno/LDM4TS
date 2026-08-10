@@ -80,6 +80,24 @@ def parse_metrics(log_text):
         metrics["final_train_loss"] = float(tl[-1])
     if vl:
         metrics["final_vali_loss"] = float(vl[-1])
+    # Probabilistic runs print 'MSE: x, MAE: y, CRPS: z, QICE: w' plus calibration diagnostics.
+    pm = re.findall(r"MSE:\s*([0-9.]+),\s*MAE:\s*([0-9.]+),\s*CRPS:\s*([0-9.]+),\s*QICE:\s*([0-9.]+)",
+                    log_text)
+    if pm:
+        mse, mae, crps, qice = (float(v) for v in pm[-1])
+        metrics.update({"mse": mse, "mae": mae, "sqrt_mse": mse ** 0.5,
+                        "mae_le_sqrt_mse": mae <= mse ** 0.5 + 1e-9,
+                        "crps": crps, "qice": qice})
+    cal = re.findall(r"PICP90:\s*([0-9.]+),\s*MPIW90:\s*([0-9.]+),\s*NLL:\s*(-?[0-9.]+)", log_text)
+    if cal:
+        p, w, n = (float(v) for v in cal[-1])
+        metrics.update({"picp_90": p, "mpiw_90": w, "nll": n})
+    rel = re.findall(r"RELIABILITY:\s*(\{.*\})", log_text)
+    if rel:
+        try:
+            metrics["reliability"] = json.loads(rel[-1])
+        except Exception:
+            pass
     lp = re.findall(r"Learnable model parameters:\s*([0-9,]+)", log_text)
     tp = re.findall(r"Total model parameters:\s*([0-9,]+)", log_text)
     if lp:
