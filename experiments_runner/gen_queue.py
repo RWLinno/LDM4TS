@@ -93,6 +93,20 @@ def main():
                     emit(f, f"p04_{name}_tc_{tm}_s1",
                          f"P0.4 TC control tc_mode={tm}", "R1.3,R4.8,R7.7", 1,
                          root + dfile, args)
+        elif which == "p16":
+            # P1.6 baseline fairness rerun (R7.10/R5.2): identical split/horizon/budget/preprocessing
+            # as our own runs. Recent SOTA + classic references, all already vendored in models/.
+            BASELINES = ["iTransformer", "TimeMixer", "TimeXer", "VisionTS",
+                         "PatchTST", "TimesNet", "DLinear"]
+            for name in ["ETTh1", "ETTh2", "ETTm1", "ETTm2", "Weather"]:
+                _, root, dfile, cin = DATASETS[name]
+                for bl in BASELINES:
+                    for pl in DEFAULT_HORIZONS:
+                        args = base_args(name, pl, DEFAULT_SEQ, 1, tag=f"bl{bl}")
+                        args[args.index("LDM4TS")] = bl
+                        emit(f, f"p16_{name}_{bl}_pl{pl}_s1",
+                             f"P1.6 baseline {bl} same-protocol", "R7.10,R5.2", 1,
+                             root + dfile, args)
         elif which == "p12":
             # P1.2 few-shot (R7.8): regenerate few-shot tables at 5% and 10% on ETT+Weather+ECL.
             # cheap datasets first. 3 seeds. task_name=few_shot_forecast, --percent 0.05/0.10.
