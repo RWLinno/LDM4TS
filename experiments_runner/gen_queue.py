@@ -100,9 +100,16 @@ def main():
                          "PatchTST", "TimesNet", "DLinear"]
             for name in ["ETTh1", "ETTh2", "ETTm1", "ETTm2", "Weather"]:
                 _, root, dfile, cin = DATASETS[name]
+                # Model-specific required args (official defaults) so each baseline runs in its
+                # intended configuration while sharing split/horizon/budget with our model.
+                BL_EXTRA = {
+                    "TimeMixer": ["--down_sampling_layers", "3", "--down_sampling_window", "2",
+                                  "--down_sampling_method", "avg", "--channel_independence", "0"],
+                }
                 for bl in BASELINES:
                     for pl in DEFAULT_HORIZONS:
-                        args = base_args(name, pl, DEFAULT_SEQ, 1, tag=f"bl{bl}")
+                        args = base_args(name, pl, DEFAULT_SEQ, 1, tag=f"bl{bl}",
+                                         extra=BL_EXTRA.get(bl))
                         args[args.index("LDM4TS")] = bl
                         emit(f, f"p16_{name}_{bl}_pl{pl}_s1",
                              f"P1.6 baseline {bl} same-protocol", "R7.10,R5.2", 1,
