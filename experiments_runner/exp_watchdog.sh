@@ -8,6 +8,10 @@ export TOKENIZERS_PARALLELISM=false
 export CUDA_VISIBLE_DEVICES=0,1
 
 Q=experiments_runner/queue_remaining.jsonl
+# Limit per-job CPU threads: with several packed jobs, torch's default intra-op thread pool
+# (one per core) thrashes. 8 threads/job keeps 8 jobs well within 128 cores.
+export OMP_NUM_THREADS=8
+export MKL_NUM_THREADS=8
 log() { echo "[$(date +%m-%d_%H:%M:%S)] $*" >> /root/exp_watchdog.log; }
 
 log "watchdog started"
