@@ -53,9 +53,19 @@ CRPS/QICE-only evidence created a false impression of calibration.
       stronger, but it changes the method and needs new experiments.
   (C) Both: downgrade the claim now, and add (B) as a clearly-labeled extension if time permits.
 
-## Status
+## Status / RESOLUTION (author decision 2026-08-11)
 
 - Diagnostics implemented and validated (calibrated synthetic data -> PICP90 0.894, reliability
   ~nominal), so the measurement itself is trustworthy.
 - Evidence: experiments_runner/runs/p15_*/{metrics.json,evidence.yaml}; utils/metrics.py.
-- Awaiting author decision before rewriting the probabilistic section and the abstract/title.
+- **Author chose option (B): FIX THE MODEL** (D5.1). Implemented a learned quantile head with the
+  pinball loss (7 quantiles, monotonicity via cumulative softplus), trained jointly with the point
+  MSE so point-accuracy tables stay comparable. New API: `pinball_loss`, `predict_quantiles`;
+  flags `--use_quantile_head`, `--lambda_quantile`; test-time reporting `QPICP90`/`QMPIW90`.
+- Mechanism validated on a toy task: 90% coverage moved 0.063 -> 0.576 within 60 steps and the
+  quantiles are provably monotone. P1.5b (18 real runs on ETTh1/ETTh2/ETTm2 x 3 seeds x 2 horizons)
+  is RUNNING to measure converged calibration.
+- Also confirmed (D5.2): title/framing changes multi-source -> single-origin multi-view.
+- Reporting plan: present BOTH the negative result (diffusion-sampling spread is not calibrated,
+  PICP@90 0.063) AND the fix (learned quantiles), which turns a reviewer objection into a
+  contribution. CRPS/QICE-only evaluation is explicitly flagged as insufficient (explains R4.4).
