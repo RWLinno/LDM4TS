@@ -86,6 +86,8 @@ if __name__ == '__main__':
     parser.add_argument('--d_model', type=int, default=128, help='dimension of model') # ablation
     
     parser.add_argument('--output_type', type=str, default='full', help='output type using for ablation study')
+    parser.add_argument('--use_quantile_head', type=int, default=0, help='enable learned quantile head + pinball loss (D5.1, R3.2/R7.11)')
+    parser.add_argument('--lambda_quantile', type=float, default=1.0, help='weight of the pinball loss')
     parser.add_argument('--vae_mode', type=str, default='frozen', help='VAE control (P0.3): frozen|trainable|ts_ae|direct')
     parser.add_argument('--tc_mode', type=str, default='bert', help='text-conditioning control (P0.4): bert|numeric_text|numeric_mlp|none')
     parser.add_argument('--expand', type=int, default=2, help='expansion factor for Mamba')

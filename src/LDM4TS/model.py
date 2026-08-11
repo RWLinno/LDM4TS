@@ -320,6 +320,21 @@ class Model(nn.Module):
         # (self.diffusion_encoder.text_encoder). A second BERT was previously loaded
         # here as self.text_transformer but never used in forward - removed to save
         # ~110M params of dead weights. (R7.7, METHOD_DIFF Row 9)
+        # D5.1 / R3.2 / R7.11: explicit probabilistic objective. A quantile head predicts a set
+        # of conditional quantiles from the fused representation and is trained with the pinball
+        # loss, so prediction intervals are LEARNED instead of relying on diffusion-sampling
+        # spread (which we measured to be ~6x too narrow, PICP@90 0.063). The point forecast
+        # remains MSE-trained, so point-accuracy tables stay comparable.
+        self.quantiles = tuple(getattr(config, 'quantiles',
+                                       (0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95)))
+        self.use_quantile_head = bool(getattr(config, 'use_quantile_head', False))
+        if self.use_quantile_head:
+            self.quantile_head = nn.Sequential(
+                nn.Linear(self.out_dim, self.out_dim * 2), nn.GELU(),
+                nn.Linear(self.out_dim * 2, self.out_dim * len(self.quantiles)),
+            )
+        else:
+            self.quantile_head = None
         self.ocd_frequency_processor = FFTTransformer(config)
         self.diffusion_encoder = MMCGUNet(config)
         self.patch_embedding = PatchEmbedding(
@@ -484,10 +499,47 @@ class Model(nn.Module):
                 gate_logits = self.uagf_gate(gate_input)
                 gate_weights = F.softmax(gate_logits, dim=-1)
                 final_predictions = gate_weights[:, :, 0:1] * temporal_final + gate_weights[:, :, 1:2] * visual_final
+        # Quantile head (D5.1): predict conditional quantiles from the fused (normalized)
+        # prediction, then de-normalize with the same statistics. Stored for the loss/eval.
+        if self.quantile_head is not None:
+            q = self.quantile_head(final_predictions)                       # [B,T,D*Q]
+            q = q.view(B, self.pred_len, len(self.quantiles), self.out_dim)
+            # enforce monotonicity across quantiles via cumulative softplus offsets
+            base = q[:, :, :1, :]
+            deltas = F.softplus(q[:, :, 1:, :])
+            q = torch.cat([base, base + torch.cumsum(deltas, dim=2)], dim=2)
+            sd = stdev[:, 0, :].unsqueeze(1).unsqueeze(2)
+            mu = means[:, 0, :].unsqueeze(1).unsqueeze(2)
+            self.last_quantiles = q * sd + mu                               # [B,T,Q,D]
+        else:
+            self.last_quantiles = None
+
         final_predictions = final_predictions * (stdev[:, 0, :].unsqueeze(1).repeat(1, self.pred_len, 1))
         final_predictions = final_predictions + (means[:, 0, :].unsqueeze(1).repeat(1, self.pred_len, 1))
 
         return final_predictions
+
+    def pinball_loss(self, target):
+        """Pinball (quantile) loss on the last forward's quantile predictions. target [B,T,D].
+        Trains genuine prediction intervals (D5.1, answers R3.2/R3.3/R7.11)."""
+        if self.last_quantiles is None:
+            return torch.zeros((), device=target.device)
+        q = self.last_quantiles                                             # [B,T,Q,D]
+        y = target.unsqueeze(2)                                             # [B,T,1,D]
+        levels = torch.tensor(self.quantiles, device=target.device).view(1, 1, -1, 1)
+        diff = y - q
+        return torch.maximum(levels * diff, (levels - 1.0) * diff).mean()
+
+    @torch.no_grad()
+    def predict_quantiles(self, x_enc, x_mark_enc=None, x_dec=None, x_mark_dec=None, mask=None):
+        """Return (point [B,T,D], quantiles [B,T,Q,D]) from the learned quantile head."""
+        was = self.training
+        self.eval()
+        point = self.forward(x_enc, x_mark_enc, x_dec, x_mark_dec, mask)
+        q = self.last_quantiles
+        if was:
+            self.train()
+        return point, q
 
     @torch.no_grad()
     def predict_samples(self, x_enc, x_mark_enc=None, x_dec=None, x_mark_dec=None,

@@ -152,6 +152,11 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                     outputs = outputs[:, -self.args.pred_len:, f_dim:]
                     batch_y = batch_y[:, -self.args.pred_len:, f_dim:].to(self.device)
                     loss = criterion(outputs, batch_y)
+                    # D5.1 / R3.2 / R7.11: add the pinball (quantile) loss so prediction
+                    # intervals are learned. Point MSE is kept so point accuracy is comparable.
+                    if getattr(self.args, 'use_quantile_head', False) and hasattr(self.model, 'pinball_loss'):
+                        lam = float(getattr(self.args, 'lambda_quantile', 1.0))
+                        loss = loss + lam * self.model.pinball_loss(batch_y)
                     train_loss.append(loss.item())
 
                 if (i + 1) % 100 == 0:

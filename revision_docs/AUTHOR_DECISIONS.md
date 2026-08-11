@@ -39,7 +39,15 @@ trained end-to-end by the forecasting loss. Must be stated in revised method + r
 | D4.4 | New baselines | CONFIRMED | Adopt all: VisionTS, VisionTS++ (point+prob), iTransformer, TimeMixer, TimeXer; RERUN NsDiff (metric-orientation caveat) + vendored prob baselines. |
 | D4.5 | Dataset mirror | CONFIRMED | Accept HF thuml/Time-Series-Library mirror for final tables. |
 
-## Still pending
+## Batch 3 (2026-08-11) — after the calibration finding
 
-- Title/framing change multi-source -> multi-view (needs explicit author OK; R3.1/R4.1/R7.1).
-  To be raised in Phase 7 with evidence.
+| ID | Question | Answer | Note |
+|----|----------|--------|------|
+| D5.1 | Probabilistic claim: downgrade vs fix model | CONFIRMED (B) | FIX THE MODEL: add an explicit probabilistic objective (quantile / CRPS loss or variance head), then re-run the probabilistic suite to obtain genuine calibration. Do NOT merely downgrade the claim. |
+| D5.2 | Title/framing multi-source -> multi-view | CONFIRMED (A) | Change to single-origin multi-view wording, e.g. "Multi-View Conditional Fusion via Latent Diffusion for Time Series Forecasting". Answers R3.1/R4.1/R7.1 and matches D0.3 (X-only). |
+
+Implication of D5.1: this is a METHOD CHANGE (new loss term / head), so it requires
+(a) implementation, (b) re-running the probabilistic suite, and (c) verifying calibration
+improves (PICP@90 -> ~0.90). The point-forecast tables stay valid because the probabilistic
+head is additive/optional; if the joint objective changes point accuracy we must re-run the
+main tables too and will report both. Tracked as P1.5b.
