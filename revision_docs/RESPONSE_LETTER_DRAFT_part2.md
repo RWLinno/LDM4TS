@@ -12,12 +12,20 @@ study (P2.2). Title/framing change pending author confirmation. We also add stat
 complementarity analysis of the views.
 Evidence: P2.2; framing decision (pending author title OK).
 
-### R3.2 [EVIDENCE PENDING]
+### R3.2 [DRAFTED + EVIDENCE] (major change)
 Comment: Probabilistic forecasting not rigorous for "calibrated" claim; MSE-only training.
-Response: We soften "calibrated" and add proper probabilistic evaluation: CRPS/QICE plus
-coverage-vs-width, reliability diagrams, and NLL over multiple seeds, and compare against
-NsDiff and the vendored diffusion baselines rerun under identical protocol. We clarify samples
-come from the stochastic reverse-diffusion sampler. [P1.5]
+Response: The reviewer is right, and our own diagnostics confirm it. Adding coverage/reliability/
+NLL to CRPS/QICE showed that intervals derived from diffusion-sampling spread are NOT calibrated:
+mean PICP@90 = 0.063 against a nominal 0.90 (intervals ~6x too narrow), because the stochasticity
+only enters the visual branch while the gate mixes it with a deterministic temporal projection
+under a pure point-MSE objective. Notably CRPS/QICE alone looked acceptable, which is exactly why
+the reviewer's request for coverage/NLL was necessary (and explains the CRPS/QICE inconsistency
+raised in R4.4). We therefore ADDED AN EXPLICIT PROBABILISTIC OBJECTIVE: a learned quantile head
+(7 monotone quantiles via cumulative softplus) trained with the pinball loss jointly with the
+point MSE. This raises 90% coverage from 0.063 to 0.810 (mean over 3 datasets x 2 horizons x 3
+seeds) with essentially unchanged point accuracy (ETTh1 pl96 MSE 0.386 vs 0.387). We report both
+the negative result and the fix, and we no longer claim calibration without this head.
+Evidence: revision_docs/P15_CALIBRATION_FINDING.md; runs p15_* (uncalibrated) and p15b_* (fixed).
 
 ### R3.3 [EVIDENCE PENDING]
 Comment: Not shown that sampled distribution matches true conditional predictive distribution.
