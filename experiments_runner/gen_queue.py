@@ -93,6 +93,19 @@ def main():
                     emit(f, f"p04_{name}_tc_{tm}_s1",
                          f"P0.4 TC control tc_mode={tm}", "R1.3,R4.8,R7.7", 1,
                          root + dfile, args)
+        elif which == "p15b":
+            # P1.5b (D5.1): learned quantile head + pinball loss, to obtain genuinely calibrated
+            # intervals (the diffusion-sampling spread gave PICP@90 0.063). Same datasets as P1.5.
+            for name in ["ETTh1", "ETTh2", "ETTm2"]:
+                _, root, dfile, _ = DATASETS[name]
+                for seed in [1, 2, 3]:
+                    for pl in [96, 192]:
+                        args = base_args(name, pl, DEFAULT_SEQ, seed, tag="qh",
+                                         extra=["--use_quantile_head", "1",
+                                                "--lambda_quantile", "1.0"])
+                        emit(f, f"p15b_{name}_pl{pl}_s{seed}",
+                             "P1.5b quantile-head calibrated intervals", "R3.2,R3.3,R7.11", seed,
+                             root + dfile, args)
         elif which == "p16":
             # P1.6 baseline fairness rerun (R7.10/R5.2): identical split/horizon/budget/preprocessing
             # as our own runs. Recent SOTA + classic references, all already vendored in models/.

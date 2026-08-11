@@ -88,6 +88,11 @@ def parse_metrics(log_text):
         metrics.update({"mse": mse, "mae": mae, "sqrt_mse": mse ** 0.5,
                         "mae_le_sqrt_mse": mae <= mse ** 0.5 + 1e-9,
                         "crps": crps, "qice": qice})
+    # Learned-quantile-head calibration (D5.1): 'QPICP90: x, QMPIW90: y'
+    qh = re.findall(r"QPICP90:\s*([0-9.]+),\s*QMPIW90:\s*([0-9.]+)", log_text)
+    if qh:
+        metrics["q_picp_90"] = float(qh[-1][0])
+        metrics["q_mpiw_90"] = float(qh[-1][1])
     cal = re.findall(r"PICP90:\s*([0-9.]+),\s*MPIW90:\s*([0-9.]+),\s*NLL:\s*(-?[0-9.]+)", log_text)
     if cal:
         p, w, n = (float(v) for v in cal[-1])

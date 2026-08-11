@@ -209,6 +209,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
 
         preds = []
         trues = []
+        q_cov, q_wid = [], []  # D5.1/R7.11 learned-quantile calibration stats
         folder_path = './test_results/' + setting + '/'
         if not os.path.exists(folder_path):
             os.makedirs(folder_path)
@@ -261,6 +262,17 @@ class Exp_Long_Term_Forecast(Exp_Basic):
 
                 preds.append(pred)
                 trues.append(true)
+                # D5.1/R7.11: collect learned-quantile coverage stats when the head is enabled.
+                if getattr(self.args, 'use_quantile_head', False) and \
+                        getattr(self.model, 'last_quantiles', None) is not None:
+                    q = self.model.last_quantiles[:, -self.args.pred_len:, :, f_dim:]
+                    q = q.detach().cpu().numpy()
+                    qlist = list(getattr(self.model, 'quantiles', ()))
+                    if 0.05 in qlist and 0.95 in qlist:
+                        lo = q[:, :, qlist.index(0.05), :]
+                        hi = q[:, :, qlist.index(0.95), :]
+                        q_cov.append(float(((true >= lo) & (true <= hi)).mean()))
+                        q_wid.append(float((hi - lo).mean()))
                 if i % 20 == 0:
                     input = batch_x.detach().cpu().numpy()
                     if data_scaling and self.args.inverse:
@@ -303,6 +315,9 @@ class Exp_Long_Term_Forecast(Exp_Basic):
 
         mae, mse, rmse, mape, mspe = metric(preds, trues)
         print('mse:{}, mae:{}, dtw:{}'.format(mse, mae, dtw))
+        if q_cov:
+            print('QPICP90: {:.4f}, QMPIW90: {:.4f}'.format(float(np.mean(q_cov)),
+                                                            float(np.mean(q_wid))))
         f = open("result_long_term_forecast.txt", 'a')
         f.write(setting + "  \n")
         f.write('mse:{}, mae:{}, dtw:{}'.format(mse, mae, dtw))
