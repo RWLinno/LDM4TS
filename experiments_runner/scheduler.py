@@ -94,6 +94,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--queue", required=True)
     ap.add_argument("--gpus", default="0,1")
+    ap.add_argument("--slots_per_gpu", type=int, default=1,
+                    help="concurrent jobs per GPU (use >1 only for light jobs)")
     args = ap.parse_args()
 
     jobs = []
@@ -109,9 +111,12 @@ def main():
     gpus = [g.strip() for g in args.gpus.split(",")]
     job_iter = iter(jobs)
     it_lock = threading.Lock()
+    # slots_per_gpu>1 packs several light jobs (e.g. baselines, ~5GB each) onto one GPU to
+    # raise throughput. Heavy LDM4TS jobs should use 1.
+    workers = [g for g in gpus for _ in range(max(1, args.slots_per_gpu))]
     threads = [threading.Thread(target=gpu_worker, args=(g, job_iter, it_lock))
-               for g in gpus]
-    print(f"Scheduler: {len(jobs)} jobs across GPUs {gpus}")
+               for g in workers]
+    print(f"Scheduler: {len(jobs)} jobs across GPUs {gpus} x {args.slots_per_gpu} slots")
     for t in threads:
         t.start()
     for t in threads:

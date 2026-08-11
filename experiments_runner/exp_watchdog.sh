@@ -17,7 +17,7 @@ while true; do
   if ! pgrep -f "scheduler.py --queue $Q" >/dev/null; then
     log "scheduler not running -> (re)launching"
     setsid nohup python experiments_runner/scheduler.py --queue "$Q" --gpus 0,1 \
-      >> /root/sched_watch.log 2>&1 < /dev/null &
+      --slots_per_gpu "${SLOTS:-1}" >> /root/sched_watch.log 2>&1 < /dev/null &
     sleep 20
   fi
   sleep 60
