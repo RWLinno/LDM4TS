@@ -139,6 +139,64 @@ def main():
         with open(os.path.join(OUT, "table_baselines_p16.tex"), "w") as f:
             f.write("\n".join(lines) + "\n")
 
+    def simple_table(phase, fname, caption_cols=("MSE", "MAE"), variant_label="variant"):
+        sel = [r for r in rows if r["phase"] == phase]
+        if not sel:
+            return
+        horizons = sorted({r["pred_len"] for r in sel})
+        variants = sorted({r["variant"] for r in sel})
+        lines = [r"\begin{tabular}{ll" + "cc" * len(horizons) + "}", r"\toprule",
+                 f"Dataset & {variant_label} & " + " & ".join(
+                     [f"\\multicolumn{{2}}{{c}}{{{h}}}" for h in horizons]) + r" \\",
+                 " & & " + " & ".join([" & ".join(caption_cols)] * len(horizons)) + r" \\",
+                 r"\midrule"]
+        for ds in sorted({r["dataset"] for r in sel}):
+            for var in variants:
+                cells = []
+                for h in horizons:
+                    r = next((x for x in sel if x["dataset"] == ds and x["pred_len"] == h
+                              and x["variant"] == var), None)
+                    cells += ([f"{r['mse_mean']:.3f}$\\pm${r['mse_std']:.3f}",
+                               f"{r['mae_mean']:.3f}$\\pm${r['mae_std']:.3f}"] if r else ["--", "--"])
+                if any(c != "--" for c in cells):
+                    lines.append(f"{ds} & {var or '-'} & " + " & ".join(cells) + r" \\")
+            lines.append(r"\midrule")
+        lines += [r"\bottomrule", r"\end{tabular}"]
+        with open(os.path.join(OUT, fname), "w") as f:
+            f.write("\n".join(lines) + "\n")
+
+    simple_table("p12", "table_fewshot_p12.tex", variant_label="fraction")
+    simple_table("p03", "table_vae_p03.tex", variant_label="VAE mode")
+    simple_table("p04", "table_tc_p04.tex", variant_label="TC mode")
+
+    # Probabilistic table: p15 (sampling) vs p15b (quantile head) with calibration columns
+    prob = [r for r in rows if r["phase"] in ("p15", "p15b")]
+    if prob:
+        det = {}
+        for d in sorted(os.listdir(RUNS)):
+            mp = os.path.join(RUNS, d, "metrics.json")
+            info = parse_id(d)
+            if not os.path.exists(mp) or not info or info[0] not in ("p15", "p15b"):
+                continue
+            m = json.load(open(mp))
+            det.setdefault((info[0], info[1], info[2]), []).append(m)
+        lines = [r"\begin{tabular}{llccccc}", r"\toprule",
+                 r"Dataset & Horizon & Method & MSE & CRPS/QICE & PICP@90 & MPIW@90 \\", r"\midrule"]
+        for (ph, ds, pl), ms in sorted(det.items()):
+            n = len(ms)
+            def avg(k):
+                v = [m[k] for m in ms if k in m]
+                return st.mean(v) if v else float("nan")
+            name = "sampling" if ph == "p15" else "quantile head (ours, new)"
+            picp = avg("picp_90") if ph == "p15" else avg("q_picp_90")
+            mpiw = avg("mpiw_90") if ph == "p15" else avg("q_mpiw_90")
+            cq = (f"{avg('crps'):.3f}/{avg('qice'):.3f}" if ph == "p15" else "--")
+            lines.append(f"{ds} & {pl} & {name} & {avg('mse'):.3f} & {cq} & "
+                         f"{picp:.3f} & {mpiw:.3f} \\\\")
+        lines += [r"\bottomrule", r"\end{tabular}"]
+        with open(os.path.join(OUT, "table_prob_p15.tex"), "w") as f:
+            f.write("\n".join(lines) + "\n")
+
     bad = [r for r in rows if not r["invariant_ok"]]
     print(f"aggregated {len(rows)} groups from {sum(r['n_seeds'] for r in rows)} runs -> {OUT}")
     print(f"invariant violations: {len(bad)}")

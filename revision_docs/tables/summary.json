@@ -2487,6 +2487,21 @@
     "phase": "p16",
     "dataset": "ETTh2",
     "pred_len": 96,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.2902,
+    "mse_std": 0.0,
+    "mae_mean": 0.3379,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 96,
     "variant": "iTransformer",
     "n_seeds": 1,
     "mse_mean": 0.31,
@@ -2682,6 +2697,21 @@
     "phase": "p16",
     "dataset": "ETTh2",
     "pred_len": 336,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.4299,
+    "mse_std": 0.0,
+    "mae_mean": 0.4387,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 336,
     "variant": "iTransformer",
     "n_seeds": 1,
     "mse_mean": 0.4339,
@@ -2747,6 +2777,21 @@
     "mse_mean": 0.439,
     "mse_std": 0.0,
     "mae_mean": 0.4482,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 720,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.5006,
+    "mse_std": 0.0,
+    "mae_mean": 0.4881,
     "mae_std": 0.0,
     "seeds": [
       1
@@ -2967,6 +3012,21 @@
     "phase": "p16",
     "dataset": "ETTm1",
     "pred_len": 192,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.3624,
+    "mse_std": 0.0,
+    "mae_mean": 0.3836,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 192,
     "variant": "iTransformer",
     "n_seeds": 1,
     "mse_mean": 0.3831,
@@ -3047,6 +3107,21 @@
     "mse_mean": 0.5671,
     "mse_std": 0.0,
     "mae_mean": 0.4811,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 336,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.3933,
+    "mse_std": 0.0,
+    "mae_mean": 0.4056,
     "mae_std": 0.0,
     "seeds": [
       1
@@ -3342,6 +3417,21 @@
     "phase": "p16",
     "dataset": "ETTm2",
     "pred_len": 192,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.2457,
+    "mse_std": 0.0,
+    "mae_mean": 0.3085,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 192,
     "variant": "iTransformer",
     "n_seeds": 1,
     "mse_mean": 0.2474,
@@ -3417,6 +3507,21 @@
     "phase": "p16",
     "dataset": "ETTm2",
     "pred_len": 336,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.3078,
+    "mse_std": 0.0,
+    "mae_mean": 0.3477,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 336,
     "variant": "iTransformer",
     "n_seeds": 1,
     "mse_mean": 0.3196,
@@ -3482,6 +3587,21 @@
     "mse_mean": 0.3951,
     "mse_std": 0.0,
     "mae_mean": 0.3958,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 720,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.4261,
+    "mse_std": 0.0,
+    "mae_mean": 0.4213,
     "mae_std": 0.0,
     "seeds": [
       1
@@ -3647,6 +3767,36 @@
     "mse_mean": 0.2209,
     "mse_std": 0.0,
     "mae_mean": 0.255,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 336,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.2837,
+    "mse_std": 0.0,
+    "mae_mean": 0.3344,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 336,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.2749,
+    "mse_std": 0.0,
+    "mae_mean": 0.2947,
     "mae_std": 0.0,
     "seeds": [
       1
