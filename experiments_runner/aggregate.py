@@ -22,8 +22,12 @@ OUT = os.path.join(RUNNER, "aggregated")
 
 def parse_id(exp_id):
     """p11_ETTh1_pl96_s1 -> (p11, ETTh1, 96, 1, ''); p12_ECL_pl96_p10_s2 -> variant p10;
-    p03_ETTh1_vae_frozen_s1 -> variant vae_frozen."""
-    m = re.match(r"(p\d+)_([A-Za-z0-9]+)_pl(\d+)(?:_(p\d+))?_s(\d+)$", exp_id)
+    p03_ETTh1_vae_frozen_s1 -> variant vae_frozen;
+    p16_ETTh1_iTransformer_pl96_s1 -> variant = model name (baseline)."""
+    m = re.match(r"(p16)_([A-Za-z0-9]+)_([A-Za-z0-9+]+)_pl(\d+)_s(\d+)$", exp_id)
+    if m:
+        return m.group(1), m.group(2), int(m.group(4)), int(m.group(5)), m.group(3)
+    m = re.match(r"(p\d+b?)_([A-Za-z0-9]+)_pl(\d+)(?:_(p\d+))?_s(\d+)$", exp_id)
     if m:
         return m.group(1), m.group(2), int(m.group(3)), int(m.group(5)), m.group(4) or ""
     m = re.match(r"(p\d+)_([A-Za-z0-9]+)_(vae_[a-z_]+|tc_[a-z_]+)_s(\d+)$", exp_id)
@@ -105,6 +109,34 @@ def main():
             lines.append(f"{ds} & " + " & ".join(cells) + r" \\")
         lines += [r"\bottomrule", r"\end{tabular}"]
         with open(os.path.join(OUT, "table_main_p11.tex"), "w") as f:
+            f.write("\n".join(lines) + "\n")
+
+    # LaTeX baseline comparison (p16 baselines vs our p11 LDM4TS), same protocol (R7.10/R5.2)
+    p16 = [r for r in rows if r["phase"] == "p16"]
+    if p16:
+        ours = {(r["dataset"], r["pred_len"]): r for r in rows if r["phase"] == "p11"}
+        models = sorted({r["variant"] for r in p16})
+        datasets = sorted({r["dataset"] for r in p16})
+        horizons = sorted({r["pred_len"] for r in p16})
+        lines = [r"\begin{tabular}{ll" + "cc" * len(horizons) + "}", r"\toprule",
+                 "Dataset & Model & " + " & ".join(
+                     [f"\\multicolumn{{2}}{{c}}{{{h}}}" for h in horizons]) + r" \\",
+                 " & & " + " & ".join(["MSE & MAE"] * len(horizons)) + r" \\", r"\midrule"]
+        for ds in datasets:
+            for mdl in ["LDM4TS (ours)"] + models:
+                cells = []
+                for h in horizons:
+                    if mdl == "LDM4TS (ours)":
+                        r = ours.get((ds, h))
+                    else:
+                        r = next((x for x in p16 if x["dataset"] == ds and x["pred_len"] == h
+                                  and x["variant"] == mdl), None)
+                    cells += ([f"{r['mse_mean']:.3f}", f"{r['mae_mean']:.3f}"] if r
+                              else ["--", "--"])
+                lines.append(f"{ds} & {mdl} & " + " & ".join(cells) + r" \\")
+            lines.append(r"\midrule")
+        lines += [r"\bottomrule", r"\end{tabular}"]
+        with open(os.path.join(OUT, "table_baselines_p16.tex"), "w") as f:
             f.write("\n".join(lines) + "\n")
 
     bad = [r for r in rows if not r["invariant_ok"]]
