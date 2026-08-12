@@ -16,8 +16,15 @@ paragraphs below, so that no conclusion rests on a value we do not have.
 
 \paragraph{Long-term forecasting, three seeds.}
 Table~\ref{tab:rerun_main} reports the regenerated long-term results. Run-to-run variability is
-small (typically $\le 0.01$ MSE), which supports the stability of the model but also shows that
-differences of a few thousandths between methods should not be over-interpreted.
+small (typically $\le 0.01$ MSE, worst case $0.033$ across all $112$ multi-seed groups), which
+supports the stability of the model but also shows that differences of a few thousandths between
+methods should not be over-interpreted. Because three seeds give a per-cell test almost no power, we
+assess significance by pairing methods across the $20$ dataset$\times$horizon settings and applying
+an exact two-sided sign test. \model{} is better than TimesNet ($15/15$, $p<10^{-4}$), TimeMixer
+($19/20$, $p<10^{-4}$) and iTransformer ($15/20$, $p=0.04$); the difference from DLinear ($14/20$,
+$p=0.12$) and PatchTST ($7/20$, $p=0.26$) is not significant; and \model{} is significantly worse
+than TimeXer ($2/20$, $p<10^{-3}$). These paired tests, not the averaged tables, are the basis for
+the accuracy statements we make.
 
 \begin{table*}[t]
 \centering

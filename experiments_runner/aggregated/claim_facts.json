@@ -1,5 +1,5 @@
 {
-  "total_runs": 479,
+  "total_runs": 480,
   "groups": 275,
   "sampling_picp90": {
     "n": 16,
@@ -96,7 +96,7 @@
       {
         "dataset": "Weather",
         "H": 96,
-        "delta_pct": 8.27
+        "delta_pct": 4.14
       },
       {
         "dataset": "Weather",
@@ -144,13 +144,61 @@
     ]
   },
   "p19_lookback": [],
+  "paired_sign_tests_vs_baselines": {
+    "DLinear": {
+      "ours_better": 14,
+      "ours_worse": 6,
+      "n": 20,
+      "sign_test_p": 0.115
+    },
+    "PatchTST": {
+      "ours_better": 7,
+      "ours_worse": 13,
+      "n": 20,
+      "sign_test_p": 0.263
+    },
+    "TimeMixer": {
+      "ours_better": 19,
+      "ours_worse": 1,
+      "n": 20,
+      "sign_test_p": 4.01e-05
+    },
+    "TimeXer": {
+      "ours_better": 2,
+      "ours_worse": 18,
+      "n": 20,
+      "sign_test_p": 0.000402
+    },
+    "TimesNet": {
+      "ours_better": 15,
+      "ours_worse": 0,
+      "n": 15,
+      "sign_test_p": 6.1e-05
+    },
+    "VisionTS": {
+      "ours_better": 3,
+      "ours_worse": 13,
+      "n": 16,
+      "sign_test_p": 0.0213
+    },
+    "iTransformer": {
+      "ours_better": 15,
+      "ours_worse": 5,
+      "n": 20,
+      "sign_test_p": 0.0414
+    }
+  },
+  "seed_std_summary": {
+    "max_mse_std": 0.0325,
+    "n_multiseed_groups": 112
+  },
   "runs_per_phase": {
     "p01": 8,
     "p03": 8,
     "p04": 8,
     "p11": 108,
     "p12": 144,
-    "p13": 31,
+    "p13": 32,
     "p14": 8,
     "p15": 16,
     "p15b": 17,
@@ -162,7 +210,6 @@
     "p16_Weather_VisionTS_pl336_s1",
     "p16_Weather_VisionTS_pl720_s1",
     "p16_Weather_TimesNet_pl720_s1",
-    "p13_Weather_without_seg_pl96_s2",
     "p14_Weather_full_pl96_s1",
     "p14_Weather_full_pl192_s1",
     "p14_Weather_simple_add_pl96_s1",

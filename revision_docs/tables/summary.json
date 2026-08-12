@@ -1968,13 +1968,14 @@
     "dataset": "Weather",
     "pred_len": 96,
     "variant": "without_seg",
-    "n_seeds": 1,
-    "mse_mean": 0.1806,
-    "mse_std": 0.0,
-    "mae_mean": 0.2242,
-    "mae_std": 0.0,
+    "n_seeds": 2,
+    "mse_mean": 0.1737,
+    "mse_std": 0.0097,
+    "mae_mean": 0.2202,
+    "mae_std": 0.0057,
     "seeds": [
-      1
+      1,
+      2
     ],
     "invariant_ok": true
   },

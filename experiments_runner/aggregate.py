@@ -371,6 +371,40 @@ def main():
     p19r = [r for r in rows if r["phase"] == "p19"]
     facts["p19_lookback"] = [{"dataset": r["dataset"], "L": int(r["variant"][2:]),
                               "mse": r["mse_mean"], "mae": r["mae_mean"]} for r in p19r]
+    # Paired comparison over settings (R1.12/R5.3/R7.9). With 3 seeds a per-cell t-test has no
+    # power, so we pair by (dataset, horizon) across the equal-budget baselines and report an
+    # exact two-sided sign test. Only settings where both methods have a value are used.
+    def sign_test(k, n):
+        if n == 0:
+            return 1.0
+        from math import comb
+        lo = min(k, n - k)
+        p = sum(comb(n, i) for i in range(lo + 1)) / (2.0 ** n) * 2
+        return min(1.0, p)
+
+    p16rows = [r for r in rows if r["phase"] == "p16"]
+    ours11 = {(r["dataset"], r["pred_len"]): r for r in rows if r["phase"] == "p11"}
+    sig = {}
+    for mdl in sorted({r["variant"] for r in p16rows}):
+        wins = losses = 0
+        for r in p16rows:
+            if r["variant"] != mdl:
+                continue
+            o = ours11.get((r["dataset"], r["pred_len"]))
+            if not o:
+                continue
+            if o["mse_mean"] < r["mse_mean"]:
+                wins += 1
+            elif o["mse_mean"] > r["mse_mean"]:
+                losses += 1
+        n = wins + losses
+        sig[mdl] = {"ours_better": wins, "ours_worse": losses, "n": n,
+                    "sign_test_p": float(f"{sign_test(wins, n):.3g}")}
+    facts["paired_sign_tests_vs_baselines"] = sig
+    facts["seed_std_summary"] = {
+        "max_mse_std": max((r["mse_std"] for r in rows if r["n_seeds"] > 1), default=0.0),
+        "n_multiseed_groups": sum(1 for r in rows if r["n_seeds"] > 1),
+    }
     facts["runs_per_phase"] = {}
 
     bad = [r for r in rows if not r["invariant_ok"]]

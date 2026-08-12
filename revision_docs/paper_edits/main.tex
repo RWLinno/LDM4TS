@@ -94,9 +94,42 @@
     % \end{highlights}
 
 \begin{keyword}
-Multi-view representation fusion; Conditional latent diffusion; Quantile calibration; Gated prediction; Structural visual encoding
+Single-origin multi-view fusion; Conditional latent diffusion; Quantile prediction intervals; Gated prediction; Structural visual encoding
 \end{keyword}
 \end{frontmatter}
+
+\begin{table}[t]
+\centering
+\caption{Abbreviations used in this paper.}
+\label{tab:abbrev}
+\small
+\begin{tabular}{ll}
+\toprule
+Abbreviation & Meaning \\
+\midrule
+TSF & time series forecasting \\
+SEG & period-aligned segmentation view \\
+GAF & Gramian angular field view \\
+RP & recurrence plot view \\
+MTF & Markov transition field \\
+STFT & short-time Fourier transform \\
+T2V & time-to-vision encoding \\
+VE / TE & vision encoder / temporal encoder \\
+FC / TC & frequency conditioning / textual conditioning \\
+VAE & variational autoencoder \\
+LDM & latent diffusion model \\
+MMCG-UNet & multi-modal conditional-guided U-Net \\
+UAGF & uncertainty-aware gated fusion \\
+DDIM & denoising diffusion implicit model sampler \\
+MSE / MAE & mean squared / absolute error \\
+CRPS & continuous ranked probability score \\
+QICE & quantile interval calibration error \\
+PICP@90 & prediction-interval coverage probability at the nominal $90\%$ level \\
+MPIW@90 & mean prediction-interval width at the nominal $90\%$ level \\
+NLL & negative log-likelihood \\
+\bottomrule
+\end{tabular}
+\end{table}
 \hypersetup{pageanchor=true}
 
 \input{contents/01introduction}
