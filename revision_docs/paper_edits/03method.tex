@@ -7,7 +7,7 @@ This organization clarifies where heterogeneous information sources enter the pi
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\linewidth]{figure/figure2_new.pdf}
+  \includegraphics[width=\linewidth]{figure/figure2_traced.pdf}
   \caption{\model as a staged conditional-fusion pipeline. \textbf{\ding{182}} The \emph{observed} window $X\in\mathbb{R}^{L\times D}$ is instance-normalised and mapped to three complementary structural views (SEG: period-aligned segmentation, GAF: Gramian angular field, RP: recurrence plot), stacked into a three-channel image; no future values enter this branch. \textbf{\ding{183}} A frozen VAE encodes the image to a single latent state $z_T$, which the trainable MMCG-UNet denoises over $T\!\rightarrow\!0$ reverse steps under cross-attention conditioning from frequency (FC) and numerical-summary text (TC) embeddings; a frozen VAE decoder returns the reconstructed views. \textbf{\ding{184}} A gate adaptively combines the resulting visual features with a temporal projection of $X$, yielding the point forecast $\hat{Y}$ and, through the quantile head trained with the pinball loss, calibrated prediction intervals $\hat{Y}_\tau$. Shading distinguishes frozen from trainable modules; the quantile head is new in this revision.}
 \label{fig:framework}
 \end{figure*}
