@@ -32,9 +32,18 @@ on ETTh1 and dramatically better on ETTm2 (0.178 vs our 0.290).
    can say is what our own controlled reruns show.
 2. LDM4TS is *competitive* (usually within a few percent of the strong baselines, and it beats
    TimesNet and TimeMixer fairly consistently) but it is not the best method on these benchmarks.
-3. VisionTS being ahead is especially significant because it is the closest relative: it also
-   treats series as images, but uses a large pretrained visual MAE and no diffusion. This is
-   direct evidence about where our gains do and do not come from.
+3. **CLASSIFICATION CORRECTION (important).** VisionTS must NOT be tabulated as an equal-budget
+   competitor, and my earlier wording calling it "the strongest related method" was wrong. In this
+   harness VisionTS loads ImageNet-pretrained MAE weights (111.9M parameters) and trains only
+   **55,808** of them (LayerNorm only); LDM4TS trains 7.5M parameters from random initialisation.
+   That is pretrained cross-modal transfer versus from-scratch supervised training - two different
+   paradigms. Per the rule we already set for foundation models (TECH_SCOUTING.md), such methods
+   belong in a separate, clearly-labelled "pretrained / transfer reference" block. Listing it
+   inline would misrepresent the protocol, in the opposite direction to R7.10's complaint.
+   Consequence: among **from-scratch, equal-budget** methods the comparison is much closer and
+   LDM4TS is genuinely competitive. The defensible statement is: competitive with from-scratch
+   state-of-the-art under a shared budget, with pretrained visual-transfer models reported
+   separately as a reference class.
 4. Caveats that are worth stating but do NOT rescue the claim: baselines here all use the same
    10-epoch budget and a single seed (seed 1) whereas our numbers are 3-seed means; per-model
    hyper-parameter tuning was not performed for anyone (including us); VisionTS/TimesNet are
