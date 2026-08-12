@@ -9,7 +9,7 @@ same data files, splits, lookback, training budget, batch size and metric code; 
 configuration is repeated over three random seeds and reported as mean$\pm$standard deviation;
 (iii) tables are produced by a script directly from per-run records (configuration, commit,
 dataset hashes, metrics), so no value is transcribed by hand; and (iv) the pipeline asserts the
-metric identity $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$ for every run. Across the $479$ runs behind
+metric identity $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$ for every run. Across the $480$ runs behind
 this subsection there is no violation of that identity. A small number of cells was still executing
 when this revision was submitted; those cells are printed as ``--'' and named explicitly in the
 paragraphs below, so that no conclusion rests on a value we do not have.
@@ -148,17 +148,17 @@ time while holding everything else fixed, over two datasets, two horizons and th
 $\Delta$MSE column is relative to using all three views. Every view carries signal, but the effect
 is smaller and far less uniform than the single-dataset ablation of Section~\ref{sec:experiments}
 suggested. At the short horizon all three removals hurt on both datasets, with the recurrence plot
-the most valuable view on ETTh1 ($+2.5\%$) and the segmentation view the most valuable on Weather
-($+8.3\%$). At $H=192$ the picture inverts on several cells: dropping the segmentation or the GAF
-view leaves ETTh1 essentially unchanged ($-0.8\%$ and $-0.1\%$, i.e.\ marginally better without
-them), and on Weather dropping the recurrence plot is the best configuration ($-2.0\%$). The honest
-reading is that the three views are not redundant but neither are they uniformly complementary:
-which view helps depends on the dataset and on the forecast horizon, and a fixed three-view recipe
-is a reasonable default rather than an optimum. This is also why we present view selection as an
-open design axis in the conclusion rather than as a solved component. We did not evaluate the four
-further transformations the code supports (STFT, wavelet, Mel, MTF), so we make no claim about
-whether they would add or subtract; the one cell still running when this revision was prepared is
-Weather / w/o SEG / $H=96$ / seed 2, whose two completed seeds already agree to within $0.001$ MSE.
+the most valuable view on ETTh1 ($+2.5\%$) and on Weather ($+7.3\%$), and the segmentation view the
+least critical on ETTh1 ($+0.7\%$). At $H=192$ the picture inverts on several cells: dropping the
+segmentation or the GAF view leaves ETTh1 essentially unchanged ($-0.8\%$ and $-0.1\%$, i.e.\
+marginally better without them), and on Weather dropping the recurrence plot is the best
+configuration ($-2.0\%$). The honest reading is that the three views are not redundant but neither
+are they uniformly complementary: which view helps depends on the dataset and on the forecast
+horizon, and a fixed three-view recipe is a reasonable default rather than an optimum. This is also
+why we present view selection as an open design axis in the conclusion rather than as a solved
+component. We did not evaluate the four further transformations the code supports (STFT, wavelet,
+Mel, MTF), so we make no claim about whether they would add or subtract. This study is complete: all
+$32$ runs finished.
 
 \begin{table}[t]
 \centering

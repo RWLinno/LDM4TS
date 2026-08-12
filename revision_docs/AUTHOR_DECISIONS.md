@@ -46,6 +46,23 @@ trained end-to-end by the forecasting loss. Must be stated in revised method + r
 | D5.1 | Probabilistic claim: downgrade vs fix model | CONFIRMED (B) | FIX THE MODEL: add an explicit probabilistic objective (quantile / CRPS loss or variance head), then re-run the probabilistic suite to obtain genuine calibration. Do NOT merely downgrade the claim. |
 | D5.2 | Title/framing multi-source -> multi-view | CONFIRMED (A) | Change to single-origin multi-view wording, e.g. "Multi-View Conditional Fusion via Latent Diffusion for Time Series Forecasting". Answers R3.1/R4.1/R7.1 and matches D0.3 (X-only). |
 
+## PENDING — author decisions required before final submission (raised 2026-08-13)
+
+These are judgement calls I deliberately did not make. Each is recorded with what the evidence says,
+what I did as a provisional default, and what the author must decide.
+
+| ID | Question | Evidence | Provisional default | Decision needed |
+|----|----------|----------|---------------------|-----------------|
+| D6.1 | The zero-shot table was never rerun. | Few-shot WAS regenerated (144 runs, invariant clean). Zero-shot was not: no zero-shot runs exist in `experiments_runner/runs`. Per D0.2 the original values have no reproducible artifacts, so they are UNVERIFIED like the rest. | The original zero-shot table is kept as submitted and the text now qualifies the claim (eight pairs, six shown, within-ETT-family transfer only). No rerun claim is made. | Rerun zero-shot before final submission (needs new queue + GPU time), or accept an explicit statement in the paper that this table was not reproduced? I did not add such a statement because it may be a bigger admission than the author wants; currently the table simply stands as submitted. **This is the largest remaining honesty gap.** |
+| D6.2 | Should the textual-conditioning channel be removed from the method entirely? | P0.4: BERT / numeric-text / numeric-MLP / none are statistically indistinguishable on ETTh1 (0.3840–0.3889) and BERT is marginally the WEAKEST. It costs a frozen 109.5M-parameter forward pass and per-window prompt construction. | Kept, described as an optional compact numerical summary that does not justify its cost. | Keep for continuity with the submitted version, or delete it and simplify the method? Deletion is defensible on the evidence but changes the architecture and Figure 2, and a reviewer could read it either way (responsive vs. gutting the contribution). |
+| D6.3 | Is the remaining claim set strong enough for Information Fusion? | With SOTA accuracy removed (1/20 wins, +3.3% mean gap) the distinctive contributions are: the staged fusion design, the coverage negative-result-plus-fix, and the controlled component evidence. | Paper is written around exactly those three. | Author/editor judgement. If a stronger claim is needed, the only honest route is further model improvement and re-measurement (O5 multiscale mixing remains untried), not rewording. |
+| D6.4 | Keep or drop the original single-dataset ablation table? | It is Weather-only, single-seed, and its per-view percentages (5.78/5.47/7.60) disagree with the multi-dataset, three-seed rerun. | Kept, explicitly labelled single-dataset/single-seed, with the text stating that the rerun supersedes it where they disagree. | Presenting both is transparent but invites the question of why the old numbers differ. Removing it is cleaner but edits an original results table, which the author's standing instruction forbids. Needs an explicit exception if removal is wanted. |
+| D6.5 | Robustness suite and gate-distribution figure were not run. | No corruption/noise/missing-value runs exist. Gate behaviour is established indirectly (branch isolation, fusion operator). | Robustness claims narrowed to what the existing experiments support; absence stated in the paper, the letter and CHANGES.md. | Accept the narrowed claim, or authorise the corruption suite (new code + GPU time) to answer R4.6/R7.12 directly? |
+
+Note on D6.1: I did not "fix" this by writing a caveat into the paper, because choosing between
+"rerun it" and "publicly label a results table as non-reproduced" is exactly the kind of
+honesty-versus-presentation tradeoff reserved for the author.
+
 Implication of D5.1: this is a METHOD CHANGE (new loss term / head), so it requires
 (a) implementation, (b) re-running the probabilistic suite, and (c) verifying calibration
 improves (PICP@90 -> ~0.90). The point-forecast tables stay valid because the probabilistic

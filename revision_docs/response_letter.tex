@@ -42,7 +42,7 @@ answer every comment individually.
         narrow. (R3.2, R3.3, R4.4, R7.11)
   \item \textbf{Statistics and metric validity fixed.} All results are reported over 3 seeds as
         mean$\pm$std by an automatic aggregator; the impossible few-shot values are gone---across
-        479 runs there are \emph{zero} violations of $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$.
+        480 runs there are \emph{zero} violations of $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$.
         (R1.12, R5.3, R7.8, R7.9)
   \item \textbf{Baselines rerun by us under one protocol.} Seven baselines, including the recent
         VisionTS, TimeXer, iTransformer and TimeMixer, were retrained with identical data, splits,
@@ -93,7 +93,7 @@ behind a flag. The text now says seven and states that only three were evaluated
 complementarity: we replaced the intuitive argument with a leave-one-view-out study on ETTh1 and
 Weather at horizons 96 and 192 over three seeds. The result is more nuanced than our original claim.
 At $H=96$ every removal hurts: on ETTh1 removing RP costs $+2.5\%$ MSE, GAF $+2.6\%$ and SEG
-$+0.7\%$; on Weather removing SEG costs $+8.3\%$, RP $+7.3\%$ and GAF $+3.2\%$. At $H=192$ several
+$+0.7\%$; on Weather removing RP costs $+7.3\%$, SEG $+4.1\%$ and GAF $+3.2\%$. At $H=192$ several
 removals are neutral or marginally beneficial (ETTh1 without SEG $-0.8\%$; Weather without RP
 $-2.0\%$). We therefore now state that the views are non-redundant but that their complementarity is
 dataset- and horizon-dependent, and that SEG/GAF/RP is a sound default rather than an optimum. We did
@@ -589,7 +589,7 @@ MAE larger than $\sqrt{\mathrm{MSE}}$ is mathematically impossible, e.g.\ MSE 0.
 submission left no checkpoints or saved predictions, so we cannot explain how they arose and do not
 try to. All few-shot results were regenerated from scratch (5\% and 10\%, six datasets, four horizons,
 three seeds, 144 runs) with a pipeline that asserts $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$ for every
-run. Across all 479 aggregated runs there are zero violations; for example ETTh1 at 10\% and horizon
+run. Across all 480 aggregated runs there are zero violations; for example ETTh1 at 10\% and horizon
 96 gives MSE $0.4003\pm0.0000$ and MAE $0.4114\pm0.0000$, and at 5\% MSE $0.4126\pm0.0000$ and MAE
 $0.4191\pm0.0000$. The check is part of the aggregation script, so any future violation would fail the
 build rather than reach a table.}
@@ -666,7 +666,7 @@ R7.10 on baseline fairness) changed our conclusions materially: the paper no lon
 intervals from diffusion sampling, and no longer claims superior point accuracy. Several others led us
 to remove rather than defend a claim---the Appendix~I theory, robustness to irregular sampling,
 semantic textual guidance, and the transformation count. The revision is a weaker set of claims backed
-by a much stronger evidence base: 479 runs from one pipeline, every table script-generated from per-run
+by a much stronger evidence base: 480 runs from one pipeline, every table script-generated from per-run
 records with configuration, commit and dataset hashes, and zero violations of
 $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$. Where an experiment is incomplete or was not run we say so in
 both this letter and the manuscript rather than inferring the result. We believe the paper is more
