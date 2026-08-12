@@ -9,7 +9,7 @@ same data files, splits, lookback, training budget, batch size and metric code; 
 configuration is repeated over three random seeds and reported as mean$\pm$standard deviation;
 (iii) tables are produced by a script directly from per-run records (configuration, commit,
 dataset hashes, metrics), so no value is transcribed by hand; and (iv) the pipeline asserts the
-metric identity $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$ for every run. Across the $489$ runs behind
+metric identity $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$ for every run. Across the $491$ runs behind
 this subsection there is no violation of that identity. A small number of cells was still executing
 when this revision was submitted; those cells are printed as ``--'' and named explicitly in the
 paragraphs below, so that no conclusion rests on a value we do not have.
@@ -215,21 +215,25 @@ known to benefit several of them as well; granting it to our model alone would r
 budget asymmetry that the equal-budget protocol exists to remove. Under the present protocol the
 same lookback can be given to every method, so we rerun $L\in\{96,192,336,512\}$ on ETTh1 and
 Weather at $H=96$.
-Table~\ref{tab:rerun_lookback} reports the cells completed at submission. The ETTh1 column already
-makes the relevant point: a longer lookback is not monotonically better for this model. Extending
-$L$ from $96$ (MSE $0.3873$ in the main table) to $336$ gives $0.3865$, a gain of about $0.2\%$,
-while $L=192$ ($0.4203$) and $L=512$ ($0.4054$) are both clearly worse. The $512$-step optimum
-suggested by the original sensitivity figure is therefore not reproduced under this protocol, and the
-accuracy available from a longer lookback is small compared with the $3.3\%$ gap to the strongest
-equal-budget baseline---so lengthening the lookback would not change the comparison's conclusion even
-if it were granted to every method. The $L=96$ cell of this study and the Weather column had not
-completed at submission and are printed as ``--''; the $L=96$ value quoted above is the main-table
-run at the same lookback, which uses an identical configuration.
+Table~\ref{tab:rerun_lookback} reports the ETTh1 column, which is complete, and the result is
+unambiguous: under this protocol a longer lookback does not help this model. Against the study's own
+$L=96$ reference (MSE $0.3825$, identical to the corresponding run of the view study, which is a
+useful internal consistency check), $L=336$ costs $1.0\%$, $L=512$ costs $6.0\%$ and $L=192$ costs
+$9.9\%$. The $512$-step optimum suggested by the original sensitivity figure is therefore \emph{not}
+reproduced; we treat the earlier sweep as unreliable rather than the present measurement, since this
+one is produced by the same pipeline as every other number in this section. Two consequences follow.
+First, keeping $L=96$ in the main tables is not merely a fairness concession but also the better
+configuration for our model, which removes the tension the original figure created. Second, the
+lookback axis offers us no hidden accuracy to reclaim, so it cannot narrow the $3.3\%$ gap to the
+strongest equal-budget baseline. These are single-seed runs, so the $1.0\%$ difference at $L=336$ is
+within what seed variation could produce, whereas the $6$--$10\%$ differences are not. The Weather
+column was still executing at submission and is printed as ``--''.
 
 \begin{table}[t]
 \centering
-\caption{Lookback study (R4.5) at $H=96$ under the unified protocol. Cells shown as ``--'' had not
-completed at submission; for reference, the main-table run at $L=96$ gives MSE $0.3873$ on ETTh1.}
+\caption{Lookback study (R4.5) at $H=96$ under the unified protocol, single seed. $\Delta$MSE is
+relative to $L=96$, the lookback used by the main tables. Cells shown as ``--'' had not completed at
+submission.}
 \label{tab:rerun_lookback}
 \resizebox{\columnwidth}{!}{\input{table/rerun_table_lookback_p19}}
 \end{table}

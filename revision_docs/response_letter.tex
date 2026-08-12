@@ -42,7 +42,7 @@ answer every comment individually.
         narrow. (R3.2, R3.3, R4.4, R7.11)
   \item \textbf{Statistics and metric validity fixed.} All results are reported over 3 seeds as
         mean$\pm$std by an automatic aggregator; the impossible few-shot values are gone---across
-        489 runs there are \emph{zero} violations of $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$.
+        491 runs there are \emph{zero} violations of $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$.
         (R1.12, R5.3, R7.8, R7.9)
   \item \textbf{Baselines rerun by us under one protocol.} Seven baselines, including the recent
         VisionTS, TimeXer, iTransformer and TimeMixer, were retrained with identical data, splits,
@@ -365,14 +365,17 @@ lookback is known to help several of them (notably PatchTST and iTransformer) as
 our model alone would manufacture precisely the unfair advantage that R7.10 objects to. The main
 tables therefore keep $L=96$ and we state the reason in the discussion of that figure. Under our own
 equal-budget protocol the same lookback can be given to every method, so we reran
-$L\in\{96,192,336,512\}$ on ETTh1 and Weather. The completed ETTh1 cells do not reproduce the original
-figure's $512$-step optimum: MSE is $0.3865$ at $L=336$ against $0.3873$ at $L=96$ in the main table,
-a gain of roughly $0.2\%$, while $L=192$ ($0.4203$) and $L=512$ ($0.4054$) are both clearly worse. So
-the honest answer to the reviewer is that the apparent $512$ optimum was an artefact of the earlier
-sweep, that the accuracy actually available from a longer lookback is small, and that it is far
-smaller than our $3.3\%$ gap to the strongest equal-budget baseline---so this choice does not affect
-the comparison's conclusion. The Weather column and the $L=96$ cell of this study had not completed at
-submission and are marked as such in the table rather than estimated.}
+$L\in\{96,192,336,512\}$ on ETTh1 and Weather. The completed ETTh1 column does not reproduce the
+original figure's $512$-step optimum---it contradicts it. Against the study's own $L=96$ reference
+(MSE $0.3825$), $L=336$ costs $1.0\%$, $L=512$ costs $6.0\%$ and $L=192$ costs $9.9\%$. We therefore
+treat the earlier sweep as unreliable rather than the present measurement, since this one comes from
+the same pipeline as every other number in the revision, and its $L=96$ value matches the
+corresponding run of the view study exactly. This resolves the inconsistency in our favour in one
+sense and against us in another: $L=96$ turns out to be both the fair choice and the better
+configuration for our model, but it also means the lookback axis holds no reserve accuracy that could
+narrow our $3.3\%$ gap to the strongest equal-budget baseline. These are single-seed runs, so we treat
+the $1.0\%$ difference as within seed noise and only the $6$--$10\%$ differences as real. The Weather
+column had not completed at submission and is marked as such rather than estimated.}
 \rch{Clarified in the protocol and in the discussion of the sensitivity figure; added the lookback
 table with pending cells marked, and corrected the claim that $512$ is optimal.}
 
@@ -597,7 +600,7 @@ MAE larger than $\sqrt{\mathrm{MSE}}$ is mathematically impossible, e.g.\ MSE 0.
 submission left no checkpoints or saved predictions, so we cannot explain how they arose and do not
 try to. All few-shot results were regenerated from scratch (5\% and 10\%, six datasets, four horizons,
 three seeds, 144 runs) with a pipeline that asserts $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$ for every
-run. Across all 489 aggregated runs there are zero violations; for example ETTh1 at 10\% and horizon
+run. Across all 491 aggregated runs there are zero violations; for example ETTh1 at 10\% and horizon
 96 gives MSE $0.4003\pm0.0000$ and MAE $0.4114\pm0.0000$, and at 5\% MSE $0.4126\pm0.0000$ and MAE
 $0.4191\pm0.0000$. The check is part of the aggregation script, so any future violation would fail the
 build rather than reach a table.}
@@ -674,7 +677,7 @@ R7.10 on baseline fairness) changed our conclusions materially: the paper no lon
 intervals from diffusion sampling, and no longer claims superior point accuracy. Several others led us
 to remove rather than defend a claim---the Appendix~I theory, robustness to irregular sampling,
 semantic textual guidance, and the transformation count. The revision is a weaker set of claims backed
-by a much stronger evidence base: 489 runs from one pipeline, every table script-generated from per-run
+by a much stronger evidence base: 491 runs from one pipeline, every table script-generated from per-run
 records with configuration, commit and dataset hashes, and zero violations of
 $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$. Where an experiment is incomplete or was not run we say so in
 both this letter and the manuscript rather than inferring the result. We believe the paper is more

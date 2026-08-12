@@ -1,6 +1,6 @@
 {
-  "total_runs": 489,
-  "groups": 284,
+  "total_runs": 491,
+  "groups": 286,
   "sampling_picp90": {
     "n": 16,
     "min": 0.0206,
@@ -160,6 +160,11 @@
         "dataset": "ETTh1",
         "H": 192,
         "delta_pct": 0.47
+      },
+      {
+        "dataset": "Weather",
+        "H": 96,
+        "delta_pct": 7.81
       }
     ]
   },
@@ -181,6 +186,12 @@
       "L": 512,
       "mse": 0.4054,
       "mae": 0.4214
+    },
+    {
+      "dataset": "ETTh1",
+      "L": 96,
+      "mse": 0.3825,
+      "mae": 0.4065
     }
   ],
   "paired_sign_tests_vs_baselines": {
@@ -238,16 +249,15 @@
     "p11": 108,
     "p12": 144,
     "p13": 32,
-    "p14": 14,
+    "p14": 15,
     "p15": 16,
     "p15b": 17,
     "p16": 131,
-    "p19": 3
+    "p19": 4
   },
   "invariant_violations": 0,
   "pending_cells": [
     "p16_Weather_TimesNet_pl720_s1",
-    "p14_Weather_without_VE_pl96_s1",
     "p14_Weather_without_VE_pl192_s1",
     "p15b_ETTm2_pl96_s3",
     "p16_ETTm1_TimesNet_pl720_s1",
@@ -255,7 +265,6 @@
     "p16_ETTm2_TimesNet_pl720_s1",
     "p16_Weather_VisionTS_pl96_s1",
     "p16_Weather_TimesNet_pl96_s1",
-    "p19_ETTh1_sl96_pl96_s1",
     "p19_Weather_sl96_pl96_s1",
     "p19_Weather_sl192_pl96_s1",
     "p19_Weather_sl336_pl96_s1",

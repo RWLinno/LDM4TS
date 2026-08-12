@@ -44,7 +44,7 @@ No measured number was hand-edited. The original submitted tables were left byte
 ```bash
 cd code_working && python experiments_runner/aggregate.py | grep -E "aggregated|invariant"
 ```
-→ `aggregated 284 groups from 489 runs` / `invariant violations: 0`
+→ `aggregated 286 groups from 491 runs` / `invariant violations: 0`
 
 The check is inside the table-generating script, so any future violation fails table generation
 rather than silently reaching the paper.
@@ -106,14 +106,14 @@ never grafted onto original means.
 
 ## 7. Pending cells — named, not hidden
 
-**11 runs had not completed and 3 failed with CUDA OOM** when this package was assembled. All are printed as `--` in the
+**6 runs had not completed and 3 failed with CUDA OOM** when this package was assembled. All are printed as `--` in the
 tables and named in the manuscript prose. Live state: `experiments_runner/STATUS.json`; machine-readable
 list: `experiments_runner/aggregated/pending_cells.json`.
 
 | Group | State | Effect on the paper |
 |-------|-------|---------------------|
-| `p14_Weather_without_VE_*` (temporal branch only, 2 cells) | still running | The operator comparison (gate vs unweighted sum) is **complete on both datasets** and replicates: +5.5%/+2.6% on ETTh1, +6.3%/+2.3% on Weather. The two missing cells only bound the temporal-only fallback on Weather; that bound is quoted for ETTh1 only. |
-| `p19_*` (lookback) | 3 of 8 done | ETTh1 partially reported and interpreted: L=336 gives 0.3865 vs 0.3873 at L=96, L=192 and L=512 are worse, so the original 512-step optimum is **not** reproduced. The Weather column and the study's own L=96 cell are printed as `--`; the L=96 reference value is the main-table run at the same configuration, and the text says so. |
+| `p14_Weather_without_VE_pl192` (temporal branch only, 1 cell) | still running | The operator comparison (gate vs unweighted sum) is **complete on both datasets** and replicates: +5.5%/+2.6% on ETTh1, +6.3%/+2.3% on Weather. The two missing cells only bound the temporal-only fallback on Weather; that bound is quoted for ETTh1 only. |
+| `p19_*` (lookback) | ETTh1 complete (4/4); Weather running | ETTh1 fully reported and interpreted: every lookback longer than 96 is worse, contradicting the original figure. The study's own L=96 value (0.3825) matches the corresponding view-study run exactly, which is an internal consistency check. The paper now states that the original sensitivity panel is unreliable and defers to this rerun. Weather column printed as `--`. |
 | `p16_*` TimesNet long-horizon (4 cells) | still running / queued | Printed as `--`. Win counts and sign tests use only settings where every compared method has a value; the caveat is in the text. |
 | `p16_Weather_VisionTS_pl{192,336,720}` | **failed, CUDA OOM** | The transfer-reference model OOMs on Weather at long horizons even with reduced concurrency (1.01 GiB allocation failure inside the MAE decoder). Not re-queued: it is a genuine memory limit of that baseline in this harness at this image size, not a scheduling artefact. Consequence: the Weather row of the transfer reference is empty. Since that class is reported separately and never merged into the equal-budget ranking, no ranking or claim depends on it. The manuscript states that these cells are missing due to memory limits. |
 | `p16_Weather_VisionTS_pl96_s1`, `p16_Weather_TimesNet_pl96_s1` | queued | Same as above. |

@@ -76,8 +76,8 @@ autoencoder and text encoder, not the denoiser — the configuration table now s
 | Study | Reviewer items | Runs | Finding |
 |-------|---------------|------|---------|
 | View selection (leave-one-view-out) | R1.1, R4.2, R4.7, R3.5 | 32 | Every view contributes at H=96 (+0.7% to +7.3%); several removals are neutral or marginally beneficial at H=192. Complementarity is dataset- and horizon-dependent. |
-| Fusion operator | R1.5, R4.6, R3.5, R4.3 | 14 of 16 (operator comparison complete on both datasets) | Gate beats unweighted sum by 2.6–5.5% MSE. Temporal branch alone within 0.5% of full model; visual branch alone 65–86% worse on ETTh1 but only 24% worse on Weather, so the branch asymmetry is dataset-dependent. |
-| Lookback length | R4.5 | 3 of 8 | ETTh1 cells do not reproduce the original 512-step optimum: 0.3865 at L=336 vs 0.3873 at L=96, while L=192 (0.4203) and L=512 (0.4054) are worse. The available gain is ~0.2%, far below the 3.3% baseline gap. |
+| Fusion operator | R1.5, R4.6, R3.5, R4.3 | 15 of 16 (operator comparison complete on both datasets) | Gate beats unweighted sum by 2.6–5.5% MSE. Temporal branch alone within 0.5% of full model; visual branch alone 65–86% worse on ETTh1 but only 24% worse on Weather, so the branch asymmetry is dataset-dependent. |
+| Lookback length | R4.5 | 4 of 8 (ETTh1 complete) | **Contradicts** the original 512-step optimum: against the study's own L=96 (0.3825), L=336 costs +1.0%, L=512 +6.0%, L=192 +9.9%. L=96 is both the fair choice and the better one; no reserve accuracy exists on this axis. |
 | Quantile head | R3.2, R7.11 | 17 | Coverage 0.062 → 0.812. |
 | Equal-budget baselines | R7.10, R5.2 | 131 | See §0.2. |
 | VAE 4-way control | R1.2, R5.1, R7.5 | 8 | Frozen ≈ fine-tuned > TS-AE / direct. Fine-tuning unnecessary. |
@@ -93,7 +93,7 @@ two-sided sign test, rather than by reporting underpowered per-cell t-tests. Res
 
 ## 6. Metric validity (R7.8)
 
-The aggregation pipeline asserts MAE ≤ sqrt(MSE) for every run. **0 violations across 489 runs.**
+The aggregation pipeline asserts MAE ≤ sqrt(MSE) for every run. **0 violations across 491 runs.**
 The check runs inside the script that generates the tables, so a future violation fails the build
 rather than reaching a table.
 

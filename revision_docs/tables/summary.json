@@ -2211,6 +2211,21 @@
   {
     "phase": "p14",
     "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "without_VE",
+    "n_seeds": 1,
+    "mse_mean": 0.1781,
+    "mse_std": 0.0,
+    "mae_mean": 0.2183,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p14",
+    "dataset": "Weather",
     "pred_len": 192,
     "variant": "full",
     "n_seeds": 1,
@@ -4458,6 +4473,21 @@
     "mse_mean": 0.4054,
     "mse_std": 0.0,
     "mae_mean": 0.4214,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p19",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "sl96",
+    "n_seeds": 1,
+    "mse_mean": 0.3825,
+    "mse_std": 0.0,
+    "mae_mean": 0.4065,
     "mae_std": 0.0,
     "seeds": [
       1

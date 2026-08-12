@@ -30,7 +30,7 @@ Each `experiments_runner/runs/<exp_id>/` contains:
 | `metrics.json` | MSE, MAE, sqrt(MSE), invariant flag, final train/vali loss, trainable and total parameter counts; probabilistic runs additionally carry CRPS, QICE, PICP@90, MPIW@90, NLL, reliability, and (quantile-head runs) q_picp_90 / q_mpiw_90 |
 | `stdout.log` | full training and test log |
 
-## Run inventory (489 runs with metrics, 0 invariant violations)
+## Run inventory (491 runs with metrics, 0 invariant violations)
 
 | Phase | Runs | Purpose | Reviewer items | Exp-ID pattern |
 |-------|------|---------|----------------|----------------|
@@ -40,13 +40,13 @@ Each `experiments_runner/runs/<exp_id>/` contains:
 | p11 | 108 | main long-term tables, 3 seeds, 9 datasets, 4 horizons | R1.12, R5.3, R7.9 | `p11_<ds>_pl<H>_s<1..3>` |
 | p12 | 144 | few-shot 5% and 10%, 3 seeds | R7.8 | `p12_<ds>_pl<H>_p{5,10}_s<1..3>` |
 | p13 | 32 | view selection (leave-one-view-out) | R1.1, R4.2, R4.7, R3.5 | `p13_<ds>_{full,without_seg,without_gaf,without_rp}_pl<H>_s<1,2>` |
-| p14 | 14 | gate and fusion operator | R1.5, R4.6, R3.5, R4.3 | `p14_<ds>_{full,simple_add,without_TE,without_VE}_pl<H>_s1` |
+| p14 | 15 | gate and fusion operator | R1.5, R4.6, R3.5, R4.3 | `p14_<ds>_{full,simple_add,without_TE,without_VE}_pl<H>_s1` |
 | p15 | 18 | probabilistic via diffusion sampling | R3.2, R3.3, R4.4, R7.11 | `p15_<ds>_pl<H>_s<1..3>` |
 | p15b | 17 | probabilistic via quantile head | R3.2, R7.11, D5.1 | `p15b_<ds>_pl<H>_s<1..3>` |
 | p16 | 131 | baselines retrained by us, one protocol | R7.10, R5.2, R1.9, R3.4 | `p16_<ds>_<Model>_pl<H>_s1` |
-| p19 | 3 | lookback study | R4.5 | `p19_<ds>_sl<L>_pl96_s1` |
+| p19 | 4 | lookback study | R4.5 | `p19_<ds>_sl<L>_pl96_s1` |
 
-Aggregate: `experiments_runner/aggregated/summary.{csv,json}` (284 groups), `claim_facts.json`,
+Aggregate: `experiments_runner/aggregated/summary.{csv,json}` (286 groups), `claim_facts.json`,
 `pending_cells.json`.
 
 ## Table → runs → reviewer items
