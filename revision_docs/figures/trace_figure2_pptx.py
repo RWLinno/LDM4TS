@@ -142,26 +142,35 @@ def main():
 
     W, H = prs.slide_width, prs.slide_height
 
-    # 2) legend (frozen vs trainable vs new) - bottom left, clear of the artwork
-    ly = H - Inches(0.62)
-    note(revised, Inches(0.30), ly - Inches(0.26), Inches(1.0), Inches(0.22),
-         "Legend", size=9, italic=False, font=SANS)
-    tag(revised, Inches(0.30), ly, Inches(1.62), Inches(0.28),
-        "Frozen: SD-VAE, BERT", FROZEN_F, FROZEN_E)
-    tag(revised, Inches(2.00), ly, Inches(2.30), Inches(0.28),
-        "Trainable: denoiser, proj., gate", TRAIN_F, TRAIN_E)
-    tag(revised, Inches(4.38), ly, Inches(1.80), Inches(0.28),
-        "New in this revision", NEW_F, NEW_E)
+    # The original artwork occupies roughly x in [0.1, 6.4]in and y in [1.6, 6.9]in on a
+    # 13.33x7.5in slide, so the right half and the strip below y=7.0in are free. We place the
+    # additions there, on one baseline, with equal gutters.
+    ly = H - Inches(0.46)          # single legend baseline
+    gut = Inches(0.10)
+    x = Inches(0.30)
+    for txt, f, e, w in (
+        ("Frozen: SD-VAE, BERT", FROZEN_F, FROZEN_E, Inches(1.72)),
+        ("Trainable: denoiser, projections, gate", TRAIN_F, TRAIN_E, Inches(2.62)),
+        ("New in this revision", NEW_F, NEW_E, Inches(1.60)),
+    ):
+        tag(revised, x, ly, w, Inches(0.26), txt, f, e, size=7.5)
+        x += w + gut
 
-    # 3) the new quantile head next to the output, drawn in the "new" colour
-    tag(revised, W - Inches(3.95), ly, Inches(3.65), Inches(0.28),
-        "Quantile head (pinball loss) -> calibrated intervals  Y_tau",
+    # quantile head, aligned with the output column on the right of the artwork
+    tag(revised, Inches(6.70), Inches(2.05), Inches(2.55), Inches(0.44),
+        "Quantile head (pinball loss)\ncalibrated intervals  Y\u03c4",
         NEW_F, NEW_E, size=8, bold=True)
 
-    # 4) observed-window-only statement (R7.2), top-right where the deck has free space
-    note(revised, W - Inches(4.35), Inches(0.10), Inches(4.10), Inches(0.50),
-         "All views are built from the observed window X only; the forecast comes from a "
-         "separate projection - no masked future region, verified leakage-free.", size=8)
+    # observed-window-only statement (R7.2), top-right free space
+    note(revised, Inches(6.70), Inches(0.90), Inches(6.20), Inches(0.72),
+         "All visual views are built from the observed window X only; the forecast is produced "
+         "by a separate projection. There is no masked future region, and we verify empirically "
+         "that the output is invariant to the decoder placeholder (leakage-free).", size=8.5)
+
+    # short caption-style title so the exported figure is self-explanatory
+    note(revised, Inches(6.70), Inches(0.40), Inches(6.20), Inches(0.34),
+         "Revised framework: observed-window views, single latent state, explicit FC/TC "
+         "conditioning, gated fusion, quantile head.", size=9, italic=False, font=SANS)
 
     prs.save(DST)
     print(f"saved {DST}: {len(prs.slides)} slides "
