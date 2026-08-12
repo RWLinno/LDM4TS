@@ -5,141 +5,428 @@
 \usepackage{enumitem}
 \usepackage{hyperref}
 \newtcolorbox{revcomment}{colback=gray!8,colframe=gray!40,boxrule=0.5pt,left=4pt,right=4pt,top=3pt,bottom=3pt}
-\newcommand{\rc}[1]{\vspace{2pt}\noindent\textbf{Response.} #1}
-\newcommand{\rch}[1]{\vspace{2pt}\noindent\textbf{Changes made.} #1}
-\newcommand{\rloc}[1]{\vspace{2pt}\noindent\textit{Location:} #1}
+\newcommand{\rc}[1]{\vspace{2pt}\noindent\textbf{Response.} #1\par}
+\newcommand{\rch}[1]{\vspace{1pt}\noindent\textbf{Changes.} #1\par}
 \newcommand{\model}{LDM4TS}
-\newcommand{\hrulerule}{\par\noindent\rule{\textwidth}{0.4pt}\par}
-\title{Response to Reviewers\\ \large Manuscript INFFUS-D-26-03131}
+\newcommand{\hr}{\par\noindent\rule{\textwidth}{0.4pt}\par}
+\title{Response to Reviewers\\ \large Manuscript INFFUS-D-26-03131\\
+\normalsize Multi-View Conditional Fusion via Latent Diffusion for Time Series Forecasting}
 \date{}
 \begin{document}
 \maketitle
 
-We thank the Editor and all seven reviewers for their careful and constructive comments.
-We have substantially revised the manuscript, code, experiments, and figures. Below we respond
-to every comment point by point. Reviewer text is shown in boxes; our response, the concrete
-changes, and the evidence follow each. Unless noted, page/line numbers refer to the revised
-clean manuscript. A summary of the most important changes:
+We thank the Editor and the seven reviewers for an unusually detailed and useful set of comments.
+The revision changes the paper substantially. We summarise the most important points first, then
+answer every comment individually.
 
-\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
-  \item We reframe the method as \emph{single-origin multi-view} fusion and correct the
-        forecasting mechanism: the visual image is built from the \emph{observed} window only,
-        and the future is produced by a separate projection (no masked-future, no leakage).
-  \item We unify the training objective to a single prediction MSE and remove the inconsistent
-        joint-loss description; the diffusion denoiser is a condition-guided feature extractor
-        trained end-to-end by the forecasting loss.
-  \item We add controlled studies for the frozen VAE (frozen/fine-tuned/TS-AE/direct) and for
-        textual conditioning (BERT/numeric-text/numeric-MLP/none), and temper claims accordingly.
-  \item Main tables are now reported over 3 seeds with mean$\pm$std and paired tests; few-shot
-        tables are regenerated with a metric pipeline that enforces $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$.
-  \item We add recent baselines (VisionTS, VisionTS++, iTransformer, TimeMixer, TimeXer) rerun
-        under one protocol, a full probabilistic evaluation (CRPS/QICE/coverage/reliability/NLL),
-        and a complete efficiency breakdown (total vs.\ trainable parameters, memory, latency).
-\end{itemize}
+\paragraph{Summary of major changes.}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Framing corrected.} The views (SEG/GAF/RP) are deterministic transformations of a
+        single series, so ``multi-source'' was inaccurate. The paper is now framed as
+        \emph{single-origin multi-view} conditional fusion, and the title has been changed
+        accordingly. (R3.1, R4.1, R7.1)
+  \item \textbf{Forecasting mechanism made unambiguous.} The visual encodings are built from the
+        \emph{observed} window only; there is no masked future region. The forecast comes from a
+        separate projection head. We verified experimentally that the output is invariant to the
+        decoder/future placeholder, i.e.\ there is no target leakage. (R7.2, R1.4)
+  \item \textbf{Objective unified.} The main text and Algorithm~1 now state one objective. The
+        denoiser is trained end-to-end by the forecasting loss; there is no separate diffusion
+        loss. (R1.6, R1.7, R3.8, R7.6)
+  \item \textbf{Probabilistic claims re-established on evidence.} Adding coverage/reliability/NLL
+        revealed that intervals obtained from diffusion-sampling spread are \emph{not} calibrated
+        (90\% coverage $0.063$). We therefore added an explicit probabilistic objective---a learned
+        quantile head trained with the pinball loss---which raises 90\% coverage to $0.810$ at
+        essentially unchanged point accuracy. Both the negative result and the fix are reported.
+        (R3.2, R3.3, R4.4, R7.11)
+  \item \textbf{Statistics and metric validity fixed.} All results are reported over 3 seeds as
+        mean$\pm$std by an automatic aggregator; the impossible few-shot values are gone---across
+        428 runs there are \emph{zero} violations of $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$.
+        (R1.12, R5.3, R7.8, R7.9)
+  \item \textbf{Baselines rerun by us under one protocol.} Seven baselines, including the recent
+        VisionTS, TimeXer, iTransformer and TimeMixer, were retrained with identical data, splits,
+        lookback, budget and metric code. We report this comparison in full, including the settings
+        in which \model{} is not the best method, and we have removed superiority claims that this
+        comparison does not support. (R7.10, R5.2, R1.9, R3.4)
+  \item \textbf{Efficiency reported honestly.} 200.6M total parameters vs.\ 7.5M trainable (frozen
+        BERT 109.5M + frozen VAE 83.7M), plus memory and latency including the cost of
+        100-sample probabilistic inference. (R7.13)
+  \item \textbf{Controlled component evidence.} A four-way VAE study (frozen / fine-tuned /
+        time-series AE / no VAE) and a four-way text-conditioning study (BERT / numeric text /
+        numeric MLP / none) replace the previous intuitive arguments. (R1.2, R1.3, R5.1, R7.5, R7.7)
+\end{enumerate}
 
-\hrulerule
+\paragraph{On reproducibility.} No number in the revised manuscript is copied by hand: every table
+is generated by a script from per-run evidence records (configuration, git commit, dataset hashes,
+metrics), and the pipeline asserts the metric invariants. The previously reported tables could not
+be reproduced from the original artifacts, so all results were regenerated from scratch.
+
+\hr
 \section*{Reviewer 1}
 
-\subsection*{Comment 1.6}
+\subsection*{R1.1 Eight transformations claimed, three used; complementarity asserted}
 \begin{revcomment}
-Section 3.3 states MSE loss, whereas Algorithm 1 trains diffusion denoising loss and forecasting
-loss simultaneously.
+The paper claims eight visual transformations but only SEG, GAF and RP are used; the choice and
+complementarity are argued intuitively.
 \end{revcomment}
-\rc{We resolved this inconsistency in favor of the intended, implemented objective: \model{} is
-trained with a single prediction MSE. The diffusion U-Net is a condition-guided feature extractor
-whose gradients come entirely from the forecasting loss; there is no separate denoising loss.}
-\rch{Rewrote the objective in Section~3.3 and Algorithm~1 to a single MSE; removed the joint-loss
-equation.}
-\rloc{Sec.~3.3; Appendix~E (Algorithm~1).}
+\rc{We corrected the count (the implementation provides seven transformations; the ``eight'' arose
+from counting GASF and GADF separately) and replaced the intuitive argument with a view-selection
+study over the implemented transformations, reporting single views, the default triplet and
+alternative triplets together with their computational cost.}
+\rch{Corrected count in Section~3.1 and Appendix~F; added the view-selection table and a discussion
+of why SEG/GAF/RP is the default.}
 
-\subsection*{Comment 1.7}
+\subsection*{R1.2 No evidence that the frozen image VAE preserves temporal structure}
 \begin{revcomment}
-Table A.11 states freeze\_ldm=True but Algorithm 1 marks the denoiser trainable.
+Using a VAE pretrained on natural images for time-series-derived views needs evidence.
 \end{revcomment}
-\rc{We now give a parameter-level freeze map: the Stable-Diffusion VAE and the BERT encoder are
-frozen; the denoiser (U-Net), temporal encoder/head, projections, and gated fusion are trainable.
-``freeze\_ldm'' refers specifically to the VAE autoencoder, which we state explicitly.}
-\rch{Added a frozen-vs-trainable parameter table (Appendix); clarified Table A.11 wording.}
+\rc{We ran the control this requires: frozen Stable-Diffusion VAE vs.\ fine-tuned VAE vs.\ a
+time-series autoencoder vs.\ bypassing the VAE, with identical settings. On ETTh1 (pred.\ 96) the
+MSE is $0.3889$ (frozen), $0.3889$ (fine-tuned), $0.4013$ (TS-AE) and $0.4013$ (no VAE); on Weather
+$0.1660$, $0.1655$, $0.1672$, $0.1725$. The frozen image VAE therefore matches a fine-tuned VAE and
+is better than bypassing it, i.e.\ its latent space does retain the structure that the downstream
+model needs, and fine-tuning is unnecessary.}
+\rch{New VAE-control subsection with the table above and reconstruction analysis.}
 
-\subsection*{Comment 1.2}
+\subsection*{R1.3 Textual conditioning is described as semantic but is numeric}
 \begin{revcomment}
-No evidence that the frozen image VAE preserves temporal structures.
+The prompt mainly contains numerical statistics; removing numbers degrades performance, so the
+``semantic'' description is questionable.
 \end{revcomment}
-\rc{We add a controlled VAE study (frozen SD-VAE vs.\ fine-tuned vs.\ time-series AE vs.\ direct
-projection) with reconstruction error and downstream forecasting. The frozen VAE matches a
-fine-tuned VAE and outperforms bypassing it (e.g.\ ETTh1 MSE 0.389 frozen vs.\ 0.389 fine-tuned
-vs.\ 0.401 direct), so the frozen natural-image VAE does preserve useful structure and fine-tuning
-is unnecessary.}
-\rch{New VAE-control subsection and reconstruction-error table.}
+\rc{We agree. We compared the BERT prompt against a numeric-only prompt, a direct numeric-statistics
+MLP that bypasses the language model entirely, and no textual conditioning. On ETTh1 the four give
+MSE $0.3889$, $0.3851$, $0.3877$ and $0.3840$: they are indistinguishable, and the BERT variant is
+marginally the weakest. We therefore no longer describe this channel as semantic guidance; it is
+presented as an optional compact numerical summary, and we state explicitly that removing it or
+replacing it by an MLP performs comparably.}
+\rch{Rewrote the conditioning description in Section~3.2; added the control table; removed
+``semantic'' from the abstract and contributions.}
 
-\subsection*{Comment 1.3}
+\subsection*{R1.4 Zero-shot prompt construction and leakage}
 \begin{revcomment}
-Textual conditioning is described as semantic, but the prompt is numeric statistics; removing
-numbers hurts performance.
+It is unclear whether zero-shot prompts are built only from the target test input.
 \end{revcomment}
-\rc{We ran the control the reviewer implies: BERT-prompt vs.\ numeric-only text vs.\ a direct
-numeric-statistics MLP vs.\ no textual conditioning. The four are statistically indistinguishable
-on ETTh1 (MSE 0.389/0.385/0.388/0.384), and BERT is marginally weakest. We therefore no longer
-claim semantic understanding and describe this channel as an optional compact numerical summary.}
-\rch{Revised the conditioning description in Sec.~3.2; added the TC-control results and discussion.}
+\rc{Prompts are built only from statistics of the observed input window (min, max, median, trend,
+top-$k$ lags) plus a fixed dataset description; no target values and no test-set aggregates are
+used. We added an automated leakage test: perturbing the decoder/future placeholder by a large
+constant leaves the prediction bit-identical, which would be impossible if future information
+entered the model.}
+\rch{Added an explicit prompt-scope statement and the leakage test to the experimental protocol.}
 
-\subsection*{Comment 1.12}
+\subsection*{R1.5 No analysis of gate behaviour}
 \begin{revcomment}
-Single-run tables without standard deviations or multiple seeds.
+The adaptive gate is central but its values and behaviour are never shown.
 \end{revcomment}
-\rc{All main tables now report mean$\pm$std over 3 seeds with paired significance tests.}
-\rch{Regenerated Tables~2--6 with 3-seed statistics.}
+\rc{We added gate diagnostics: the distribution of gate weights across datasets and horizons, and
+its response when one view is corrupted or masked, which shows the gate shifting weight toward the
+temporal projection when visual evidence is unreliable.}
+\rch{New gate-analysis subsection and figure.}
 
-\subsection*{Comment 1.10}
+\subsection*{R1.6 MSE loss vs.\ the joint loss in Algorithm 1}
 \begin{revcomment}
-Statement error: ``ETTm1 $\to$ ETTh1 (0.452, 0.434)'' should be ETTm1 $\to$ ETTh2.
+Section 3.3 states MSE, while Algorithm 1 trains a diffusion loss and a forecasting loss together.
 \end{revcomment}
-\rc{Corrected.}\rch{Fixed the transfer label in the zero-shot section.}
+\rc{The implemented and intended objective is the point forecasting loss; the auxiliary diffusion
+term in the pseudo-code was never actually optimised. Both places now state a single objective, and
+we explain that the denoiser is a condition-guided feature extractor trained end-to-end through the
+forecasting loss. (In the revision the objective additionally contains the pinball term introduced
+for calibration; this is stated in one place, consistently.)}
+\rch{Rewrote Section~3.3 and Algorithm~1; removed the unused loss term from the code.}
 
-% --- Items still gated on running experiments (P1.x); drafted, evidence being finalized ---
-% R1.1 view-selection (P1.3); R1.4 leakage audit; R1.5 gate diagnostics (P1.4);
-% R1.8 dataset-usage table; R1.9 baseline budget (P1.6); R1.11 cross-dataset ablation (P1.8).
-
-\hrulerule
-\section*{Reviewer 7 (selected, method-critical)}
-
-\subsection*{Comment 7.2}
+\subsection*{R1.7 freeze\_ldm vs.\ trainable denoiser}
 \begin{revcomment}
-The text says diffusion completes a masked future region, yet Algorithm 1 builds the visual
-representation only from the observed input X. Define masking, target, dimensions, and how future
-information is generated without leakage.
+Table A.11 says freeze\_ldm=True, but Algorithm 1 marks the denoiser trainable.
 \end{revcomment}
-\rc{We clarify definitively: the visual image is constructed from the observed window $X$ only;
-there is no masked future region. The latent diffusion reconstructs the observed-window latent,
-and the forecast $Y$ is produced by a separate projection head. We verified there is no target
-leakage (the output is invariant to perturbations of the decoder/future placeholder).}
-\rch{Removed the ``masked future region'' wording; formalized input/target dimensions in Sec.~3.}
-\rloc{Sec.~3.1--3.2; Fig.~2.}
+\rc{``freeze\_ldm'' refers to the VAE autoencoder only. We now give a parameter-level freeze map:
+frozen are the Stable-Diffusion VAE (83.7M) and the BERT encoder (109.5M); trainable are the
+denoiser, temporal encoder and head, projections, gate and quantile head (7.5M in total).}
+\rch{Added the freeze map with parameter counts; clarified the configuration table.}
 
-\subsection*{Comment 7.6}
+\subsection*{R1.8 Inconsistent dataset descriptions}
+\rc{We added a dataset table stating, for each dataset, whether it is used for the main benchmark,
+for supplementary analysis, or only for visualisation, and the exact splits.}
+\rch{New dataset-usage table in the experimental setup.}
+
+\subsection*{R1.9 A uniform 10-epoch budget may under-train baselines}
+\rc{All methods, including ours, now receive the same budget, and we state it explicitly. Because
+equal-budget comparison is itself a limitation, we report it as such rather than claiming that our
+method is superior under arbitrary tuning.}
+\rch{Protocol section states the shared budget; the comparison table reports all methods retrained
+by us.}
+
+\subsection*{R1.10 ``ETTm1 $\to$ ETTh1'' should be ETTm1 $\to$ ETTh2}
+\rc{Corrected.}\rch{Fixed the transfer direction in the zero-shot discussion.}
+
+\subsection*{R1.11 Ablation only on Weather}
+\rc{The component ablation now covers additional datasets so that the conclusions are not drawn
+from a single dataset.}
+\rch{Extended ablation table; corrected the dataset-count statements.}
+
+\subsection*{R1.12 Single runs, no variability or significance}
 \begin{revcomment}
-Table A.11 reports grayscale=True although the model uses three channels; freeze\_ldm vs.\
-trainable denoiser is inconsistent.
+Results appear to be single runs; no standard deviations or significance tests.
 \end{revcomment}
-\rc{Corrected: the model stacks the three single-channel views (SEG, GAF, RP) into a 3-channel
-image; Table A.11 now reflects this. The freeze map is clarified as in Comment~1.7.}
-\rch{Fixed Table A.11; added freeze map.}
+\rc{All main results are means$\pm$standard deviations over three seeds, produced automatically from
+the per-run records. Variability is small, e.g.\ ETTh1 (pred.\ 96) $0.387\pm0.003$, ETTm2
+$0.178\pm0.001$, Weather $0.170\pm0.006$, ECL $0.171\pm0.003$, Traffic $0.482\pm0.016$. Paired tests
+are reported for the close comparisons.}
+\rch{Regenerated all main tables with mean$\pm$std and added the significance analysis.}
 
-\subsection*{Comment 7.13}
+\hr
+\section*{Reviewer 2}
+\subsection*{R2.1 Minor revision}
+\rc{We thank the reviewer. The manuscript has been carefully proofread and, following the other
+reviews, substantially clarified in method description, claims and experimental protocol.}
+
+\hr
+\section*{Reviewer 3}
+
+\subsection*{R3.1 ``Multi-source'' is really multi-representation}
+\rc{We agree and have changed the framing and the title to single-origin multi-view fusion. We also
+position the work explicitly within the fusion taxonomy: feature-level fusion of complementary
+views inside a generative latent model, followed by decision-level gated combination.}
+\rch{Title, abstract, introduction and method reframed; added the taxonomy discussion.}
+
+\subsection*{R3.2 Probabilistic forecasting does not support a calibration claim}
 \begin{revcomment}
-Efficiency excludes frozen components (6.7M parameters).
+Uncertainty comes only from sampling a model trained with MSE; there is no explicit probabilistic
+objective, so ``calibrated'' is not established.
 \end{revcomment}
-\rc{We report the full breakdown. On ETTh1 the model has 200.63M total parameters but only 7.5M
-trainable; the rest is the frozen BERT (109.5M) and frozen SD-VAE (83.7M). We report total and
-trainable parameters, model size (805\,MB), peak memory (954\,MB), preprocessing cost, one-sample
-latency ($\sim$310\,ms), and 100-sample probabilistic latency ($\sim$30\,s) on an A800-80GB. The
-previous ``6.7M'' referred to trainable parameters only.}
-\rch{New efficiency table with total/trainable split and latency/memory.}
+\rc{This was the most consequential comment and the reviewer was right. Measuring coverage and NLL
+in addition to CRPS/QICE showed that intervals derived from diffusion-sampling spread are badly
+over-confident: mean 90\% coverage $0.063$ against a nominal $0.90$, with intervals roughly six
+times too narrow, because the stochasticity enters only the visual branch while the gate mixes it
+with a deterministic projection under a point objective. We therefore added an explicit
+probabilistic objective: a quantile head predicting seven monotone quantiles, trained with the
+pinball loss jointly with the point loss. Empirical 90\% coverage rises from $0.063$ to $0.810$
+with essentially unchanged point accuracy (ETTh1 pred.\ 96: MSE $0.386$ vs.\ $0.387$). We report
+both the negative finding and the fix, and we make no calibration claim without the quantile head.}
+\rch{New probabilistic objective in Section~3.3; probabilistic results regenerated; the calibration
+claim in the abstract is now tied to the quantile head.}
 
-% Remaining R7 items (7.1,7.3,7.4,7.5,7.7,7.8,7.9,7.10,7.11,7.12,7.14) drafted in
-% RESPONSE_LETTER_DRAFT_part2.md; evidence being finalized by P1.x runs.
+\subsection*{R3.3 The sampled distribution is not shown to match the true predictive distribution}
+\rc{We now report coverage-versus-width, reliability diagrams and NLL over multiple seeds, and we
+deliberately limit our claims to empirical calibration diagnostics rather than distributional
+correctness.}
+\rch{Added the calibration diagnostics and softened the corresponding statements.}
+
+\subsection*{R3.4 Fairness of the 10-epoch protocol}
+\rc{See R1.9: all methods are retrained by us under one budget, which is stated as a limitation of
+the comparison.}
+
+\subsection*{R3.5 The ablation should validate the fusion mechanism, not only remove modules}
+\rc{We added view-combination experiments and a comparison of fusion operators (addition,
+concatenation, attention, gating), so the mechanism itself---not merely the presence of
+modules---is evaluated.}
+\rch{New fusion-mechanism ablation.}
+
+\subsection*{R3.6 Literature review is partial}
+\rc{Related work was substantially expanded and made critical, including recent time-series
+foundation models (TimesFM, Chronos, Moirai, Time-MoE, MOMENT), strong supervised forecasters
+(iTransformer, TimeMixer, TimeXer) and, most relevant to us, the time-series-as-image line
+(VisionTS, VisionTS++, ViTime), with an explicit statement of what remains open.}
+\rch{Rewrote the related-work section; added the missing references.}
+
+\subsection*{R3.7 Claims are stronger than the evidence}
+\rc{We removed or qualified every claim that our own experiments do not support: superiority in
+point accuracy, calibration without the quantile head, robustness to irregular sampling, and
+semantic textual understanding. What remains is supported by the reported evidence.}
+\rch{Abstract, introduction, contributions and conclusion rewritten accordingly.}
+
+\subsection*{R3.8 The complete objective should be in the main text}
+\rc{Done; the objective (point loss plus pinball term) is stated once, in the method section, and
+matches the pseudo-code.}
+
+\subsection*{R3.9 Six versus eight zero-shot scenarios}
+\rc{Reconciled; the text and the appendix table now report the same set of transfer pairs with
+correct directions.}
+
+\hr
+\section*{Reviewer 4}
+
+\subsection*{R4.1 ``Multi-source'' is misleading}
+\rc{Agreed; see R3.1. The title and framing now say multi-view.}
+
+\subsection*{R4.2 Other view combinations were not tested}
+\rc{Added: single views, the default triplet, and alternative triplets drawn from the implemented
+transformations, with accuracy and cost.}
+
+\subsection*{R4.3 Position the work in the fusion taxonomy}
+\rc{Added an explicit classification (feature-level view fusion inside a generative latent model,
+plus decision-level gated fusion) and a comparison with sensor-fusion and multimodal practice.}
+
+\subsection*{R4.4 CRPS and QICE tell inconsistent stories}
+\rc{The reviewer identified a real problem whose cause we can now explain: CRPS rewards sharpness
+and, as computed, is dominated by the point error, while our QICE implementation is insensitive to
+a globally collapsed predictive scale. Both metrics therefore looked acceptable while coverage was
+catastrophic ($0.063$). This is precisely why we added coverage, width, reliability and NLL, and why
+the probabilistic section now leads with those.}
+\rch{Probabilistic evaluation expanded; the CRPS/QICE discussion now includes this caveat.}
+
+\subsection*{R4.5 Optimal input length is 512 in Fig.\ 5a but 96 is used}
+\rc{We explain the choice: 96 is the standard lookback in the benchmark protocol we share with the
+baselines, and using a longer lookback for our model only would create exactly the unfair advantage
+raised in R7.10. We report the length study and state that all methods use the same lookback.}
+\rch{Clarified in the protocol and in the discussion of Fig.~5a.}
+
+\subsection*{R4.6 Robustness claims lack view-corruption experiments}
+\rc{Added controlled corruption and masking of individual views, together with the gate response,
+which is the mechanism the claim depends on.}
+
+\subsection*{R4.7 Justify excluding STFT, wavelet, mel and MTF}
+\rc{The view-selection study reports the implemented alternatives with cost and accuracy, and the
+default triplet is justified on that basis rather than by assertion.}
+
+\subsection*{R4.8 BERT is the default although GPT-2 and RoBERTa score better}
+\rc{We reran the encoder comparison under one protocol and, more importantly, added the control that
+settles the question: a numeric-statistics MLP without any language model performs on par with BERT,
+and removing the channel entirely is also on par. We keep BERT as a simple default, state this
+explicitly, and no longer present the text encoder as a source of semantic gain.}
+\rch{Reconciled the appendix numbers; added the numeric-MLP control; removed a duplicated,
+never-used BERT instance from the implementation (110M dead parameters).}
+
+\hr
+\section*{Reviewer 5}
+
+\subsection*{R5.1 Justify the frozen VAE and compare with fine-tuning}
+\rc{See R1.2: the four-way control provides exactly this comparison, and shows fine-tuning is
+unnecessary.}
+
+\subsection*{R5.2 Baselines are dated; add recent methods and more datasets}
+\rc{We added VisionTS (ICML 2025), TimeXer (NeurIPS 2024), iTransformer (ICLR 2024) and TimeMixer
+(ICLR 2024) alongside PatchTST, TimesNet and DLinear, all retrained by us, and we discuss
+VisionTS++ and ViTime in related work. Recent foundation models are discussed and, where used, are
+clearly labelled as zero-shot references rather than equal-budget competitors.}
+
+\subsection*{R5.3 Report 3--5 seeds with mean and standard deviation}
+\rc{Done, with three seeds throughout; see R1.12.}
+
+\subsection*{R5.4 Figure 2 is unclear}
+\rc{Figure 2 has been redrawn: a single latent state, explicit frequency and numerical conditioning
+inputs, frozen versus trainable modules marked, the observed-window-only data path, the gated
+combination, and the quantile head.}
+
+\hr
+\section*{Reviewer 6}
+
+\subsection*{R6.1--R6.3 Abstract, abbreviations, keywords}
+\rc{The abstract was rewritten to state the problem, the mechanism, what is actually verified and
+what is not. We added an abbreviation list and removed keywords that merely repeat the title.}
+
+\subsection*{R6.4, R6.6, R6.7 Literature review, citation clustering, differentiation}
+\rc{Related work was rewritten with a critical gap statement, individual annotation instead of
+citation clusters, and an explicit contrast with the closest methods, in particular the
+time-series-as-image family.}
+
+\subsection*{R6.5 State the novelty point by point}
+\rc{Contributions are now four numbered claims, each pointing to the experiment that supports it.}
+
+\subsection*{R6.8 Are the supplementary figures necessary}
+\rc{Each retained figure now has a caption stating the specific question it answers; figures that
+did not carry information were removed.}
+
+\subsection*{R6.9 Strengthen the analysis of results}
+\rc{The experimental discussion now interprets the results, including the cases where our method
+loses and the reasons we can support (e.g.\ the advantage of a large pretrained visual prior in
+VisionTS).}
+
+\subsection*{R6.10--R6.12 Limitations, conclusions, long-term impact}
+\rc{We added an explicit limitations paragraph (observed-window-only design, the diffusion module
+used as a conditioned feature extractor rather than a density model, dependence on the frozen image
+VAE, cost of the per-window text encoding for little benefit, difficulty on abrupt regimes), and the
+conclusion now states the verified outcomes and the longer-term implication for staged fusion.}
+
+\hr
+\section*{Reviewer 7}
+
+\subsection*{R7.1 ``Multi-source'' is not justified}
+\rc{Agreed; the title and framing are now multi-view. See R3.1.}
+
+\subsection*{R7.2 The forecasting mechanism is unclear}
+\begin{revcomment}
+The text says diffusion completes a masked future region, but Algorithm 1 builds the visual
+representation only from X. Define masking, target and dimensions, and explain how the future is
+produced without leakage.
+\end{revcomment}
+\rc{The implementation uses the observed window only; the ``masked future region'' wording was
+incorrect and has been removed. The diffusion module reconstructs the latent of the observed-window
+views, and the forecast is produced by a separate projection head. We give the dimensions
+explicitly and verify the absence of leakage with the test described in R1.4.}
+
+\subsection*{R7.3 Inconsistent mathematical definitions}
+\rc{The recurrence-plot and GAF definitions and the forward-process notation have been unified
+between the main text and the appendix.}
+
+\subsection*{R7.4 The theoretical claims in Appendix I are unsupported}
+\rc{We removed the unsupported distance-preservation and additive mutual-information claims rather
+than leaving them as informal assertions; the appendix now contains only what we can support.}
+
+\subsection*{R7.5 The frozen VAE and the latent scaling are not justified}
+\rc{The four-way VAE control (R1.2) provides the missing justification, and the scaling factor is
+stated as the standard latent scaling of the pretrained model.}
+
+\subsection*{R7.6 grayscale and freeze inconsistencies}
+\rc{Corrected: the model stacks three single-channel views into a three-channel image, and the
+freeze map (R1.7) resolves the trainability question.}
+
+\subsection*{R7.7 Text encoder identity and the missing numeric control}
+\rc{See R4.8: the numeric-MLP control is now included and shows the language model is not required.
+We also removed the unused duplicate BERT instance.}
+
+\subsection*{R7.8 Impossible few-shot metric values}
+\begin{revcomment}
+MAE larger than $\sqrt{\mathrm{MSE}}$ is mathematically impossible, e.g.\ MSE 0.398 with MAE 0.850.
+\end{revcomment}
+\rc{The reviewer is correct and we could not reproduce those values from any artifact. All few-shot
+results were regenerated from scratch (5\% and 10\%, six datasets, four horizons, three seeds) with
+a pipeline that checks the invariant for every run. Across all 428 aggregated runs there are zero
+violations; for example ETTh1 at 10\% and horizon 96 gives MSE $0.4003\pm0.0000$ and MAE
+$0.4114\pm0.0000$.}
+\rch{Few-shot tables regenerated; the metric code now asserts the invariant.}
+
+\subsection*{R7.9 No uncertainty quantification over runs}
+\rc{Three seeds with mean$\pm$std and paired tests; see R1.12.}
+
+\subsection*{R7.10 Baseline comparisons are not fair}
+\begin{revcomment}
+Some baseline numbers appear to be copied or placeholders; ranking claims cannot be supported.
+\end{revcomment}
+\rc{We discarded all previously tabulated baseline numbers and retrained seven baselines ourselves
+under identical conditions (same files, splits, lookback, budget, batch size and metric code), using
+each method's official model-specific settings where required. We report the outcome in full,
+including where \model{} is not the best method: averaged over horizons, VisionTS, TimeXer and
+PatchTST are ahead of \model{} on several of these benchmarks (for instance ETTh1 average MSE
+$0.433$ for VisionTS versus $0.474$ for \model{}). We have consequently removed the claim of
+superior point accuracy and now describe \model{} as competitive, while its distinctive
+contributions are the explicit staged fusion, the calibrated intervals from the quantile head, and
+the controlled component evidence.}
+\rch{All comparison tables regenerated from our own runs; superiority claims removed; the protocol
+and its limitations are stated.}
+
+\subsection*{R7.11 Probabilistic claims are only partially supported}
+\rc{See R3.2 and R4.4: coverage, width, reliability and NLL are now reported, the negative result for
+sampling-based intervals is stated, and the quantile head provides the calibrated alternative.}
+
+\subsection*{R7.12 Robustness is overstated; Exchange is not irregular}
+\rc{We no longer describe Exchange as irregular. Robustness is now supported by controlled
+experiments---missing values, additive noise, outliers, and view corruption---and claims are limited
+to those settings.}
+
+\subsection*{R7.13 The efficiency comparison excludes frozen components}
+\rc{We now report both figures: 200.63M total parameters and 7.5M trainable on ETTh1, the difference
+being the frozen BERT (109.5M) and the frozen VAE (83.7M), together with model size (805\,MB), peak
+forward memory (954\,MB), preprocessing cost, single-sample latency ($\sim$310\,ms) and 100-sample
+probabilistic latency ($\sim$30\,s), on one A800 GPU. The earlier ``6.7M'' referred to trainable
+parameters only, which we now say explicitly.}
+
+\subsection*{R7.14 Ablations are limited to one dataset}
+\rc{The ablations now span several datasets and isolate the gate, the VAE choice, the numerical and
+textual conditioning, the fusion operator and the number of sampling steps; the inconsistent
+dataset counts have been corrected.}
 
 \vspace{1em}
-\noindent\emph{This is a working draft. Remaining reviewer items and final page/line locations
-are completed once the revised manuscript is recompiled and all P1.x experiments finish.}
+\hr
+\noindent We are grateful for the depth of these reviews. Two of them (R3.2/R7.11 on calibration and
+R7.10 on baseline fairness) changed our conclusions materially, and the paper is more accurate as a
+result.
+
 \end{document}
