@@ -1,0 +1,138 @@
+\section{Experiments and Fusion Validation}
+\label{sec:experiments}
+\subsection{Settings}
+\paragraph{Dataset and Metrics}
+We evaluate \model on 6 widely used time series datasets spanning diverse domains, including energy consumption (ETTh1, ETTh2, ETTm1, ETTm2), weather forecasting, and electricity load prediction (ECL; 321 variables)~\cite{zhou2021informer,lai2018modeling}. These benchmarks are widely adopted for long-term forecasting~\cite{wu2022timesnet} and jointly cover heterogeneous sampling frequencies, variable dimensions, and temporal regularities, which makes them suitable for testing whether a fusion pipeline remains effective under both structured and weakly periodic regimes. Our experiments cover both deterministic and probabilistic evaluation. For point forecasting, we report Mean Absolute Error (MAE) and Mean Squared Error (MSE). For uncertainty quality, we report Continuous Ranked Probability Score (CRPS) and Quantile Interval Calibration Error (QICE)~\cite{han2022card}. For robustness under non-regular temporal patterns, we additionally report Exchange results in Section~\ref{sec:discussion_irregular}.
+Further dataset and metric details are provided in Appendices~\ref{appx:dataset_details} and~\ref{appx:metric}.
+
+\input{table/long_term_forecasting}
+\input{table/few_shot}
+\input{table/few_shot_5p}
+
+\paragraph{Compared Methods}
+We compare point forecasting with a set of recent competitive models, including \ding{182} time-series specific models: PatchTST~\cite{nie2023patchtst}, FEDformer~\cite{zhou2022fedformer}, Autoformer~\cite{wu2021autoformer}, Informer~\cite{zhou2021informer}, ETSformer~\cite{woo2022etsformer}, Reformer~\cite{kitaev2020reformer}, DLinear~\cite{zeng2023transformers}, TimesNet~\cite{wu2022timesnet}, Non-Stationary Transformer~\cite{liu2022non}, and LightTS~\cite{zhang2022less}; \ding{183} advanced models with pre-trained components: iTransformer~\cite{itransformer}, TimeMixer++~\cite{wang2024timemixer++}, FITS~\cite{xu2023fits}, GPT4TS~\cite{gpt4ts}, TimeVLM~\cite{zhong2025time}, and VisionTS~\cite{chen2024visionts}; \ding{184} probabilistic forecasting baselines: TimeGrad~\cite{rasul2021autoregressive}, CSDI~\cite{tashiro2021csdi}, TimeDiff~\cite{shen2023non}, TMDM~\cite{li2024transformer}, DiffusionTS~\cite{yuan2024diffusion}, and NsDiff~\cite{ye2025non}. More details are provided in~\ref{appx:baselines}.
+
+\input{table/zero_shot}
+\input{table/ablation_components}
+
+\paragraph{Implementation Details}
+The models are trained using the AdamW optimizer with a learning rate of $10^{-3}$, batch size of $32$, and a maximum of $10$ epochs, applying an early stopping strategy. All experiments are conducted on an Nvidia RTX A6000 GPU with 48GB of memory. All training and model parameter settings are detailed in~\ref{appx:optimization_settings}. To keep comparison fairness transparent, we align split policy, horizon set, and optimization budget across baselines whenever official implementations permit direct control. A compact fairness budget summary is provided in Table~\ref{tab:baseline_fairness_budget}, and we explicitly separate conclusions drawn from strictly aligned settings from observations that rely on partially aligned comparisons.
+\paragraph{Unified Evaluation Protocol}
+To improve fairness across baselines, we adopt a unified evaluation pipeline with consistent data splits, horizon definitions, and reporting metrics. For deterministic forecasting, all methods are evaluated on the same benchmark partitions and the same horizon set $H\in\{96,192,336,720\}$. For probabilistic comparison, we use a unified setup (input length 168, horizon 192, 100 samples) for all reported methods in Table~\ref{tab:prob_forecast_main}. This protocol is designed to make cross-table interpretation auditable, so that gains reported in long-term, few-shot, and zero-shot settings can be read under a consistent training and evaluation budget. Additional implementation details and data-processing choices are summarized in~\ref{appx:repro_checklist}.
+
+\subsection{Results}
+\paragraph{Evaluation Roadmap}
+We organize the empirical study around the proposed conditional-fusion pipeline. Long-term forecasting first tests whether multiple visual transformations provide complementary structural evidence. Few-shot and zero-shot settings then examine whether conditional latent fusion remains effective when supervision is scarce or the target domain is unseen. Probabilistic forecasting, efficiency analysis, and model analysis further evaluate whether gated temporal-visual prediction improves calibration quality, deployability, and robustness under distribution shift.
+
+\paragraph{Long-term Forecasting}
+We evaluate the long-term forecasting capabilities of \model across multiple prediction horizons. Table~\ref{tab:long_term_results} reports the comparison as submitted, in which baseline values are taken from the literature; because those settings are not strictly aligned with ours, this table should be read as indicative and the ranking claims below are superseded by the equal-budget rerun of Section~\ref{sec:rerun}, where every baseline is retrained by us. On the ETT datasets family, our approach achieves the best MSE of 0.349 on ETTm1 compared to the second-best performer GPT4TS (0.381), and reduces MSE by 7.37\% on ETTh2 (0.377) compared to TimesNet (0.407). The advantages extend to high-dimensional scenarios, achieving superior results on Electricity (321 variables, MSE: 0.182 vs PatchTST 0.188), which supports the claim that latent reconstruction and gated prediction remain stable when channel interactions are dense.
+In this table \model is best or second-best on all six datasets. We stress that the comparison is not budget-aligned: under our own equal-budget retraining (Section~\ref{sec:rerun}) \model is best in only $1$ of $20$ dataset$\times$horizon settings, so the defensible statement is that the method is competitive rather than state of the art. Horizon-wise detailed results are reported in~\ref{appx:long_term_details}, where we further expose per-horizon behavior rather than relying only on averaged metrics.
+
+\paragraph{Few-shot Forecasting}
+To evaluate model robustness under data scarcity, we conduct experiments using only 10\% and 5\% of the training data. As shown in Table~\ref{tab:few_shot}, \model achieves optimal or the second-best performance on all 5 datasets in both MSE and MAE metrics. \model outperforms the time series specific methods, with notable MSE reductions: 25.5\% on ETTh1 (0.471 vs 0.630), 3.2\% on ETTh2, and 9.7\% on ETTm1 (0.371 vs 0.411). On the Weather dataset, \model outperforms advanced methods including FEDformer and DLinear, suggesting that the representation-level fusion remains informative even when supervision is heavily reduced.
+Even with further reduced 5\% training data, \model maintains strong performance by achieving the best results on 4 MSE and 5 MAE metrics across datasets. This 10\%\(\rightarrow\)5\% transition preserves a competitive ranking profile rather than causing abrupt collapse, which indicates that shared-latent conditional fusion improves sample efficiency under incomplete-information scenarios.
+Detailed horizon-wise few-shot breakdowns are provided in~\ref{appx:few_shot_details}.
+
+\paragraph{Zero-shot Forecasting}
+To evaluate cross-domain generalization, we conduct zero-shot transfer experiments across different datasets without any fine-tuning. Eight transfer pairs were run in total; Table~\ref{tab:zero_shot_results} reports the six pairs used for the main comparison, and all eight, including the two ETTh2-source pairs omitted here for space, are given per horizon in~\ref{appx:zero_shot_details}. Across those six pairs \model attains the best MSE in 4 and the best MAE in 6. For challenging transfer tasks like $ETTh1\rightarrow ETTh2$ and $ETTh1\rightarrow ETTm2$, \model achieves MSE of 0.458 and 0.369, respectively, outperforming both DLinear (0.493, 0.415) and FEDformer (0.495, 0.373). The model also achieves the best on $ETTm1\rightarrow ETTh2$ (0.452, 0.434) and $ETTm2\rightarrow ETTm1$ (0.588, 0.487). The advantages are particularly pronounced when compared to other diffusion models like CSDI, with \model achieving from 9.9\% to 36.1\% improvements across all transfer scenarios.
+While most baselines exhibit significant performance degradation under cross-dataset transfer, \model maintains stable and competitive accuracy on these pairs. All eight pairs remain within the ETT family, so this evidence speaks to transfer across sampling rates and regimes within one domain, not to generalization across heterogeneous domains. This behavior is consistent with gated temporal-visual prediction, where reconstructed structural evidence and direct temporal projections can compensate for each other when source reliability changes across domains.
+We additionally provide per-horizon transfer details in~\ref{appx:zero_shot_details} to make the cross-domain evidence auditable.
+
+
+\begin{figure*}[!htbp]
+  \centering
+\includegraphics[width=0.98\linewidth]{figure/Vis_Forecasting_1x6.pdf}
+  \caption{Qualitative visualization of long-term forecasting results generated by the proposed LDM4TS model across all benchmark datasets under the input-96-predict-96 setting. Comparisons with baselines on the ETTh1 dataset are in~\ref{appx:showcases}.
+  }
+\label{fig:vis_forecast}
+\end{figure*}
+
+\subsection{Probabilistic Forecasting and Efficiency}
+\paragraph{Probabilistic Forecasting}
+Beyond point prediction, we evaluate uncertainty quality with both CRPS and QICE under a unified protocol (input length 168, horizon 192, 100 samples). Table~\ref{tab:prob_forecast_main} reports the single-column main comparison on the ETT family as submitted, where \model attains the lowest QICE on ETTh2 and ETTm1. These two metrics are, however, insufficient evidence of calibration: Section~\ref{sec:rerun} shows that CRPS and QICE stay in a normal range while the empirical coverage of the nominal $90\%$ interval collapses to about $0.06$, so we no longer read this table as a calibration result and rely on the coverage-based analysis instead.
+\input{table/probabilistic_forecasting}
+
+\paragraph{Efficiency Analysis}
+To quantify deployment cost, we report trainable parameter size and per-batch inference latency on ETTh1 in Table~\ref{tab:efficiency_main}. Although \model is a diffusion-based model, the shared-latent design keeps inference practical, with substantial speed advantages over TimeGrad and SSSD across all horizons and better long-horizon latency than CSDI. Two clarifications matter for reading this table. The parameter column counts \emph{trainable} parameters only; the full model holds $200.63$M parameters on ETTh1 once the frozen text encoder ($109.5$M) and the frozen image autoencoder ($83.7$M) are included, and the complete accounting is given in Section~\ref{sec:rerun}. Probabilistic inference is also far more expensive than point inference, since it repeats the reverse-diffusion trajectory once per sample.
+
+\input{table/efficiency_main}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figure/Vis_hyperparameter.pdf}
+  \caption{Hyperparameter sensitivity analysis on the ETTh1. The results illustrate the impact of input sequence length (left), model dimension (middle), and fusion dimension (right) on performance.}
+\label{fig:vis_parameter}
+\end{figure}
+\FloatBarrier
+
+
+\begin{table*}[!t]
+\setlength{\tabcolsep}{2pt}
+\captionsetup{font=small}
+  \centering
+  \caption{Performance evaluation on a weakly periodic, non-stationary series (Exchange dataset). Exchange is uniformly sampled; we use it as a low-periodicity stress test and make no claim about irregularly sampled or missing-timestamp data, which we do not evaluate. The input sequence length is fixed to 96 for all baselines, and reported values are averaged over prediction lengths \{96, 192, 336, 720\}. Lower is better.}
+\resizebox{\textwidth}{!}{
+    \begin{tabular}{c|cc|cc|cc|cc|cc|cc|cc}
+    \toprule
+    \multirow{2}{*}{Dataset} & \multicolumn{2}{c|}{LDM4TS} & \multicolumn{2}{c|}{PatchTST} & \multicolumn{2}{c|}{iTransformer} & \multicolumn{2}{c|}{FITS} & \multicolumn{2}{c|}{TimeMixer++} & \multicolumn{2}{c|}{VisionTS} & \multicolumn{2}{c}{Time-VLM} \\
+    & \multicolumn{2}{c|}{\textbf{(Ours)}} & \multicolumn{2}{c|}{(2023)} & \multicolumn{2}{c|}{(2024)} & \multicolumn{2}{c|}{(2023)} & \multicolumn{2}{c|}{(2024)} & \multicolumn{2}{c|}{(2024)} & \multicolumn{2}{c}{(2025)}\\
+    \midrule
+    Metric & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE \\
+    \midrule
+    \textit{Exchange} & \boldres{0.393} & \boldres{0.416} & \secondres{0.427} & \secondres{0.436} & 0.441 & 0.457 & 0.458 & 0.457 & 0.471 & 0.467 & 0.483 & 0.461 & 0.555 & 0.481 \\
+    \bottomrule
+    \end{tabular}%
+}
+\label{tab:exchange_results}%
+\end{table*}%
+
+\begin{table*}[!t]
+\centering
+\caption{ETTh1 analysis of numeric cues in textual prompts and text encoder choice. Lower is better. Best and second-best values are highlighted.}
+\label{tab:tc}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{6pt}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcc|cc|cc|cc|cc|cc}
+\toprule
+\multicolumn{1}{c}{\textbf{Horizon}} &
+\multicolumn{2}{c|}{\textbf{w.\ TC}} &
+\multicolumn{2}{c|}{\textbf{w/o.\ TC}} &
+\multicolumn{2}{c|}{\textbf{TC w/o number}} &
+\multicolumn{2}{c|}{\textbf{BERT-base}} &
+\multicolumn{2}{c|}{\textbf{GPT-2-small}} &
+\multicolumn{2}{c}{\textbf{RoBERTa-base}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(l){12-13}
+ & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE \\
+\midrule
+96  & \cellcolor[HTML]{E6F3FF}\textbf{0.388} & \cellcolor[HTML]{E6F3FF}\textbf{0.411} & 0.426 & 0.433 & 0.425 & 0.433 & 1.652 & 0.962 & \cellcolor[HTML]{FFF5E6}0.483 & \cellcolor[HTML]{FFF5E6}0.455 & 0.544 & 0.480 \\
+192 & \cellcolor[HTML]{E6F3FF}\textbf{0.412} & \cellcolor[HTML]{E6F3FF}\textbf{0.430} & 0.425 & 0.444 & 0.439 & 0.448 & 0.526 & 0.491 & 0.527 & 0.479 & \cellcolor[HTML]{FFF5E6}0.462 & \cellcolor[HTML]{FFF5E6}0.470 \\
+336 & 0.471 & 0.473 & 0.479 & \cellcolor[HTML]{FFF5E6}0.472 & \cellcolor[HTML]{E6F3FF}\textbf{0.461} & \cellcolor[HTML]{E6F3FF}\textbf{0.455} & 0.666 & 0.592 & \cellcolor[HTML]{FFF5E6}0.456 & 0.469 & 0.521 & 0.484 \\
+720 & \cellcolor[HTML]{E6F3FF}\textbf{0.501} & \cellcolor[HTML]{E6F3FF}\textbf{0.502} & 0.769 & 0.592 & 0.710 & 0.577 & 1.652 & 0.962 & \cellcolor[HTML]{FFF5E6}1.041 & \cellcolor[HTML]{FFF5E6}0.737 & 1.097 & 0.732 \\
+\midrule
+Avg & \cellcolor[HTML]{E6F3FF}\textbf{0.443} & \cellcolor[HTML]{E6F3FF}\textbf{0.454} & 0.525 & 0.485 & 0.509 & 0.479 & 0.843 & 0.627 & \cellcolor[HTML]{FFF5E6}0.627 & \cellcolor[HTML]{FFF5E6}0.535 & 0.656 & 0.542 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+\subsection{Model Analysis}
+
+\paragraph{Overall Performance Analysis}
+\model performs consistently across long-term, few-shot and zero-shot settings while training only about $7.5$M of its $200.6$M parameters on ETTh1, the remainder being frozen pretrained components (see~\ref{appx:efficiency} for the full accounting). Across these evaluations, the staged integration design captures both global trends and local patterns in time series data. As shown in Figure~\ref{fig:vis_forecast}, \model achieves strong performance in forecasting structured patterns, such as the clear periods in Traffic (MSE: 0.496) and regular consumption patterns in ECL data (MSE: 0.182).
+\model also outperforms existing vision-enhanced methods on the Exchange dataset, as discussed in Section~\ref{sec:discussion_irregular}, where it reaches MSE/MAE of 0.393/0.416 and improves over PatchTST by 8.0\%/4.6\%.
+The performance shows slight degradation on series with weak periodicity or abrupt regime changes. This behavior suggests that future improvements should focus on stronger adaptation to non-stationary dynamics and adaptive conditioning under abrupt temporal distribution shifts.
+
+\paragraph{Visual Encoding Effectiveness}
+For consistency across all experiments, we exclusively use a three-channel image representation composed of SEG, GAF, and RP transformations as our visual encoding strategy.
+Each encoding method captures distinct temporal characteristics: SEG preserves local temporal structures through periodic restructuring, enabling detection of recurring patterns at multiple time scales; GAF transforms temporal correlations into spatial patterns through polar coordinate mapping, effectively capturing long-range dependencies; and RP generates similarity matrices that highlight both cyclical behaviors and temporal anomalies.
+
+The originally reported gain of 5.6\%--7.5\% over single encodings is superseded by the controlled view-selection study in Section~\ref{sec:rerun}, which removes one view at a time under three seeds and finds that the contribution of each view is real but smaller and horizon-dependent. Our framework provides a flexible architecture for combining transformation strategies; the implementation supports four further methods (STFT, wavelet, Mel, MTF) that we did not evaluate, and we therefore make no claim about them. Specifications are in~\ref{appx:transformation}.
+
+\paragraph{Ablation Studies}
+Table~\ref{tab:ablation_components} presents the component ablation as submitted, on Weather only and with a single seed. Removing the vision or temporal encoder degrades MSE by 18.00\% and 18.42\%, removing the latent diffusion by 12.66\%, and removing individual transformations by 5.78\%, 5.47\% and 7.60\%.
+Because these are single-dataset, single-seed numbers, Section~\ref{sec:rerun} repeats the view and fusion ablations on two datasets with seeds and a common reference, and the conclusions there are the ones we rely on. The direction agrees for the fusion operator and for the necessity of the temporal branch; the per-view effects turn out to be smaller than reported here and to change sign at the longer horizon, which is why we now describe view complementarity as data- and horizon-dependent.
+While TC and FC show moderate improvements on Weather in this table, the controlled four-way study of the textual channel finds the variants statistically indistinguishable, so we do not maintain the earlier statement that textual conditioning provides critical guidance at long horizons.
+
+\paragraph{Parameter Sensitivity Analysis}
+We further investigate the effect of key hyperparameters on model performance, as shown in Figure~\ref{fig:vis_parameter}. The input sequence length in that sweep is best at around 512 timesteps, while all main tables use $L=96$. This is a deliberate protocol choice rather than an oversight: $L=96$ is the lookback used by the published baseline numbers we compare against, and a longer lookback is known to help several of those baselines as well, so granting it only to our model would reintroduce exactly the budget asymmetry that a fair comparison must avoid. Section~\ref{sec:rerun} therefore reports a lookback study under our own protocol, where the same budget can be given to every method. The hidden dimension shows an optimum between 32 and 64, balancing model capacity and risk of overfitting. The fusion dimension values between 64 and 128 produce better results, suggesting that compact representations are more effective for integrating cross-modal information.

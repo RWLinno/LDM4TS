@@ -1,0 +1,45 @@
+\section{Introduction}
+Time Series Forecasting (TSF) is central to decision making in transportation, energy, economics, and environmental systems~\cite{jin2024survey,leonard2001promotional,liu2023sadi,schneider1974climate,zheng2006short}.
+In these scenarios, predictive evidence is rarely contained in a single raw sequence.
+Useful signals are distributed across temporal continuity, periodic recurrence, cross-variable interactions, spectral regularities, and contextual descriptions.
+Thus, forecasting is more naturally viewed as a multi-view integration problem: the evidence originates from a \emph{single} observed sequence, but it becomes usable only after that sequence is re-expressed as several complementary views that must be identified, aligned and combined.
+We use \emph{multi-view} rather than \emph{multi-source} throughout, because all views in this work are deterministic transformations of one origin signal and no independent sensor or exogenous data stream is involved.
+This challenge becomes more severe when observations are noisy, partially missing, or regime-shifted, because each source may become unreliable in a different way.
+
+Modern deep forecasting models have improved point prediction accuracy, from recurrent architectures to Transformer variants and pre-trained forecasting backbones~\cite{cho2014learning,hochreiter1997long,nie2023patchtst,zhou2021informer,zhou2022fedformer,wu2021autoformer,woo2022etsformer,itransformer,gpt4ts,jin2024timellmtimeseriesforecasting,zhong2025time}.
+Nevertheless, many of these methods still process the observations mainly as 1D signals and only implicitly exploit complementary structural cues.
+This design leaves the conditioning path unclear: visual complementarity, spectral guidance, semantic context, and decision-time adaptation are often mixed in a single encoder or prediction head.
+Consequently, existing models may achieve strong point accuracy under regular settings while leaving the reliability of each evidence path, and the quality of their predictive intervals, unexamined.
+
+Diffusion models provide a promising path for uncertainty-aware reconstruction~\cite{rasul2021autoregressive,shen2024multi,shen2023non,tashiro2021csdi,yan2021scoregrad,ho2020denoising}.
+Latent diffusion in particular reduces the computational burden of pixel-space denoising by operating in compact latent representations~\cite{rombach2022high}.
+Yet directly applying diffusion to 1D sequences is still suboptimal for capturing cross-scale structures and for coordinating multiple forms of guidance.
+This motivates a conditional-fusion latent diffusion design in which the model first builds complementary visual views, then reconstructs future latent states under explicit spectral and semantic conditions, and finally combines reconstructed and temporal features for forecasting.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figure/LDM4TS_comparison_v3.png}
+  \caption{(a) Comparison between traditional TSF methods and vision-enhanced approach. (b) Illustration of different transformations for time series data, each with unique temporal patterns.}
+\label{fig:method_comparison}
+\end{figure*}
+
+To address this gap, we propose \model, a single-origin multi-view conditional fusion framework built on multi-view visual transformation and conditional latent diffusion reconstruction.
+As shown in Figure~\ref{fig:method_comparison}, \model integrates four views \emph{derived from the same observed window}: temporal dynamics, visual structural encodings, frequency cues, and a compact numerical-statistics descriptor rendered as text.
+The design follows a clear staged pathway.
+Raw sequences are first converted into complementary Time-to-Vision (T2V) views.
+Spectral and semantic cues then guide latent diffusion reconstruction in a shared latent space.
+Finally, reconstructed visual features are adaptively fused with temporal projections for forecasting.
+
+Compared with single-view vision methods, the proposed design explicitly models complementarity across views, and it supports prediction intervals through an explicitly trained quantile head; we show that the sampling spread of the diffusion module alone is \emph{not} calibrated, and report both that negative finding and the fix.
+Compared with conventional diffusion forecasting, it uses visual structural fusion before denoising and therefore exposes cross-scale temporal patterns that may be weak in the raw 1D signal.
+This makes \model suitable for forecasting under imperfect observations, which are common in practical fusion scenarios.
+The main contributions are summarized as follows:
+
+\noindent \textbf{1) Single-origin multi-view formulation with complementary evidence paths.}
+We formulate long-horizon forecasting as an integration task that jointly uses temporal signals, multiple visual transformations, spectral cues, and numerical-summary conditions, all derived from the same observed window.
+
+\noindent \textbf{2) Conditional fusion in a unified latent space.}
+We develop a unified framework that combines multi-view visual states, spectral cues, and semantic descriptors through conditional latent reconstruction and adaptive temporal-visual prediction.
+
+\noindent \textbf{3) Controlled validation, including negative results.}
+We evaluate the framework across long-term, few-shot, zero-shot, probabilistic, efficiency, and weakly-periodic settings under one equal-budget protocol with multiple seeds, and report where the design helps as well as where it does not: point accuracy is competitive with, but not uniformly better than, strong from-scratch baselines; diffusion-sampling intervals are badly over-confident until an explicit quantile objective is added; and the textual channel contributes little.

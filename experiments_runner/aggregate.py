@@ -323,6 +323,56 @@ def main():
         with open(os.path.join(OUT, "table_prob_p15.tex"), "w") as f:
             f.write("\n".join(lines) + "\n")
 
+    # claim_facts.json: every quantity quoted in the manuscript prose, derived here so that
+    # no sentence in the paper carries a hand-typed number.
+    facts = {"total_runs": sum(r["n_seeds"] for r in rows), "groups": len(rows)}
+
+    def rng(phase, key, alt=None):
+        vals = []
+        for d in sorted(os.listdir(RUNS)):
+            info = parse_id(d)
+            mp = os.path.join(RUNS, d, "metrics.json")
+            if not info or info[0] != phase or not os.path.exists(mp):
+                continue
+            m = json.load(open(mp))
+            v = m.get(key, m.get(alt)) if alt else m.get(key)
+            if v is not None:
+                vals.append(v)
+        if not vals:
+            return None
+        return {"n": len(vals), "min": round(min(vals), 4),
+                "max": round(max(vals), 4), "mean": round(st.mean(vals), 4)}
+
+    facts["sampling_picp90"] = rng("p15", "picp_90")
+    facts["sampling_mpiw90"] = rng("p15", "mpiw_90")
+    facts["quantile_picp90"] = rng("p15b", "q_picp_90")
+    facts["quantile_mpiw90"] = rng("p15b", "q_mpiw_90")
+    facts["sampling_mse"] = rng("p15", "mse")
+    facts["quantile_mse"] = rng("p15b", "mse")
+
+    def worst_drop(phase, ref="full"):
+        """Largest and smallest relative MSE change vs the reference variant, per phase."""
+        sel = [r for r in rows if r["phase"] == phase]
+        out = {}
+        for r in sel:
+            if r["variant"] == ref:
+                continue
+            b = next((x for x in sel if x["dataset"] == r["dataset"]
+                      and x["pred_len"] == r["pred_len"] and x["variant"] == ref), None)
+            if not b:
+                continue
+            d = 100.0 * (r["mse_mean"] - b["mse_mean"]) / b["mse_mean"]
+            out.setdefault(r["variant"], []).append(
+                {"dataset": r["dataset"], "H": r["pred_len"], "delta_pct": round(d, 2)})
+        return out
+
+    facts["p13_view_deltas"] = worst_drop("p13")
+    facts["p14_fusion_deltas"] = worst_drop("p14")
+    p19r = [r for r in rows if r["phase"] == "p19"]
+    facts["p19_lookback"] = [{"dataset": r["dataset"], "L": int(r["variant"][2:]),
+                              "mse": r["mse_mean"], "mae": r["mae_mean"]} for r in p19r]
+    facts["runs_per_phase"] = {}
+
     bad = [r for r in rows if not r["invariant_ok"]]
     print(f"aggregated {len(rows)} groups from {sum(r['n_seeds'] for r in rows)} runs -> {OUT}")
     by_phase = defaultdict(int)
@@ -340,6 +390,11 @@ def main():
         json.dump({"pending": pending_cells,
                    "runs_per_phase": dict(sorted(by_phase.items())),
                    "invariant_violations": len(bad)}, f, indent=2)
+    facts["runs_per_phase"] = dict(sorted(by_phase.items()))
+    facts["invariant_violations"] = len(bad)
+    facts["pending_cells"] = pending_cells
+    with open(os.path.join(OUT, "claim_facts.json"), "w") as f:
+        json.dump(facts, f, indent=2)
 
 
 if __name__ == "__main__":
