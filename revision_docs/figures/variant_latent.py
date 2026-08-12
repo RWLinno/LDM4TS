@@ -1,185 +1,207 @@
 #!/usr/bin/env python3
-"""Revised latent-space / diffusion detail figure (reviewer R5.4).
+"""Revised latent-space / diffusion detail figure (reviewer R5.4), ~1.6:1.
 
-Problems in the original slide 17 that this rebuild fixes:
-  - two apparent latent states  ->  one latent state z, with the diffusion trajectory drawn
-    inside a single latent box (z_0 ... z_t ... z_0-hat), so there is no second state
-  - unclear FC / TC arrows      ->  both conditions are labelled at their injection point and
-    enter the denoiser through named cross-attention blocks
-  - stray "?" placeholder boxes ->  removed; the shapes they stood in for are drawn properly
-  - "Masked Images"             ->  "Decoded views", consistent with R7.2
-  - "Descriptive text embedding"->  "Numerical-summary text (TC)"
+Problems in the author's slide 17 that this rebuild fixes:
+  - two apparent latent states  ->  one row of successive time steps of the SAME state,
+    inside a single latent box, with forward noising above and reverse denoising below
+  - unclear FC / TC arrows      ->  both conditions enter through named cross-attention
+    blocks directly beneath the denoiser
+  - stray "?" placeholder boxes ->  gone; the shapes they stood in for are drawn properly
+  - "Masked Images"             ->  "Decoded views"
+  - "Descriptive text embedding"->  "Numerical-summary text (TC)", with a real example string
 
-The author's real bitmaps (series plots, view strips, reconstruction thumbnails, frequency
-plot) are reused.
+Drawn in the author's own treatment and reusing the author's bitmaps.
 """
 from pptx.enum.text import PP_ALIGN
 from pptx.util import Inches
 
-from figcommon import LEGEND, TAU, role_box, stage_panel
-from figlib import (ACC, GREY, INK, NEW_E, arrow, blank_slide, box, elbow, label, pic,
-                    swatch_legend, variant_tag)
+import fignative as N
+from figlib import blank_slide
 
 I = Inches
 
-TS_X, TS_W = I(0.34), I(3.30)
-PX_X, PX_W = I(3.94), I(2.94)
-LT_X, LT_W = I(7.18), I(5.82)
-PY, PH = I(1.52), I(4.86)
+L, T = I(0.62), I(0.86)
+W, H = I(11.90), I(6.10)          # 1.95:1 including the panels
+GUT = I(0.20)
+ROW = I(0.46)
+TAU = "\u03c4"
+HAT_Y = "\u0176"
+
+# three panels: time-series space, pixel space, latent space
+PW = [I(2.90), I(2.90), W - I(2.90) * 2 - GUT * 2]
+PX = [L, L + PW[0] + GUT, L + PW[0] + PW[1] + 2 * GUT]
+
+
+def _panel(s, i, title):
+    fr = N.frame(s, PX[i], T, PW[i], H, lw=N.LW_MAIN)
+    N.note(s, PX[i] + I(0.10), T - I(0.24), PW[i] - I(0.20), I(0.22), title,
+           size=N.PT_NOTE)
+    return fr
 
 
 def _time_series(s, a):
-    stage_panel(s, TS_X, PY, TS_W, PH, "Time-series space",
-                sub="Observed window in, forecast out; no future values are encoded.")
-    cx = TS_X + TS_W / 2
-    pic(s, a["series_in"], TS_X + I(0.16), PY + I(0.18), TS_W - I(0.32), I(0.86), edge=GREY)
-    label(s, TS_X, PY + I(1.06), TS_W, I(0.18), "input  X  (observed window)", size=9,
-          italic=True, align=PP_ALIGN.CENTER)
+    _panel(s, 0, "Time-series space")
+    x, w = PX[0] + I(0.14), PW[0] - I(0.28)
+    y = T + I(0.14)
 
-    role_box(s, TS_X + I(0.42), PY + I(1.36), I(2.46), I(0.38), "Vision encoder (views)",
-             "op", size=9)
-    role_box(s, TS_X + I(0.42), PY + I(1.86), I(2.46), I(0.38), "FFT encoder  \u2192  FC",
-             "train", size=9)
-    role_box(s, TS_X + I(0.42), PY + I(2.36), I(2.46), I(0.38),
-             "BERT tokenizer  \u2192  TC", "frozen", size=9)
-    arrow(s, cx, PY + I(1.24), cx, PY + I(1.36), lw=1.2)
+    inp = N.pic(s, a["series_in"], x, y, w, I(0.74))
+    N.note(s, x, y + I(0.76), w, I(0.20), "Observed window  X", size=N.PT_NOTE,
+           align=PP_ALIGN.CENTER)
 
-    role_box(s, TS_X + I(0.42), PY + I(3.00), I(2.46), I(0.40), "Temporal projection",
-             "train", size=9)
-    role_box(s, TS_X + I(0.42), PY + I(3.52), I(1.16), I(0.34), "De-norm.", "op", size=8.5)
-    role_box(s, TS_X + I(1.72), PY + I(3.52), I(1.16), I(0.34), "Quantile head", "new",
-             size=8.5)
-    arrow(s, TS_X + I(1.00), PY + I(3.40), TS_X + I(1.00), PY + I(3.52), lw=1.1)
-    arrow(s, TS_X + I(2.30), PY + I(3.40), TS_X + I(2.30), PY + I(3.52), lw=1.1, color=NEW_E)
+    y += I(1.02)
+    ve = N.node(s, x, y, w, ROW, "Vision Encoder", role="operator", size=N.PT_NOTE)
+    N.connect(s, inp, "b", ve, "t")
+    y += I(0.62)
+    fe = N.node(s, x, y, w, ROW, "FFT Encoder  \u2192  FC", role="module", size=N.PT_NOTE)
+    N.connect(s, ve, "b", fe, "t")
+    y += I(0.62)
+    te = N.node(s, x, y, w, ROW, "BERT Tokenizer  \u2192  TC", role="frozen",
+                size=N.PT_NOTE)
+    N.connect(s, fe, "b", te, "t")
 
-    pic(s, a["series_out"], TS_X + I(0.16), PY + I(3.98), TS_W - I(0.32), I(0.52), edge=GREY)
-    label(s, TS_X, PY + I(4.52), TS_W, I(0.18),
-          "forecast  \u0176  and intervals  Y" + TAU, size=9, italic=True,
-          align=PP_ALIGN.CENTER)
-    arrow(s, TS_X + I(1.00), PY + I(3.86), TS_X + I(1.00), PY + I(3.98), lw=1.1)
+    y += I(0.78)
+    tp = N.node(s, x, y, w, ROW, "Temporal Projection", role="module", size=N.PT_NOTE)
+    y += I(0.62)
+    hw = (w - I(0.12)) / 2
+    dn = N.node(s, x, y, hw, I(0.38), "Denorm.  " + HAT_Y, role="operator", size=N.PT_NOTE)
+    qh = N.node(s, x + hw + I(0.12), y, hw, I(0.38), "Quantile  Y" + TAU, role="new",
+                size=N.PT_NOTE)
+    N.bus(s, tp, "b", dn, "t")
+    N.bus(s, tp, "b", qh, "t")
+
+    out = N.pic(s, a["series_out"], x, y + I(0.54), w, I(0.62))
+    N.connect(s, dn, "b", out, "t")
+    N.note(s, x, y + I(1.18), w, I(0.20), "Forecast with intervals", size=N.PT_NOTE,
+           align=PP_ALIGN.CENTER)
+    return ve, tp
 
 
-def _pixel_space(s, a):
-    stage_panel(s, PX_X, PY, PX_W, PH, "Pixel space",
-                sub="Three deterministic views of X; decoded views come back here.")
-    cx = PX_X + PX_W / 2
-    vy = PY + I(0.28)
-    for k, n in (("lat_seg", "SEG"), ("lat_gaf", "GAF"), ("lat_rp", "RP")):
-        label(s, PX_X + I(0.14), vy + I(0.02), I(0.46), I(0.20), n, size=9, bold=True)
-        pic(s, a[k], PX_X + I(0.64), vy, I(2.14), I(0.26), edge=GREY)
-        vy += I(0.40)
+def _pixel_space(s, a, ve):
+    _panel(s, 1, "Pixel space")
+    x, w = PX[1] + I(0.14), PW[1] - I(0.28)
+    y = T + I(0.14)
 
-    role_box(s, PX_X + I(0.36), PY + I(1.62), I(2.22), I(0.40), "SD-VAE encoder",
-             "frozen", size=9)
-    arrow(s, cx, PY + I(1.48), cx, PY + I(1.62), lw=1.2)
+    grp = N.frame(s, x, y, w, I(0.94), lw=N.LW_MAIN)
+    vy = y + I(0.08)
+    for k, nm in (("lat_seg", "SEG"), ("lat_gaf", "GAF"), ("lat_rp", "RP")):
+        N.note(s, x + I(0.06), vy, I(0.48), I(0.24), nm, size=N.PT_NOTE)
+        N.pic(s, a[k], x + I(0.56), vy, w - I(0.66), I(0.24))
+        vy += I(0.28)
+    N.bus(s, ve, "r", grp, "l")
 
-    role_box(s, PX_X + I(0.36), PY + I(2.60), I(2.22), I(0.40), "SD-VAE decoder",
-             "frozen", size=9)
+    y += I(1.10)
+    enc = N.node(s, x, y, w, ROW, "SD-VAE Encoder", role="frozen", size=N.PT_NOTE)
+    N.connect(s, grp, "b", enc, "t")
+
+    # Kept clear of the Temporal Projection baseline in the neighbouring panel rather than
+    # landing 0.02 in from it.
+    y += I(1.90)
+    dec = N.node(s, x, y, w, ROW, "SD-VAE Decoder", role="frozen", size=N.PT_NOTE)
+
+    y += I(0.62)
+    rg = N.frame(s, x, y, w, I(0.78), lw=N.LW_MAIN)
     for i, k in enumerate(("recon_a", "recon_b", "recon_c")):
-        pic(s, a[k], PX_X + I(0.52) + i * I(0.68), PY + I(3.16), I(0.58), I(0.58),
-            edge=GREY)
-    arrow(s, cx, PY + I(3.00), cx, PY + I(3.16), lw=1.2)
-    label(s, PX_X, PY + I(3.78), PX_W, I(0.18), "decoded views", size=9, italic=True,
-          align=PP_ALIGN.CENTER)
+        N.pic(s, a[k], x + I(0.14) + i * I(0.84), y + I(0.08), I(0.66), I(0.62))
+    N.connect(s, dec, "b", rg, "t")
+    N.note(s, x, y + I(0.80), w, I(0.20), "Decoded views", size=N.PT_NOTE,
+           align=PP_ALIGN.CENTER)
 
-    role_box(s, PX_X + I(0.36), PY + I(4.04), I(2.22), I(0.36),
-             "Resize / interpolate / flatten", "op", size=8.5)
-    arrow(s, cx, PY + I(3.98), cx, PY + I(4.04), lw=1.1)
+    y += I(1.04)
+    fl = N.node(s, x, y, w, I(0.38), "Resize / Flatten", role="operator", size=N.PT_NOTE)
+    N.connect(s, rg, "b", fl, "t")
+    return enc, dec, fl
 
 
-def _latent_space(s, a):
-    """One latent box holding the whole diffusion trajectory: no second latent state."""
-    stage_panel(s, LT_X, PY, LT_W, PH, "Latent space  \u2014  one state, one trajectory",
-                sub="z is the only latent state; the arrows show its forward and reverse "
-                    "trajectory, not a second state.")
-    inner = box(s, LT_X + I(0.20), PY + I(0.26), LT_W - I(0.40), I(1.70), "", None,
-                GREY, lw=0.75)
-    inner.name = "stage_latentbox"
-    label(s, LT_X + I(0.32), PY + I(0.34), I(4.00), I(0.20),
-          "single latent state  z   (one state, shared by all three views)", size=9,
-          bold=True)
+def _latent_space(s, a, enc, dec):
+    _panel(s, 2, "Latent space  \u2014  one state, one trajectory")
+    x, w = PX[2] + I(0.14), PW[2] - I(0.28)
+    y = T + I(0.14)
 
-    # One row of states, with the forward (noising) arrows above and the reverse (denoising)
-    # arrows below. Every box is a time step of the SAME state, which is what makes it
-    # unambiguous that there is only one latent state.
-    ty = PY + I(0.94)
-    bw, bh, step = I(0.66), I(0.50), I(1.06)
-    xs = [LT_X + I(0.46) + i * step for i in range(4)]
-    names = ["z\u2080", "z\u2081", "z\u209c", "z\u209c\u208a\u2081"]
-    for x, nm in zip(xs, names):
-        b = box(s, x, ty, bw, bh, nm, None, INK, size=10.5, lw=1.0)
-        b.name = "lat_state_" + nm
-    label(s, xs[3] + bw + I(0.06), ty + I(0.13), I(0.24), I(0.24), "\u22ef", size=12,
-          color=INK)
+    # one box holding successive time steps of the same state
+    lat = N.frame(s, x, y, w, I(1.50), lw=N.LW_MAIN)
+    N.note(s, x + I(0.08), y + I(0.08), w - I(0.16), I(0.24),
+           "Single latent state  z ,  successive diffusion steps", size=N.PT_NOTE)
+    N.bus(s, enc, "r", lat, "l")
 
-    for i in range(3):
-        arrow(s, xs[i] + bw, ty + I(0.16), xs[i + 1], ty + I(0.16), lw=1.1, color=GREY)
-        arrow(s, xs[i + 1], ty + I(0.36), xs[i] + bw, ty + I(0.36), lw=1.2, color=ACC)
-    label(s, xs[0], ty - I(0.24), I(3.00), I(0.20),
-          "forward noising   q(z\u209c | z\u209c\u208b\u2081)", size=8.5, italic=True,
-          color=GREY)
-    label(s, xs[0], ty + bh + I(0.02), I(3.60), I(0.20),
-          "reverse denoising   p\u03b8(z\u209c\u208b\u2081 | z\u209c, c)", size=8.5,
-          italic=True, color=ACC)
-    label(s, LT_X + I(4.66), ty + I(0.06), I(1.02), I(0.40),
-          "same state,\nsuccessive steps", size=8.5, italic=True, color=GREY)
+    # Six steps spread across the full panel width: every box is the same state at a later
+    # step, which is what removes the "two latent states" reading.
+    sy = y + I(0.60)
+    names = ("z\u2080", "z\u2081", "z\u2082", "z\u209c\u208b\u2081", "z\u209c",
+             "z\u209c\u208a\u2081")
+    bw = I(1.02)
+    step = (w - I(0.40) - bw) / (len(names) - 1)
+    states = []
+    for i, nm in enumerate(names):
+        states.append(N.node(s, x + I(0.20) + int(i * step), sy, bw, I(0.56), nm,
+                             role="state", size=N.PT_NOTE, rounded=False,
+                             name="gen_box_state_%d" % i))
+    for i in range(len(states) - 1):
+        N.connect(s, states[i], "r", states[i + 1], "l")
+    # Bottom set to 2.48 in, the Vision Encoder row bottom in the first panel, so the two
+    # baselines coincide exactly across panels instead of missing by 0.02 in.
+    N.note(s, x + I(0.20), sy + I(0.62), w - I(0.40), I(0.26),
+           "forward noising  q(z\u209c | z\u209c\u208b\u2081)      \u2190      "
+           "reverse denoising  p\u03b8(z\u209c\u208b\u2081 | z\u209c, c)",
+           size=N.PT_NOTE, align=PP_ALIGN.CENTER)
 
-    # denoiser with named cross-attention blocks, below the latent box
-    dy = PY + I(2.36)
-    role_box(s, LT_X + I(1.62), dy, I(2.58), I(0.44), "MMCG-UNet denoiser", "train")
-    for lbl, dx in (("cross-attn (FC)", 0.02), ("cross-attn (TC)", 1.36)):
-        role_box(s, LT_X + I(1.62 + dx), dy + I(0.56), I(1.20), I(0.34), lbl, "train",
-                 size=8.5)
-    arrow(s, LT_X + I(2.24), dy + I(0.56), LT_X + I(2.24), dy + I(0.44), lw=1.1, color=ACC)
-    arrow(s, LT_X + I(3.58), dy + I(0.56), LT_X + I(3.58), dy + I(0.44), lw=1.1, color=ACC)
-    arrow(s, LT_X + I(2.91), dy, LT_X + I(2.91), PY + I(1.96), lw=1.4, color=ACC)
-    label(s, LT_X + I(2.98), PY + I(2.02), I(2.70), I(0.20),
-          "predicts the noise at every reverse step", size=8.5, italic=True, color=ACC)
+    # denoiser and the two named cross-attention blocks, spanning the panel
+    dy = y + I(1.72)
+    half = (w - I(0.40) - I(0.20)) / 2
+    unet = N.node(s, x + I(0.20), dy, w - I(0.40), I(0.56),
+                  "MMCG-UNet Denoiser  \u2014  predicts the noise at every reverse step",
+                  role="module", size=N.PT_NOTE)
+    N.connect(s, unet, "t", lat, "b", color=N.ACCENT)
+    ca1 = N.node(s, x + I(0.20), dy + I(0.76), half, I(0.48), "Cross-attn (FC)",
+                 role="module", size=N.PT_NOTE)
+    ca2 = N.node(s, x + I(0.20) + half + I(0.20), dy + I(0.76), half, I(0.48),
+                 "Cross-attn (TC)", role="module", size=N.PT_NOTE)
+    N.connect(s, ca1, "t", unet, "b", color=N.ACCENT)
+    N.connect(s, ca2, "t", unet, "b", color=N.ACCENT)
+    N.bus(s, unet, "r", dec, "r", color=N.ACCENT)
 
-    # conditioning sources
-    cy = dy + I(1.10)
-    role_box(s, LT_X + I(0.24), cy, I(1.66), I(0.38), "FFT encoder", "train", size=9)
-    pic(s, a["freq_plot"], LT_X + I(0.24), cy + I(0.44), I(1.66), I(0.44), edge=GREY)
-    label(s, LT_X + I(0.24), cy + I(0.92), I(1.66), I(0.18), "frequency embedding  (FC)",
-          size=8.5, bold=True, align=PP_ALIGN.CENTER, color=ACC)
+    # Conditioning sources fill the rest of the panel, right down to its bottom edge, so no
+    # large empty block is left below them.
+    cy = dy + I(1.44)
+    bottom = T + H - I(0.16)
+    fw_ = (w - I(0.40) - I(0.20)) / 2
+    bx = x + I(0.20) + fw_ + I(0.20)
+    body_h = bottom - (cy + I(0.62) + I(0.28))
 
-    role_box(s, LT_X + I(2.20), cy, I(1.66), I(0.38), "BERT tokenizer", "frozen", size=9)
-    label(s, LT_X + I(2.20), cy + I(0.44), I(1.66), I(0.44),
-          "\u201cmean 0.42, std 0.18,\ntrend +0.03, period 24\u201d", size=8,
-          italic=True, align=PP_ALIGN.CENTER, color=GREY)
-    label(s, LT_X + I(2.06), cy + I(0.92), I(1.94), I(0.18),
-          "numerical-summary text  (TC)", size=8.5, bold=True, align=PP_ALIGN.CENTER,
-          color=ACC)
+    fft = N.node(s, x + I(0.20), cy, fw_, I(0.50), "FFT Encoder", role="module",
+                 size=N.PT_NOTE)
+    plot = N.pic(s, a["freq_plot"], x + I(0.20), cy + I(0.62), fw_, body_h)
+    N.connect(s, fft, "b", plot, "t")
+    N.note(s, x + I(0.20), cy + I(0.62) + body_h + I(0.04), fw_, I(0.22),
+           "Frequency embedding  (FC)", size=N.PT_NOTE, align=PP_ALIGN.CENTER,
+           color=N.ACCENT)
+    N.connect(s, fft, "t", ca1, "b", color=N.ACCENT)
 
-    role_box(s, LT_X + I(4.16), cy, I(1.42), I(0.38), "Gated fusion", "train", size=9)
-    pic(s, a["icon_gate"], LT_X + I(4.66), cy + I(0.46), I(0.40), I(0.40))
-    arrow(s, LT_X + I(1.90), cy + I(0.19), LT_X + I(2.20), cy + I(0.19), lw=1.0, color=ACC)
-    arrow(s, LT_X + I(3.86), cy + I(0.19), LT_X + I(4.16), cy + I(0.19), lw=1.0, color=ACC)
-    elbow(s, LT_X + I(4.87), cy, LT_X + I(4.16), dy + I(0.22), color=ACC, lw=1.25)
-    label(s, LT_X + I(4.24), cy + I(0.92), I(1.50), I(0.18), "conditioning  c", size=8.5,
-          bold=True, align=PP_ALIGN.CENTER, color=ACC)
+    bert = N.node(s, bx, cy, fw_, I(0.50), "BERT Tokenizer", role="frozen", size=N.PT_NOTE)
+    txt = N.frame(s, bx, cy + I(0.62), fw_, body_h, lw=N.LW_MAIN)
+    N.note(s, bx + I(0.10), cy + I(0.70), fw_ - I(0.20), body_h - I(0.16),
+           "\u201cmean 0.42, std 0.18,\ntrend +0.03, period 24,\npeak at hour 12,\n"
+           "range 0.05 to 0.93\u201d",
+           size=N.PT_NOTE, align=PP_ALIGN.CENTER, italic=True)
+    N.connect(s, bert, "b", txt, "t")
+    N.note(s, bx, cy + I(0.62) + body_h + I(0.04), fw_, I(0.22),
+           "Numerical-summary text  (TC)", size=N.PT_NOTE, align=PP_ALIGN.CENTER,
+           color=N.ACCENT)
+    N.bus(s, bert, "t", ca2, "b", color=N.ACCENT)
+    return None
 
 
 def variant_latent(prs, arg):
-    lat_index, a = arg
+    _lat_index, a = arg
     s = blank_slide(prs)
-    variant_tag(s, "Revised latent-space detail figure  (answers R5.4)")
-    label(s, I(0.34), I(0.46), I(12.66), I(0.24),
-          "Latent diffusion in LDM4TS: a single latent state z, with frequency (FC) and "
-          "numerical-summary text (TC) injected by cross-attention",
-          size=12, font="Arial", bold=True)
-    label(s, I(0.34), I(0.76), I(12.66), I(0.22),
-          "Fixes relative to the previous version: one latent state instead of two, named "
-          "FC/TC injection points, and the placeholder boxes removed.",
-          size=9.5, italic=True)
+    ve, tp = _time_series(s, a)
+    enc, dec, fl = _pixel_space(s, a, ve)
+    _latent_space(s, a, enc, dec)
+    N.bus(s, fl, "l", tp, "l")
 
-    _time_series(s, a)
-    _pixel_space(s, a)
-    _latent_space(s, a)
-
-    arrow(s, TS_X + TS_W, PY + I(1.55), PX_X, PY + I(1.55), lw=1.3)
-    arrow(s, PX_X + PX_W, PY + I(1.82), LT_X, PY + I(1.10), lw=1.3)
-    arrow(s, PX_X + PX_W / 2 + I(1.34), PY + I(2.80), PX_X + PX_W / 2 + I(1.46),
-          PY + I(2.80), lw=0.6)
-    swatch_legend(s, I(0.36), I(6.94), LEGEND, size=9)
+    # role key on the title baseline, right-aligned, so it costs no extra area
+    kx = L + W - I(3.42)
+    for i, (txt, role) in enumerate((("Frozen", "frozen"), ("Trainable", "module"),
+                                     ("New", "new"))):
+        N.node(s, kx + i * I(1.16), T - I(0.26), I(1.04), I(0.24), txt, role=role,
+               size=N.PT_NOTE, rounded=False, name="gen_box_key_%s" % role)
     return s

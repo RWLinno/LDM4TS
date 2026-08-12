@@ -1,142 +1,113 @@
-# Figure 2 design variants
+# Figure 2 design variants — round 2 (F / G / H)
 
-Five design variants of the framework figure plus a rebuilt latent-space detail figure, all
-accumulated in one deck so the author can pick a favourite.
+Variants A–E were rejected: too little information per unit area, large empty regions,
+chaotic unaligned arrows, aspect ratios outside 1:1 … 2:1, and additions that looked bolted on
+rather than native to the author's artwork. This round replaces them with three variants, each
+passing a real quality gate.
 
-- Deck: `docs/LDM4TS_figures.pptx` (copy kept here as `LDM4TS_figures.pptx`)
-- Previews: `docs/figure_preview/*.png`, copies in `previews/`
-- Slide order: **1** author's original (untouched), **2-6** variants A-E, **7** revised
-  latent-space figure
+- Deck: `docs/LDM4TS_figures.pptx` — slide 1 the author's original (untouched, verified
+  byte-identical to source slide 27), then F, G, H, then the revised latent-space figure
+- Previews: `docs/figure_preview/{original,variantF,variantG,variantH,latent_revised}.png`,
+  copies in `previews/`
 
-## How it is built
+## Measured metrics
 
-`build_figure_variants.py` regenerates the whole deck from `docs/LDM4TS.pptx` on every run;
-nothing is hand-edited in PowerPoint.
+Gate thresholds: aspect ∈ [1.0, 2.0]; largest blank rectangle ≤ 8% of the ink bbox; ink
+coverage ≥ 26%; arrow snap error ≈ 0; angles orthogonal only; no gratuitous crossings.
 
-```bash
-conda activate LDM4TS
-python build_figure_variants.py      # rebuild the deck from the source
-python check_figures.py              # layout / typography audit, must print TOTAL 0
-./render_previews.sh                 # PNG per slide into docs/figure_preview/
-```
+| Variant | Aspect | Largest blank | Ink coverage | Arrows | Snap error | Angles | Crossings | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Author's original | 1.088 | 2.7% | 37.1% | — | — | — | — | reference |
+| **F** minimal diff | **1.462** | **2.8%** | **38.6%** | 4 | 0.006 in | {0°, 90°} | 0 | **PASS** |
+| **G** two-column | **1.940** | **5.7%** | **40.8%** | 29 | 0.000 in | {0°, 90°} | 0 | **PASS** |
+| **H** compact bands | **1.338** | **7.2%** | **36.1%** | 21 | 0.000 in | {0°, 90°} | 0 | **PASS** |
+| Latent-space figure | 1.867 | 5.0% | 36.5% | 35 | 0.000 in | {0°, 90°} | 0 | **PASS** |
 
-| file | role |
+Style, every variant: stroke weights {1.5, 3.0} pt, corner radius adj = 5281, type {12, 15} pt,
+fonts Times New Roman + Arial only. These are the values measured off the author's own artwork,
+which is why the additions no longer read as annotations.
+
+For contrast, the rejected round scored: aspect 1.14–1.97 (E was 0.53 as drawn portrait),
+largest blank 5.3–28.7%, ink coverage **15.3–22.6%**, snap error up to 0.36 in, free angles
+including 15°, 53°, 67°, 71°, plus 4–8 distinct stroke weights and up to 9 type sizes per slide.
+
+## What changed relative to A–E
+
+| Criticism | Fix |
 | --- | --- |
-| `figlib.py` | slide duplication with image-relationship remapping, asset export, drawing primitives, font metrics |
-| `figcommon.py` | reviewer wording table, role colour code, legend, annotation primitives |
-| `variant_a.py` … `variant_e.py`, `variant_latent.py` | one module per variant |
-| `check_figures.py` | geometric and typographic audit |
-| `render_previews.sh` | LibreOffice + pdftoppm render |
-| `assets/` | the author's real bitmaps, exported from the source deck |
-
-The author's artwork is never redrawn as a flat box-and-arrow diagram. Variant A duplicates
-the original slide XML; variants B-E re-place the author's own bitmaps (SEG / GAF / RP view
-strips, gate icon, reconstruction thumbnails, input and output series plots, frequency plot),
-which `figlib.export_assets` pulls out of the source deck, including the ones nested inside
-groups. Only the surrounding boxes are redrawn, in the author's own palette (Office accent2 /
-accent6 tints).
-
-## Content required by the reviewers, present in every variant
-
-| Requirement | How it appears |
-| --- | --- |
-| R7.2 views from the observed window only, no masked future | subtitle sentence on every variant, plus stage 1 labelled "observed window X (the only input)"; the phrase "Masked Images" is gone |
-| R5.4 a single latent state, explicit FC / TC injection | one box labelled "single latent state z"; FC and TC labelled at their injection point, entering the denoiser by cross-attention |
-| R1.7 / R7.6 frozen vs trainable, "Fine-tune" → "Trainable" | cool fill + blue stroke for frozen, warm fill + orange stroke for trainable, stated in the legend of every variant |
-| new quantile head with pinball loss | green fill + green stroke, tagged "New in this revision" in the legend |
-| numerical, not semantic, text channel | "Numerical-summary text (TC)"; the latent figure shows an actual example string |
-
-Fonts are restricted to Times New Roman (prose and labels) and Arial (tags, panel titles,
-legend). The author's deck used the invalid face name "Times New Roman Regular", which makes
-renderers silently fall back to a default font; `normalise_fonts` rewrites it on the traced
-slide, so variant A now renders in real Times New Roman.
+| low information density, wasted whitespace | coverage raised from 15–23% to 36–41%; annotation prose replaced by figure content (bitmaps, module boxes, role keys); measured by rasterising the render and finding the largest empty rectangle |
+| chaotic, unaligned arrows | arrows can no longer be given free coordinates. `fignative.connect(a, side, b, side)` derives both endpoints from the shapes themselves, so snap error is zero by construction, and when two anchors do not share an axis the route becomes an orthogonal two-segment bus instead of a diagonal. Result: angle set {0°, 90°} everywhere, zero crossings |
+| aspect ratio outside 1:1 … 2:1 | measured on the **ink bounding box**, not the slide. A–E inherited a 13.33 in slide with artwork in one corner; F/G/H are drawn to a fixed footprint and fill it |
+| additions look pasted on | `fignative.py` encodes the author's own treatment (1.5 pt black outline, adj = 5281, 15 pt bold Times New Roman, accent2/accent6 fills). Nothing is drawn at 0.75 pt or 8 pt any more |
+| untidy, no beautification | one stroke weight per role, one corner radius, one gutter, labels snapped to shared baselines, restrained palette |
 
 ## The variants
 
-### Variant A - annotated trace (slide 2)
-The author's slide, byte-for-byte, with the reviewer wording corrections applied in place and
-six numbered badges keyed to a margin annotation column on the right. The quantile head hangs
-off the existing output row. Lowest risk: the reviewers see the same figure they already read,
-with the ambiguities answered.
+### Variant F — minimal diff (slide 2), 1.46:1
+The author's artwork exactly as drawn, plus one narrow column on its right carrying the new
+quantile head, the pinball loss, the interval output, the author's own forecast bitmap, a
+parameter key and the observed-window statement. The quantile head sits on the Temporal
+Projection baseline and its arrow starts at that module's own right edge, so the join is
+perfectly horizontal. Wording fixes applied in place: "Fine-tune" → "Trainable", "Text
+Encoder" → "Numerical Text (TC)", FC/TC marked at the conditioning inputs, "?" removed.
 
-### Variant B - three-stage left-to-right (slide 3)
-The same bitmaps re-arranged into three dashed stage panels: observed-window views →
-one latent state with gated FC/TC conditioning → time-domain decoding and calibration.
-Chevrons mark the stage transitions. Best reading order of the five; the pipeline can be
-followed without reading the caption.
+### Variant G — dense two-column (slide 3), 1.94:1
+Three equal stage columns filling a 12.30 × 6.70 in footprint with one shared gutter. Stage 1
+observed-window views, stage 2 the single latent state with gated FC/TC conditioning, stage 3
+time-domain decoding plus the calibrated head. Highest density of the three at 40.8% coverage.
 
-### Variant C - frozen / trainable emphasis (slide 4)
-Two role bands: frozen modules in the upper band, trainable modules in the lower band, with
-the single latent state in the corridor between them, which is exactly where the two roles
-meet. Answers R1.7 and R7.6 more directly than any other variant, at the cost of showing the
-data path less literally.
+### Variant H — compact three bands (slide 4), 1.34:1
+Closest to the author's own 1.25:1 proportion. The three stages become full-width bands and
+the reading direction alternates, so consecutive bands join with one short vertical arrow at
+the edge where they meet — no long diagonal hand-offs, nothing crossing.
 
-### Variant D - two-column journal format (slide 5)
-Drawn inside a 7.0 × 4.6 in crop guide at final print size, so what is on the slide is what
-appears in the journal. Shorter labels, 7-8 pt type, tight gutters. Use this to judge whether
-the figure survives reduction.
+### Revised latent-space figure (slide 5), 1.87:1
+Answers R5.4: one row of six boxes that are the *same* state at successive steps inside a
+single latent box, forward noising above and reverse denoising below; FC and TC arrive through
+two explicitly named cross-attention blocks; the "?" placeholders are gone; "Masked Images" →
+"Decoded views"; the text channel shows a real numerical summary string.
 
-### Variant E - single-column tall format (slide 6)
-The same content stacked into a 3.5 × 6.6 in column, with the notes outside the crop guide.
-Included because a single-column figure is a real possibility for Information Fusion and the
-three-stage layout does not survive that width without a redesign.
+## The gate
 
-### Revised latent-space figure (slide 7)
-Rebuild of source slide 17, which R5.4 criticised specifically. Fixes:
+`figgate.py` measures, and `check_figures.py` enforces:
 
-- the two apparent latent states are now one row of time steps of the *same* state
-  (z₀, z₁, z_t, z_{t+1}) inside a single latent box, with forward noising arrows above and
-  reverse denoising arrows below, captioned "same state, successive steps"
-- FC and TC arrive through two explicitly named cross-attention blocks under the denoiser
-  instead of unlabelled arrows
-- the stray "?" placeholder boxes are gone
-- "Masked Images" → "Decoded views"; "Descriptive text embedding" → "Numerical-summary text
-  (TC)", illustrated with a real summary string
+- raster, from the render: ink-bbox aspect ratio, largest blank rectangle as % of area
+  (maximal-rectangle scan over the blank map), ink coverage
+- vector, from the PPTX: arrow endpoint-to-anchor distance, arrow angle set, arrow-arrow
+  crossings, stroke weights, corner radii, font families and sizes, label baseline alignment,
+  and text overflow measured with the metric-compatible Liberation faces LibreOffice
+  substitutes
 
-## What changed between iterations
+Two calibration notes. Baseline near-misses are only reported when **both** labels were drawn
+by this project: the author's own artwork contains sub-0.002 in baseline offsets, and F
+reproduces that artwork verbatim, so mixed pairs are not defects. Bus segments are named so the
+shared corner of a two-segment route is not mistaken for an unsnapped endpoint.
 
-Iteration 1 built all six slides; iterations 2 and 3 fixed what the audit and the renders
-showed. `check_figures.py` grew each time a defect turned out to be measurable, and it now
-reports 0 issues on all six generated slides.
+Text overflow was added after the first passing build: three labels were clipped (a 15 pt
+string in a 0.22 in box) which the raster metrics could not see. That is now a gate failure.
 
-| Problem found | Fix |
-| --- | --- |
-| every run on the traced slide used the invalid font "Times New Roman Regular", so LibreOffice substituted a default face | `normalise_fonts` maps every run onto Times New Roman or Arial |
-| legend text boxes were sized by a guessed characters-per-inch constant, clipping the longer entries on 5 slides | `swatch_legend` measures the string with the metric-compatible Liberation faces and sizes each box from the real width |
-| variant C: the band captions sat above the bands, so they collided with the latent state in the corridor | captions moved inside the bands; the corridor is now reserved for the latent state alone |
-| variant C generally read as three unrelated rows | rewritten: bands, corridor and a reading-order note, with arrows crossing the corridor to show where the roles meet |
-| variant A: badge ④ overlapped the "Latent Diffusion" box | badge moved into the empty margin to its right |
-| variant A: the quantile-head arrow started in mid-air, 0.04 in short of the traced output box | arrow anchored to the real edge of the author's box at x = 5.88 in |
-| variant B: "Decoded views" caption overlapped a reconstruction thumbnail | caption dropped and inset |
-| variant E: the corner variant tag and the crop-guide caption overlapped | crop caption moved below the guide and centred |
-| latent figure: the trajectory showed z_{t-1} twice, which re-introduced exactly the "two latent states" reading R5.4 complained about | one row of successive steps, forward arrows above, reverse arrows below |
-| latent figure: the three FC/TC captions touched the panel edge | panel deepened to 4.86 in and the conditioning row raised |
-| stage-panel captions were placed with a fixed offset, so subtitles overflowed at small type sizes | caption and subtitle heights derived from the type size |
-| variant B / E: sub-0.05 in clearances between content and panel edges | spacing normalised |
-
-The audit checks font whitelist, slide bleed, wrapped-text overflow, text-over-text and
-text-over-picture collisions, sub-7 pt type, dangling and stub connectors, arrows crossing
-boxes they do not connect, column alignment, panel gutter consistency, crop-guide violations,
-and clearance from panel edges. Ink extents are measured rather than frame extents, so a
-centred caption spanning a full panel is not flagged while its glyphs stay inside.
+```bash
+conda activate LDM4TS
+python build_figure_variants.py
+python check_figures.py --names F,G,H,latent   # must print GATE: PASS
+./render_previews.sh
+```
 
 ## Recommendation
 
-**Variant B**, with **Variant D** as the print check.
+**Variant G**, with **Variant H** as the fallback if a narrower figure is required.
 
-B answers every reviewer point in the place where the reader needs it: the three stage panels
-enforce the observed-window → latent → forecast reading order that R7.2 disputes, the single
-latent state sits alone in the middle panel, FC/TC injection is drawn as cross-attention into
-the denoiser rather than as a second state, and the quantile head branches off the shared
-projected features so it is visibly an addition rather than a replacement. It reuses the
-author's bitmaps, so it keeps the original visual language while removing the bottom-up flow
-that made the original hard to follow.
+G is the densest of the three at 40.8% ink coverage with only a 5.7% largest blank block, and
+its 1.94:1 ratio matches a full two-column journal figure, so it wastes no page width. The
+three stage columns enforce the observed-window → latent → forecast reading order that R7.2
+disputes, the single latent state sits alone at the top of the middle column, FC and TC enter
+the denoiser through the gate rather than as a second state, and the quantile head branches off
+the shared projected features so it reads as an addition rather than a replacement.
 
-Build D from the same content before submission to confirm the labels hold at 7 in wide. If
-the author prefers minimum divergence from the figure the reviewers already saw, Variant A is
-the safe choice and answers the same points through annotation. Variant C is the best figure
-if the frozen/trainable split becomes the main point of contention in the next round; Variant
-E is a fallback if a single-column figure is required.
+Choose H instead if the figure must sit closer to the author's own square-ish proportion, at
+1.34:1 — it carries the same content and passes the same gate, with slightly lower density.
+F remains the safest option if the author wants the reviewers to see the figure they already
+read, since it changes nothing in the original artwork.
 
-Whichever framework variant is chosen, slide 7 should replace the current latent-space figure,
+Whichever framework variant is chosen, slide 5 should replace the current latent-space figure,
 since R5.4 targeted it directly.

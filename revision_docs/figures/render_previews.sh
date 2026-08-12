@@ -10,7 +10,7 @@ mkdir -p "$OUT"
 libreoffice --headless --convert-to pdf "$HERE/LDM4TS_figures.pptx" --outdir "$TMP" >/dev/null 2>&1
 pdftoppm -png -r "$DPI" "$TMP/LDM4TS_figures.pdf" "$TMP/p"
 
-names=(original variantA variantB variantC variantD variantE latent_revised)
+names=(original variantF variantG variantH latent_revised)
 i=1
 for n in "${names[@]}"; do
   src="$(printf '%s/p-%d.png' "$TMP" "$i")"
