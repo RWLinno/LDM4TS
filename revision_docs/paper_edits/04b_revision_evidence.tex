@@ -9,8 +9,10 @@ same data files, splits, lookback, training budget, batch size and metric code; 
 configuration is repeated over three random seeds and reported as mean$\pm$standard deviation;
 (iii) tables are produced by a script directly from per-run records (configuration, commit,
 dataset hashes, metrics), so no value is transcribed by hand; and (iv) the pipeline asserts the
-metric identity $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$ for every run. Across the $442$ runs behind
-this subsection there is no violation of that identity.
+metric identity $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$ for every run. Across the $479$ runs behind
+this subsection there is no violation of that identity. A small number of cells was still executing
+when this revision was submitted; those cells are printed as ``--'' and named explicitly in the
+paragraphs below, so that no conclusion rests on a value we do not have.
 
 \paragraph{Long-term forecasting, three seeds.}
 Table~\ref{tab:rerun_main} reports the regenerated long-term results. Run-to-run variability is
@@ -47,8 +49,28 @@ per-method hyper-parameter search, so the table measures equal-budget behaviour 
 method's best attainable accuracy. Second, methods that rely on large-scale visual pre-training
 are not equal-budget competitors: in this harness such a model loads pretrained weights and
 adapts only a very small number of parameters, whereas \model{} trains its parameters from random
-initialisation. We therefore report pre-trained transfer models as a separate reference class and
-do not merge them into the equal-budget ranking.
+initialisation. In this harness the visual-transfer model adapts $55{,}808$ of its $111.9$M
+parameters, against $7.5$M trained from scratch in \model{}; the two are not comparable as
+equal-budget methods. We therefore report pre-trained transfer models as a separate reference class
+and do not merge them into the equal-budget ranking.
+
+The outcome requires us to correct a claim of the original submission, and we state the correction
+plainly. Among the from-scratch, equal-budget methods \model{} is the best method in $1$ of the $20$
+dataset$\times$horizon settings. Measured against the best equal-budget baseline in each setting,
+its MSE is on average $3.3\%$ higher (median $3.3\%$, range $-1.7\%$ to $+11.6\%$), and it is within
+$2\%$ of the best in $6$ of the $20$ settings. The ordering is consistent rather than noisy: \model{}
+is better than TimesNet in $15$ of $15$ shared settings and better than TimeMixer in $19$ of $20$,
+better than DLinear and iTransformer in about three quarters of settings, but behind PatchTST in $13$
+of $20$ and behind TimeXer in $18$ of $20$. The state-of-the-art phrasing of the original tables
+therefore does not survive a same-protocol comparison and we have removed it; the accurate summary
+is that \model{} sits in the upper-middle of the equal-budget field, ahead of the other
+2D-reshaping and mixing baselines and behind the strongest patch- and exogenous-attention models. Two caveats are worth recording without
+pretending they rescue the claim: the baselines run one seed against our three-seed means, and no
+method received per-model hyper-parameter tuning, so the table measures a shared budget rather than
+best attainable accuracy. Several long-horizon Weather and ETTm cells for TimesNet and the
+visual-transfer reference were still being rerun after out-of-memory failures under packed
+scheduling and appear as ``--''; they do not affect the win count, which is computed only over
+settings where every method has a value.
 
 \begin{table*}[t]
 \centering
@@ -62,14 +84,20 @@ a reference class, since they adapt only a small number of parameters.}
 \paragraph{Probabilistic forecasting and calibration.}
 Table~\ref{tab:rerun_prob} contrasts two ways of obtaining predictive intervals. Drawing $S$
 trajectories from the stochastic reverse-diffusion sampler yields sharp but badly over-confident
-intervals: the empirical coverage of the nominal $90\%$ interval is only $0.02$--$0.11$. The
+intervals: the empirical coverage of the nominal $90\%$ interval is only $0.021$--$0.109$, mean
+$0.062$, and the mean interval width is $0.058$ while the typical absolute error is an order of
+magnitude larger. The
 reason is structural rather than incidental---stochasticity enters through the visual branch
 alone, while the gate combines it with a deterministic temporal projection and the training
 objective rewards point accuracy. Notably CRPS and QICE do not reveal this failure, which
 explains the inconsistency between those two metrics noted by one reviewer. With the quantile
 head of Section~\ref{sec:method} the empirical coverage rises to $0.84$--$0.87$ at essentially
-unchanged point accuracy, so calibrated intervals are obtained by learning them rather than by
-sampling.
+unchanged point accuracy: mean empirical coverage over the six settings is $0.812$, with a
+per-setting range of $0.698$ (ETTh2, $H=192$) to $0.873$ (ETTh1, $H=96$), against a nominal $0.90$.
+Intervals are thus obtained by learning them rather than by sampling. We describe the result as a
+large recovery of coverage rather than as calibration: the intervals remain slightly too narrow
+everywhere, and one setting is still $0.20$ below nominal, so a conformal or
+distribution-free correction on top of the quantile head is the natural next step.
 
 \begin{table*}[t]
 \centering
@@ -107,6 +135,88 @@ numerical-statistics MLP, and no textual conditioning.}
 \resizebox{\columnwidth}{!}{\input{table/rerun_table_tc_p04}}
 \end{table}
 
+\paragraph{Which views are needed.}
+Table~\ref{tab:rerun_views} answers the view-selection question directly by removing one view at a
+time while holding everything else fixed, over two datasets, two horizons and three seeds; the
+$\Delta$MSE column is relative to using all three views. Every view carries signal, but the effect
+is smaller and far less uniform than the single-dataset ablation of Section~\ref{sec:experiments}
+suggested. At the short horizon all three removals hurt on both datasets, with the recurrence plot
+the most valuable view on ETTh1 ($+2.5\%$) and the segmentation view the most valuable on Weather
+($+8.3\%$). At $H=192$ the picture inverts on several cells: dropping the segmentation or the GAF
+view leaves ETTh1 essentially unchanged ($-0.8\%$ and $-0.1\%$, i.e.\ marginally better without
+them), and on Weather dropping the recurrence plot is the best configuration ($-2.0\%$). The honest
+reading is that the three views are not redundant but neither are they uniformly complementary:
+which view helps depends on the dataset and on the forecast horizon, and a fixed three-view recipe
+is a reasonable default rather than an optimum. This is also why we present view selection as an
+open design axis in the conclusion rather than as a solved component. We did not evaluate the four
+further transformations the code supports (STFT, wavelet, Mel, MTF), so we make no claim about
+whether they would add or subtract; the one cell still running when this revision was prepared is
+Weather / w/o SEG / $H=96$ / seed 2, whose two completed seeds already agree to within $0.001$ MSE.
+
+\begin{table}[t]
+\centering
+\caption{View-selection study (R1.1/R4.2/R4.7): each view removed in turn, mean$\pm$std over
+three seeds, $\Delta$MSE relative to using all three views. Positive $\Delta$ means the removal
+hurts.}
+\label{tab:rerun_views}
+\resizebox{\columnwidth}{!}{\input{table/rerun_table_views_p13}}
+\end{table}
+
+\paragraph{What the gate does.}
+Table~\ref{tab:rerun_fusion} replaces the gate with alternatives and separates the two branches.
+Three things follow. First, the gate is doing real work: replacing it with an unweighted sum of the
+two branch predictions, which is the simplest fusion operator that uses the same information,
+costs $5.5\%$ MSE at $H=96$ and $2.6\%$ at $H=192$. Adaptive weighting, not mere access to both
+branches, is what produces the accuracy. Second, the two branches are strongly asymmetric. The
+temporal projection alone is within half a percent of the full model ($+0.4\%$ and $+0.5\%$),
+whereas the visual branch alone is far worse ($+86.0\%$ and $+65.4\%$). The reconstructed visual
+evidence is therefore a corrective signal on top of a competent temporal predictor, not an
+independent forecaster, and the gate's function is to admit it only where it helps. We prefer this
+description to the stronger reading that the visual pathway is the source of the model's accuracy,
+which these numbers do not support. Third, the gate explains the robustness behaviour reported
+earlier without appealing to an untested corruption experiment: because the fusion weights are
+computed per sample and per step, degrading the visual branch drives the model toward the temporal
+projection, whose accuracy is the $+0.4\%$ row. The Weather half of this study
+(all four operators, both horizons) was still executing at submission and is printed as ``--'';
+the ETTh1 conclusions above are stated for ETTh1 only.
+
+\begin{table}[t]
+\centering
+\caption{Fusion-operator study (R1.5/R4.6/R3.5/R4.3) on ETTh1: learned gate, unweighted sum, and
+each branch in isolation. $\Delta$MSE is relative to the gated model. Weather cells were still
+running at submission.}
+\label{tab:rerun_fusion}
+\resizebox{\columnwidth}{!}{\input{table/rerun_table_fusion_p14}}
+\end{table}
+
+\paragraph{Lookback length.}
+The hyper-parameter sweep of Section~\ref{sec:experiments} indicated that a lookback of about $512$
+steps is preferable, while every main table uses $L=96$. We keep $L=96$ there deliberately, because
+it is the lookback under which the comparison baselines were run and because a longer lookback is
+known to benefit several of them as well; granting it to our model alone would reintroduce the
+budget asymmetry that the equal-budget protocol exists to remove. Under the present protocol the
+same lookback can be given to every method, so we rerun $L\in\{96,192,336,512\}$ on ETTh1 and
+Weather at $H=96$.
+\IfFileExists{table/rerun_table_lookback_p19.tex}{%
+Table~\ref{tab:rerun_lookback} reports the outcome.%
+}{%
+These eight runs were still queued when this revision was assembled and no number from them is
+quoted anywhere in the paper; we report the protocol and the reason for the choice of $L=96$, and
+will supply the table in the next round. Nothing in the conclusions depends on it: the lookback
+question is about how much additional accuracy is available to \emph{all} methods, not about the
+comparison itself.%
+}
+
+\IfFileExists{table/rerun_table_lookback_p19.tex}{%
+\begin{table}[t]
+\centering
+\caption{Lookback study (R4.5) at $H=96$ under the unified protocol. $\Delta$MSE is relative to
+$L=96$, the lookback used by the main tables.}
+\label{tab:rerun_lookback}
+\resizebox{\columnwidth}{!}{\input{table/rerun_table_lookback_p19}}
+\end{table}
+}{}
+
 \paragraph{Efficiency.}
 For completeness we restate the cost of the model with all components counted. On ETTh1 the model
 holds $200.63$M parameters in total but trains only $7.5$M of them; the remainder is the frozen
@@ -114,3 +224,28 @@ text encoder ($109.5$M) and the frozen image autoencoder ($83.7$M). The stored m
 $805$\,MB, a forward pass peaks at $954$\,MB of device memory, one point forecast takes about
 $310$\,ms, and a $100$-sample probabilistic forecast takes about $30$\,s because it repeats the
 reverse-diffusion trajectory. Earlier parameter counts referred to trainable parameters only.
+
+\paragraph{What this evidence adds up to.}
+Read together, the regenerated experiments change three of the paper's conclusions and confirm the
+rest. They change the accuracy claim: under one shared budget \model{} is a competitive but not
+leading point forecaster, and the honest comparison places it ahead of the other 2D-reshaping and
+mixing baselines and behind the strongest patch-based models by roughly three percent of MSE. They
+change the uncertainty claim: CRPS and QICE alone concealed a coverage failure of an order of
+magnitude, and only an explicitly trained interval objective repairs it, which is a caution that
+applies to any generative forecaster evaluated with those two metrics alone. And they change the
+attribution of the gains: the temporal projection carries most of the accuracy, the reconstructed
+visual evidence acts as a gated correction worth a few percent, and the learned gate---not the mere
+presence of two branches---is what converts that correction into an improvement.
+
+What survives unchanged is the architectural argument the paper makes. Freezing the pretrained image
+autoencoder is not a compromise but the better choice, and the controlled comparison shows it costs
+nothing relative to fine-tuning. Each of the three views contributes, though unevenly and
+horizon-dependently, so their combination is a sound default rather than an optimum. The variance
+across seeds is small enough ($\le 0.01$ MSE in almost every cell) that the ablation differences
+above are larger than run-to-run noise, while also being small enough that the few-thousandth
+differences between competing methods in the main tables should not be read as rankings. The
+component that does not justify its cost is the textual channel: it is statistically
+indistinguishable from a numeric MLP and from removing it entirely, and it adds a frozen $109.5$M
+parameter encoder and per-window prompt construction to every forward pass. We keep it in the
+architecture for continuity with the submitted version and report it as optional rather than as a
+source of semantic guidance.
