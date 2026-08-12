@@ -139,15 +139,26 @@ def main():
         with open(os.path.join(OUT, "table_baselines_p16.tex"), "w") as f:
             f.write("\n".join(lines) + "\n")
 
+    def pretty(v):
+        """LaTeX-safe, human-readable variant label."""
+        m = {"vae_frozen": "frozen VAE", "vae_trainable": "fine-tuned VAE",
+             "vae_ts_ae": "TS autoencoder", "vae_direct": "no VAE (direct)",
+             "tc_bert": "LM prompt", "tc_numeric_text": "numeric-only prompt",
+             "tc_numeric_mlp": "numeric MLP", "tc_none": "no TC",
+             "p10": "10\\%", "p5": "5\\%"}
+        return m.get(v, str(v).replace("_", "\\_"))
+
     def simple_table(phase, fname, caption_cols=("MSE", "MAE"), variant_label="variant"):
         sel = [r for r in rows if r["phase"] == phase]
         if not sel:
             return
         horizons = sorted({r["pred_len"] for r in sel})
         variants = sorted({r["variant"] for r in sel})
+        # p03/p04 encode the variant in the id and carry no horizon; label the column properly.
+        hdr = ([f"\\multicolumn{{2}}{{c}}{{{h}}}" for h in horizons] if horizons != [0]
+               else [r"\multicolumn{2}{c}{pred.\ 96}"])
         lines = [r"\begin{tabular}{ll" + "cc" * len(horizons) + "}", r"\toprule",
-                 f"Dataset & {variant_label} & " + " & ".join(
-                     [f"\\multicolumn{{2}}{{c}}{{{h}}}" for h in horizons]) + r" \\",
+                 f"Dataset & {variant_label} & " + " & ".join(hdr) + r" \\",
                  " & & " + " & ".join([" & ".join(caption_cols)] * len(horizons)) + r" \\",
                  r"\midrule"]
         for ds in sorted({r["dataset"] for r in sel}):
@@ -159,7 +170,8 @@ def main():
                     cells += ([f"{r['mse_mean']:.3f}$\\pm${r['mse_std']:.3f}",
                                f"{r['mae_mean']:.3f}$\\pm${r['mae_std']:.3f}"] if r else ["--", "--"])
                 if any(c != "--" for c in cells):
-                    lines.append(f"{ds} & {var or '-'} & " + " & ".join(cells) + r" \\")
+                    lines.append(f"{ds} & {pretty(var) if var else '-'} & "
+                                 + " & ".join(cells) + r" \\")
             lines.append(r"\midrule")
         lines += [r"\bottomrule", r"\end{tabular}"]
         with open(os.path.join(OUT, fname), "w") as f:

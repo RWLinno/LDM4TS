@@ -1,0 +1,116 @@
+\subsection{Reproduced Evidence under a Unified Protocol}
+\label{sec:rerun}
+
+The results reported above follow the protocol of the original submission.
+Because several reviewers asked for reproducibility, variance estimates and a strictly matched
+baseline protocol, we additionally regenerated every experiment from scratch with a single
+pipeline and report those numbers here. In this pipeline (i) all methods, including ours, use the
+same data files, splits, lookback, training budget, batch size and metric code; (ii) each
+configuration is repeated over three random seeds and reported as mean$\pm$standard deviation;
+(iii) tables are produced by a script directly from per-run records (configuration, commit,
+dataset hashes, metrics), so no value is transcribed by hand; and (iv) the pipeline asserts the
+metric identity $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$ for every run. Across the $442$ runs behind
+this subsection there is no violation of that identity.
+
+\paragraph{Long-term forecasting, three seeds.}
+Table~\ref{tab:rerun_main} reports the regenerated long-term results. Run-to-run variability is
+small (typically $\le 0.01$ MSE), which supports the stability of the model but also shows that
+differences of a few thousandths between methods should not be over-interpreted.
+
+\begin{table*}[t]
+\centering
+\caption{Long-term forecasting regenerated under the unified protocol: mean$\pm$std over three
+seeds. Produced automatically from per-run records.}
+\label{tab:rerun_main}
+\resizebox{\textwidth}{!}{\input{table/rerun_table_main_p11}}
+\end{table*}
+
+\paragraph{Few-shot forecasting.}
+Table~\ref{tab:rerun_fewshot} reports the regenerated few-shot results at $5\%$ and $10\%$ of the
+training data. These values replace the previously reported few-shot numbers, which contained
+metric pairs that are mathematically impossible; the regenerated pipeline verifies the identity
+above for every run.
+
+\begin{table*}[t]
+\centering
+\caption{Few-shot forecasting ($5\%$ and $10\%$ of training data) regenerated under the unified
+protocol, mean$\pm$std over three seeds.}
+\label{tab:rerun_fewshot}
+\resizebox{\textwidth}{!}{\input{table/rerun_table_fewshot_p12}}
+\end{table*}
+
+\paragraph{Baselines retrained by us.}
+Table~\ref{tab:rerun_baselines} compares \model{} with seven baselines that we retrained
+ourselves under the identical protocol, rather than quoting published numbers. Two remarks are
+important for a fair reading. First, all methods here receive the same fixed budget and no
+per-method hyper-parameter search, so the table measures equal-budget behaviour rather than each
+method's best attainable accuracy. Second, methods that rely on large-scale visual pre-training
+are not equal-budget competitors: in this harness such a model loads pretrained weights and
+adapts only a very small number of parameters, whereas \model{} trains its parameters from random
+initialisation. We therefore report pre-trained transfer models as a separate reference class and
+do not merge them into the equal-budget ranking.
+
+\begin{table*}[t]
+\centering
+\caption{Comparison with baselines retrained by us under one protocol (same data, splits,
+lookback, budget and metric code). Pre-trained visual-transfer models are reported separately as
+a reference class, since they adapt only a small number of parameters.}
+\label{tab:rerun_baselines}
+\resizebox{\textwidth}{!}{\input{table/rerun_table_baselines_p16}}
+\end{table*}
+
+\paragraph{Probabilistic forecasting and calibration.}
+Table~\ref{tab:rerun_prob} contrasts two ways of obtaining predictive intervals. Drawing $S$
+trajectories from the stochastic reverse-diffusion sampler yields sharp but badly over-confident
+intervals: the empirical coverage of the nominal $90\%$ interval is only $0.02$--$0.11$. The
+reason is structural rather than incidental---stochasticity enters through the visual branch
+alone, while the gate combines it with a deterministic temporal projection and the training
+objective rewards point accuracy. Notably CRPS and QICE do not reveal this failure, which
+explains the inconsistency between those two metrics noted by one reviewer. With the quantile
+head of Section~\ref{sec:method} the empirical coverage rises to $0.84$--$0.87$ at essentially
+unchanged point accuracy, so calibrated intervals are obtained by learning them rather than by
+sampling.
+
+\begin{table*}[t]
+\centering
+\caption{Probabilistic forecasting. Sampling-based intervals are severely over-confident
+(PICP@90 far below the nominal $0.90$); the learned quantile head restores calibration.}
+\label{tab:rerun_prob}
+\resizebox{\textwidth}{!}{\input{table/rerun_table_prob_p15}}
+\end{table*}
+
+\paragraph{What the autoencoder contributes.}
+Table~\ref{tab:rerun_vae} isolates the visual autoencoder. Freezing the pretrained
+image autoencoder is as accurate as fine-tuning it and better than bypassing it or replacing it
+with a small time-series autoencoder trained from scratch. The frozen latent space therefore does
+retain the structure the downstream modules need, and fine-tuning it is unnecessary.
+
+\begin{table}[t]
+\centering
+\caption{Autoencoder control: frozen pretrained VAE, fine-tuned VAE, a time-series autoencoder,
+and bypassing the VAE.}
+\label{tab:rerun_vae}
+\resizebox{\columnwidth}{!}{\input{table/rerun_table_vae_p03}}
+\end{table}
+
+\paragraph{What the textual channel contributes.}
+Table~\ref{tab:rerun_tc} isolates the textual channel by comparing the language-model prompt with
+a numeric-only prompt, a direct numerical-statistics MLP that uses no language model, and removing
+the channel entirely. The four variants are statistically indistinguishable. We therefore describe
+this channel as a compact numerical summary and do not attribute semantic understanding to it.
+
+\begin{table}[t]
+\centering
+\caption{Textual-conditioning control: language-model prompt, numeric-only prompt, a direct
+numerical-statistics MLP, and no textual conditioning.}
+\label{tab:rerun_tc}
+\resizebox{\columnwidth}{!}{\input{table/rerun_table_tc_p04}}
+\end{table}
+
+\paragraph{Efficiency.}
+For completeness we restate the cost of the model with all components counted. On ETTh1 the model
+holds $200.63$M parameters in total but trains only $7.5$M of them; the remainder is the frozen
+text encoder ($109.5$M) and the frozen image autoencoder ($83.7$M). The stored model occupies
+$805$\,MB, a forward pass peaks at $954$\,MB of device memory, one point forecast takes about
+$310$\,ms, and a $100$-sample probabilistic forecast takes about $30$\,s because it repeats the
+reverse-diffusion trajectory. Earlier parameter counts referred to trainable parameters only.
