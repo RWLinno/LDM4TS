@@ -1,0 +1,17 @@
+\begin{tabular}{llcccccc}
+\toprule
+Dataset & view set & \multicolumn{3}{c}{$H=96$} & \multicolumn{3}{c}{$H=192$} \\
+ & & MSE & MAE & $\Delta$MSE & MSE & MAE & $\Delta$MSE \\
+\midrule
+ETTh1 & all three views (SEG+GAF+RP) & 0.382$\pm$0.000 & 0.406$\pm$0.000 & -- & 0.445$\pm$0.000 & 0.440$\pm$0.000 & -- \\
+ETTh1 & w/o SEG & 0.385$\pm$0.000 & 0.408$\pm$0.000 & +0.7\% & 0.441$\pm$0.000 & 0.438$\pm$0.000 & -0.8\% \\
+ETTh1 & w/o GAF & 0.392$\pm$0.000 & 0.409$\pm$0.000 & +2.6\% & 0.444$\pm$0.001 & 0.440$\pm$0.000 & -0.1\% \\
+ETTh1 & w/o RP & 0.392$\pm$0.000 & 0.411$\pm$0.000 & +2.5\% & 0.458$\pm$0.003 & 0.448$\pm$0.001 & +3.0\% \\
+\midrule
+Weather & all three views (SEG+GAF+RP) & 0.167$\pm$0.001 & 0.215$\pm$0.000 & -- & 0.219$\pm$0.001 & 0.264$\pm$0.001 & -- \\
+Weather & w/o SEG & 0.181$\pm$0.000 & 0.224$\pm$0.000 & +8.3\% & 0.219$\pm$0.002 & 0.264$\pm$0.001 & +0.2\% \\
+Weather & w/o GAF & 0.172$\pm$0.004 & 0.217$\pm$0.003 & +3.2\% & 0.217$\pm$0.000 & 0.259$\pm$0.000 & -1.0\% \\
+Weather & w/o RP & 0.179$\pm$0.015 & 0.225$\pm$0.014 & +7.3\% & 0.214$\pm$0.001 & 0.255$\pm$0.001 & -2.0\% \\
+\midrule
+\bottomrule
+\end{tabular}

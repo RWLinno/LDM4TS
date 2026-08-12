@@ -27,6 +27,14 @@ def parse_id(exp_id):
     m = re.match(r"(p16)_([A-Za-z0-9]+)_([A-Za-z0-9+]+)_pl(\d+)_s(\d+)$", exp_id)
     if m:
         return m.group(1), m.group(2), int(m.group(4)), int(m.group(5)), m.group(3)
+    # P1.9 lookback study: p19_ETTh1_sl336_pl96_s1 -> variant "sl336"
+    m = re.match(r"(p19)_([A-Za-z0-9]+)_sl(\d+)_pl(\d+)_s(\d+)$", exp_id)
+    if m:
+        return m.group(1), m.group(2), int(m.group(4)), int(m.group(5)), "sl" + m.group(3)
+    # P1.3 view selection / P1.4 gate+fusion operator: variant may contain underscores
+    m = re.match(r"(p13|p14)_([A-Za-z0-9]+)_([A-Za-z][A-Za-z0-9_]*)_pl(\d+)_s(\d+)$", exp_id)
+    if m:
+        return m.group(1), m.group(2), int(m.group(4)), int(m.group(5)), m.group(3)
     m = re.match(r"(p\d+b?)_([A-Za-z0-9]+)_pl(\d+)(?:_(p\d+))?_s(\d+)$", exp_id)
     if m:
         return m.group(1), m.group(2), int(m.group(3)), int(m.group(5)), m.group(4) or ""
@@ -145,7 +153,11 @@ def main():
              "vae_ts_ae": "TS autoencoder", "vae_direct": "no VAE (direct)",
              "tc_bert": "LM prompt", "tc_numeric_text": "numeric-only prompt",
              "tc_numeric_mlp": "numeric MLP", "tc_none": "no TC",
-             "p10": "10\\%", "p5": "5\\%"}
+             "p10": "10\\%", "p5": "5\\%",
+             "full": "all three views (SEG+GAF+RP)", "without_seg": "w/o SEG",
+             "without_gaf": "w/o GAF", "without_rp": "w/o RP",
+             "simple_add": "unweighted sum (no gate)", "without_TE": "visual branch only",
+             "without_VE": "temporal branch only"}
         return m.get(v, str(v).replace("_", "\\_"))
 
     def simple_table(phase, fname, caption_cols=("MSE", "MAE"), variant_label="variant"):
@@ -181,6 +193,108 @@ def main():
     simple_table("p03", "table_vae_p03.tex", variant_label="VAE mode")
     simple_table("p04", "table_tc_p04.tex", variant_label="TC mode")
 
+    def delta_table(phase, fname, order, variant_label, ref="full", labels=None):
+        """Variant-vs-reference table with a relative-MSE column, plus a pending-cell report.
+
+        Cells with no completed run print as '--' (still running); the caller is expected to
+        state that explicitly in the manuscript.
+        """
+        sel = [r for r in rows if r["phase"] == phase]
+        if not sel:
+            return []
+        horizons = sorted({r["pred_len"] for r in sel})
+        datasets = sorted({r["dataset"] for r in sel})
+        variants = [v for v in order if any(r["variant"] == v for r in sel)]
+        variants += sorted({r["variant"] for r in sel} - set(variants))
+        get = lambda ds, h, v: next((x for x in sel if x["dataset"] == ds
+                                     and x["pred_len"] == h and x["variant"] == v), None)
+        lines = [r"\begin{tabular}{ll" + "ccc" * len(horizons) + "}", r"\toprule",
+                 f"Dataset & {variant_label} & " + " & ".join(
+                     [f"\\multicolumn{{3}}{{c}}{{$H={h}$}}" for h in horizons]) + r" \\",
+                 " & & " + " & ".join([r"MSE & MAE & $\Delta$MSE"] * len(horizons)) + r" \\",
+                 r"\midrule"]
+        pending = []
+        for ds in datasets:
+            for v in variants:
+                cells = []
+                for h in horizons:
+                    r, r0 = get(ds, h, v), get(ds, h, ref)
+                    if not r:
+                        cells += ["--", "--", "--"]
+                        pending.append(f"{phase}/{ds}/{v}/H{h}")
+                        continue
+                    cells.append(f"{r['mse_mean']:.3f}$\\pm${r['mse_std']:.3f}")
+                    cells.append(f"{r['mae_mean']:.3f}$\\pm${r['mae_std']:.3f}")
+                    if v == ref or not r0:
+                        cells.append("--")
+                    else:
+                        d = 100.0 * (r["mse_mean"] - r0["mse_mean"]) / r0["mse_mean"]
+                        cells.append(f"{d:+.1f}\\%")
+                label = (labels or {}).get(v) or pretty(v)
+                lines.append(f"{ds} & {label} & " + " & ".join(cells) + r" \\")
+            lines.append(r"\midrule")
+        lines += [r"\bottomrule", r"\end{tabular}"]
+        with open(os.path.join(OUT, fname), "w") as f:
+            f.write("\n".join(lines) + "\n")
+        return pending
+
+    # Queue-vs-evidence reconciliation: any queued exp_id with no metrics.json is still pending.
+    # Reported explicitly so the manuscript can mark incomplete cells instead of hiding them.
+    pending_cells = []
+    have = {d for d in os.listdir(RUNS)
+            if os.path.exists(os.path.join(RUNS, d, "metrics.json"))}
+    for q in sorted(os.listdir(RUNNER)):
+        if not (q.startswith("queue_") and q.endswith(".jsonl")):
+            continue
+        for line in open(os.path.join(RUNNER, q)):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                eid = json.loads(line).get("exp_id", "")
+            except Exception:
+                continue
+            if eid and eid not in have and eid not in pending_cells:
+                pending_cells.append(eid)
+
+    delta_table(
+        "p13", "table_views_p13.tex",
+        ["full", "without_seg", "without_gaf", "without_rp"], "view set")
+    delta_table(
+        "p14", "table_fusion_p14.tex",
+        ["full", "simple_add", "without_VE", "without_TE"], "fusion operator",
+        labels={"full": "gated fusion (ours)"})
+
+    # P1.9 lookback study: rows are lookback lengths, delta relative to the 96 default
+    p19 = [r for r in rows if r["phase"] == "p19"]
+    if p19:
+        datasets = sorted({r["dataset"] for r in p19})
+        lbs = sorted({int(r["variant"][2:]) for r in p19})
+        lines = [r"\begin{tabular}{l" + "ccc" * len(datasets) + "}", r"\toprule",
+                 "Lookback $L$ & " + " & ".join(
+                     [f"\\multicolumn{{3}}{{c}}{{{ds}}}" for ds in datasets]) + r" \\",
+                 " & " + " & ".join([r"MSE & MAE & $\Delta$MSE"] * len(datasets)) + r" \\",
+                 r"\midrule"]
+        base = {ds: next((r for r in p19 if r["dataset"] == ds and r["variant"] == "sl96"), None)
+                for ds in datasets}
+        for L in lbs:
+            cells = []
+            for ds in datasets:
+                r = next((x for x in p19 if x["dataset"] == ds
+                          and x["variant"] == f"sl{L}"), None)
+                if not r:
+                    cells += ["--", "--", "--"]
+                    continue
+                cells.append(f"{r['mse_mean']:.3f}")
+                cells.append(f"{r['mae_mean']:.3f}")
+                b = base.get(ds)
+                cells.append("--" if (not b or L == 96) else
+                             f"{100.0 * (r['mse_mean'] - b['mse_mean']) / b['mse_mean']:+.1f}\\%")
+            lines.append(f"{L} & " + " & ".join(cells) + r" \\")
+        lines += [r"\bottomrule", r"\end{tabular}"]
+        with open(os.path.join(OUT, "table_lookback_p19.tex"), "w") as f:
+            f.write("\n".join(lines) + "\n")
+
     # Probabilistic table: p15 (sampling) vs p15b (quantile head) with calibration columns
     prob = [r for r in rows if r["phase"] in ("p15", "p15b")]
     if prob:
@@ -211,9 +325,21 @@ def main():
 
     bad = [r for r in rows if not r["invariant_ok"]]
     print(f"aggregated {len(rows)} groups from {sum(r['n_seeds'] for r in rows)} runs -> {OUT}")
+    by_phase = defaultdict(int)
+    for r in rows:
+        by_phase[r["phase"]] += r["n_seeds"]
+    print("runs per phase: " + ", ".join(f"{k}={v}" for k, v in sorted(by_phase.items())))
     print(f"invariant violations: {len(bad)}")
     for r in bad:
         print("  VIOLATION", r["phase"], r["dataset"], r["pred_len"], r["variant"])
+    if pending_cells:
+        print(f"pending (no completed run yet): {len(pending_cells)}")
+        for p in pending_cells:
+            print("  PENDING", p)
+    with open(os.path.join(OUT, "pending_cells.json"), "w") as f:
+        json.dump({"pending": pending_cells,
+                   "runs_per_phase": dict(sorted(by_phase.items())),
+                   "invariant_violations": len(bad)}, f, indent=2)
 
 
 if __name__ == "__main__":

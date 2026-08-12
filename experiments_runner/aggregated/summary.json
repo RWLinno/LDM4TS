@@ -1,0 +1,4331 @@
+[
+  {
+    "phase": "p01",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 1,
+    "mse_mean": 0.3889,
+    "mse_std": 0.0,
+    "mae_mean": 0.4106,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p01",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 1,
+    "mse_mean": 0.4415,
+    "mse_std": 0.0,
+    "mae_mean": 0.4384,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p01",
+    "dataset": "ETTh1",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 1,
+    "mse_mean": 0.5008,
+    "mse_std": 0.0,
+    "mae_mean": 0.4694,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p01",
+    "dataset": "ETTh1",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 1,
+    "mse_mean": 0.5679,
+    "mse_std": 0.0,
+    "mae_mean": 0.5075,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p01",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 1,
+    "mse_mean": 0.1657,
+    "mse_std": 0.0,
+    "mae_mean": 0.2156,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p01",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 1,
+    "mse_mean": 0.2152,
+    "mse_std": 0.0,
+    "mae_mean": 0.2554,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p01",
+    "dataset": "Weather",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 1,
+    "mse_mean": 0.2718,
+    "mse_std": 0.0,
+    "mae_mean": 0.2972,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p01",
+    "dataset": "Weather",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 1,
+    "mse_mean": 0.3493,
+    "mse_std": 0.0,
+    "mae_mean": 0.3473,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p03",
+    "dataset": "ETTh1",
+    "pred_len": 0,
+    "variant": "vae_direct",
+    "n_seeds": 1,
+    "mse_mean": 0.4013,
+    "mse_std": 0.0,
+    "mae_mean": 0.4113,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p03",
+    "dataset": "ETTh1",
+    "pred_len": 0,
+    "variant": "vae_frozen",
+    "n_seeds": 1,
+    "mse_mean": 0.3889,
+    "mse_std": 0.0,
+    "mae_mean": 0.4105,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p03",
+    "dataset": "ETTh1",
+    "pred_len": 0,
+    "variant": "vae_trainable",
+    "n_seeds": 1,
+    "mse_mean": 0.3889,
+    "mse_std": 0.0,
+    "mae_mean": 0.4106,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p03",
+    "dataset": "ETTh1",
+    "pred_len": 0,
+    "variant": "vae_ts_ae",
+    "n_seeds": 1,
+    "mse_mean": 0.4013,
+    "mse_std": 0.0,
+    "mae_mean": 0.4113,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p03",
+    "dataset": "Weather",
+    "pred_len": 0,
+    "variant": "vae_direct",
+    "n_seeds": 1,
+    "mse_mean": 0.1725,
+    "mse_std": 0.0,
+    "mae_mean": 0.2191,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p03",
+    "dataset": "Weather",
+    "pred_len": 0,
+    "variant": "vae_frozen",
+    "n_seeds": 1,
+    "mse_mean": 0.166,
+    "mse_std": 0.0,
+    "mae_mean": 0.2151,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p03",
+    "dataset": "Weather",
+    "pred_len": 0,
+    "variant": "vae_trainable",
+    "n_seeds": 1,
+    "mse_mean": 0.1655,
+    "mse_std": 0.0,
+    "mae_mean": 0.2146,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p03",
+    "dataset": "Weather",
+    "pred_len": 0,
+    "variant": "vae_ts_ae",
+    "n_seeds": 1,
+    "mse_mean": 0.1672,
+    "mse_std": 0.0,
+    "mae_mean": 0.2133,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p04",
+    "dataset": "ETTh1",
+    "pred_len": 0,
+    "variant": "tc_bert",
+    "n_seeds": 1,
+    "mse_mean": 0.3889,
+    "mse_std": 0.0,
+    "mae_mean": 0.4105,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p04",
+    "dataset": "ETTh1",
+    "pred_len": 0,
+    "variant": "tc_none",
+    "n_seeds": 1,
+    "mse_mean": 0.384,
+    "mse_std": 0.0,
+    "mae_mean": 0.4081,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p04",
+    "dataset": "ETTh1",
+    "pred_len": 0,
+    "variant": "tc_numeric_mlp",
+    "n_seeds": 1,
+    "mse_mean": 0.3877,
+    "mse_std": 0.0,
+    "mae_mean": 0.4092,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p04",
+    "dataset": "ETTh1",
+    "pred_len": 0,
+    "variant": "tc_numeric_text",
+    "n_seeds": 1,
+    "mse_mean": 0.3851,
+    "mse_std": 0.0,
+    "mae_mean": 0.409,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p04",
+    "dataset": "Weather",
+    "pred_len": 0,
+    "variant": "tc_bert",
+    "n_seeds": 1,
+    "mse_mean": 0.1663,
+    "mse_std": 0.0,
+    "mae_mean": 0.2153,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p04",
+    "dataset": "Weather",
+    "pred_len": 0,
+    "variant": "tc_none",
+    "n_seeds": 1,
+    "mse_mean": 0.1676,
+    "mse_std": 0.0,
+    "mae_mean": 0.2163,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p04",
+    "dataset": "Weather",
+    "pred_len": 0,
+    "variant": "tc_numeric_mlp",
+    "n_seeds": 1,
+    "mse_mean": 0.1809,
+    "mse_std": 0.0,
+    "mae_mean": 0.2235,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p04",
+    "dataset": "Weather",
+    "pred_len": 0,
+    "variant": "tc_numeric_text",
+    "n_seeds": 1,
+    "mse_mean": 0.1654,
+    "mse_std": 0.0,
+    "mae_mean": 0.2127,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ECL",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.1714,
+    "mse_std": 0.0032,
+    "mae_mean": 0.2687,
+    "mae_std": 0.0028,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ECL",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.1819,
+    "mse_std": 0.0057,
+    "mae_mean": 0.2753,
+    "mae_std": 0.0045,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ECL",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.1999,
+    "mse_std": 0.0018,
+    "mae_mean": 0.2937,
+    "mae_std": 0.0008,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ECL",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.2508,
+    "mse_std": 0.0089,
+    "mae_mean": 0.3389,
+    "mae_std": 0.0086,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.3873,
+    "mse_std": 0.0028,
+    "mae_mean": 0.4095,
+    "mae_std": 0.0018,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.4449,
+    "mse_std": 0.0057,
+    "mae_mean": 0.4403,
+    "mae_std": 0.0031,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTh1",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.5017,
+    "mse_std": 0.0023,
+    "mae_mean": 0.4689,
+    "mae_std": 0.0006,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTh1",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.5603,
+    "mse_std": 0.0129,
+    "mae_mean": 0.5073,
+    "mae_std": 0.0001,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTh2",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.3014,
+    "mse_std": 0.0006,
+    "mae_mean": 0.3529,
+    "mae_std": 0.0012,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTh2",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.3799,
+    "mse_std": 0.0019,
+    "mae_mean": 0.4037,
+    "mae_std": 0.002,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTh2",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.4257,
+    "mse_std": 0.0066,
+    "mae_mean": 0.4362,
+    "mae_std": 0.0057,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTh2",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.455,
+    "mse_std": 0.0007,
+    "mae_mean": 0.4613,
+    "mae_std": 0.0005,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTm1",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.3351,
+    "mse_std": 0.0,
+    "mae_mean": 0.3705,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTm1",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.3725,
+    "mse_std": 0.0005,
+    "mae_mean": 0.39,
+    "mae_std": 0.0004,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTm1",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.4025,
+    "mse_std": 0.0002,
+    "mae_mean": 0.4152,
+    "mae_std": 0.0002,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTm1",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.4536,
+    "mse_std": 0.0008,
+    "mae_mean": 0.4461,
+    "mae_std": 0.0002,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTm2",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.1784,
+    "mse_std": 0.0014,
+    "mae_mean": 0.2634,
+    "mae_std": 0.0012,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTm2",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.2501,
+    "mse_std": 0.0023,
+    "mae_mean": 0.3128,
+    "mae_std": 0.002,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTm2",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.3189,
+    "mse_std": 0.0048,
+    "mae_mean": 0.3537,
+    "mae_std": 0.0044,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ETTm2",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.413,
+    "mse_std": 0.005,
+    "mae_mean": 0.4108,
+    "mae_std": 0.0041,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Exchange",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.0892,
+    "mse_std": 0.0001,
+    "mae_mean": 0.2089,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Exchange",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.1907,
+    "mse_std": 0.001,
+    "mae_mean": 0.3105,
+    "mae_std": 0.0006,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Exchange",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.3649,
+    "mse_std": 0.0064,
+    "mae_mean": 0.4371,
+    "mae_std": 0.0043,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Exchange",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 1.0136,
+    "mse_std": 0.0325,
+    "mae_mean": 0.7599,
+    "mae_std": 0.0121,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ILI",
+    "pred_len": 24,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 2.4717,
+    "mse_std": 0.0005,
+    "mae_mean": 0.9669,
+    "mae_std": 0.0001,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ILI",
+    "pred_len": 36,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 2.2689,
+    "mse_std": 0.0005,
+    "mae_mean": 0.9273,
+    "mae_std": 0.0001,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ILI",
+    "pred_len": 48,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 2.3349,
+    "mse_std": 0.0006,
+    "mae_mean": 0.9498,
+    "mae_std": 0.0001,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "ILI",
+    "pred_len": 60,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 2.2008,
+    "mse_std": 0.0002,
+    "mae_mean": 0.9498,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Traffic",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.4819,
+    "mse_std": 0.0162,
+    "mae_mean": 0.3264,
+    "mae_std": 0.0216,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Traffic",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.4775,
+    "mse_std": 0.0009,
+    "mae_mean": 0.3087,
+    "mae_std": 0.0011,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Traffic",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.5054,
+    "mse_std": 0.0003,
+    "mae_mean": 0.3382,
+    "mae_std": 0.0052,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Traffic",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.5782,
+    "mse_std": 0.0081,
+    "mae_mean": 0.3816,
+    "mae_std": 0.0088,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.1696,
+    "mse_std": 0.006,
+    "mae_mean": 0.2181,
+    "mae_std": 0.006,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.2155,
+    "mse_std": 0.0013,
+    "mae_mean": 0.257,
+    "mae_std": 0.0009,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Weather",
+    "pred_len": 336,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.2731,
+    "mse_std": 0.0006,
+    "mae_mean": 0.2979,
+    "mae_std": 0.0005,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p11",
+    "dataset": "Weather",
+    "pred_len": 720,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.3488,
+    "mse_std": 0.0016,
+    "mae_mean": 0.3485,
+    "mae_std": 0.0007,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ECL",
+    "pred_len": 96,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.1809,
+    "mse_std": 0.0001,
+    "mae_mean": 0.2742,
+    "mae_std": 0.0001,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ECL",
+    "pred_len": 96,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.1928,
+    "mse_std": 0.0,
+    "mae_mean": 0.2837,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ECL",
+    "pred_len": 192,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.1982,
+    "mse_std": 0.0,
+    "mae_mean": 0.2852,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ECL",
+    "pred_len": 192,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.2055,
+    "mse_std": 0.0,
+    "mae_mean": 0.2937,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ECL",
+    "pred_len": 336,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.2155,
+    "mse_std": 0.0,
+    "mae_mean": 0.3035,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ECL",
+    "pred_len": 336,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.226,
+    "mse_std": 0.0,
+    "mae_mean": 0.3146,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ECL",
+    "pred_len": 720,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.2589,
+    "mse_std": 0.0,
+    "mae_mean": 0.3375,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ECL",
+    "pred_len": 720,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.2702,
+    "mse_std": 0.0,
+    "mae_mean": 0.3483,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.4003,
+    "mse_std": 0.0,
+    "mae_mean": 0.4114,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.4126,
+    "mse_std": 0.0,
+    "mae_mean": 0.4191,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.456,
+    "mse_std": 0.0005,
+    "mae_mean": 0.4387,
+    "mae_std": 0.0002,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.4949,
+    "mse_std": 0.0003,
+    "mae_mean": 0.4618,
+    "mae_std": 0.0001,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTh1",
+    "pred_len": 336,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.8133,
+    "mse_std": 0.0009,
+    "mae_mean": 0.5167,
+    "mae_std": 0.0001,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTh1",
+    "pred_len": 336,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.8496,
+    "mse_std": 0.0011,
+    "mae_mean": 0.5201,
+    "mae_std": 0.0002,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTh1",
+    "pred_len": 720,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.5246,
+    "mse_std": 0.0002,
+    "mae_mean": 0.4944,
+    "mae_std": 0.0003,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTh1",
+    "pred_len": 720,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.5284,
+    "mse_std": 0.0007,
+    "mae_mean": 0.496,
+    "mae_std": 0.0006,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTh2",
+    "pred_len": 96,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.3006,
+    "mse_std": 0.0,
+    "mae_mean": 0.3511,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTh2",
+    "pred_len": 96,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.3113,
+    "mse_std": 0.0,
+    "mae_mean": 0.3621,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTh2",
+    "pred_len": 192,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.3764,
+    "mse_std": 0.0006,
+    "mae_mean": 0.4008,
+    "mae_std": 0.0003,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTh2",
+    "pred_len": 192,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.3823,
+    "mse_std": 0.0,
+    "mae_mean": 0.3982,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTh2",
+    "pred_len": 336,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.4203,
+    "mse_std": 0.0,
+    "mae_mean": 0.4328,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTh2",
+    "pred_len": 336,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.4329,
+    "mse_std": 0.0001,
+    "mae_mean": 0.4372,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTh2",
+    "pred_len": 720,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.4625,
+    "mse_std": 0.0003,
+    "mae_mean": 0.4639,
+    "mae_std": 0.0001,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTh2",
+    "pred_len": 720,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.4439,
+    "mse_std": 0.0001,
+    "mae_mean": 0.455,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTm1",
+    "pred_len": 96,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.3282,
+    "mse_std": 0.0,
+    "mae_mean": 0.3665,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTm1",
+    "pred_len": 96,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.3365,
+    "mse_std": 0.0,
+    "mae_mean": 0.3698,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTm1",
+    "pred_len": 192,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.3838,
+    "mse_std": 0.001,
+    "mae_mean": 0.391,
+    "mae_std": 0.0003,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTm1",
+    "pred_len": 192,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.3805,
+    "mse_std": 0.0,
+    "mae_mean": 0.3914,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTm1",
+    "pred_len": 336,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.5154,
+    "mse_std": 0.001,
+    "mae_mean": 0.4272,
+    "mae_std": 0.001,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTm1",
+    "pred_len": 336,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.4982,
+    "mse_std": 0.0003,
+    "mae_mean": 0.4344,
+    "mae_std": 0.0001,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTm1",
+    "pred_len": 720,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.4778,
+    "mse_std": 0.0,
+    "mae_mean": 0.4507,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTm1",
+    "pred_len": 720,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.4729,
+    "mse_std": 0.0,
+    "mae_mean": 0.447,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTm2",
+    "pred_len": 96,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.1813,
+    "mse_std": 0.0001,
+    "mae_mean": 0.2666,
+    "mae_std": 0.0002,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTm2",
+    "pred_len": 96,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.1816,
+    "mse_std": 0.0,
+    "mae_mean": 0.2664,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTm2",
+    "pred_len": 192,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.2453,
+    "mse_std": 0.0001,
+    "mae_mean": 0.3085,
+    "mae_std": 0.0001,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTm2",
+    "pred_len": 192,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.2494,
+    "mse_std": 0.0,
+    "mae_mean": 0.3121,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTm2",
+    "pred_len": 336,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.3244,
+    "mse_std": 0.0007,
+    "mae_mean": 0.3593,
+    "mae_std": 0.0014,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTm2",
+    "pred_len": 336,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.326,
+    "mse_std": 0.0001,
+    "mae_mean": 0.3556,
+    "mae_std": 0.0001,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTm2",
+    "pred_len": 720,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.4038,
+    "mse_std": 0.0012,
+    "mae_mean": 0.4044,
+    "mae_std": 0.0016,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "ETTm2",
+    "pred_len": 720,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.4087,
+    "mse_std": 0.0,
+    "mae_mean": 0.4077,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.1817,
+    "mse_std": 0.0001,
+    "mae_mean": 0.223,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.1876,
+    "mse_std": 0.0,
+    "mae_mean": 0.2278,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.2289,
+    "mse_std": 0.0001,
+    "mae_mean": 0.2625,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.2337,
+    "mse_std": 0.0,
+    "mae_mean": 0.2666,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "Weather",
+    "pred_len": 336,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.2813,
+    "mse_std": 0.0,
+    "mae_mean": 0.3018,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "Weather",
+    "pred_len": 336,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.2833,
+    "mse_std": 0.0,
+    "mae_mean": 0.3021,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "Weather",
+    "pred_len": 720,
+    "variant": "p10",
+    "n_seeds": 3,
+    "mse_mean": 0.3529,
+    "mse_std": 0.0,
+    "mae_mean": 0.3484,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p12",
+    "dataset": "Weather",
+    "pred_len": 720,
+    "variant": "p5",
+    "n_seeds": 3,
+    "mse_mean": 0.3562,
+    "mse_std": 0.0,
+    "mae_mean": 0.3515,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p13",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "full",
+    "n_seeds": 2,
+    "mse_mean": 0.3824,
+    "mse_std": 0.0,
+    "mae_mean": 0.4065,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p13",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "without_gaf",
+    "n_seeds": 2,
+    "mse_mean": 0.3923,
+    "mse_std": 0.0,
+    "mae_mean": 0.4088,
+    "mae_std": 0.0001,
+    "seeds": [
+      1,
+      2
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p13",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "without_rp",
+    "n_seeds": 2,
+    "mse_mean": 0.3921,
+    "mse_std": 0.0,
+    "mae_mean": 0.4111,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p13",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "without_seg",
+    "n_seeds": 2,
+    "mse_mean": 0.3849,
+    "mse_std": 0.0001,
+    "mae_mean": 0.4085,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p13",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "full",
+    "n_seeds": 2,
+    "mse_mean": 0.4447,
+    "mse_std": 0.0002,
+    "mae_mean": 0.4403,
+    "mae_std": 0.0001,
+    "seeds": [
+      1,
+      2
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p13",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "without_gaf",
+    "n_seeds": 2,
+    "mse_mean": 0.4444,
+    "mse_std": 0.0006,
+    "mae_mean": 0.4395,
+    "mae_std": 0.0002,
+    "seeds": [
+      1,
+      2
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p13",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "without_rp",
+    "n_seeds": 2,
+    "mse_mean": 0.458,
+    "mse_std": 0.0026,
+    "mae_mean": 0.4477,
+    "mae_std": 0.0007,
+    "seeds": [
+      1,
+      2
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p13",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "without_seg",
+    "n_seeds": 2,
+    "mse_mean": 0.441,
+    "mse_std": 0.0002,
+    "mae_mean": 0.438,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p13",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "full",
+    "n_seeds": 2,
+    "mse_mean": 0.1668,
+    "mse_std": 0.0013,
+    "mae_mean": 0.2152,
+    "mae_std": 0.0003,
+    "seeds": [
+      1,
+      2
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p13",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "without_gaf",
+    "n_seeds": 2,
+    "mse_mean": 0.1722,
+    "mse_std": 0.0042,
+    "mae_mean": 0.2169,
+    "mae_std": 0.0025,
+    "seeds": [
+      1,
+      2
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p13",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "without_rp",
+    "n_seeds": 2,
+    "mse_mean": 0.179,
+    "mse_std": 0.0145,
+    "mae_mean": 0.2245,
+    "mae_std": 0.0144,
+    "seeds": [
+      1,
+      2
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p13",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "without_seg",
+    "n_seeds": 1,
+    "mse_mean": 0.1806,
+    "mse_std": 0.0,
+    "mae_mean": 0.2242,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p13",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "full",
+    "n_seeds": 2,
+    "mse_mean": 0.2188,
+    "mse_std": 0.0006,
+    "mae_mean": 0.2642,
+    "mae_std": 0.0007,
+    "seeds": [
+      1,
+      2
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p13",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "without_gaf",
+    "n_seeds": 2,
+    "mse_mean": 0.2167,
+    "mse_std": 0.0,
+    "mae_mean": 0.2588,
+    "mae_std": 0.0002,
+    "seeds": [
+      1,
+      2
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p13",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "without_rp",
+    "n_seeds": 2,
+    "mse_mean": 0.2145,
+    "mse_std": 0.001,
+    "mae_mean": 0.2549,
+    "mae_std": 0.0007,
+    "seeds": [
+      1,
+      2
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p13",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "without_seg",
+    "n_seeds": 2,
+    "mse_mean": 0.2192,
+    "mse_std": 0.0016,
+    "mae_mean": 0.2644,
+    "mae_std": 0.001,
+    "seeds": [
+      1,
+      2
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p14",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "full",
+    "n_seeds": 1,
+    "mse_mean": 0.3825,
+    "mse_std": 0.0,
+    "mae_mean": 0.4065,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p14",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "simple_add",
+    "n_seeds": 1,
+    "mse_mean": 0.4034,
+    "mse_std": 0.0,
+    "mae_mean": 0.4222,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p14",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "without_TE",
+    "n_seeds": 1,
+    "mse_mean": 0.7113,
+    "mse_std": 0.0,
+    "mae_mean": 0.5538,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p14",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "without_VE",
+    "n_seeds": 1,
+    "mse_mean": 0.3842,
+    "mse_std": 0.0,
+    "mae_mean": 0.4087,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p14",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "full",
+    "n_seeds": 1,
+    "mse_mean": 0.4455,
+    "mse_std": 0.0,
+    "mae_mean": 0.4406,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p14",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "simple_add",
+    "n_seeds": 1,
+    "mse_mean": 0.457,
+    "mse_std": 0.0,
+    "mae_mean": 0.4477,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p14",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "without_TE",
+    "n_seeds": 1,
+    "mse_mean": 0.7367,
+    "mse_std": 0.0,
+    "mae_mean": 0.5711,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p14",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "without_VE",
+    "n_seeds": 1,
+    "mse_mean": 0.4476,
+    "mse_std": 0.0,
+    "mae_mean": 0.4408,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p15",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 2,
+    "mse_mean": 0.384,
+    "mse_std": 0.0,
+    "mae_mean": 0.4073,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p15",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.4498,
+    "mse_std": 0.0001,
+    "mae_mean": 0.4433,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p15",
+    "dataset": "ETTh2",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.2971,
+    "mse_std": 0.0024,
+    "mae_mean": 0.3498,
+    "mae_std": 0.001,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p15",
+    "dataset": "ETTh2",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 2,
+    "mse_mean": 0.3777,
+    "mse_std": 0.0026,
+    "mae_mean": 0.4047,
+    "mae_std": 0.0015,
+    "seeds": [
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p15",
+    "dataset": "ETTm2",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.1812,
+    "mse_std": 0.0029,
+    "mae_mean": 0.2655,
+    "mae_std": 0.0024,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p15",
+    "dataset": "ETTm2",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.2504,
+    "mse_std": 0.0036,
+    "mae_mean": 0.3123,
+    "mae_std": 0.0027,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p15b",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.3862,
+    "mse_std": 0.0,
+    "mae_mean": 0.4069,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p15b",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.4886,
+    "mse_std": 0.0,
+    "mae_mean": 0.4508,
+    "mae_std": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p15b",
+    "dataset": "ETTh2",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.2985,
+    "mse_std": 0.0034,
+    "mae_mean": 0.352,
+    "mae_std": 0.0038,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p15b",
+    "dataset": "ETTh2",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.3851,
+    "mse_std": 0.0002,
+    "mae_mean": 0.4043,
+    "mae_std": 0.0003,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p15b",
+    "dataset": "ETTm2",
+    "pred_len": 96,
+    "variant": "",
+    "n_seeds": 2,
+    "mse_mean": 0.1806,
+    "mse_std": 0.0001,
+    "mae_mean": 0.2651,
+    "mae_std": 0.0007,
+    "seeds": [
+      1,
+      2
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p15b",
+    "dataset": "ETTm2",
+    "pred_len": 192,
+    "variant": "",
+    "n_seeds": 3,
+    "mse_mean": 0.2561,
+    "mse_std": 0.0032,
+    "mae_mean": 0.3157,
+    "mae_std": 0.0034,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.3857,
+    "mse_std": 0.0,
+    "mae_mean": 0.3997,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.3851,
+    "mse_std": 0.0,
+    "mae_mean": 0.407,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.4746,
+    "mse_std": 0.0,
+    "mae_mean": 0.4487,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.3858,
+    "mse_std": 0.0,
+    "mae_mean": 0.4034,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.4538,
+    "mse_std": 0.0,
+    "mae_mean": 0.4405,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.373,
+    "mse_std": 0.0,
+    "mae_mean": 0.3911,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.3961,
+    "mse_std": 0.0,
+    "mae_mean": 0.4144,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.4323,
+    "mse_std": 0.0,
+    "mae_mean": 0.4254,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.4441,
+    "mse_std": 0.0,
+    "mae_mean": 0.4421,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.4689,
+    "mse_std": 0.0,
+    "mae_mean": 0.4594,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.4414,
+    "mse_std": 0.0,
+    "mae_mean": 0.4424,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.4741,
+    "mse_std": 0.0,
+    "mae_mean": 0.4627,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.4185,
+    "mse_std": 0.0,
+    "mae_mean": 0.4233,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 192,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.4506,
+    "mse_std": 0.0,
+    "mae_mean": 0.4438,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 336,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.4845,
+    "mse_std": 0.0,
+    "mae_mean": 0.4621,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 336,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.5159,
+    "mse_std": 0.0,
+    "mae_mean": 0.4753,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 336,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.51,
+    "mse_std": 0.0,
+    "mae_mean": 0.4883,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 336,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.4898,
+    "mse_std": 0.0,
+    "mae_mean": 0.4598,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 336,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.547,
+    "mse_std": 0.0,
+    "mae_mean": 0.5083,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 336,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.4447,
+    "mse_std": 0.0,
+    "mae_mean": 0.4408,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 336,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.4917,
+    "mse_std": 0.0,
+    "mae_mean": 0.4647,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 720,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.5055,
+    "mse_std": 0.0,
+    "mae_mean": 0.5021,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 720,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.5027,
+    "mse_std": 0.0,
+    "mae_mean": 0.487,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 720,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.5471,
+    "mse_std": 0.0,
+    "mae_mean": 0.5144,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 720,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.5257,
+    "mse_std": 0.0,
+    "mae_mean": 0.4902,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 720,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.9974,
+    "mse_std": 0.0,
+    "mae_mean": 0.7262,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 720,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.496,
+    "mse_std": 0.0,
+    "mae_mean": 0.4802,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh1",
+    "pred_len": 720,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.5023,
+    "mse_std": 0.0,
+    "mae_mean": 0.4888,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 96,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.3288,
+    "mse_std": 0.0,
+    "mae_mean": 0.3817,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 96,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.2967,
+    "mse_std": 0.0,
+    "mae_mean": 0.347,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 96,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.3186,
+    "mse_std": 0.0,
+    "mae_mean": 0.3607,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 96,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.2862,
+    "mse_std": 0.0,
+    "mae_mean": 0.3387,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 96,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.3355,
+    "mse_std": 0.0,
+    "mae_mean": 0.3728,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 96,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.2902,
+    "mse_std": 0.0,
+    "mae_mean": 0.3379,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 96,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.31,
+    "mse_std": 0.0,
+    "mae_mean": 0.3581,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 192,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.3869,
+    "mse_std": 0.0,
+    "mae_mean": 0.4121,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 192,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.3673,
+    "mse_std": 0.0,
+    "mae_mean": 0.3953,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 192,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.4163,
+    "mse_std": 0.0,
+    "mae_mean": 0.4222,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 192,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.3759,
+    "mse_std": 0.0,
+    "mae_mean": 0.3951,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 192,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.4594,
+    "mse_std": 0.0,
+    "mae_mean": 0.4381,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 192,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.3655,
+    "mse_std": 0.0,
+    "mae_mean": 0.3912,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 192,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.3968,
+    "mse_std": 0.0,
+    "mae_mean": 0.4123,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 336,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.5261,
+    "mse_std": 0.0,
+    "mae_mean": 0.5024,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 336,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.4247,
+    "mse_std": 0.0,
+    "mae_mean": 0.4371,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 336,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.4778,
+    "mse_std": 0.0,
+    "mae_mean": 0.4627,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 336,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.4268,
+    "mse_std": 0.0,
+    "mae_mean": 0.4313,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 336,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.464,
+    "mse_std": 0.0,
+    "mae_mean": 0.4539,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 336,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.4299,
+    "mse_std": 0.0,
+    "mae_mean": 0.4387,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 336,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.4339,
+    "mse_std": 0.0,
+    "mae_mean": 0.44,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 720,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.798,
+    "mse_std": 0.0,
+    "mae_mean": 0.644,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 720,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.44,
+    "mse_std": 0.0,
+    "mae_mean": 0.455,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 720,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.5961,
+    "mse_std": 0.0,
+    "mae_mean": 0.5456,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 720,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.439,
+    "mse_std": 0.0,
+    "mae_mean": 0.4482,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 720,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.5006,
+    "mse_std": 0.0,
+    "mae_mean": 0.4881,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 720,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.4337,
+    "mse_std": 0.0,
+    "mae_mean": 0.448,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTh2",
+    "pred_len": 720,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.4468,
+    "mse_std": 0.0,
+    "mae_mean": 0.4569,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 96,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.3481,
+    "mse_std": 0.0,
+    "mae_mean": 0.379,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 96,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.3305,
+    "mse_std": 0.0,
+    "mae_mean": 0.3703,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 96,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.4272,
+    "mse_std": 0.0,
+    "mae_mean": 0.4319,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 96,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.326,
+    "mse_std": 0.0,
+    "mae_mean": 0.3636,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 96,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.4425,
+    "mse_std": 0.0,
+    "mae_mean": 0.4138,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 96,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.3265,
+    "mse_std": 0.0,
+    "mae_mean": 0.3618,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 96,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.3292,
+    "mse_std": 0.0,
+    "mae_mean": 0.367,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 192,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.3835,
+    "mse_std": 0.0,
+    "mae_mean": 0.3953,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 192,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.3721,
+    "mse_std": 0.0,
+    "mae_mean": 0.3921,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 192,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.4724,
+    "mse_std": 0.0,
+    "mae_mean": 0.4592,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 192,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.3713,
+    "mse_std": 0.0,
+    "mae_mean": 0.3904,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 192,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.537,
+    "mse_std": 0.0,
+    "mae_mean": 0.4598,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 192,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.3624,
+    "mse_std": 0.0,
+    "mae_mean": 0.3836,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 192,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.3831,
+    "mse_std": 0.0,
+    "mae_mean": 0.3953,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 336,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.4178,
+    "mse_std": 0.0,
+    "mae_mean": 0.4214,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 336,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.4082,
+    "mse_std": 0.0,
+    "mae_mean": 0.4148,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 336,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.6009,
+    "mse_std": 0.0,
+    "mae_mean": 0.5199,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 336,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.399,
+    "mse_std": 0.0,
+    "mae_mean": 0.4107,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 336,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.5671,
+    "mse_std": 0.0,
+    "mae_mean": 0.4811,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 336,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.3933,
+    "mse_std": 0.0,
+    "mae_mean": 0.4056,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 336,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.4289,
+    "mse_std": 0.0,
+    "mae_mean": 0.4252,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 720,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.4857,
+    "mse_std": 0.0,
+    "mae_mean": 0.4685,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 720,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.4653,
+    "mse_std": 0.0,
+    "mae_mean": 0.4522,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 720,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.6086,
+    "mse_std": 0.0,
+    "mae_mean": 0.5301,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 720,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.4614,
+    "mse_std": 0.0,
+    "mae_mean": 0.4508,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 720,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.4563,
+    "mse_std": 0.0,
+    "mae_mean": 0.4422,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm1",
+    "pred_len": 720,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.4885,
+    "mse_std": 0.0,
+    "mae_mean": 0.4593,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 96,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.1985,
+    "mse_std": 0.0,
+    "mae_mean": 0.2975,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 96,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.1777,
+    "mse_std": 0.0,
+    "mae_mean": 0.2619,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 96,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.1791,
+    "mse_std": 0.0,
+    "mae_mean": 0.2648,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 96,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.1729,
+    "mse_std": 0.0,
+    "mae_mean": 0.2559,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 96,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.2031,
+    "mse_std": 0.0,
+    "mae_mean": 0.2739,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 96,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.1777,
+    "mse_std": 0.0,
+    "mae_mean": 0.2622,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 96,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.183,
+    "mse_std": 0.0,
+    "mae_mean": 0.2664,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 192,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.2449,
+    "mse_std": 0.0,
+    "mae_mean": 0.3142,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 192,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.2443,
+    "mse_std": 0.0,
+    "mae_mean": 0.3073,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 192,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.3332,
+    "mse_std": 0.0,
+    "mae_mean": 0.3657,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 192,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.238,
+    "mse_std": 0.0,
+    "mae_mean": 0.2994,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 192,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.2648,
+    "mse_std": 0.0,
+    "mae_mean": 0.3153,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 192,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.2457,
+    "mse_std": 0.0,
+    "mae_mean": 0.3085,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 192,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.2474,
+    "mse_std": 0.0,
+    "mae_mean": 0.3074,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 336,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.382,
+    "mse_std": 0.0,
+    "mae_mean": 0.4255,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 336,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.3071,
+    "mse_std": 0.0,
+    "mae_mean": 0.3474,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 336,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.3954,
+    "mse_std": 0.0,
+    "mae_mean": 0.4075,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 336,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.3032,
+    "mse_std": 0.0,
+    "mae_mean": 0.3426,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 336,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.3078,
+    "mse_std": 0.0,
+    "mae_mean": 0.3477,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 336,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.3196,
+    "mse_std": 0.0,
+    "mae_mean": 0.3543,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 720,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.4684,
+    "mse_std": 0.0,
+    "mae_mean": 0.4641,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 720,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.4024,
+    "mse_std": 0.0,
+    "mae_mean": 0.3996,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 720,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.6697,
+    "mse_std": 0.0,
+    "mae_mean": 0.5173,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 720,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.3951,
+    "mse_std": 0.0,
+    "mae_mean": 0.3958,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 720,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.4261,
+    "mse_std": 0.0,
+    "mae_mean": 0.4213,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 720,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.4153,
+    "mse_std": 0.0,
+    "mae_mean": 0.4064,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.1934,
+    "mse_std": 0.0,
+    "mae_mean": 0.2541,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.1718,
+    "mse_std": 0.0,
+    "mae_mean": 0.2135,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.1778,
+    "mse_std": 0.0,
+    "mae_mean": 0.2234,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.1576,
+    "mse_std": 0.0,
+    "mae_mean": 0.2035,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.172,
+    "mse_std": 0.0,
+    "mae_mean": 0.2114,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.2359,
+    "mse_std": 0.0,
+    "mae_mean": 0.2945,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.2195,
+    "mse_std": 0.0,
+    "mae_mean": 0.2553,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.2204,
+    "mse_std": 0.0,
+    "mae_mean": 0.2622,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.2073,
+    "mse_std": 0.0,
+    "mae_mean": 0.2508,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.2277,
+    "mse_std": 0.0,
+    "mae_mean": 0.2663,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.2209,
+    "mse_std": 0.0,
+    "mae_mean": 0.255,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 336,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.2837,
+    "mse_std": 0.0,
+    "mae_mean": 0.3344,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 336,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.2749,
+    "mse_std": 0.0,
+    "mae_mean": 0.2947,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 336,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.2785,
+    "mse_std": 0.0,
+    "mae_mean": 0.3009,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 336,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.266,
+    "mse_std": 0.0,
+    "mae_mean": 0.2933,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 336,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.2814,
+    "mse_std": 0.0,
+    "mae_mean": 0.3043,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 336,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.2814,
+    "mse_std": 0.0,
+    "mae_mean": 0.2989,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 720,
+    "variant": "DLinear",
+    "n_seeds": 1,
+    "mse_mean": 0.3464,
+    "mse_std": 0.0,
+    "mae_mean": 0.383,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 720,
+    "variant": "PatchTST",
+    "n_seeds": 1,
+    "mse_mean": 0.3562,
+    "mse_std": 0.0,
+    "mae_mean": 0.3478,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 720,
+    "variant": "TimeMixer",
+    "n_seeds": 1,
+    "mse_mean": 0.3594,
+    "mse_std": 0.0,
+    "mae_mean": 0.3547,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 720,
+    "variant": "TimeXer",
+    "n_seeds": 1,
+    "mse_mean": 0.3461,
+    "mse_std": 0.0,
+    "mae_mean": 0.3448,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 720,
+    "variant": "iTransformer",
+    "n_seeds": 1,
+    "mse_mean": 0.3583,
+    "mse_std": 0.0,
+    "mae_mean": 0.3493,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  }
+]
