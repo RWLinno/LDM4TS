@@ -40,7 +40,19 @@ on ETTh1 and dramatically better on ETTm2 (0.178 vs our 0.290).
    hyper-parameter tuning was not performed for anyone (including us); VisionTS/TimesNet are
    missing a few Weather/long-horizon cells due to OOM under packed scheduling (being rerun).
 
-## Options (AUTHOR DECISION REQUIRED)
+## AUTHOR DECISION (2026-08-12): optimize the model, do not fake or overclaim
+
+The author's direction: keep aiming for the strongest honest numbers, i.e. **genuinely improve
+the architecture/loss in this branch** (probabilistic head already added) rather than repositioning
+first; close the accuracy gap as much as possible; and explicitly study which tricks the stronger
+baselines use that we can adopt. Numbers are never edited by hand -- only the model changes and we
+re-measure. If a gap remains after optimization we report it honestly.
+
+Integrity note recorded for the response letter: if we tune LDM4TS (e.g. lookback length), the
+baselines must get the same opportunity or the budget difference must be stated explicitly,
+otherwise we reintroduce exactly the unfairness R7.10 complained about.
+
+## Options (superseded by the decision above; kept for the record)
 
 - **(A) Reposition the paper honestly (recommended).** Drop SOTA/accuracy-superiority claims.
   Reframe the contribution as: a *staged multi-view conditional-fusion framework* that (i) makes

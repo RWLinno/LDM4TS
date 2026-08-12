@@ -28,6 +28,18 @@ DEFAULT_SEQ = 96
 ILI_SEQ = 36
 
 
+# Dominant seasonal period per dataset (samples per natural cycle). Using seq_len as the
+# "periodicity" degenerates the SEG view to a single column (no 2D periodic structure at all);
+# these are the conventional values used by the time-series-as-image literature.
+PERIODICITY = {
+    "ETTh1": 24, "ETTh2": 24,          # hourly -> daily cycle (96/24 = 4 columns)
+    "ETTm1": 24, "ETTm2": 24,          # 15-min: daily=96 equals seq_len, so use a 6h sub-cycle
+    "Weather": 24,                      # 10-min: daily=144 > seq_len, use a 4h sub-cycle
+    "ECL": 24, "Traffic": 24,          # hourly -> daily cycle
+    "Exchange": 8, "ILI": 12,          # non-seasonal / weekly-ILI: keep >=4 columns
+}
+
+
 def base_args(name, pred_len, seq_len, seed, output_type="full", extra=None, tag=""):
     flag, root, dfile, cin = DATASETS[name]
     # model_id MUST be unique per variant, otherwise checkpoint paths collide (the setting
@@ -48,6 +60,7 @@ def base_args(name, pred_len, seq_len, seed, output_type="full", extra=None, tag
         "--train_epochs", "10", "--batch_size", "32", "--num_workers", "4",
         "--itr", "1", "--des", "IF", "--output_type", output_type,
         "--inference_steps", "20", "--seed", str(seed),
+        "--periodicity", str(PERIODICITY.get(name, 24)),
     ]
     if extra:
         args += extra
