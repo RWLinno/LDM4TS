@@ -19,6 +19,15 @@ from PIL import ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
+# The author's deck lives in docs/, which is outside the git repo, while a copy of these
+# scripts is committed under code_working/revision_docs/figures/. Look in both places so the
+# build is runnable from either location.
+_CANDIDATES = [
+    HERE,
+    os.path.abspath(os.path.join(HERE, "..", "..", "..", "docs")),
+    "/Knowin/demo/weilinruan/LDM4TS_IF_work/docs",
+]
+
 # LibreOffice substitutes the metric-compatible Liberation faces, so measuring with them
 # predicts the rendered width of a label closely enough to size boxes from text.
 _TTF = {
@@ -40,9 +49,17 @@ def text_width(text, size_pt, font="Times New Roman", bold=False, italic=False):
     if italic:
         w *= 1.02
     return int(w * 914400 / 72)
-SRC = os.path.join(HERE, "LDM4TS.pptx")
-DST = os.path.join(HERE, "LDM4TS_figures.pptx")
-ASSETS = os.path.join(HERE, "fig_assets", "auto")
+def _find_docs():
+    for d in _CANDIDATES:
+        if os.path.isfile(os.path.join(d, "LDM4TS.pptx")):
+            return d
+    raise FileNotFoundError("LDM4TS.pptx not found in " + ", ".join(_CANDIDATES))
+
+
+DOCS = _find_docs()
+SRC = os.path.join(DOCS, "LDM4TS.pptx")
+DST = os.path.join(DOCS, "LDM4TS_figures.pptx")
+ASSETS = os.path.join(DOCS, "fig_assets", "auto")
 
 FRAMEWORK = 27          # framework figure (Figure 2) in the source deck
 LATENT = 17             # latent-space / diffusion detail figure

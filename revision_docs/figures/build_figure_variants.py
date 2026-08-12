@@ -48,9 +48,11 @@ def main():
         slide = fn(prs, arg)
         problems[name] = audit(slide, f"variant {name}")
 
-    # the latent detail slide is a helper source only; drop the two source slides that
-    # follow the original framework slide so the deck reads: original, variants, latent
-    keep_only(prs, [0] + list(range(2, len(prs.slides))))
+    # Slide 0 is the latent-space source, kept only so its bitmaps and layout are available
+    # while building; slide 1 is the author's original framework figure, which must stay as
+    # the first slide for side-by-side comparison. Dropping slide 0 leaves the deck as
+    # original, variants A-E, revised latent figure.
+    keep_only(prs, list(range(1, len(prs.slides))))
 
     prs.save(DST)
     print(f"saved {DST}  slides={len(prs.slides)}")
