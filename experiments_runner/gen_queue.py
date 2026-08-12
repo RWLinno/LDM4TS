@@ -106,6 +106,37 @@ def main():
                     emit(f, f"p04_{name}_tc_{tm}_s1",
                          f"P0.4 TC control tc_mode={tm}", "R1.3,R4.8,R7.7", 1,
                          root + dfile, args)
+        elif which == "p13":
+            # P1.3 view selection (R1.1/R4.2/R4.7): single views and view-drop ablations on
+            # ETTh1+Weather, pred 96/192, 2 seeds. Uses the output_type routing already fixed.
+            for name in ["ETTh1", "Weather"]:
+                _, root, dfile, _ = DATASETS[name]
+                for ot in ["full", "without_seg", "without_gaf", "without_rp"]:
+                    for seed in [1, 2]:
+                        for pl in [96, 192]:
+                            args = base_args(name, pl, DEFAULT_SEQ, seed, output_type=ot,
+                                             tag=f"vw{ot}")
+                            emit(f, f"p13_{name}_{ot}_pl{pl}_s{seed}",
+                                 f"P1.3 view selection {ot}", "R1.1,R4.2,R4.7", seed,
+                                 root + dfile, args)
+        elif which == "p14":
+            # P1.4 gate diagnostics + fusion-operator ablation (R1.5/R4.6/R3.5/R4.3).
+            for name in ["ETTh1", "Weather"]:
+                _, root, dfile, _ = DATASETS[name]
+                for ot in ["full", "simple_add", "without_TE", "without_VE"]:
+                    for pl in [96, 192]:
+                        args = base_args(name, pl, DEFAULT_SEQ, 1, output_type=ot, tag=f"gt{ot}")
+                        emit(f, f"p14_{name}_{ot}_pl{pl}_s1",
+                             f"P1.4 gate/fusion {ot}", "R1.5,R4.6,R3.5,R4.3", 1,
+                             root + dfile, args)
+        elif which == "p19":
+            # P1.9 input-length study (R4.5): lookback 96/192/336/512 on ETTh1+Weather.
+            for name in ["ETTh1", "Weather"]:
+                _, root, dfile, _ = DATASETS[name]
+                for sl in [96, 192, 336, 512]:
+                    args = base_args(name, 96, sl, 1, tag=f"sl{sl}")
+                    emit(f, f"p19_{name}_sl{sl}_pl96_s1",
+                         f"P1.9 lookback {sl}", "R4.5", 1, root + dfile, args)
         elif which == "p15b":
             # P1.5b (D5.1): learned quantile head + pinball loss, to obtain genuinely calibrated
             # intervals (the diffusion-sampling spread gave PICP@90 0.063). Same datasets as P1.5.
