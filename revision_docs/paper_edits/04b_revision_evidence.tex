@@ -9,7 +9,7 @@ same data files, splits, lookback, training budget, batch size and metric code; 
 configuration is repeated over three random seeds and reported as mean$\pm$standard deviation;
 (iii) tables are produced by a script directly from per-run records (configuration, commit,
 dataset hashes, metrics), so no value is transcribed by hand; and (iv) the pipeline asserts the
-metric identity $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$ for every run. Across the $480$ runs behind
+metric identity $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$ for every run. Across the $482$ runs behind
 this subsection there is no violation of that identity. A small number of cells was still executing
 when this revision was submitted; those cells are printed as ``--'' and named explicitly in the
 paragraphs below, so that no conclusion rests on a value we do not have.
@@ -180,18 +180,21 @@ whereas the visual branch alone is far worse ($+86.0\%$ and $+65.4\%$). The reco
 evidence is therefore a corrective signal on top of a competent temporal predictor, not an
 independent forecaster, and the gate's function is to admit it only where it helps. We prefer this
 description to the stronger reading that the visual pathway is the source of the model's accuracy,
-which these numbers do not support. Third, the gate explains the robustness behaviour reported
-earlier without appealing to an untested corruption experiment: because the fusion weights are
-computed per sample and per step, degrading the visual branch drives the model toward the temporal
-projection, whose accuracy is the $+0.4\%$ row. The Weather half of this study
-(all four operators, both horizons) was still executing at submission and is printed as ``--'';
-the ETTh1 conclusions above are stated for ETTh1 only.
+which these numbers do not support. The asymmetry is itself dataset-dependent: on Weather at $H=192$
+the visual branch alone is $24.0\%$ worse than the gated model rather than $65\%$, so the visual
+pathway carries considerably more of the signal on the multivariate meteorological series than on
+ETTh1. Third, the gate explains the fallback behaviour claimed earlier without appealing to an
+untested corruption experiment: because the fusion weights are computed per sample and per step,
+degrading the visual branch drives the model toward the temporal projection, and the $+0.4\%$ row
+bounds what that fallback costs. Six of the sixteen cells of this study were still executing at
+submission and are printed as ``--''; the operator comparison is therefore stated for ETTh1, and the
+Weather column currently supports only the branch-asymmetry observation just given.
 
 \begin{table}[t]
 \centering
-\caption{Fusion-operator study (R1.5/R4.6/R3.5/R4.3) on ETTh1: learned gate, unweighted sum, and
-each branch in isolation. $\Delta$MSE is relative to the gated model. Weather cells were still
-running at submission.}
+\caption{Fusion-operator study (R1.5/R4.6/R3.5/R4.3): learned gate, unweighted sum, and each branch
+in isolation. $\Delta$MSE is relative to the gated model. Cells shown as ``--'' were still executing
+at submission; the operator comparison is complete for ETTh1.}
 \label{tab:rerun_fusion}
 \resizebox{\columnwidth}{!}{\input{table/rerun_table_fusion_p14}}
 \end{table}

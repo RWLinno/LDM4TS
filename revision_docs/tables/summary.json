@@ -2164,6 +2164,36 @@
     "invariant_ok": true
   },
   {
+    "phase": "p14",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "full",
+    "n_seeds": 1,
+    "mse_mean": 0.2186,
+    "mse_std": 0.0,
+    "mae_mean": 0.2628,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p14",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "without_TE",
+    "n_seeds": 1,
+    "mse_mean": 0.271,
+    "mse_std": 0.0,
+    "mae_mean": 0.306,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
     "phase": "p15",
     "dataset": "ETTh1",
     "pred_len": 96,

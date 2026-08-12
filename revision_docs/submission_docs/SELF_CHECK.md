@@ -44,7 +44,7 @@ No measured number was hand-edited. The original submitted tables were left byte
 ```bash
 cd code_working && python experiments_runner/aggregate.py | grep -E "aggregated|invariant"
 ```
-→ `aggregated 275 groups from 480 runs` / `invariant violations: 0`
+→ `aggregated 277 groups from 482 runs` / `invariant violations: 0`
 
 The check is inside the table-generating script, so any future violation fails table generation
 rather than silently reaching the paper.
@@ -106,13 +106,13 @@ never grafted onto original means.
 
 ## 7. Pending cells — named, not hidden
 
-**26 queued runs had not completed** when this package was assembled. All are printed as `--` in the
+**24 queued runs had not completed** when this package was assembled. All are printed as `--` in the
 tables and named in the manuscript prose. Live state: `experiments_runner/STATUS.json`; machine-readable
 list: `experiments_runner/aggregated/pending_cells.json`.
 
 | Group | Count | Effect on the paper |
 |-------|-------|---------------------|
-| `p14_Weather_*` (fusion operator, all 4 operators × 2 horizons) | 8 | Fusion-operator conclusions are stated **for ETTh1 only**, and the table caption says the Weather cells were still running. |
+| `p14_Weather_*` (fusion operator) | 6 of 8 | The operator comparison is complete for ETTh1 and stated for ETTh1 only. Two Weather cells landed and support one additional observation (the visual branch alone is 24.0% worse on Weather at H=192 versus 65% on ETTh1, i.e. the branch asymmetry is dataset-dependent). |
 | `p19_*` (lookback, 2 datasets × 4 lengths) | 8 | Table conditionally omitted via `\IfFileExists`; **no number from it is quoted anywhere**. The paragraph states the protocol and the rationale for L=96. |
 | `p16_*` (9 baseline cells, mostly transfer-reference and TimesNet long-horizon, rerunning after OOM) | 9 | Printed as `--`. Win counts and sign tests are computed only over settings where every compared method has a value; the caveat is stated in the text. |
 | `p15b_ETTm2_pl96_s3` | 1 | Coverage statistics are over the 17 completed quantile-head runs; the two completed seeds of that cell agree to 0.002 coverage. |

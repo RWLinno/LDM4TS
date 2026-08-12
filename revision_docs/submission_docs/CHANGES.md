@@ -76,7 +76,7 @@ autoencoder and text encoder, not the denoiser — the configuration table now s
 | Study | Reviewer items | Runs | Finding |
 |-------|---------------|------|---------|
 | View selection (leave-one-view-out) | R1.1, R4.2, R4.7, R3.5 | 32 | Every view contributes at H=96 (+0.7% to +7.3%); several removals are neutral or marginally beneficial at H=192. Complementarity is dataset- and horizon-dependent. |
-| Fusion operator | R1.5, R4.6, R3.5, R4.3 | 8 (ETTh1; Weather pending) | Gate beats unweighted sum by 2.6–5.5% MSE. Temporal branch alone within 0.5% of full model; visual branch alone 65–86% worse. |
+| Fusion operator | R1.5, R4.6, R3.5, R4.3 | 10 (ETTh1 complete; 6 Weather cells pending) | Gate beats unweighted sum by 2.6–5.5% MSE. Temporal branch alone within 0.5% of full model; visual branch alone 65–86% worse on ETTh1 but only 24% worse on Weather, so the branch asymmetry is dataset-dependent. |
 | Lookback length | R4.5 | pending | Protocol and rationale for L=96 stated; table marked pending, no number quoted. |
 | Quantile head | R3.2, R7.11 | 17 | Coverage 0.062 → 0.812. |
 | Equal-budget baselines | R7.10, R5.2 | 131 | See §0.2. |
@@ -93,7 +93,7 @@ two-sided sign test, rather than by reporting underpowered per-cell t-tests. Res
 
 ## 6. Metric validity (R7.8)
 
-The aggregation pipeline asserts MAE ≤ sqrt(MSE) for every run. **0 violations across 480 runs.**
+The aggregation pipeline asserts MAE ≤ sqrt(MSE) for every run. **0 violations across 482 runs.**
 The check runs inside the script that generates the tables, so a future violation fails the build
 rather than reaching a table.
 
