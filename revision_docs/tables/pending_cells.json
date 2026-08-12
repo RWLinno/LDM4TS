@@ -1,13 +1,6 @@
 {
   "pending": [
-    "p16_Weather_VisionTS_pl192_s1",
-    "p16_Weather_VisionTS_pl336_s1",
-    "p16_Weather_VisionTS_pl720_s1",
     "p16_Weather_TimesNet_pl720_s1",
-    "p14_Weather_full_pl96_s1",
-    "p14_Weather_simple_add_pl96_s1",
-    "p14_Weather_simple_add_pl192_s1",
-    "p14_Weather_without_TE_pl96_s1",
     "p14_Weather_without_VE_pl96_s1",
     "p14_Weather_without_VE_pl192_s1",
     "p15b_ETTm2_pl96_s3",
@@ -17,9 +10,6 @@
     "p16_Weather_VisionTS_pl96_s1",
     "p16_Weather_TimesNet_pl96_s1",
     "p19_ETTh1_sl96_pl96_s1",
-    "p19_ETTh1_sl192_pl96_s1",
-    "p19_ETTh1_sl336_pl96_s1",
-    "p19_ETTh1_sl512_pl96_s1",
     "p19_Weather_sl96_pl96_s1",
     "p19_Weather_sl192_pl96_s1",
     "p19_Weather_sl336_pl96_s1",
@@ -32,10 +22,11 @@
     "p11": 108,
     "p12": 144,
     "p13": 32,
-    "p14": 10,
+    "p14": 14,
     "p15": 16,
     "p15b": 17,
-    "p16": 131
+    "p16": 131,
+    "p19": 3
   },
   "invariant_violations": 0
 }

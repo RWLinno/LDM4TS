@@ -1,6 +1,6 @@
 {
-  "total_runs": 482,
-  "groups": 277,
+  "total_runs": 489,
+  "groups": 284,
   "sampling_picp90": {
     "n": 16,
     "min": 0.0206,
@@ -116,6 +116,16 @@
         "dataset": "ETTh1",
         "H": 192,
         "delta_pct": 2.58
+      },
+      {
+        "dataset": "Weather",
+        "H": 96,
+        "delta_pct": 6.3
+      },
+      {
+        "dataset": "Weather",
+        "H": 192,
+        "delta_pct": 2.33
       }
     ],
     "without_TE": [
@@ -128,6 +138,11 @@
         "dataset": "ETTh1",
         "H": 192,
         "delta_pct": 65.36
+      },
+      {
+        "dataset": "Weather",
+        "H": 96,
+        "delta_pct": 32.75
       },
       {
         "dataset": "Weather",
@@ -148,7 +163,26 @@
       }
     ]
   },
-  "p19_lookback": [],
+  "p19_lookback": [
+    {
+      "dataset": "ETTh1",
+      "L": 192,
+      "mse": 0.4203,
+      "mae": 0.4228
+    },
+    {
+      "dataset": "ETTh1",
+      "L": 336,
+      "mse": 0.3865,
+      "mae": 0.4115
+    },
+    {
+      "dataset": "ETTh1",
+      "L": 512,
+      "mse": 0.4054,
+      "mae": 0.4214
+    }
+  ],
   "paired_sign_tests_vs_baselines": {
     "DLinear": {
       "ours_better": 14,
@@ -204,21 +238,15 @@
     "p11": 108,
     "p12": 144,
     "p13": 32,
-    "p14": 10,
+    "p14": 14,
     "p15": 16,
     "p15b": 17,
-    "p16": 131
+    "p16": 131,
+    "p19": 3
   },
   "invariant_violations": 0,
   "pending_cells": [
-    "p16_Weather_VisionTS_pl192_s1",
-    "p16_Weather_VisionTS_pl336_s1",
-    "p16_Weather_VisionTS_pl720_s1",
     "p16_Weather_TimesNet_pl720_s1",
-    "p14_Weather_full_pl96_s1",
-    "p14_Weather_simple_add_pl96_s1",
-    "p14_Weather_simple_add_pl192_s1",
-    "p14_Weather_without_TE_pl96_s1",
     "p14_Weather_without_VE_pl96_s1",
     "p14_Weather_without_VE_pl192_s1",
     "p15b_ETTm2_pl96_s3",
@@ -228,9 +256,6 @@
     "p16_Weather_VisionTS_pl96_s1",
     "p16_Weather_TimesNet_pl96_s1",
     "p19_ETTh1_sl96_pl96_s1",
-    "p19_ETTh1_sl192_pl96_s1",
-    "p19_ETTh1_sl336_pl96_s1",
-    "p19_ETTh1_sl512_pl96_s1",
     "p19_Weather_sl96_pl96_s1",
     "p19_Weather_sl192_pl96_s1",
     "p19_Weather_sl336_pl96_s1",

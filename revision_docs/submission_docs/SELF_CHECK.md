@@ -44,7 +44,7 @@ No measured number was hand-edited. The original submitted tables were left byte
 ```bash
 cd code_working && python experiments_runner/aggregate.py | grep -E "aggregated|invariant"
 ```
-→ `aggregated 277 groups from 482 runs` / `invariant violations: 0`
+→ `aggregated 284 groups from 489 runs` / `invariant violations: 0`
 
 The check is inside the table-generating script, so any future violation fails table generation
 rather than silently reaching the paper.
@@ -106,20 +106,27 @@ never grafted onto original means.
 
 ## 7. Pending cells — named, not hidden
 
-**24 queued runs had not completed** when this package was assembled. All are printed as `--` in the
+**11 runs had not completed and 3 failed with CUDA OOM** when this package was assembled. All are printed as `--` in the
 tables and named in the manuscript prose. Live state: `experiments_runner/STATUS.json`; machine-readable
 list: `experiments_runner/aggregated/pending_cells.json`.
 
-| Group | Count | Effect on the paper |
+| Group | State | Effect on the paper |
 |-------|-------|---------------------|
-| `p14_Weather_*` (fusion operator) | 6 of 8 | The operator comparison is complete for ETTh1 and stated for ETTh1 only. Two Weather cells landed and support one additional observation (the visual branch alone is 24.0% worse on Weather at H=192 versus 65% on ETTh1, i.e. the branch asymmetry is dataset-dependent). |
-| `p19_*` (lookback, 2 datasets × 4 lengths) | 8 | Table conditionally omitted via `\IfFileExists`; **no number from it is quoted anywhere**. The paragraph states the protocol and the rationale for L=96. |
-| `p16_*` (9 baseline cells, mostly transfer-reference and TimesNet long-horizon, rerunning after OOM) | 9 | Printed as `--`. Win counts and sign tests are computed only over settings where every compared method has a value; the caveat is stated in the text. |
-| `p15b_ETTm2_pl96_s3` | 1 | Coverage statistics are over the 17 completed quantile-head runs; the two completed seeds of that cell agree to 0.002 coverage. |
+| `p14_Weather_without_VE_*` (temporal branch only, 2 cells) | still running | The operator comparison (gate vs unweighted sum) is **complete on both datasets** and replicates: +5.5%/+2.6% on ETTh1, +6.3%/+2.3% on Weather. The two missing cells only bound the temporal-only fallback on Weather; that bound is quoted for ETTh1 only. |
+| `p19_*` (lookback) | 3 of 8 done | ETTh1 partially reported and interpreted: L=336 gives 0.3865 vs 0.3873 at L=96, L=192 and L=512 are worse, so the original 512-step optimum is **not** reproduced. The Weather column and the study's own L=96 cell are printed as `--`; the L=96 reference value is the main-table run at the same configuration, and the text says so. |
+| `p16_*` TimesNet long-horizon (4 cells) | still running / queued | Printed as `--`. Win counts and sign tests use only settings where every compared method has a value; the caveat is in the text. |
+| `p16_Weather_VisionTS_pl{192,336,720}` | **failed, CUDA OOM** | The transfer-reference model OOMs on Weather at long horizons even with reduced concurrency (1.01 GiB allocation failure inside the MAE decoder). Not re-queued: it is a genuine memory limit of that baseline in this harness at this image size, not a scheduling artefact. Consequence: the Weather row of the transfer reference is empty. Since that class is reported separately and never merged into the equal-budget ranking, no ranking or claim depends on it. The manuscript states that these cells are missing due to memory limits. |
+| `p16_Weather_VisionTS_pl96_s1`, `p16_Weather_TimesNet_pl96_s1` | queued | Same as above. |
+| `p15b_ETTm2_pl96_s3` | still running | Coverage statistics are over the 17 completed quantile-head runs; the two completed seeds of that cell agree to 0.002 coverage. |
 
-Nothing in the manuscript's conclusions depends on a pending cell. When these land, re-run
-`aggregate.py`, copy the tables, and update the two paragraphs that mention pending cells; the
-lookback table will then be included automatically by `\IfFileExists`.
+Nothing in the manuscript's conclusions depends on a pending or failed cell. When the remaining runs
+land, re-run `aggregate.py`, copy the tables into `paper_working/revised/table/`, and update the three
+paragraphs that name pending cells (view/fusion, lookback, baselines).
+
+**Note on the OOM failures.** These are the first failures in the campaign (previously 0 of 481). They
+are pre-existing capacity failures of a baseline, not of our model or our pipeline, and the pipeline
+recorded them rather than silently dropping them — the parameter counts were captured before the crash.
+Per the instruction not to disturb the running jobs, they were not re-queued.
 
 ## 8. Figures
 

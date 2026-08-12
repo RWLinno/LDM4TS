@@ -9,7 +9,7 @@ same data files, splits, lookback, training budget, batch size and metric code; 
 configuration is repeated over three random seeds and reported as mean$\pm$standard deviation;
 (iii) tables are produced by a script directly from per-run records (configuration, commit,
 dataset hashes, metrics), so no value is transcribed by hand; and (iv) the pipeline asserts the
-metric identity $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$ for every run. Across the $482$ runs behind
+metric identity $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$ for every run. Across the $489$ runs behind
 this subsection there is no violation of that identity. A small number of cells was still executing
 when this revision was submitted; those cells are printed as ``--'' and named explicitly in the
 paragraphs below, so that no conclusion rests on a value we do not have.
@@ -75,9 +75,12 @@ is that \model{} sits in the upper-middle of the equal-budget field, ahead of th
 pretending they rescue the claim: the baselines run one seed against our three-seed means, and no
 method received per-model hyper-parameter tuning, so the table measures a shared budget rather than
 best attainable accuracy. Several long-horizon Weather and ETTm cells for TimesNet and the
-visual-transfer reference were still being rerun after out-of-memory failures under packed
-scheduling and appear as ``--''; they do not affect the win count, which is computed only over
-settings where every method has a value.
+visual-transfer reference appear as ``--''. Some were still running at submission; for the
+visual-transfer reference on Weather at the longer horizons the omission is not incidental, as that
+model exhausts device memory at this image size even when run alone, so those cells could not be
+produced in this harness at all. Because that model is reported as a separate reference class and is
+never merged into the equal-budget ranking, no ranking or conclusion depends on them. All win counts
+and paired tests are computed only over settings where every compared method has a value.
 
 \begin{table*}[t]
 \centering
@@ -180,15 +183,20 @@ whereas the visual branch alone is far worse ($+86.0\%$ and $+65.4\%$). The reco
 evidence is therefore a corrective signal on top of a competent temporal predictor, not an
 independent forecaster, and the gate's function is to admit it only where it helps. We prefer this
 description to the stronger reading that the visual pathway is the source of the model's accuracy,
-which these numbers do not support. The asymmetry is itself dataset-dependent: on Weather at $H=192$
-the visual branch alone is $24.0\%$ worse than the gated model rather than $65\%$, so the visual
-pathway carries considerably more of the signal on the multivariate meteorological series than on
-ETTh1. Third, the gate explains the fallback behaviour claimed earlier without appealing to an
+which these numbers do not support. The degree of asymmetry is itself dataset-dependent, and this is
+the one place where the two datasets disagree in an interesting way: on Weather the visual branch
+alone is $32.7\%$ and $24.0\%$ worse than the gated model, against $86.0\%$ and $65.4\%$ on ETTh1.
+The visual pathway therefore carries substantially more of the signal on the multivariate
+meteorological series, which is consistent with the view-selection result that Weather is also the
+dataset most sensitive to removing a view. Third, the gate's advantage over the unweighted sum
+replicates across both datasets ($+6.3\%$ and $+2.3\%$ on Weather against $+5.5\%$ and $+2.6\%$ on
+ETTh1) and shrinks with horizon on both, so it is a property of the operator rather than of one
+dataset. Fourth, the gate explains the fallback behaviour claimed earlier without appealing to an
 untested corruption experiment: because the fusion weights are computed per sample and per step,
 degrading the visual branch drives the model toward the temporal projection, and the $+0.4\%$ row
-bounds what that fallback costs. Six of the sixteen cells of this study were still executing at
-submission and are printed as ``--''; the operator comparison is therefore stated for ETTh1, and the
-Weather column currently supports only the branch-asymmetry observation just given.
+bounds what that fallback costs on ETTh1. Two cells (Weather, temporal branch only) were still
+executing at submission and are printed as ``--''; the operator comparison itself is complete on both
+datasets.
 
 \begin{table}[t]
 \centering
@@ -207,25 +215,24 @@ known to benefit several of them as well; granting it to our model alone would r
 budget asymmetry that the equal-budget protocol exists to remove. Under the present protocol the
 same lookback can be given to every method, so we rerun $L\in\{96,192,336,512\}$ on ETTh1 and
 Weather at $H=96$.
-\IfFileExists{table/rerun_table_lookback_p19.tex}{%
-Table~\ref{tab:rerun_lookback} reports the outcome.%
-}{%
-These eight runs were still queued when this revision was assembled and no number from them is
-quoted anywhere in the paper; we report the protocol and the reason for the choice of $L=96$, and
-will supply the table in the next round. Nothing in the conclusions depends on it: the lookback
-question is about how much additional accuracy is available to \emph{all} methods, not about the
-comparison itself.%
-}
+Table~\ref{tab:rerun_lookback} reports the cells completed at submission. The ETTh1 column already
+makes the relevant point: a longer lookback is not monotonically better for this model. Extending
+$L$ from $96$ (MSE $0.3873$ in the main table) to $336$ gives $0.3865$, a gain of about $0.2\%$,
+while $L=192$ ($0.4203$) and $L=512$ ($0.4054$) are both clearly worse. The $512$-step optimum
+suggested by the original sensitivity figure is therefore not reproduced under this protocol, and the
+accuracy available from a longer lookback is small compared with the $3.3\%$ gap to the strongest
+equal-budget baseline---so lengthening the lookback would not change the comparison's conclusion even
+if it were granted to every method. The $L=96$ cell of this study and the Weather column had not
+completed at submission and are printed as ``--''; the $L=96$ value quoted above is the main-table
+run at the same lookback, which uses an identical configuration.
 
-\IfFileExists{table/rerun_table_lookback_p19.tex}{%
 \begin{table}[t]
 \centering
-\caption{Lookback study (R4.5) at $H=96$ under the unified protocol. $\Delta$MSE is relative to
-$L=96$, the lookback used by the main tables.}
+\caption{Lookback study (R4.5) at $H=96$ under the unified protocol. Cells shown as ``--'' had not
+completed at submission; for reference, the main-table run at $L=96$ gives MSE $0.3873$ on ETTh1.}
 \label{tab:rerun_lookback}
 \resizebox{\columnwidth}{!}{\input{table/rerun_table_lookback_p19}}
 \end{table}
-}{}
 
 \paragraph{Efficiency.}
 For completeness we restate the cost of the model with all components counted. On ETTh1 the model

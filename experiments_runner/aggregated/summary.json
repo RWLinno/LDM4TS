@@ -2166,12 +2166,72 @@
   {
     "phase": "p14",
     "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "full",
+    "n_seeds": 1,
+    "mse_mean": 0.1652,
+    "mse_std": 0.0,
+    "mae_mean": 0.2139,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p14",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "simple_add",
+    "n_seeds": 1,
+    "mse_mean": 0.1756,
+    "mse_std": 0.0,
+    "mae_mean": 0.2202,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p14",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "without_TE",
+    "n_seeds": 1,
+    "mse_mean": 0.2193,
+    "mse_std": 0.0,
+    "mae_mean": 0.265,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p14",
+    "dataset": "Weather",
     "pred_len": 192,
     "variant": "full",
     "n_seeds": 1,
     "mse_mean": 0.2186,
     "mse_std": 0.0,
     "mae_mean": 0.2628,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p14",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "simple_add",
+    "n_seeds": 1,
+    "mse_mean": 0.2237,
+    "mse_std": 0.0,
+    "mae_mean": 0.2639,
     "mae_std": 0.0,
     "seeds": [
       1
@@ -4353,6 +4413,51 @@
     "mse_mean": 0.3583,
     "mse_std": 0.0,
     "mae_mean": 0.3493,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p19",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "sl192",
+    "n_seeds": 1,
+    "mse_mean": 0.4203,
+    "mse_std": 0.0,
+    "mae_mean": 0.4228,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p19",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "sl336",
+    "n_seeds": 1,
+    "mse_mean": 0.3865,
+    "mse_std": 0.0,
+    "mae_mean": 0.4115,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p19",
+    "dataset": "ETTh1",
+    "pred_len": 96,
+    "variant": "sl512",
+    "n_seeds": 1,
+    "mse_mean": 0.4054,
+    "mse_std": 0.0,
+    "mae_mean": 0.4214,
     "mae_std": 0.0,
     "seeds": [
       1
