@@ -306,9 +306,13 @@ what lets a heterogeneous, unevenly reliable set of views be combined safely, an
 full configuration is robust to the view-level variation documented above. It also bounds the
 fallback behaviour without requiring a corruption experiment---because the weights are computed per
 sample, suppressing the visual branch drives the model toward the temporal projection, whose cost is
-the temporal-only row ($+0.4\%$ and $+0.5\%$ on ETTh1). All $16$ cells of this study completed. Each
-cell is a single training run, so we rely on the large effects above ($2$--$86\%$) rather than on the
-sub-percent differences, which are not separable from the run-to-run variability measured elsewhere.
+the temporal-only row: $+0.4\%$ and $+0.5\%$ on ETTh1, and $+7.8\%$ and $+0.9\%$ on Weather. The
+Weather short-horizon figure is the one cell where that fallback is not cheap, which is consistent
+with the finding above that the visual pathway carries more of the signal on that dataset; we
+therefore describe the fallback as bounded rather than as free. All $16$ cells of this study
+completed. Each cell is a single training run, so we rely on the large effects above
+($2$--$86\%$) rather than on the sub-percent differences, which are not separable from the
+run-to-run variability measured elsewhere.
 
 \begin{table}[t]
 \centering
