@@ -1,0 +1,39 @@
+identity:
+  experiment_id: p16_ETTm1_VisionTS_pl336_s1
+  purpose: P1.6 baseline VisionTS same-protocol
+  linked_reviewer_items: R7.10,R5.2
+  code_commit: 9b7f98d092975e10197e134a8c0b9f29f246681d
+  command: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name long_term_forecast --is_training 1 --model_id ETTm1_96_336_s1_full_blVisionTS --model VisionTS --data ETTm1 --root_path ./dataset/ETT-small/ --data_path ETTm1.csv --features M --seq_len 96 --label_len 48 --pred_len 336 --enc_in 7 --dec_in 7 --c_out 7 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 1 --itr 1 --des IF --output_type full --inference_steps 20 --seed 1
+  start_time: 2026-08-12T03:09:35.917849
+  end_time: 2026-08-12T05:23:59.348824
+  elapsed_seconds: 8063.4
+  completion_status: completed
+environment:
+  os: unknown
+  python: 3.9.25
+  torch: 2.3.1+cu121
+  cuda_available: True
+  cuda: 12.1
+  gpu: NVIDIA A800-SXM4-80GB
+  gpu_count: 1
+  visible_devices: 0
+data:
+  file_hashes:
+    ./dataset/ETT-small/ETTm1.csv: 6ce1759b1a18e3328421d5d75fadcb316c449fcd7cec32820c8dafda71986c9e
+model_and_optimization:
+  seed: 1
+outputs:
+  stdout_stderr_log: /Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/experiments_runner/runs/p16_ETTm1_VisionTS_pl336_s1/stdout.log
+  metrics_json: /Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/experiments_runner/runs/p16_ETTm1_VisionTS_pl336_s1/metrics.json
+verification:
+  metrics:
+    mse: 0.3932951092720032
+    mae: 0.4056429862976074
+    sqrt_mse: 0.6271324495447538
+    mae_le_sqrt_mse: True
+    final_train_loss: 0.354707
+    final_vali_loss: 0.6565825
+    trainable_params: 55808
+    total_params: 111907840
+  mae_le_sqrt_mse: True
+  approved_for_manuscript: False

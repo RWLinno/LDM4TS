@@ -1,0 +1,39 @@
+identity:
+  experiment_id: p11_ILI_pl36_s3
+  purpose: P1.1 main table multi-seed
+  linked_reviewer_items: R1.12,R5.3,R7.9
+  code_commit: 0ec98d413b0a990afea9d2318083f7ca0627bebc
+  command: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name long_term_forecast --is_training 1 --model_id ILI_36_36_s3_full --model LDM4TS --data custom --root_path ./dataset/illness/ --data_path national_illness.csv --features M --seq_len 36 --label_len 18 --pred_len 36 --enc_in 7 --dec_in 7 --c_out 7 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 4 --itr 1 --des IF --output_type full --inference_steps 20 --seed 3
+  start_time: 2026-08-06T19:31:51.951862
+  end_time: 2026-08-06T19:33:54.210581
+  elapsed_seconds: 122.3
+  completion_status: completed
+environment:
+  os: unknown
+  python: 3.9.25
+  torch: 2.3.1+cu121
+  cuda_available: True
+  cuda: 12.1
+  gpu: NVIDIA A800-SXM4-80GB
+  gpu_count: 1
+  visible_devices: 0
+data:
+  file_hashes:
+    ./dataset/illness/national_illness.csv: 93601f64d2566dc796ca4305adad8b8560c2db1a1ff04543c3bd813a7263570a
+model_and_optimization:
+  seed: 3
+outputs:
+  stdout_stderr_log: /Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/experiments_runner/runs/p11_ILI_pl36_s3/stdout.log
+  metrics_json: /Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/experiments_runner/runs/p11_ILI_pl36_s3/metrics.json
+verification:
+  metrics:
+    mse: 2.2694320678710938
+    mae: 0.9274155497550964
+    sqrt_mse: 1.5064634306451299
+    mae_le_sqrt_mse: True
+    final_train_loss: 0.5771465
+    final_vali_loss: 0.232033
+    trainable_params: 5883889
+    total_params: 199019992
+  mae_le_sqrt_mse: True
+  approved_for_manuscript: False

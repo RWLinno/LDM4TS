@@ -1,0 +1,292 @@
+{
+  "updated": "2026-08-13T00:03:07.189725",
+  "jobs": {
+    "p13_ETTh1_full_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p13_ETTh1_full_pl192_s2": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p13_ETTh1_full_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p13_ETTh1_full_pl96_s2": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p13_ETTh1_without_gaf_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p13_ETTh1_without_gaf_pl192_s2": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p13_ETTh1_without_gaf_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p13_ETTh1_without_gaf_pl96_s2": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p13_ETTh1_without_rp_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p13_ETTh1_without_rp_pl192_s2": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p13_ETTh1_without_rp_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p13_ETTh1_without_rp_pl96_s2": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p13_ETTh1_without_seg_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p13_ETTh1_without_seg_pl192_s2": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p13_ETTh1_without_seg_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p13_ETTh1_without_seg_pl96_s2": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p13_Weather_full_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p13_Weather_full_pl192_s2": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p13_Weather_full_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p13_Weather_full_pl96_s2": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p13_Weather_without_gaf_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p13_Weather_without_gaf_pl192_s2": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p13_Weather_without_gaf_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p13_Weather_without_gaf_pl96_s2": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p13_Weather_without_rp_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p13_Weather_without_rp_pl192_s2": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p13_Weather_without_rp_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p13_Weather_without_rp_pl96_s2": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p13_Weather_without_seg_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p13_Weather_without_seg_pl192_s2": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p13_Weather_without_seg_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p13_Weather_without_seg_pl96_s2": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p14_ETTh1_full_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p14_ETTh1_full_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p14_ETTh1_simple_add_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p14_ETTh1_simple_add_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p14_ETTh1_without_TE_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p14_ETTh1_without_TE_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p14_ETTh1_without_VE_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p14_ETTh1_without_VE_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p14_Weather_full_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p14_Weather_full_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p14_Weather_simple_add_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p14_Weather_simple_add_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p14_Weather_without_TE_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p14_Weather_without_TE_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p14_Weather_without_VE_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p14_Weather_without_VE_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p16_ETTh2_TimesNet_pl720_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p16_ETTh2_VisionTS_pl336_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p16_ETTh2_VisionTS_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p16_ETTm1_VisionTS_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p16_ETTm1_VisionTS_pl336_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p16_ETTm2_VisionTS_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p16_ETTm2_VisionTS_pl336_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p16_ETTm2_VisionTS_pl720_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p16_Weather_PatchTST_pl336_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p16_Weather_TimesNet_pl192_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p16_Weather_TimesNet_pl336_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p16_Weather_TimesNet_pl720_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p16_Weather_VisionTS_pl192_s1": {
+      "state": "running",
+      "gpu": "0",
+      "start": "2026-08-13T00:03:07.162623"
+    },
+    "p16_Weather_VisionTS_pl336_s1": {
+      "state": "running",
+      "gpu": "0",
+      "start": "2026-08-13T00:03:07.163316"
+    },
+    "p16_Weather_VisionTS_pl720_s1": {
+      "state": "running",
+      "gpu": "1",
+      "start": "2026-08-13T00:03:07.164151"
+    },
+    "p19_ETTh1_sl192_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p19_ETTh1_sl336_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p19_ETTh1_sl512_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p19_ETTh1_sl96_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p19_Weather_sl192_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    },
+    "p19_Weather_sl336_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p19_Weather_sl512_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "0"
+    },
+    "p19_Weather_sl96_pl96_s1": {
+      "state": "skipped(done)",
+      "gpu": "1"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "final_train_loss": 0.3151811,
+  "final_vali_loss": 0.7143244,
+  "trainable_params": 7496543,
+  "total_params": 200632646
+}

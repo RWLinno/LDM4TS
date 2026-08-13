@@ -1,0 +1,10 @@
+{
+  "mse": 0.08926980197429657,
+  "mae": 0.20891182124614716,
+  "sqrt_mse": 0.29878052475738204,
+  "mae_le_sqrt_mse": true,
+  "final_train_loss": 0.1011898,
+  "final_vali_loss": 0.1392716,
+  "trainable_params": 7661120,
+  "total_params": 200797223
+}

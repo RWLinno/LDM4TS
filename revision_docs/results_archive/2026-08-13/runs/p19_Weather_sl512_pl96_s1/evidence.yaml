@@ -1,0 +1,39 @@
+identity:
+  experiment_id: p19_Weather_sl512_pl96_s1
+  purpose: P1.9 lookback 512
+  linked_reviewer_items: R4.5
+  code_commit: 2aa8dd827d67fd422f1e71cf55239dd98abf4e9f
+  command: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name long_term_forecast --is_training 1 --model_id Weather_512_96_s1_full_sl512 --model LDM4TS --data custom --root_path ./dataset/weather/ --data_path weather.csv --features M --seq_len 512 --label_len 256 --pred_len 96 --enc_in 21 --dec_in 21 --c_out 21 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 4 --itr 1 --des IF --output_type full --inference_steps 20 --seed 1 --periodicity 24
+  start_time: 2026-08-12T20:41:38.437232
+  end_time: 2026-08-12T21:40:27.389135
+  elapsed_seconds: 3529.0
+  completion_status: completed
+environment:
+  os: unknown
+  python: 3.9.25
+  torch: 2.3.1+cu121
+  cuda_available: True
+  cuda: 12.1
+  gpu: NVIDIA A800-SXM4-80GB
+  gpu_count: 1
+  visible_devices: 0
+data:
+  file_hashes:
+    ./dataset/weather/weather.csv: 34ee981d07313e51da2a50bb600072c8ae4a69cb4b0651f4cb93a069d7a2ba63
+model_and_optimization:
+  seed: 1
+outputs:
+  stdout_stderr_log: /Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/experiments_runner/runs/p19_Weather_sl512_pl96_s1/stdout.log
+  metrics_json: /Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/experiments_runner/runs/p19_Weather_sl512_pl96_s1/metrics.json
+verification:
+  metrics:
+    mse: 0.14802907407283783
+    mae: 0.19976305961608887
+    sqrt_mse: 0.38474546660466036
+    mae_le_sqrt_mse: True
+    final_train_loss: 0.3080319
+    final_vali_loss: 0.4430321
+    trainable_params: 157973867
+    total_params: 351109970
+  mae_le_sqrt_mse: True
+  approved_for_manuscript: False

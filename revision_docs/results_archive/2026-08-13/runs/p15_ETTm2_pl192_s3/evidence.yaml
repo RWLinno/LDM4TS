@@ -1,0 +1,50 @@
+identity:
+  experiment_id: p15_ETTm2_pl192_s3
+  purpose: P1.5 probabilistic
+  linked_reviewer_items: R3.2,R3.3,R7.11
+  code_commit: 17b5e49f0aa24cba2b82bf81a457ae048b28fdcd
+  command: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name probabilistic_forecast --is_training 1 --model_id ETTm2_96_192_s3_full_prob --model LDM4TS_prob --data ETTm2 --root_path ./dataset/ETT-small/ --data_path ETTm2.csv --features M --seq_len 96 --label_len 48 --pred_len 192 --enc_in 7 --dec_in 7 --c_out 7 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 4 --itr 1 --des IF --output_type full --inference_steps 20 --seed 3 --num_samples 100
+  start_time: 2026-08-11T00:34:03.488715
+  end_time: 2026-08-11T05:00:09.495139
+  elapsed_seconds: 15966.0
+  completion_status: completed
+environment:
+  os: unknown
+  python: 3.9.25
+  torch: 2.3.1+cu121
+  cuda_available: True
+  cuda: 12.1
+  gpu: NVIDIA A800-SXM4-80GB
+  gpu_count: 1
+  visible_devices: 1
+data:
+  file_hashes:
+    ./dataset/ETT-small/ETTm2.csv: db973ca252c6410a30d0469b13d696cf919648d0f3fd588c60f03fdbdbadd1fd
+model_and_optimization:
+  seed: 3
+outputs:
+  stdout_stderr_log: /Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/experiments_runner/runs/p15_ETTm2_pl192_s3/stdout.log
+  metrics_json: /Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/experiments_runner/runs/p15_ETTm2_pl192_s3/metrics.json
+verification:
+  metrics:
+    final_train_loss: 0.2901847
+    final_vali_loss: 0.1807214
+    mse: 0.2494
+    mae: 0.3105
+    sqrt_mse: 0.4993996395673509
+    mae_le_sqrt_mse: True
+    crps: 0.024
+    qice: 0.1689
+    picp_90: 0.0404
+    mpiw_90: 0.034
+    nll: 301421.3053
+    reliability:
+      0.1: 0.5089602065518108
+      0.25: 0.5158315125125754
+      0.5: 0.5244673116825955
+      0.75: 0.533856066084004
+      0.9: 0.5410961864939637
+    trainable_params: 7573151
+    total_params: 200709254
+  mae_le_sqrt_mse: True
+  approved_for_manuscript: False

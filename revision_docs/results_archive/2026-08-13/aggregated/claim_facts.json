@@ -1,0 +1,296 @@
+{
+  "total_runs": 497,
+  "groups": 292,
+  "sampling_picp90": {
+    "n": 16,
+    "min": 0.0206,
+    "max": 0.1088,
+    "mean": 0.0619
+  },
+  "sampling_mpiw90": {
+    "n": 16,
+    "min": 0.0216,
+    "max": 0.0996,
+    "mean": 0.0579
+  },
+  "quantile_picp90": {
+    "n": 17,
+    "min": 0.6975,
+    "max": 0.8729,
+    "mean": 0.812
+  },
+  "quantile_mpiw90": {
+    "n": 17,
+    "min": 0.9475,
+    "max": 1.9076,
+    "mean": 1.3539
+  },
+  "sampling_mse": {
+    "n": 16,
+    "min": 0.1784,
+    "max": 0.4498,
+    "mean": 0.3162
+  },
+  "quantile_mse": {
+    "n": 17,
+    "min": 0.1805,
+    "max": 0.4886,
+    "mean": 0.3414
+  },
+  "p13_view_deltas": {
+    "without_gaf": [
+      {
+        "dataset": "ETTh1",
+        "H": 96,
+        "delta_pct": 2.59
+      },
+      {
+        "dataset": "ETTh1",
+        "H": 192,
+        "delta_pct": -0.07
+      },
+      {
+        "dataset": "Weather",
+        "H": 96,
+        "delta_pct": 3.24
+      },
+      {
+        "dataset": "Weather",
+        "H": 192,
+        "delta_pct": -0.96
+      }
+    ],
+    "without_rp": [
+      {
+        "dataset": "ETTh1",
+        "H": 96,
+        "delta_pct": 2.54
+      },
+      {
+        "dataset": "ETTh1",
+        "H": 192,
+        "delta_pct": 2.99
+      },
+      {
+        "dataset": "Weather",
+        "H": 96,
+        "delta_pct": 7.31
+      },
+      {
+        "dataset": "Weather",
+        "H": 192,
+        "delta_pct": -1.97
+      }
+    ],
+    "without_seg": [
+      {
+        "dataset": "ETTh1",
+        "H": 96,
+        "delta_pct": 0.65
+      },
+      {
+        "dataset": "ETTh1",
+        "H": 192,
+        "delta_pct": -0.83
+      },
+      {
+        "dataset": "Weather",
+        "H": 96,
+        "delta_pct": 4.14
+      },
+      {
+        "dataset": "Weather",
+        "H": 192,
+        "delta_pct": 0.18
+      }
+    ]
+  },
+  "p14_fusion_deltas": {
+    "simple_add": [
+      {
+        "dataset": "ETTh1",
+        "H": 96,
+        "delta_pct": 5.46
+      },
+      {
+        "dataset": "ETTh1",
+        "H": 192,
+        "delta_pct": 2.58
+      },
+      {
+        "dataset": "Weather",
+        "H": 96,
+        "delta_pct": 6.3
+      },
+      {
+        "dataset": "Weather",
+        "H": 192,
+        "delta_pct": 2.33
+      }
+    ],
+    "without_TE": [
+      {
+        "dataset": "ETTh1",
+        "H": 96,
+        "delta_pct": 85.96
+      },
+      {
+        "dataset": "ETTh1",
+        "H": 192,
+        "delta_pct": 65.36
+      },
+      {
+        "dataset": "Weather",
+        "H": 96,
+        "delta_pct": 32.75
+      },
+      {
+        "dataset": "Weather",
+        "H": 192,
+        "delta_pct": 23.97
+      }
+    ],
+    "without_VE": [
+      {
+        "dataset": "ETTh1",
+        "H": 96,
+        "delta_pct": 0.44
+      },
+      {
+        "dataset": "ETTh1",
+        "H": 192,
+        "delta_pct": 0.47
+      },
+      {
+        "dataset": "Weather",
+        "H": 96,
+        "delta_pct": 7.81
+      },
+      {
+        "dataset": "Weather",
+        "H": 192,
+        "delta_pct": 0.87
+      }
+    ]
+  },
+  "p19_lookback": [
+    {
+      "dataset": "ETTh1",
+      "L": 192,
+      "mse": 0.4203,
+      "mae": 0.4228
+    },
+    {
+      "dataset": "ETTh1",
+      "L": 336,
+      "mse": 0.3865,
+      "mae": 0.4115
+    },
+    {
+      "dataset": "ETTh1",
+      "L": 512,
+      "mse": 0.4054,
+      "mae": 0.4214
+    },
+    {
+      "dataset": "ETTh1",
+      "L": 96,
+      "mse": 0.3825,
+      "mae": 0.4065
+    },
+    {
+      "dataset": "Weather",
+      "L": 192,
+      "mse": 0.153,
+      "mae": 0.2006
+    },
+    {
+      "dataset": "Weather",
+      "L": 336,
+      "mse": 0.1522,
+      "mae": 0.2034
+    },
+    {
+      "dataset": "Weather",
+      "L": 512,
+      "mse": 0.148,
+      "mae": 0.1998
+    },
+    {
+      "dataset": "Weather",
+      "L": 96,
+      "mse": 0.1665,
+      "mae": 0.2154
+    }
+  ],
+  "paired_sign_tests_vs_baselines": {
+    "DLinear": {
+      "ours_better": 14,
+      "ours_worse": 6,
+      "n": 20,
+      "sign_test_p": 0.115
+    },
+    "PatchTST": {
+      "ours_better": 7,
+      "ours_worse": 13,
+      "n": 20,
+      "sign_test_p": 0.263
+    },
+    "TimeMixer": {
+      "ours_better": 19,
+      "ours_worse": 1,
+      "n": 20,
+      "sign_test_p": 4.01e-05
+    },
+    "TimeXer": {
+      "ours_better": 2,
+      "ours_worse": 18,
+      "n": 20,
+      "sign_test_p": 0.000402
+    },
+    "TimesNet": {
+      "ours_better": 16,
+      "ours_worse": 0,
+      "n": 16,
+      "sign_test_p": 3.05e-05
+    },
+    "VisionTS": {
+      "ours_better": 3,
+      "ours_worse": 13,
+      "n": 16,
+      "sign_test_p": 0.0213
+    },
+    "iTransformer": {
+      "ours_better": 15,
+      "ours_worse": 5,
+      "n": 20,
+      "sign_test_p": 0.0414
+    }
+  },
+  "seed_std_summary": {
+    "max_mse_std": 0.0325,
+    "n_multiseed_groups": 112
+  },
+  "runs_per_phase": {
+    "p01": 8,
+    "p03": 8,
+    "p04": 8,
+    "p11": 108,
+    "p12": 144,
+    "p13": 32,
+    "p14": 16,
+    "p15": 16,
+    "p15b": 17,
+    "p16": 132,
+    "p19": 8
+  },
+  "invariant_violations": 0,
+  "pending_cells": [
+    "p15b_ETTm2_pl96_s3",
+    "p16_ETTm1_TimesNet_pl720_s1",
+    "p16_ETTm2_TimesNet_pl336_s1",
+    "p16_ETTm2_TimesNet_pl720_s1",
+    "p16_Weather_VisionTS_pl96_s1",
+    "p16_Weather_TimesNet_pl96_s1"
+  ]
+}

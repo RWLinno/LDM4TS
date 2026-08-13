@@ -1,0 +1,165 @@
+{
+  "utc_date": "2026-08-13",
+  "git_commit": "ee32e3a652c627d5d0cf78bec163a64b531058e5",
+  "git_branch": "IF",
+  "runs_dirs": 508,
+  "metrics_json_copied": 502,
+  "evidence_yaml_copied": 502,
+  "phases": {
+    "p01": {
+      "dirs": 8,
+      "with_mse": 8
+    },
+    "p03": {
+      "dirs": 8,
+      "with_mse": 8
+    },
+    "p04": {
+      "dirs": 8,
+      "with_mse": 8
+    },
+    "p11": {
+      "dirs": 108,
+      "with_mse": 108
+    },
+    "p12": {
+      "dirs": 144,
+      "with_mse": 144
+    },
+    "p13": {
+      "dirs": 32,
+      "with_mse": 32
+    },
+    "p14": {
+      "dirs": 16,
+      "with_mse": 16
+    },
+    "p15": {
+      "dirs": 18,
+      "with_mse": 16
+    },
+    "p15b": {
+      "dirs": 18,
+      "with_mse": 17
+    },
+    "p16": {
+      "dirs": 140,
+      "with_mse": 132
+    },
+    "p19": {
+      "dirs": 8,
+      "with_mse": 8
+    }
+  },
+  "aggregated_files": [
+    "claim_facts.json",
+    "pending_cells.json",
+    "summary.csv",
+    "summary.json",
+    "table_baselines_p16.tex",
+    "table_fewshot_p12.tex",
+    "table_fusion_p14.tex",
+    "table_lookback_p19.tex",
+    "table_main_p11.tex",
+    "table_prob_p15.tex",
+    "table_tc_p04.tex",
+    "table_vae_p03.tex",
+    "table_views_p13.tex"
+  ],
+  "queues": {
+    "queue_oom_retry.jsonl": 15,
+    "queue_p01.jsonl": 8,
+    "queue_p03.jsonl": 8,
+    "queue_p04.jsonl": 8,
+    "queue_p11.jsonl": 108,
+    "queue_p12.jsonl": 144,
+    "queue_p13.jsonl": 32,
+    "queue_p14.jsonl": 16,
+    "queue_p15.jsonl": 18,
+    "queue_p15b.jsonl": 18,
+    "queue_p16.jsonl": 140,
+    "queue_p19.jsonl": 8,
+    "queue_remaining.jsonl": 71,
+    "queue_retry.jsonl": 30
+  },
+  "dataset_sha256": {
+    "./dataset/ETT-small/ETTh1.csv": [
+      "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066"
+    ],
+    "./dataset/ETT-small/ETTh2.csv": [
+      "a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b"
+    ],
+    "./dataset/ETT-small/ETTm1.csv": [
+      "6ce1759b1a18e3328421d5d75fadcb316c449fcd7cec32820c8dafda71986c9e"
+    ],
+    "./dataset/ETT-small/ETTm2.csv": [
+      "db973ca252c6410a30d0469b13d696cf919648d0f3fd588c60f03fdbdbadd1fd"
+    ],
+    "./dataset/electricity/electricity.csv": [
+      "7e45845d54c5219bad0ae6bc1b5316cf8ff9cead5d33fa998a5a51c2e4a497ad"
+    ],
+    "./dataset/exchange_rate/exchange_rate.csv": [
+      "48b4d9d3d508f5104162e85b9a6042e3557fde11aa9f2944eba8c0d0efc89842"
+    ],
+    "./dataset/illness/national_illness.csv": [
+      "93601f64d2566dc796ca4305adad8b8560c2db1a1ff04543c3bd813a7263570a"
+    ],
+    "./dataset/traffic/traffic.csv": [
+      "cb06463d56fa17d87f47027cd9389ceae82a69eddee51cdb61480e120dab0b16"
+    ],
+    "./dataset/weather/weather.csv": [
+      "34ee981d07313e51da2a50bb600072c8ae4a69cb4b0651f4cb93a069d7a2ba63"
+    ]
+  },
+  "code_commits_across_runs": {
+    "0ec98d413b0a990afea9d2318083f7ca0627bebc": 230,
+    "eeace832a48f053001e35e729bcbba65c829378b": 97,
+    "17b5e49f0aa24cba2b82bf81a457ae048b28fdcd": 32,
+    "109ebf04171e1233c64bc02c223ab6d1142a8530": 20,
+    "36c55ee016fce5789de2cfb6ab605c9abd80e366": 19,
+    "a8bb11f8fc1d5b70ab311f253e3cd4671745fcc3": 13,
+    "430241d9a94392499034216797192b3fbb406f85": 10,
+    "a0639bc6b1989b21b535c55df095cb84e5b90dd9": 10,
+    "68fa18879a7c58f73f9de22b15fbbb5c5bcd279d": 9,
+    "4fb9f800fecd8e32e636c0b926c43ce40f3dbcb2": 8,
+    "9b7f98d092975e10197e134a8c0b9f29f246681d": 8,
+    "9f1f7030a5c7a01965c536727146cc00e34a37f7": 7,
+    "833cb11bb829337a1873c547825631165dc66220": 7,
+    "2aa8dd827d67fd422f1e71cf55239dd98abf4e9f": 6,
+    "1f9284e9307535cac81355a794547397006fa43f": 5,
+    "340e46a8a1cde0d362cd8535cbcf0fe972c78492": 5,
+    "69b0d5c87c2511dddc92a5bee3bbd00ad498de72": 3,
+    "a3ebf2bc3d2fd442691441d689c2ab1fa29e21e8": 2,
+    "fabdf5b636c6e2b311a8b99d678ef86ba115ccd4": 2,
+    "27ca94ccb1c47a1d6ff82266c76f35eb94004a79": 2,
+    "bc63cb7a27e6a845ab4d6a55e9d7e4b3bad99f9a": 2,
+    "c7ef60e4be96410e0336248f58b3b316e22c16eb": 1,
+    "8a74c505403aa860a3951362cdbdd470ad9d81e8": 1,
+    "fce9e39a31f3c8c002093ecd2e92b486df2f0c8e": 1,
+    "34630a78a06dfa2f3163f7a2d1a539c00e734043": 1,
+    "c8a1ddb344b2fe7c28ce493a3d02f60e126212ae": 1
+  },
+  "evidence_tree_sha256": "6948d835a4d0c24581a3718cd63df977c418d2c48e24f24504582dfc277af800",
+  "runs_per_phase_with_metrics": {
+    "p01": 8,
+    "p03": 8,
+    "p04": 8,
+    "p11": 108,
+    "p12": 144,
+    "p13": 32,
+    "p14": 16,
+    "p15": 16,
+    "p15b": 17,
+    "p16": 132,
+    "p19": 8
+  },
+  "invariant_violations": 0,
+  "pending_cells": [
+    "p15b_ETTm2_pl96_s3",
+    "p16_ETTm1_TimesNet_pl720_s1",
+    "p16_ETTm2_TimesNet_pl336_s1",
+    "p16_ETTm2_TimesNet_pl720_s1",
+    "p16_Weather_VisionTS_pl96_s1",
+    "p16_Weather_TimesNet_pl96_s1"
+  ]
+}
