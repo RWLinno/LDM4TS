@@ -461,9 +461,11 @@ table, now complete on both datasets, and corrected the claim that $512$ is opti
 we did not run. There is no injected-corruption suite in this revision. What we can offer is the
 adjacent evidence that bears on the same mechanism: setting a view's contribution to zero is the
 strongest possible corruption of it, and the leave-one-view-out study measures exactly that
-($+0.7\%$ to $+7.3\%$ MSE at $H=96$, all four operators on both datasets); and the branch-isolation study bounds the fallback behaviour,
-since the temporal projection alone remains within $0.5\%$ of the full model, so degrading the visual
-path cannot cost more than that if the gate routes around it. Accordingly the manuscript no longer
+($+0.7\%$ to $+7.3\%$ MSE at $H=96$, all three views on both datasets); and the branch-isolation study
+bounds the fallback behaviour, since the temporal projection alone reaches $+0.4\%$ and $+0.5\%$ of the
+gated model on ETTh1 and $+7.8\%$ and $+0.9\%$ on Weather, so a fully suppressed visual path costs at
+most those amounts where the gate routes around it. We note the Weather $H=96$ figure is the one cell
+where that fallback is not cheap, and we do not generalise from the ETTh1 values alone. Accordingly the manuscript no longer
 claims robustness to corrupted or unreliable views as a demonstrated property; it states the fallback
 mechanism and cites these two measurements as its support. A graded corruption sweep is listed as
 future work.}
