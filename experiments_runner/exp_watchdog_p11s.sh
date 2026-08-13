@@ -31,11 +31,11 @@ while true; do
       >> /root/p11s_sched.log 2>&1 < /dev/null &
     sleep 20
   fi
-  # Disk guard: checkpoints are ~769MB each and run_experiment.py deletes each job's own
-  # checkpoint after recording evidence. If free space still falls below 6G something is
-  # leaking, so stop launching new work rather than filling the filesystem.
-  FREE=$(df -BG --output=avail / | tail -n1 | tr -dc '0-9')
-  if [ -n "$FREE" ] && [ "$FREE" -lt 6 ]; then
+  # Disk guard on the filesystem that actually holds the checkpoints (~769MB each).
+  # run_experiment.py deletes each job's own checkpoint after recording evidence; if free
+  # space still falls below 20G something is leaking, so pause rather than fill the disk.
+  FREE=$(df -BG --output=avail checkpoints | tail -n1 | tr -dc '0-9')
+  if [ -n "$FREE" ] && [ "$FREE" -lt 20 ]; then
     log "LOW DISK: ${FREE}G free on / -> pausing (not killing running jobs)"
     sleep 300
   fi
