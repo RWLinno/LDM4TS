@@ -1,8 +1,8 @@
 # ACCEPTANCE_REVIEW.md — will this revision be accepted?
 
 Date: 2026-08-13. Manuscript INFFUS-D-26-03131 (Information Fusion), major revision.
-Assessed against: the final `paper_working/revised` manuscript (42pp), `revision_docs/response_letter.tex`
-(17pp, 60 items), the experimental record (497 usable runs) and `EXPERIMENT_AUDIT.md`.
+Assessed against: the final `paper_working/revised` manuscript (44pp), `revision_docs/response_letter.tex`
+(18pp, 60 items), the experimental record (500 aggregated runs) and `EXPERIMENT_AUDIT.md`.
 
 **This document is for the author only.** It is deliberately adversarial: I have tried to read each
 item as the reviewer who wrote it would, assuming they will re-read their own comment, look for the
