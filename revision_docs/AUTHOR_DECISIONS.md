@@ -78,9 +78,36 @@ by the author and are recorded as done; 3–6 remain open.
 | D7.6 | A5: commit drift across 12 multi-run cells | **OPEN, disclosed** | 26 distinct commits across 502 runs; for p11 ETTh1 an intervening commit changed the SEG normalisation from global to per-sample/per-channel min-max. Per-run commit hashes are preserved in each `evidence.yaml` and the heterogeneity is stated in `appx:provenance`. Author may prefer to re-run those four cells. |
 | D7.7 | A8: `p16_ETTh1_TimesNet_pl720_s1` diverged | **OPEN** | Its reported MSE 0.9974 reflects a validation-selection failure, not TimesNet's capability (epoch-1 test loss 0.5459). We currently report it as measured. Footnoting it would be more generous to a competitor and would slightly weaken our own win count; re-running it is ~3 h. Not decided. |
 
-Note on D7.4 and D7.3: where the honest option and the favourable option coincided I took it and
-recorded it. Where they diverge (D7.7 — footnoting a competitor's diverging run would cost us a win),
-I have left the decision to the author rather than choosing silently.
+## RESOLVED — 2026-08-13, final materials iteration
+
+The coordinator asked me to resolve the open items where a defensible choice exists and to leave only
+genuine author-level tradeoffs. Here is what I chose and why.
+
+| ID | Resolution | Reasoning |
+|----|------------|-----------|
+| **D7.7** TimesNet ETTh1 pl720 diverged | **RESOLVED — excluded and footnoted.** Added to `DEGRADED_RUNS` in `aggregate.py`; the table prints `$\ddagger$` for that cell, the caption explains it, and the evidence-section prose states the symmetry explicitly. | The run diverged (train 0.639→0.285 while vali 1.667→1.943 and test 0.546→1.473), so its reported 0.997 reflects a validation-selection failure, not TimesNet's capability. Excluding it costs us one nominal win (TimesNet now 15/15 rather than 16/16 shared settings), which is the price of applying to a competitor exactly the rule we applied to our own three degraded Traffic runs. Asymmetric hygiene is the single most attackable thing in a fairness table, and R7.10 is where we are strongest — not worth risking for one cell. |
+| **Zero-shot inconsistency** | **RESOLVED — scoped, not regenerated.** The table caption, the surrounding prose, the letter's reproducibility paragraph, and letter items R1.4 and R3.9 now state that this is the one block not regenerated and explain why. | Regenerating it needs a source model trained per transfer pair (~5 h each, 8 pairs) and both GPUs are committed to the gap-fill. The inconsistency was never in the zero-shot numbers themselves — it was that our text implied everything had been regenerated. Scoping removes the inconsistency completely and costs nothing but a sentence. Still worth regenerating in a further round; it is now the single clearly labelled gap. |
+| **D7.3** A2 two configurations | **RESOLVED — keep both, disclosed.** No re-run. The three ablation/lookback studies stay as their own configuration group with their own reference row; `appx:provenance` states the split, and no absolute number crosses the boundary. | Re-running p11/p12/p15/p15b/p16 with the corrected periodicity is ~23 h at 6 slots and the GPUs are busy. Note the direction: the correction would *improve* our numbers (−1.25% ETTh1 pl96, −2.00% Weather pl96), so the tables we report are the conservative ones. A reviewer may still dislike two configurations in one paper — that is a presentational judgement, but the honest options were "disclose" or "spend a day of GPU", and disclosure is defensible on its own. |
+| **D7.5** orphaned cells | **RESOLVED by the coordinator.** All 6 were queued on GPU1 via `queue_gap.jsonl` and are running; `p16_Weather_VisionTS_pl336_s1` completed (MSE 0.2732). Any still unfinished at ship time are marked pending, not implied to exist. | Nothing left for me to decide. Once they land the baseline matrix is complete apart from the deliberate $\ddagger$ exclusion. |
+| **D7.6** commit drift | **RESOLVED — disclosed, not re-run.** Per-run commit hashes stay in each `evidence.yaml`; `appx:provenance` states that the campaign spans more than one revision and that one intervening change altered the SEG view's normalisation from global to per-sample/per-channel min-max. | Re-running the 12 mixed-commit cells is not cheap and the drift does not affect any comparison we make, because every comparison is within a study and the affected cells are in p11 (main table), where we already decline to rank on few-thousandth differences. Traceability is preserved per run, which is what a reviewer would need to audit a contested cell. |
+
+### Still genuinely the author's call
+
+1. **Whether to spend GPU time on a real multi-seed run** (D7.1 remains deferred). The code is fixed
+   and verified; a defensible subset is ETTh1+Weather × 4 horizons × 3 real seeds ≈ 24 runs ≈ 14
+   GPU-hours. This is the only full answer to R1.12/R5.3/R7.9, one of which is marked critical. My
+   recommendation: do it if any GPU time can be found before resubmission.
+2. **Whether to regenerate zero-shot** (~8 source models). Now honestly scoped, so it is no longer a
+   consistency problem — but it remains the one block without regenerated evidence.
+3. **Whether to delete the textual-conditioning channel** (D6.2). Evidence says it earns nothing for a
+   frozen 109.5M-parameter forward pass. Architectural decision, not mine.
+4. **Whether to remove the superseded single-run ablation table** (D6.4). Removing it would edit an
+   original results table, which needs an explicit exception to the standing instruction.
+5. **Whether the remaining claim set suffices for this venue** (D6.3). See `ACCEPTANCE_REVIEW.md`.
+
+Note on method: where the honest option and the favourable option coincided I took it and recorded it
+(the Traffic exclusion improves our Traffic number; scoping zero-shot costs nothing). Where they
+diverged, I took the honest one and said what it cost us (the TimesNet exclusion gives up a win).
 
 Implication of D5.1: this is a METHOD CHANGE (new loss term / head), so it requires
 (a) implementation, (b) re-running the probabilistic suite, and (c) verifying calibration
