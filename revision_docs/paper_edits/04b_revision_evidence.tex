@@ -129,17 +129,65 @@ than three.}
 \end{table*}
 
 \paragraph{What the autoencoder contributes.}
-Table~\ref{tab:rerun_vae} isolates the visual autoencoder. Freezing the pretrained
-image autoencoder is as accurate as fine-tuning it and better than bypassing it or replacing it
-with a small time-series autoencoder trained from scratch. The frozen latent space therefore does
-retain the structure the downstream modules need, and fine-tuning it is unnecessary.
+Table~\ref{tab:rerun_vae} isolates the visual autoencoder by its effect on forecasting accuracy.
+Freezing the pretrained image autoencoder is as accurate as fine-tuning it and better than bypassing
+it or replacing it with a small time-series autoencoder trained from scratch, so fine-tuning it is
+unnecessary.
 
 \begin{table}[t]
 \centering
 \caption{Autoencoder control: frozen pretrained VAE, fine-tuned VAE, a time-series autoencoder,
-and bypassing the VAE.}
+and bypassing the VAE. Forecasting MSE/MAE, one training run per cell.}
 \label{tab:rerun_vae}
 \resizebox{\columnwidth}{!}{\input{table/rerun_table_vae_p03}}
+\end{table}
+
+\paragraph{Does the frozen natural-image latent space actually preserve the views?}
+Forecasting accuracy answers that question only indirectly, so we measure it directly. Table
+\ref{tab:rerun_recon} encodes each view of $256$ held-out test windows with the frozen autoencoder
+exactly as deployed, decodes it, and compares the result with the input, reporting MSE, MAE, the
+fraction of the view's variance explained (EV) and SSIM. Two training-free references make the
+absolute numbers interpretable: bilinear resampling to the autoencoder's own latent resolution and
+back, which is the natural ``dumb'' operator at the same spatial compression, and predicting each
+view's mean, whose error equals the view's variance and therefore fixes $\mathrm{EV}=0$.
+
+The frozen autoencoder reconstructs all three views well and, on five of the six
+view$\times$dataset combinations, far better than the same-compression baseline. The recurrence
+plot survives best (ETTh1 MSE $0.0030$, $\mathrm{EV}=0.949$, SSIM $0.946$; Weather $0.0079$,
+$0.851$, $0.894$), the segmentation view next (ETTh1 $0.0067$, $\mathrm{EV}=0.722$; Weather
+$0.0075$, $\mathrm{EV}=0.882$), and in every case both the error and the structural similarity are
+better than resampling---strikingly so for SEG on ETTh1, where resampling actually does worse than
+predicting the mean ($\mathrm{EV}=-0.443$) because the period-aligned strip has fine vertical
+structure that survives an $8\times$ downsample poorly but survives the learned encoder well. This
+is direct evidence for the design choice the paper makes: a latent space trained on natural images
+does retain the geometry of these time-series views, which is why freezing it costs nothing
+downstream.
+
+The exception is informative rather than convenient, and we state it. The Gramian angular field is
+the view the autoencoder handles least well: on ETTh1 resampling reconstructs it more accurately in
+MSE terms ($0.0035$ versus $0.0129$) and on Weather the two are comparable ($0.0200$ versus
+$0.0191$, $\mathrm{EV}$ $0.202$ versus $0.146$). GAF is a smooth, low-frequency field built from
+pairwise angular sums, so most of its energy sits at exactly the scales that survive naive
+downsampling; the autoencoder's advantage there is structural rather than pointwise, and it shows up
+in SSIM ($0.919$ versus $0.723$ on ETTh1, $0.786$ versus $0.381$ on Weather) rather than in MSE.
+This is consistent with the view study, where GAF is also the view whose removal matters least at
+the longer horizon.
+
+One scope limit applies. The frozen autoencoder is never trained, so this measurement reproduces its
+behaviour in the reported runs exactly. The fine-tuned, time-series-autoencoder and
+direct-projection variants are trained end-to-end and their weights are not retained by the
+pipeline, so their reconstruction error cannot be measured after the fact; for those three the
+forecasting comparison in Table~\ref{tab:rerun_vae} remains the evidence.
+
+\begin{table}[t]
+\centering
+\caption{Reconstruction of the visual views through the frozen pretrained autoencoder
+(R1.2/R5.1/R7.5), on $256$ held-out test windows per dataset. EV is the fraction of each view's
+variance explained; higher EV and SSIM are better, lower MSE/MAE are better. Two training-free
+references are given at the same spatial compression. Inference only; the frozen autoencoder is
+measured exactly as deployed.}
+\label{tab:rerun_recon}
+\resizebox{\columnwidth}{!}{\input{table/rerun_table_vae_recon}}
 \end{table}
 
 \paragraph{What the textual channel contributes.}
