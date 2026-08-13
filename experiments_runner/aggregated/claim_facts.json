@@ -1,6 +1,6 @@
 {
-  "total_runs": 495,
-  "groups": 293,
+  "total_runs": 496,
+  "groups": 294,
   "sampling_picp90": {
     "n": 16,
     "min": 0.0206,
@@ -250,9 +250,9 @@
       "n": 15
     },
     "VisionTS": {
-      "ours_better": 4,
+      "ours_better": 5,
       "ours_worse": 14,
-      "n": 18
+      "n": 19
     },
     "iTransformer": {
       "ours_better": 15,
@@ -306,6 +306,13 @@
       "ssim": 0.5752,
       "n_windows": 256
     },
+    "ETTh1/seg/small_ae": {
+      "mse": 0.12907,
+      "mae": 0.34287,
+      "explained_variance": -4.2525,
+      "ssim": 0.5256,
+      "n_windows": 256
+    },
     "ETTh1/gaf/vae": {
       "mse": 0.01289,
       "mae": 0.10228,
@@ -325,6 +332,13 @@
       "mae": 0.15278,
       "explained_variance": 0.0001,
       "ssim": 0.231,
+      "n_windows": 256
+    },
+    "ETTh1/gaf/small_ae": {
+      "mse": 0.00405,
+      "mae": 0.05173,
+      "explained_variance": 0.8801,
+      "ssim": 0.8432,
       "n_windows": 256
     },
     "ETTh1/rp/vae": {
@@ -348,6 +362,13 @@
       "ssim": 0.0252,
       "n_windows": 256
     },
+    "ETTh1/rp/small_ae": {
+      "mse": 0.00019,
+      "mae": 0.00689,
+      "explained_variance": 0.9968,
+      "ssim": 0.9663,
+      "n_windows": 256
+    },
     "Weather/seg/vae": {
       "mse": 0.00748,
       "mae": 0.06271,
@@ -367,6 +388,13 @@
       "mae": 0.22567,
       "explained_variance": 0.0004,
       "ssim": 0.151,
+      "n_windows": 256
+    },
+    "Weather/seg/small_ae": {
+      "mse": 0.0086,
+      "mae": 0.0658,
+      "explained_variance": 0.8631,
+      "ssim": 0.7834,
       "n_windows": 256
     },
     "Weather/gaf/vae": {
@@ -390,6 +418,13 @@
       "ssim": 0.1253,
       "n_windows": 256
     },
+    "Weather/gaf/small_ae": {
+      "mse": 0.00887,
+      "mae": 0.07218,
+      "explained_variance": 0.6675,
+      "ssim": 0.802,
+      "n_windows": 256
+    },
     "Weather/rp/vae": {
       "mse": 0.00792,
       "mae": 0.03473,
@@ -410,6 +445,13 @@
       "explained_variance": 0.0,
       "ssim": 0.0177,
       "n_windows": 256
+    },
+    "Weather/rp/small_ae": {
+      "mse": 0.00372,
+      "mae": 0.0268,
+      "explained_variance": 0.9302,
+      "ssim": 0.8941,
+      "n_windows": 256
     }
   },
   "runs_per_phase": {
@@ -422,7 +464,7 @@
     "p14": 16,
     "p15": 16,
     "p15b": 17,
-    "p16": 133,
+    "p16": 134,
     "p19": 8
   },
   "invariant_violations": 0,

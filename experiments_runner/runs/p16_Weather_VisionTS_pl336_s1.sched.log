@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p16_Weather_VisionTS_pl336_s1
+[completed] p16_Weather_VisionTS_pl336_s1 | elapsed 28633s | metrics={'mse': 0.27316349744796753, 'mae': 0.2956983745098114, 'sqrt_mse': 0.5226504543650254, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.5477395, 'final_vali_loss': 0.590836, 'trainable_params': 55808, 'total_params': 111907840}

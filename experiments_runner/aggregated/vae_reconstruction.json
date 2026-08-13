@@ -33,6 +33,16 @@
       "n_windows": 256
     },
     {
+      "mse": 0.1290706149302423,
+      "mae": 0.3428740808740258,
+      "explained_variance": -4.252544708795928,
+      "ssim": 0.5255974996834993,
+      "dataset": "ETTh1",
+      "view": "seg",
+      "method": "small_ae",
+      "n_windows": 256
+    },
+    {
       "mse": 0.012893636667286046,
       "mae": 0.1022780614439398,
       "explained_variance": 0.6031180153858124,
@@ -60,6 +70,16 @@
       "dataset": "ETTh1",
       "view": "gaf",
       "method": "mean",
+      "n_windows": 256
+    },
+    {
+      "mse": 0.004046241214382462,
+      "mae": 0.05173101578839123,
+      "explained_variance": 0.8800861973384397,
+      "ssim": 0.8431773539632559,
+      "dataset": "ETTh1",
+      "view": "gaf",
+      "method": "small_ae",
       "n_windows": 256
     },
     {
@@ -93,6 +113,16 @@
       "n_windows": 256
     },
     {
+      "mse": 0.00019485475786495954,
+      "mae": 0.006887766532599926,
+      "explained_variance": 0.9967553046909908,
+      "ssim": 0.9663331508636475,
+      "dataset": "ETTh1",
+      "view": "rp",
+      "method": "small_ae",
+      "n_windows": 256
+    },
+    {
       "mse": 0.007480140986444894,
       "mae": 0.06271496141562238,
       "explained_variance": 0.8820376398143501,
@@ -120,6 +150,16 @@
       "dataset": "Weather",
       "view": "seg",
       "method": "mean",
+      "n_windows": 256
+    },
+    {
+      "mse": 0.008601351244578836,
+      "mae": 0.06579891161527485,
+      "explained_variance": 0.863108918738942,
+      "ssim": 0.7834269925951958,
+      "dataset": "Weather",
+      "view": "seg",
+      "method": "small_ae",
       "n_windows": 256
     },
     {
@@ -153,6 +193,16 @@
       "n_windows": 256
     },
     {
+      "mse": 0.008868824414093979,
+      "mae": 0.07218112656846642,
+      "explained_variance": 0.6674878626892096,
+      "ssim": 0.8020155671983957,
+      "dataset": "Weather",
+      "view": "gaf",
+      "method": "small_ae",
+      "n_windows": 256
+    },
+    {
       "mse": 0.00791816487617325,
       "mae": 0.034728728234767914,
       "explained_variance": 0.8509950707549173,
@@ -180,6 +230,16 @@
       "dataset": "Weather",
       "view": "rp",
       "method": "mean",
+      "n_windows": 256
+    },
+    {
+      "mse": 0.003723605565028265,
+      "mae": 0.026803811895661056,
+      "explained_variance": 0.9302379417940394,
+      "ssim": 0.8940500430762768,
+      "dataset": "Weather",
+      "view": "rp",
+      "method": "small_ae",
       "n_windows": 256
     }
   ]

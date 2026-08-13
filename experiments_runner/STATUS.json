@@ -1,5 +1,5 @@
 {
-  "updated": "2026-08-13T06:35:45.548391",
+  "updated": "2026-08-13T08:00:21.631374",
   "jobs": {
     "p13_ETTh1_full_pl192_s1": {
       "state": "skipped(done)",
@@ -259,9 +259,21 @@
       }
     },
     "p16_Weather_VisionTS_pl336_s1": {
-      "state": "running",
+      "state": "done",
       "gpu": "0",
-      "start": "2026-08-13T00:03:07.163316"
+      "start": "2026-08-13T00:03:07.163316",
+      "elapsed_s": 28634.5,
+      "end": "2026-08-13T08:00:21.624807",
+      "metrics": {
+        "mse": 0.27316349744796753,
+        "mae": 0.2956983745098114,
+        "sqrt_mse": 0.5226504543650254,
+        "mae_le_sqrt_mse": true,
+        "final_train_loss": 0.5477395,
+        "final_vali_loss": 0.590836,
+        "trainable_params": 55808,
+        "total_params": 111907840
+      }
     },
     "p16_Weather_VisionTS_pl720_s1": {
       "state": "done",

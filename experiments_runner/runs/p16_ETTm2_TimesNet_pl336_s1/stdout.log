@@ -1,6 +1,7 @@
 # CMD: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name long_term_forecast --is_training 1 --model_id ETTm2_96_336_s1_full_blTimesNet --model TimesNet --data ETTm2 --root_path ./dataset/ETT-small/ --data_path ETTm2.csv --features M --seq_len 96 --label_len 48 --pred_len 336 --enc_in 7 --dec_in 7 --c_out 7 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 1 --itr 1 --des IF --output_type full --inference_steps 20 --seed 1
 
 Detected kernel version 5.4.250, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+Seeded all RNGs with --seed 1 (cudnn deterministic=False)
 True
 ETT-small
 Args in experiment:
@@ -50,52 +51,3 @@ Total model parameters: 112,516,791
 train 34129
 val 11185
 test 11185
-	iters: 100, epoch: 1 | loss: 0.5829388
-	speed: 3.8962s/iter; left time: 41186.8929s
-	iters: 200, epoch: 1 | loss: 0.8208992
-	speed: 3.9307s/iter; left time: 41158.3941s
-	iters: 300, epoch: 1 | loss: 0.4348544
-	speed: 4.1633s/iter; left time: 43177.5061s
-	iters: 400, epoch: 1 | loss: 0.2937649
-	speed: 3.9278s/iter; left time: 40342.4486s
-	iters: 500, epoch: 1 | loss: 0.3896892
-	speed: 3.5278s/iter; left time: 35881.1437s
-	iters: 600, epoch: 1 | loss: 0.1613710
-	speed: 3.4873s/iter; left time: 35120.7296s
-	iters: 700, epoch: 1 | loss: 0.2722235
-	speed: 3.2958s/iter; left time: 32862.5102s
-	iters: 800, epoch: 1 | loss: 0.2065358
-	speed: 3.3240s/iter; left time: 32811.0624s
-	iters: 900, epoch: 1 | loss: 0.6532755
-	speed: 3.3276s/iter; left time: 32514.1846s
-	iters: 1000, epoch: 1 | loss: 0.6306791
-	speed: 3.3319s/iter; left time: 32223.1940s
-Epoch: 1 cost time: 3844.6927919387817
-Epoch: 1, Steps: 1067 | Train Loss: 0.3975370 Vali Loss: 0.2192690 Test Loss: 0.3280431
-Validation loss decreased (inf --> 0.219269).  Saving model ...
-The current model save path is: ./checkpoints/long_term_forecast_ETTm2_96_336_s1_full_blTimesNet_TimesNet_ETTm2_ftM_sl96_ll48_pl336_dm128_df256_fs1_0/checkpoint.pth
-Updating learning rate to 0.001
-	iters: 100, epoch: 2 | loss: 0.4241515
-	speed: 11.5874s/iter; left time: 110126.7638s
-	iters: 200, epoch: 2 | loss: 0.5094000
-	speed: 3.3354s/iter; left time: 31366.3040s
-	iters: 300, epoch: 2 | loss: 0.4971934
-	speed: 3.3278s/iter; left time: 30961.6059s
-	iters: 400, epoch: 2 | loss: 0.2376715
-	speed: 3.3161s/iter; left time: 30521.4947s
-	iters: 500, epoch: 2 | loss: 0.2822858
-	speed: 3.2980s/iter; left time: 30025.2787s
-	iters: 600, epoch: 2 | loss: 0.2332086
-	speed: 2.5422s/iter; left time: 22889.8133s
-	iters: 700, epoch: 2 | loss: 0.6116328
-	speed: 2.5449s/iter; left time: 22660.2148s
-	iters: 800, epoch: 2 | loss: 0.4568993
-	speed: 2.2963s/iter; left time: 20216.8804s
-	iters: 900, epoch: 2 | loss: 0.3545275
-	speed: 2.2836s/iter; left time: 19876.8071s
-	iters: 1000, epoch: 2 | loss: 0.2143043
-	speed: 2.3445s/iter; left time: 20171.7608s
-Epoch: 2 cost time: 3056.1287310123444
-Epoch: 2, Steps: 1067 | Train Loss: 0.3280060 Vali Loss: 0.2228484 Test Loss: 0.3649646
-EarlyStopping counter: 1 out of 3
-Updating learning rate to 0.0005

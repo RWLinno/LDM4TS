@@ -94,6 +94,18 @@ def stats(ref, rec):
             "ssim": ssim(ref, rec)}
 
 
+def small_ae():
+    """The lightweight conv autoencoder used by the ts_ae and direct modes (same architecture)."""
+    import torch.nn as nn
+    return nn.Sequential(
+        nn.Conv2d(1, 32, 4, 2, 1), nn.ReLU(),
+        nn.Conv2d(32, 64, 4, 2, 1), nn.ReLU(),
+        nn.Conv2d(64, 4, 3, 1, 1),
+        nn.Conv2d(4, 64, 3, 1, 1), nn.ReLU(),
+        nn.ConvTranspose2d(64, 32, 4, 2, 1), nn.ReLU(),
+        nn.ConvTranspose2d(32, 1, 4, 2, 1), nn.Sigmoid())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--datasets", nargs="+", default=["ETTh1", "Weather"])
@@ -102,6 +114,9 @@ def main():
     ap.add_argument("--max_windows", type=int, default=256,
                     help="held-out test windows per dataset")
     ap.add_argument("--seq_len", type=int, default=96)
+    ap.add_argument("--train_small_ae", type=int, default=0,
+                    help="steps to train the small conv AE directly on reconstruction, as a "
+                         "favourable upper bound for the ts_ae/direct modes (0 = skip)")
     args = ap.parse_args()
 
     from diffusers import AutoencoderKL
@@ -135,7 +150,32 @@ def main():
             setattr(a, k, v)
         _, loader = data_provider(a, "test")
 
-        acc = {v: {"vae": [], "resample": [], "mean": []} for v in VIEWS}
+        # Optional: train the small conv AE on the reconstruction objective itself. In the
+        # forecasting pipeline the ts_ae/direct autoencoders never receive a reconstruction loss
+        # (they are trained only through the forecasting loss), so this is a deliberately
+        # generous upper bound on how well that architecture could preserve the views.
+        small = {}
+        if args.train_small_ae:
+            for view in VIEWS:
+                net = small_ae().to(device).train()
+                opt = torch.optim.Adam(net.parameters(), lr=1e-3)
+                steps = 0
+                while steps < args.train_small_ae:
+                    for batch in loader:
+                        xb = batch[0].float().to(device)
+                        with torch.no_grad():
+                            tgt = ve(xb.permute(0, 2, 1), method=view)
+                        loss = F.mse_loss(net(tgt), tgt)
+                        opt.zero_grad(); loss.backward(); opt.step()
+                        steps += 1
+                        if steps >= args.train_small_ae:
+                            break
+                small[view] = net.eval()
+                print(f"  [{ds}/{view}] small-AE trained {steps} steps, "
+                      f"final recon loss {float(loss):.5f}")
+
+        methods = ["vae", "resample", "mean"] + (["small_ae"] if small else [])
+        acc = {v: {m: [] for m in methods} for v in VIEWS}
         n_seen = 0
         t0 = time.time()
         with torch.no_grad():
@@ -151,15 +191,19 @@ def main():
                     acc[view]["vae"].append(stats(img1, rec1))
 
                     # Training-free reference at the same spatial compression.
-                    small = F.interpolate(img1, size=(latent_hw, latent_hw),
-                                          mode="bilinear", align_corners=False)
-                    up = F.interpolate(small, size=img1.shape[-2:], mode="bilinear",
+                    shrunk = F.interpolate(img1, size=(latent_hw, latent_hw),
+                                           mode="bilinear", align_corners=False)
+                    up = F.interpolate(shrunk, size=img1.shape[-2:], mode="bilinear",
                                        align_corners=False).clamp(0, 1)
                     acc[view]["resample"].append(stats(img1, up))
 
                     # Trivial predictor: each view's own mean.
                     mu = img1.mean(dim=(-2, -1), keepdim=True).expand_as(img1)
                     acc[view]["mean"].append(stats(img1, mu))
+
+                    if small:
+                        acc[view]["small_ae"].append(
+                            stats(img1, small[view](img1).clamp(0, 1)))
                 n_seen += x.size(0)
                 if n_seen >= args.max_windows:
                     break

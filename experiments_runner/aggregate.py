@@ -236,7 +236,8 @@ def main():
         rr = rec["rows"]
         label = {"vae": r"frozen SD-VAE (as deployed)",
                  "resample": r"bilinear resample (same compression)",
-                 "mean": r"per-view mean (trivial)"}
+                 "mean": r"per-view mean (trivial)",
+                 "small_ae": r"small conv AE, trained \emph{on} reconstruction"}
         view_lbl = {"seg": "SEG", "gaf": "GAF", "rp": "RP"}
         datasets = sorted({r["dataset"] for r in rr})
         lines = [r"\begin{tabular}{ll" + "cccc" * len(datasets) + "}", r"\toprule",
@@ -245,7 +246,7 @@ def main():
                  " & & " + " & ".join(
                      [r"MSE & MAE & EV & SSIM"] * len(datasets)) + r" \\", r"\midrule"]
         for view in ("seg", "gaf", "rp"):
-            for meth in ("vae", "resample", "mean"):
+            for meth in ("vae", "small_ae", "resample", "mean"):
                 cells = []
                 for d in datasets:
                     r = next((x for x in rr if x["dataset"] == d and x["view"] == view
