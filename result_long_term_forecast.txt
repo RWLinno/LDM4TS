@@ -1477,3 +1477,24 @@ mse:0.17806360125541687, mae:0.2183094173669815, dtw:-999
 long_term_forecast_ETTh1_96_96_s1_full_sl96_LDM4TS_ETTh1_ftM_sl96_ll48_pl96_dm128_df256_fs1_0  
 mse:0.3824540376663208, mae:0.4065004885196686, dtw:-999
 
+long_term_forecast_Weather_336_96_s1_full_sl336_LDM4TS_custom_ftM_sl336_ll168_pl96_dm128_df256_fs1_0  
+mse:0.15217521786689758, mae:0.2033776491880417, dtw:-999
+
+long_term_forecast_Weather_512_96_s1_full_sl512_LDM4TS_custom_ftM_sl512_ll256_pl96_dm128_df256_fs1_0  
+mse:0.14802907407283783, mae:0.19976305961608887, dtw:-999
+
+long_term_forecast_Weather_96_192_s1_without_VE_gtwithout_VE_LDM4TS_custom_ftM_sl96_ll48_pl192_dm128_df256_fs1_0  
+mse:0.22052311897277832, mae:0.25444653630256653, dtw:-999
+
+long_term_forecast_Weather_96_96_s1_full_sl96_LDM4TS_custom_ftM_sl96_ll48_pl96_dm128_df256_fs1_0  
+mse:0.16647575795650482, mae:0.2154243439435959, dtw:-999
+
+long_term_forecast_Weather_192_96_s1_full_sl192_LDM4TS_custom_ftM_sl192_ll96_pl96_dm128_df256_fs1_0  
+mse:0.15295752882957458, mae:0.20063334703445435, dtw:-999
+
+long_term_forecast_Weather_96_720_s1_full_blTimesNet_TimesNet_custom_ftM_sl96_ll48_pl720_dm128_df256_fs1_0  
+mse:0.356663316488266, mae:0.35102587938308716, dtw:-999
+
+long_term_forecast_Weather_96_720_s1_full_blVisionTS_VisionTS_custom_ftM_sl96_ll48_pl720_dm128_df256_fs1_0  
+mse:0.3498322367668152, mae:0.345905601978302, dtw:-999
+

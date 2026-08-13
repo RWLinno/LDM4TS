@@ -204,8 +204,13 @@ def main():
                 for h in horizons:
                     r = next((x for x in sel if x["dataset"] == ds and x["pred_len"] == h
                               and x["variant"] == var), None)
-                    cells += ([f"{r['mse_mean']:.3f}$\\pm${r['mse_std']:.3f}",
-                               f"{r['mae_mean']:.3f}$\\pm${r['mae_std']:.3f}"] if r else ["--", "--"])
+                    if not r:
+                        cells += ["--", "--"]
+                    elif r["n_seeds"] > 1:
+                        cells += [f"{r['mse_mean']:.3f}$\\pm${r['mse_std']:.3f}",
+                                  f"{r['mae_mean']:.3f}$\\pm${r['mae_std']:.3f}"]
+                    else:
+                        cells += [f"{r['mse_mean']:.3f}", f"{r['mae_mean']:.3f}"]
                 if any(c != "--" for c in cells):
                     lines.append(f"{ds} & {pretty(var) if var else '-'} & "
                                  + " & ".join(cells) + r" \\")
@@ -248,8 +253,13 @@ def main():
                         cells += ["--", "--", "--"]
                         pending.append(f"{phase}/{ds}/{v}/H{h}")
                         continue
-                    cells.append(f"{r['mse_mean']:.3f}$\\pm${r['mse_std']:.3f}")
-                    cells.append(f"{r['mae_mean']:.3f}$\\pm${r['mae_std']:.3f}")
+                    # Only print a spread when more than one run backs the cell.
+                    if r["n_seeds"] > 1:
+                        cells.append(f"{r['mse_mean']:.3f}$\\pm${r['mse_std']:.3f}")
+                        cells.append(f"{r['mae_mean']:.3f}$\\pm${r['mae_std']:.3f}")
+                    else:
+                        cells.append(f"{r['mse_mean']:.3f}")
+                        cells.append(f"{r['mae_mean']:.3f}")
                     if v == ref or not r0:
                         cells.append("--")
                     else:
