@@ -3,8 +3,11 @@
 
 The results reported above follow the protocol of the original submission.
 Because several reviewers asked for reproducibility, variance estimates and a strictly matched
-baseline protocol, we additionally regenerated every experiment from scratch with a single
-pipeline and report those numbers here. In this pipeline (i) all methods, including ours, use the
+baseline protocol, we regenerated the long-term, few-shot, probabilistic, ablation, lookback and
+baseline experiments from scratch with a single pipeline and report those numbers here. The
+zero-shot transfer study is the one block we did \emph{not} regenerate; Table~\ref{tab:zero_shot_results}
+and its appendix detail remain the values from the original submission, and we mark them as such
+there rather than implying they carry the guarantees below. In this pipeline (i) all methods, including ours, use the
 same data files, splits, lookback, training budget, batch size and metric code; (ii) each
 configuration is executed as three independent training runs and reported as
 mean$\pm$standard deviation over those runs, so the reported spread is run-to-run variability;

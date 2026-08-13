@@ -1,0 +1,42 @@
+\begin{table*}[!ht]
+\setlength{\tabcolsep}{2pt}
+\captionsetup{font=small}
+  \centering
+  \caption{Zero-shot learning results among the ETT dataset family without target-domain fine-tuning.
+  All values are averaged over $H \in \{96, 192, 336, 720\}$ under the unified transfer protocol.
+  \textbf{Provenance:} these are the original submission's values; this is the only experimental block not
+  regenerated under the pipeline of Section~\ref{sec:rerun}, so unlike the other tables it carries no
+  multi-run dispersion and no per-run evidence record. Treat as indicative.
+  \boldres{Red}: best, \secondres{Blue}: second best. %Appendix~\ref{appx:zero_shot_details} shows our detailed results.
+  }
+\resizebox{\textwidth}{!}{
+\begin{tabular}{c|cc|cc|cc|cc|cc|cc|cc|cc|cc|cc|cc}
+\toprule
+\multirow{2}{*}{Methods} & \multicolumn{2}{c|}{LDM4TS} & \multicolumn{2}{c|}{ETSformer} & \multicolumn{2}{c|}{Non-Stationary} & \multicolumn{2}{c|}{Autoformer} & \multicolumn{2}{c|}{FEDformer} & \multicolumn{2}{c|}{DLinear} & \multicolumn{2}{c|}{Informer} & \multicolumn{2}{c|}{TimesNet} & \multicolumn{2}{c|}{LightTS} & \multicolumn{2}{c|}{Reformer} & \multicolumn{2}{c}{CSDI} \\
+    
+& \multicolumn{2}{c|}{\textbf{(Ours)}} & \multicolumn{2}{c|}{(2022)} & \multicolumn{2}{c|}{(2022)} & \multicolumn{2}{c|}{(2021)} & \multicolumn{2}{c|}{(2022)} & \multicolumn{2}{c|}{(2023)} & \multicolumn{2}{c|}{(2021)} & \multicolumn{2}{c|}{(2022)} & \multicolumn{2}{c|}{(2023)} & \multicolumn{2}{c|}{(2020)} & \multicolumn{2}{c}{(2021)} \\
+\midrule
+Metric & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE \\
+\midrule
+\textit{ETTh1$\rightarrow$ETTh2} & \boldres{0.458} & \boldres{0.452} & 0.589 & 0.589 & 0.591 & 0.530 & 0.582 & 0.548 & 0.495 & 0.501 & \secondres{0.493} & \secondres{0.488} & 2.292 & 1.169 & 0.589	& 0.589 & 1.075 & 0.699 & 2.119 & 1.125 & 0.500 & 0.527\\
+    
+\textit{ETTh1$\rightarrow$ETTm2} & \boldres{0.369} & \boldres{0.400} & 0.569 & 0.568 & 0.437 & 0.439 & 0.457 & 0.483 & \secondres{0.373} & \secondres{0.424} & 0.415 & 0.452 & 2.167 & 1.124 & 0.569 & 0.568 & 1.058 & 0.700 & 2.228 & 1.165 & 0.410 & 0.444\\
+
+%\textit{ETTh2$\rightarrow$ETTh1} & 0.723 & 0.577 & 0.864 & 0.675 & 2.100 & 0.883 & 0.757 & 0.608 & 1.423 & 0.803 & \secondres{0.703} & \secondres{0.574} & 1.713 & 0.978 & 0.864	& 0.675 & \boldres{0.567} & \boldres{0.518} & 0.909 & 0.705 & 1.416 & 0.898\\
+    
+%\textit{ETTh2$\rightarrow$ETTm2} & 0.432 & 0.444 & 1.320 & 0.917 & 0.394 & 0.402 & \boldres{0.386} & \boldres{0.411} & 0.433 & 0.460 & 0.328 & 0.386 & 4.606 & 1.763 & 1.320 & 0.917 & 0.703	& 0.585 & 2.726 & 1.257 & \secondres{0.397} & \secondres{0.437} \\
+    
+\textit{ETTm1$\rightarrow$ETTh2} & \boldres{0.452} & \boldres{0.434} & 0.704 & 0.620 & 0.921 & 0.676 & \secondres{0.470} & \secondres{0.479} & 0.587 & 0.565 & 0.464 & 0.475 & 1.526 & 0.945 & 0.704 & 0.620 & 0.572 & 0.556 & 1.663 & 1.081 & 0.504 & 0.515\\
+    
+\textit{ETTm1$\rightarrow$ETTm2} & \secondres{0.354} & \boldres{0.367} & 0.603 & 0.578 & 0.493 & 0.470 & 0.469 & 0.484 & 0.424 & 0.463 & \boldres{0.335} & \secondres{0.389} & 1.521 & 0.951 & 0.603	& 0.578 & 0.466 & 0.495& 2.017 & 1.111 & 0.405 & 0.440\\
+    
+\textit{ETTm2$\rightarrow$ETTh2} & \secondres{0.426} & \boldres{0.435} & 1.693 & 0.958 & 0.903 & 0.629 & \boldres{0.423} & {0.439} & 0.545 & 0.516 & 0.455 & 0.471 & 1.663 & 0.955 & 1.693 & 0.958 & 1.051 & 0.730 & 2.056 & 1.043 & 0.482 & 0.498\\
+    
+\textit{ETTm2$\rightarrow$ETTm1} & \boldres{0.588} & \boldres{0.487} & 0.728 & 0.607 & 1.055 & 0.796 & 0.755 & 0.591 & 0.819 & 0.618 & \secondres{0.649} & \secondres{0.537} & 0.854 & 0.637 & 0.728	& 0.607 & 0.716 & 0.550& 0.941 & 0.698 & 1.039 & 0.763\\
+% \midrule
+%     1st Count & 4 & 5 & 0 & 0 & 0 & 0 & 2 & 2 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 0 & 0 & 0 & 0\\
+    \bottomrule
+    \end{tabular}
+}
+  \label{tab:zero_shot_results}
+\end{table*}
