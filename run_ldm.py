@@ -15,12 +15,32 @@ import random
 import numpy as np
 from accelerate import Accelerator
 
-if __name__ == '__main__':
-    fix_seed = 2024
-    random.seed(fix_seed)
-    torch.manual_seed(fix_seed)
-    np.random.seed(fix_seed)
+def set_seed(seed, deterministic=False):
+    """Seed every RNG that affects initialisation, shuffling and training.
 
+    Before this fix a module-level constant (2024) seeded random/torch/numpy and --seed was
+    consumed only by utils/augmentation.py, which is inactive when augmentation_ratio == 0.
+    Passing a different --seed therefore produced no change in behaviour.
+    """
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed(seed)
+        torch.cuda.manual_seed_all(seed)
+    os.environ["PYTHONHASHSEED"] = str(seed)
+    if deterministic:
+        # Reproducibility over throughput: fixed algorithm choice, no autotuning.
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
+        os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+        try:
+            torch.use_deterministic_algorithms(True, warn_only=True)
+        except (AttributeError, TypeError):
+            pass
+
+
+if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='LDM4TS')
 
     # basic config
@@ -154,6 +174,8 @@ if __name__ == '__main__':
     # Augmentation
     parser.add_argument('--augmentation_ratio', type=int, default=0, help="How many times to augment")
     parser.add_argument('--seed', type=int, default=2024, help="Randomization seed")
+    parser.add_argument('--deterministic', action='store_true',
+                        help='cuDNN-deterministic mode: reproducible at some throughput cost')
     parser.add_argument('--jitter', default=False, action="store_true", help="Jitter preset augmentation")
     parser.add_argument('--scaling', default=False, action="store_true", help="Scaling preset augmentation")
     parser.add_argument('--permutation', default=False, action="store_true", help="Equal Length Permutation preset augmentation")
@@ -185,6 +207,11 @@ if __name__ == '__main__':
 
     args = parser.parse_args()
     args.use_gpu = True if torch.cuda.is_available() else False
+
+    # Seed before any model/dataloader is constructed, so --seed reaches initialisation.
+    set_seed(args.seed, deterministic=args.deterministic)
+    print(f"Seeded all RNGs with --seed {args.seed} "
+          f"(cudnn deterministic={bool(args.deterministic)})")
 
     print(torch.cuda.is_available())
 
@@ -221,7 +248,7 @@ if __name__ == '__main__':
         Exp = Exp_Long_Term_Forecast
 
     accelerator = Accelerator()
-    if args.use_amp:
+    if args.use_amp and not args.deterministic:
         torch.backends.cudnn.benchmark = True
     # if torch.cuda.device_count() > 1:
     #     args.use_multi_gpu = True
