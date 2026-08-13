@@ -49,9 +49,15 @@ def parse_id(exp_id):
 # aggregated into a `full`-model cell (audit A4). Verified with
 #   grep -c "Falling back" experiments_runner/runs/<id>/stdout.log
 DEGRADED_RUNS = {
-    "p11_Traffic_pl192_s1": "1093 GAF/RP fallbacks to SEG (682 gaf, 411 rp)",
-    "p11_Traffic_pl96_s1": "106 GAF fallbacks to SEG",
-    "p11_Traffic_pl96_s3": "106 GAF fallbacks to SEG",
+    "p11_Traffic_pl192_s1": "ours: 1093 GAF/RP fallbacks to SEG (682 gaf, 411 rp)",
+    "p11_Traffic_pl96_s1": "ours: 106 GAF fallbacks to SEG",
+    "p11_Traffic_pl96_s3": "ours: 106 GAF fallbacks to SEG",
+    # Same rule applied to a baseline (audit A8): this run diverged rather than merely
+    # underperforming -- train loss fell 0.639 -> 0.285 while validation rose 1.667 -> 1.943 and
+    # test rose 0.546 -> 1.473, so early stopping retained a bad checkpoint. Reporting it as
+    # TimesNet's capability would overstate our own margin; excluded and footnoted instead.
+    "p16_ETTh1_TimesNet_pl720_s1": "baseline: diverged (train down, vali/test up monotonically; "
+                                   "epoch-1 test loss 0.546 vs reported 0.997)",
 }
 
 
@@ -222,6 +228,44 @@ def main():
     simple_table("p12", "table_fewshot_p12.tex", variant_label="fraction")
     simple_table("p03", "table_vae_p03.tex", variant_label="VAE mode")
     simple_table("p04", "table_tc_p04.tex", variant_label="TC mode")
+
+    # Reconstruction-error table (R1.2/R5.1/R7.5), from vae_reconstruction.py.
+    recon_path = os.path.join(OUT, "vae_reconstruction.json")
+    if os.path.exists(recon_path):
+        rec = json.load(open(recon_path))
+        rr = rec["rows"]
+        label = {"vae": r"frozen SD-VAE (as deployed)",
+                 "resample": r"bilinear resample (same compression)",
+                 "mean": r"per-view mean (trivial)"}
+        view_lbl = {"seg": "SEG", "gaf": "GAF", "rp": "RP"}
+        datasets = sorted({r["dataset"] for r in rr})
+        lines = [r"\begin{tabular}{ll" + "cccc" * len(datasets) + "}", r"\toprule",
+                 "View & Method & " + " & ".join(
+                     [f"\\multicolumn{{4}}{{c}}{{{d}}}" for d in datasets]) + r" \\",
+                 " & & " + " & ".join(
+                     [r"MSE & MAE & EV & SSIM"] * len(datasets)) + r" \\", r"\midrule"]
+        for view in ("seg", "gaf", "rp"):
+            for meth in ("vae", "resample", "mean"):
+                cells = []
+                for d in datasets:
+                    r = next((x for x in rr if x["dataset"] == d and x["view"] == view
+                              and x["method"] == meth), None)
+                    if not r:
+                        cells += ["--"] * 4
+                        continue
+                    cells += [f"{r['mse']:.4f}", f"{r['mae']:.4f}",
+                              f"{r['explained_variance']:.3f}", f"{r['ssim']:.3f}"]
+                lines.append(f"{view_lbl[view]} & {label[meth]} & " + " & ".join(cells) + r" \\")
+            lines.append(r"\midrule")
+        lines += [r"\bottomrule", r"\end{tabular}"]
+        with open(os.path.join(OUT, "table_vae_recon.tex"), "w") as f:
+            f.write("\n".join(lines) + "\n")
+        facts_recon = {}
+        for r in rr:
+            facts_recon[f"{r['dataset']}/{r['view']}/{r['method']}"] = {
+                "mse": round(r["mse"], 5), "mae": round(r["mae"], 5),
+                "explained_variance": round(r["explained_variance"], 4),
+                "ssim": round(r["ssim"], 4), "n_windows": r["n_windows"]}
 
     def delta_table(phase, fname, order, variant_label, ref="full", labels=None):
         """Variant-vs-reference table with a relative-MSE column, plus a pending-cell report.
@@ -435,6 +479,10 @@ def main():
                                        if r["n_seeds"] > 1 and r["mse_std"] < 0.01),
     }
     facts["excluded_degraded_runs"] = excluded
+    try:
+        facts["vae_reconstruction"] = facts_recon
+    except NameError:
+        pass
     facts["runs_per_phase"] = {}
 
     bad = [r for r in rows if not r["invariant_ok"]]

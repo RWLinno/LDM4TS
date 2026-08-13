@@ -245,14 +245,14 @@
       "n": 20
     },
     "TimesNet": {
-      "ours_better": 16,
+      "ours_better": 15,
       "ours_worse": 0,
-      "n": 16
+      "n": 15
     },
     "VisionTS": {
       "ours_better": 4,
-      "ours_worse": 13,
-      "n": 17
+      "ours_worse": 14,
+      "n": 18
     },
     "iTransformer": {
       "ours_better": 15,
@@ -269,17 +269,149 @@
   "excluded_degraded_runs": [
     {
       "run": "p11_Traffic_pl192_s1",
-      "reason": "1093 GAF/RP fallbacks to SEG (682 gaf, 411 rp)"
+      "reason": "ours: 1093 GAF/RP fallbacks to SEG (682 gaf, 411 rp)"
     },
     {
       "run": "p11_Traffic_pl96_s1",
-      "reason": "106 GAF fallbacks to SEG"
+      "reason": "ours: 106 GAF fallbacks to SEG"
     },
     {
       "run": "p11_Traffic_pl96_s3",
-      "reason": "106 GAF fallbacks to SEG"
+      "reason": "ours: 106 GAF fallbacks to SEG"
+    },
+    {
+      "run": "p16_ETTh1_TimesNet_pl720_s1",
+      "reason": "baseline: diverged (train down, vali/test up monotonically; epoch-1 test loss 0.546 vs reported 0.997)"
     }
   ],
+  "vae_reconstruction": {
+    "ETTh1/seg/vae": {
+      "mse": 0.00665,
+      "mae": 0.06465,
+      "explained_variance": 0.722,
+      "ssim": 0.8105,
+      "n_windows": 256
+    },
+    "ETTh1/seg/resample": {
+      "mse": 0.03484,
+      "mae": 0.07116,
+      "explained_variance": -0.443,
+      "ssim": 0.6123,
+      "n_windows": 256
+    },
+    "ETTh1/seg/mean": {
+      "mse": 0.02431,
+      "mae": 0.09944,
+      "explained_variance": 0.0008,
+      "ssim": 0.5752,
+      "n_windows": 256
+    },
+    "ETTh1/gaf/vae": {
+      "mse": 0.01289,
+      "mae": 0.10228,
+      "explained_variance": 0.6031,
+      "ssim": 0.9193,
+      "n_windows": 256
+    },
+    "ETTh1/gaf/resample": {
+      "mse": 0.0035,
+      "mae": 0.04285,
+      "explained_variance": 0.8982,
+      "ssim": 0.7229,
+      "n_windows": 256
+    },
+    "ETTh1/gaf/mean": {
+      "mse": 0.03505,
+      "mae": 0.15278,
+      "explained_variance": 0.0001,
+      "ssim": 0.231,
+      "n_windows": 256
+    },
+    "ETTh1/rp/vae": {
+      "mse": 0.00303,
+      "mae": 0.02653,
+      "explained_variance": 0.9495,
+      "ssim": 0.9464,
+      "n_windows": 256
+    },
+    "ETTh1/rp/resample": {
+      "mse": 0.00577,
+      "mae": 0.03779,
+      "explained_variance": 0.904,
+      "ssim": 0.7666,
+      "n_windows": 256
+    },
+    "ETTh1/rp/mean": {
+      "mse": 0.06005,
+      "mae": 0.19316,
+      "explained_variance": 0.0,
+      "ssim": 0.0252,
+      "n_windows": 256
+    },
+    "Weather/seg/vae": {
+      "mse": 0.00748,
+      "mae": 0.06271,
+      "explained_variance": 0.882,
+      "ssim": 0.8589,
+      "n_windows": 256
+    },
+    "Weather/seg/resample": {
+      "mse": 0.03684,
+      "mae": 0.13383,
+      "explained_variance": 0.4762,
+      "ssim": 0.4638,
+      "n_windows": 256
+    },
+    "Weather/seg/mean": {
+      "mse": 0.07265,
+      "mae": 0.22567,
+      "explained_variance": 0.0004,
+      "ssim": 0.151,
+      "n_windows": 256
+    },
+    "Weather/gaf/vae": {
+      "mse": 0.01913,
+      "mae": 0.09701,
+      "explained_variance": 0.1459,
+      "ssim": 0.7862,
+      "n_windows": 256
+    },
+    "Weather/gaf/resample": {
+      "mse": 0.01999,
+      "mae": 0.10145,
+      "explained_variance": 0.2021,
+      "ssim": 0.3813,
+      "n_windows": 256
+    },
+    "Weather/gaf/mean": {
+      "mse": 0.0266,
+      "mae": 0.13159,
+      "explained_variance": 0.0005,
+      "ssim": 0.1253,
+      "n_windows": 256
+    },
+    "Weather/rp/vae": {
+      "mse": 0.00792,
+      "mae": 0.03473,
+      "explained_variance": 0.851,
+      "ssim": 0.894,
+      "n_windows": 256
+    },
+    "Weather/rp/resample": {
+      "mse": 0.03504,
+      "mae": 0.10269,
+      "explained_variance": 0.3408,
+      "ssim": 0.5085,
+      "n_windows": 256
+    },
+    "Weather/rp/mean": {
+      "mse": 0.05324,
+      "mae": 0.1581,
+      "explained_variance": 0.0,
+      "ssim": 0.0177,
+      "n_windows": 256
+    }
+  },
   "runs_per_phase": {
     "p01": 8,
     "p03": 8,
