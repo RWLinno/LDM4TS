@@ -326,8 +326,23 @@ def main():
     # Queue-vs-evidence reconciliation: any queued exp_id with no metrics.json is still pending.
     # Reported explicitly so the manuscript can mark incomplete cells instead of hiding them.
     pending_cells = []
-    have = {d for d in os.listdir(RUNS)
-            if os.path.exists(os.path.join(RUNS, d, "metrics.json"))}
+
+    def _has_mse(d):
+        """A run counts as complete only if its metrics.json actually carries an MSE.
+
+        Some directories hold a partial metrics.json (parameter counts written at model build
+        time, metrics not yet written). Keying on file existence alone would silently report
+        those as finished (audit A14).
+        """
+        p = os.path.join(RUNS, d, "metrics.json")
+        if not os.path.exists(p):
+            return False
+        try:
+            return "mse" in json.load(open(p))
+        except Exception:
+            return False
+
+    have = {d for d in os.listdir(RUNS) if _has_mse(d)}
     for q in sorted(os.listdir(RUNNER)):
         if not (q.startswith("queue_") and q.endswith(".jsonl")):
             continue

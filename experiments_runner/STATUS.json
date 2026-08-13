@@ -1,26 +1,59 @@
 {
-  "updated": "2026-08-13T08:20:25.174883",
+  "updated": "2026-08-13T12:23:36.577455",
   "jobs": {
-    "p16_ETTm2_TimesNet_pl720_s1": {
-      "state": "running",
-      "gpu": "0",
-      "start": "2026-08-13T08:20:08.167171"
-    },
-    "p16_Weather_VisionTS_pl96_s1": {
-      "state": "failed(rc=1)",
-      "gpu": "0",
-      "start": "2026-08-13T08:20:08.167318",
-      "elapsed_s": 17.0,
-      "end": "2026-08-13T08:20:25.173347",
+    "p15b_ETTm2_pl96_s3": {
+      "state": "done",
+      "gpu": "1",
+      "start": "2026-08-13T07:52:18.964317",
+      "elapsed_s": 9485.3,
+      "end": "2026-08-13T10:30:24.241249",
       "metrics": {
-        "trainable_params": 55808,
-        "total_params": 111907840
+        "mse": 0.18419179320335388,
+        "mae": 0.2670939266681671,
+        "sqrt_mse": 0.42917571366906804,
+        "mae_le_sqrt_mse": true,
+        "final_train_loss": 0.262573,
+        "final_vali_loss": 0.1461987,
+        "q_picp_90": 0.8431,
+        "q_mpiw_90": 0.954,
+        "trainable_params": 7497390,
+        "total_params": 200633493
       }
     },
-    "p16_Weather_TimesNet_pl96_s1": {
+    "p16_ETTm1_TimesNet_pl720_s1": {
       "state": "running",
-      "gpu": "0",
-      "start": "2026-08-13T08:20:08.167386"
+      "gpu": "1",
+      "start": "2026-08-13T07:52:18.964198"
+    },
+    "p16_ETTm2_TimesNet_pl336_s1": {
+      "state": "done",
+      "gpu": "1",
+      "start": "2026-08-13T07:52:18.964492",
+      "elapsed_s": 16277.6,
+      "end": "2026-08-13T12:23:36.564242",
+      "metrics": {
+        "mse": 0.32836294174194336,
+        "mae": 0.3571571111679077,
+        "sqrt_mse": 0.5730296168104606,
+        "mae_le_sqrt_mse": true,
+        "final_train_loss": 0.2624653,
+        "final_vali_loss": 0.2256912,
+        "trainable_params": 112516791,
+        "total_params": 112516791
+      }
+    },
+    "p16_ETTm2_TimesNet_pl720_s1": {
+      "state": "running",
+      "gpu": "1",
+      "start": "2026-08-13T10:30:24.249593"
+    },
+    "p16_Weather_VisionTS_pl96_s1": {
+      "state": "running",
+      "gpu": "1",
+      "start": "2026-08-13T12:23:36.577289"
+    },
+    "p16_Weather_TimesNet_pl96_s1": {
+      "state": "queued"
     }
   }
 }

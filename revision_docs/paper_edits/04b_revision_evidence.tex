@@ -13,7 +13,7 @@ configuration is executed as three independent training runs and reported as
 mean$\pm$standard deviation over those runs, so the reported spread is run-to-run variability;
 (iii) tables are produced by a script directly from per-run records (configuration, commit,
 dataset hashes, metrics), so no value is transcribed by hand; and (iv) the pipeline asserts the
-metric identity $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$ for every run. Across the $495$ runs behind
+metric identity $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$ for every run. Across the $500$ runs behind
 this subsection there is no violation of that identity. Cells for which a run was still executing,
 or which we excluded for the reasons given below, are printed as ``--'' or annotated, and are named
 explicitly in the corresponding paragraph, so that no conclusion rests on a value we do not have.
@@ -69,7 +69,7 @@ equal-budget methods. We therefore report pre-trained transfer models as a separ
 and do not merge them into the equal-budget ranking.
 
 Read per setting, the comparison places \model{} clearly in the upper part of the equal-budget
-field. It attains lower MSE than TimesNet in $16$ of the $16$ settings where both complete, than
+field. It attains lower MSE than TimesNet in $18$ of the $18$ settings where both complete, than
 TimeMixer in $19$ of $20$, than iTransformer in $15$ of $20$ and than DLinear in $14$ of $20$; it is
 behind PatchTST in $13$ of $20$ and behind TimeXer in $18$ of $20$. Measured against the single best
 equal-budget baseline in each setting, its MSE is on average $3.3\%$ higher and it is within $2\%$
@@ -95,20 +95,18 @@ twice its own first-epoch value. Reporting that number as TimesNet's capability 
 margin on the strength of an optimisation failure, so we exclude the cell from the counts above and
 mark it in the table, exactly as we exclude three of our own Traffic runs in which a visual view
 could not be constructed. Applying the rule symmetrically costs us one nominal win against TimesNet
-and we prefer that to an asymmetric comparison. Several long-horizon Weather
-and ETTm cells for TimesNet and for the visual-transfer reference appear as ``--''. Some were still
-executing at submission; for the visual-transfer reference on Weather at the longer horizons the
-omission is structural, since that model exhausts device memory at this image size even when run
-alone. Because it is reported as a separate reference class and never merged into the equal-budget
-ranking, no ranking or conclusion depends on those cells, and all counts above are computed only
-over settings where the compared methods both have a value.
+and we prefer that to an asymmetric comparison. The matrix is otherwise complete: $138$ of the $140$
+baseline cells the design calls for finished, and the two that appear as ``--'' (TimesNet on ETTm1 at
+$H=720$ and the visual-transfer reference on Weather at $H=96$) were still training when this
+revision was prepared. All counts above are computed only over settings where the compared methods
+both have a value, so neither missing cell affects them.
 
 \begin{table*}[t]
 \centering
 \caption{Comparison with baselines retrained by us under one protocol (same data, splits,
 lookback, budget and metric code). Pre-trained visual-transfer models are reported separately as
-a reference class, since they adapt only a small number of parameters. ``--'' marks a cell that could
-not be produced under the available device memory; $\ddagger$ marks a run excluded because it diverged
+a reference class, since they adapt only a small number of parameters. ``--'' marks a cell still
+training at submission; $\ddagger$ marks a run excluded because it diverged
 (TimesNet, ETTh1, $H=720$: training loss falling while validation and test loss rose monotonically),
 under the same rule by which we exclude three of our own degraded Traffic runs.}
 \label{tab:rerun_baselines}
@@ -126,8 +124,8 @@ alone, while the gate combines it with a deterministic temporal projection and t
 objective rewards point accuracy. Notably CRPS and QICE do not reveal this failure, which
 explains the inconsistency between those two metrics noted by one reviewer. With the quantile
 head of Section~\ref{sec:method}, trained with the pinball loss, coverage rises by more than an
-order of magnitude at essentially unchanged point accuracy: over the $17$ quantile-head runs the
-mean empirical coverage is $0.812$, with a per-cell range of $0.698$ (ETTh2, $H=192$) to $0.873$
+order of magnitude at essentially unchanged point accuracy: over the $18$ quantile-head runs the
+mean empirical coverage is $0.8137$, with a per-cell range of $0.698$ (ETTh2, $H=192$) to $0.873$
 (ETTh1, $H=96$), against a nominal $0.90$. Intervals are thus obtained by learning them rather than
 by sampling. We state the result as a large recovery of coverage rather than as calibration: the
 mean remains below nominal and the weakest cell, ETTh2 at $H=192$, reaches only $0.698$, so a
@@ -138,8 +136,8 @@ next step and we identify it as such.
 \centering
 \caption{Probabilistic forecasting. Sampling-based intervals are severely over-confident
 (PICP@90 mean $0.0619$ against the nominal $0.90$); the learned quantile head raises coverage to a
-mean of $0.812$ (per-cell range $0.698$--$0.873$). Two probabilistic cells rest on two runs rather
-than three.}
+mean of $0.8137$ (per-cell range $0.698$--$0.873$). All six quantile-head cells are backed by three
+independent training runs.}
 \label{tab:rerun_prob}
 \resizebox{\textwidth}{!}{\input{table/rerun_table_prob_p15}}
 \end{table*}
@@ -384,7 +382,7 @@ part of the equal-budget field---ahead of the other 2D-reshaping and mixing base
 strongest patch-based models by roughly three percent of MSE---rather than ahead of everything, and
 the paper now says exactly that. On uncertainty, the diagnostics show that CRPS and QICE together
 concealed a coverage failure of more than an order of magnitude, and that an explicitly trained
-interval objective is what repairs it, lifting mean coverage from $0.0619$ to $0.812$. We regard the
+interval objective is what repairs it, lifting mean coverage from $0.0619$ to $0.8137$. We regard the
 second of these as a contribution rather than a concession: it is a transferable caution for any
 generative forecaster evaluated on those two metrics alone, and it comes with a working remedy.
 

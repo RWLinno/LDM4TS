@@ -2453,14 +2453,15 @@
     "dataset": "ETTm2",
     "pred_len": 96,
     "variant": "",
-    "n_seeds": 2,
-    "mse_mean": 0.1806,
-    "mse_std": 0.0001,
-    "mae_mean": 0.2651,
-    "mae_std": 0.0007,
+    "n_seeds": 3,
+    "mse_mean": 0.1818,
+    "mse_std": 0.0021,
+    "mae_mean": 0.2657,
+    "mae_std": 0.0013,
     "seeds": [
       1,
-      2
+      2,
+      3
     ],
     "invariant_ok": true
   },
@@ -3985,6 +3986,21 @@
     "phase": "p16",
     "dataset": "ETTm2",
     "pred_len": 336,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.3284,
+    "mse_std": 0.0,
+    "mae_mean": 0.3572,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 336,
     "variant": "VisionTS",
     "n_seeds": 1,
     "mse_mean": 0.3078,
@@ -4075,6 +4091,21 @@
     "phase": "p16",
     "dataset": "ETTm2",
     "pred_len": 720,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.4702,
+    "mse_std": 0.0,
+    "mae_mean": 0.4324,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "ETTm2",
+    "pred_len": 720,
     "variant": "VisionTS",
     "n_seeds": 1,
     "mse_mean": 0.4261,
@@ -4155,6 +4186,21 @@
     "mse_mean": 0.1576,
     "mse_std": 0.0,
     "mae_mean": 0.2035,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.1829,
+    "mse_std": 0.0,
+    "mae_mean": 0.2319,
     "mae_std": 0.0,
     "seeds": [
       1

@@ -1,6 +1,6 @@
 {
-  "total_runs": 496,
-  "groups": 294,
+  "total_runs": 500,
+  "groups": 297,
   "sampling_picp90": {
     "n": 16,
     "min": 0.0206,
@@ -14,16 +14,16 @@
     "mean": 0.0579
   },
   "quantile_picp90": {
-    "n": 17,
+    "n": 18,
     "min": 0.6975,
     "max": 0.8729,
-    "mean": 0.812
+    "mean": 0.8137
   },
   "quantile_mpiw90": {
-    "n": 17,
+    "n": 18,
     "min": 0.9475,
     "max": 1.9076,
-    "mean": 1.3539
+    "mean": 1.3317
   },
   "sampling_mse": {
     "n": 16,
@@ -32,10 +32,10 @@
     "mean": 0.3162
   },
   "quantile_mse": {
-    "n": 17,
+    "n": 18,
     "min": 0.1805,
     "max": 0.4886,
-    "mean": 0.3414
+    "mean": 0.3327
   },
   "p13_view_deltas": {
     "without_gaf": [
@@ -245,9 +245,9 @@
       "n": 20
     },
     "TimesNet": {
-      "ours_better": 15,
+      "ours_better": 18,
       "ours_worse": 0,
-      "n": 15
+      "n": 18
     },
     "VisionTS": {
       "ours_better": 5,
@@ -463,17 +463,15 @@
     "p13": 32,
     "p14": 16,
     "p15": 16,
-    "p15b": 17,
-    "p16": 134,
+    "p15b": 18,
+    "p16": 137,
     "p19": 8
   },
   "invariant_violations": 0,
   "pending_cells": [
-    "p15b_ETTm2_pl96_s3",
     "p16_ETTm1_TimesNet_pl720_s1",
-    "p16_ETTm2_TimesNet_pl336_s1",
-    "p16_ETTm2_TimesNet_pl720_s1",
     "p16_Weather_VisionTS_pl96_s1",
-    "p16_Weather_TimesNet_pl96_s1"
+    "p15_ETTh1_pl96_s3",
+    "p15_ETTh2_pl192_s1"
   ]
 }

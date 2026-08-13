@@ -51,43 +51,26 @@ Total model parameters: 111,907,840
 train 36696
 val 5175
 test 10444
-Traceback (most recent call last):
-  File "/Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/run_ldm.py", line 274, in <module>
-    exp.train(setting)
-  File "/Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/exp/exp_long_term_forecasting.py", line 149, in train
-    outputs = self.model(batch_x, batch_x_mark, dec_inp, batch_y_mark)
-  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1532, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1541, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/models/VisionTS.py", line 147, in forward
-    dec_out = self.forecast(x_enc, x_mark_enc, x_dec, x_mark_dec)
-  File "/Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/models/VisionTS.py", line 181, in forecast
-    _, y, mask = self.vision_model(
-  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1532, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1541, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/models/models_mae.py", line 220, in forward
-    pred = self.forward_decoder(latent, ids_restore)  # [N, L, p*p*3]
-  File "/Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/models/models_mae.py", line 189, in forward_decoder
-    x = blk(x)
-  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1532, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1541, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/timm/models/vision_transformer.py", line 213, in forward
-    x = x + self.drop_path2(self.ls2(self.mlp(self.norm2(x))))
-  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1532, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1541, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/timm/layers/mlp.py", line 49, in forward
-    x = self.act(x)
-  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1532, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1541, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/activation.py", line 696, in forward
-    return F.gelu(input, approximate=self.approximate)
-torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.01 GiB. GPU 
+	iters: 100, epoch: 1 | loss: 0.3317170
+	speed: 4.1907s/iter; left time: 47652.6526s
+	iters: 200, epoch: 1 | loss: 0.2989888
+	speed: 4.2164s/iter; left time: 47523.1750s
+	iters: 300, epoch: 1 | loss: 0.3975703
+	speed: 4.2381s/iter; left time: 47343.8093s
+	iters: 400, epoch: 1 | loss: 0.3457537
+	speed: 4.2377s/iter; left time: 46915.7626s
+	iters: 500, epoch: 1 | loss: 0.2849486
+	speed: 4.2368s/iter; left time: 46481.9221s
+	iters: 600, epoch: 1 | loss: 0.3640433
+	speed: 4.2387s/iter; left time: 46079.3443s
+	iters: 700, epoch: 1 | loss: 0.3850623
+	speed: 4.2351s/iter; left time: 45616.6959s
+	iters: 800, epoch: 1 | loss: 0.5202628
+	speed: 4.2385s/iter; left time: 45229.4770s
+	iters: 900, epoch: 1 | loss: 0.3305136
+	speed: 4.2381s/iter; left time: 44800.7095s
+	iters: 1000, epoch: 1 | loss: 0.2940218
+	speed: 4.2379s/iter; left time: 44374.8860s
+	iters: 1100, epoch: 1 | loss: 0.4631307
+	speed: 4.2379s/iter; left time: 43950.9321s
+Epoch: 1 cost time: 4853.313411951065

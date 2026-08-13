@@ -36,13 +36,13 @@ answer every comment individually.
         revealed that intervals obtained from diffusion-sampling spread are \emph{not} calibrated
         (mean 90\% coverage $0.0619$, per-cell range $0.021$--$0.109$). We therefore added an explicit
         probabilistic objective---a learned quantile head trained with the pinball loss---which
-        raises mean 90\% coverage to $0.812$ (per-cell range $0.698$--$0.873$) at essentially unchanged point
+        raises mean 90\% coverage to $0.8137$ (per-cell range $0.698$--$0.873$) at essentially unchanged point
         accuracy. Both the negative result and the fix are reported, and we describe the outcome as
         a large recovery of coverage rather than as calibration, since the intervals remain slightly
         narrow. (R3.2, R3.3, R4.4, R7.11)
   \item \textbf{Statistics and metric validity fixed.} All results are reported over three independent training runs as
         mean$\pm$std by an automatic aggregator; the impossible few-shot values are gone---across
-        495 runs there are \emph{zero} violations of $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$.
+        500 runs there are \emph{zero} violations of $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$.
         (R1.12, R5.3, R7.8, R7.9)
   \item \textbf{Baselines rerun by us under one protocol.} Seven baselines, including the recent
         VisionTS, TimeXer, iTransformer and TimeMixer, were retrained with identical data, splits,
@@ -222,8 +222,8 @@ training run, so we rely on the large effects ($2$--$86\%$) rather than the sub-
 do not report a per-sample gate-weight distribution figure. The manuscript's statements about gate
 behaviour have been narrowed to what the branch-isolation and operator comparison support.}
 \rch{New fusion-operator subsection with the fusion-operator table; the robustness narrative that
-previously relied on assumed gate behaviour now cites these measurements, and the pending Weather
-cells are marked as such.}
+previously relied on assumed gate behaviour now cites these measurements. All 16 cells of the study
+completed, on both datasets and both horizons.}
 
 \subsection*{R1.6 MSE loss vs.\ the joint loss in Algorithm 1}
 \begin{revcomment}
@@ -340,7 +340,7 @@ the stochasticity enters only the visual branch while the gate mixes it with a d
 projection under a point objective. We therefore added an explicit probabilistic objective: a quantile
 head predicting seven monotone quantiles (monotonicity enforced by cumulative positive offsets),
 trained with the pinball loss jointly with the point loss. Mean empirical 90\% coverage rises from
-$0.0619$ to $0.812$ with essentially unchanged point accuracy (ETTh1 pred.\ 96: MSE $0.386$ vs.\
+$0.0619$ to $0.8137$ with essentially unchanged point accuracy (ETTh1 pred.\ 96: MSE $0.386$ vs.\
 $0.387$). We are careful about how we describe the result: the per-setting range after the fix is
 $0.698$--$0.873$, so the intervals are much closer to nominal but still slightly narrow everywhere and
 one setting is $0.20$ below nominal. We therefore report a large recovery of coverage, not
@@ -454,7 +454,7 @@ objects to; and on ETTh1 it is additionally the better setting for our model. Ea
 training run, so we treat the $1.0\%$ ETTh1 difference as within run-to-run variability and the
 $6$--$11\%$ effects as real.}
 \rch{Clarified in the protocol and in the discussion of the sensitivity figure; added the lookback
-table with pending cells marked, and corrected the claim that $512$ is optimal.}
+table, now complete on both datasets, and corrected the claim that $512$ is optimal.}
 
 \subsection*{R4.6 Robustness claims lack view-corruption experiments}
 \rc{We accept this and have resolved it by weakening the claim rather than by asserting an experiment
@@ -604,7 +604,7 @@ the quantile head; the frozen natural-image autoencoder is not tailored to time-
 per-window text encoding costs a $109.5$M-parameter forward pass for little measurable benefit;
 performance degrades on abrupt, weakly periodic regimes; and the reliability of each view is data- and
 horizon-dependent rather than uniform. We also state which experiments are absent (corruption suite,
-four unevaluated transformations, pending cells).}
+four unevaluated transformations, and the two baseline cells still training at submission).}
 
 \subsection*{R6.11 The conclusion should state the key outcomes}
 \rc{The conclusion now opens with five numbered outcomes, each traceable to a table: the frozen
@@ -692,7 +692,7 @@ MAE larger than $\sqrt{\mathrm{MSE}}$ is mathematically impossible, e.g.\ MSE 0.
 submission left no checkpoints or saved predictions, so we cannot explain how they arose and do not
 try to. All few-shot results were regenerated from scratch (5\% and 10\%, six datasets, four horizons,
 three independent runs each, 144 runs) with a pipeline that asserts $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$ for every
-run. Across all 495 aggregated runs there are zero violations; for example ETTh1 at 10\% and horizon
+run. Across all 500 aggregated runs there are zero violations; for example ETTh1 at 10\% and horizon
 96 gives MSE $0.4003\pm0.0000$ and MAE $0.4114\pm0.0000$, and at 5\% MSE $0.4126\pm0.0000$ and MAE
 $0.4191\pm0.0000$. The check is part of the aggregation script, so any future violation would fail the
 build rather than reach a table.}
@@ -717,7 +717,7 @@ original ranking claim. Among the from-scratch, equal-budget methods \model{} is
 $1$ of $20$ dataset$\times$horizon settings; measured against the best equal-budget baseline in each
 setting its MSE is on average $3.3\%$ higher (median $3.3\%$, range $-1.7\%$ to $+11.6\%$), and it is
 within $2\%$ of the best in $6$ of $20$ settings. Per setting it attains lower MSE than TimesNet in
-$16$ of $16$ shared settings, than TimeMixer in $19$ of $20$, than iTransformer in $15$ of $20$ and
+$18$ of $18$ shared settings, than TimeMixer in $19$ of $20$, than iTransformer in $15$ of $20$ and
 than DLinear in $14$ of $20$, while trailing PatchTST in $13$ of $20$ and TimeXer in $18$ of $20$.
 These are descriptive counts; we attach no significance test to them. We have therefore removed the state-of-the-art and superior-accuracy claims from
 the title framing, abstract, introduction, results and conclusion, and replaced them with the accurate
@@ -730,22 +730,23 @@ ImageNet-pretrained weights ($111.9$M parameters) and adapts only $55{,}808$ of 
 \model{} trains $7.5$M from random initialisation. Those are different paradigms, so we report such
 models as a separate, clearly labelled reference class and never merge them into the equal-budget
 ranking---while also stating plainly that this reference class is ahead of us on point accuracy
-($4$ of $17$ shared settings in our favour), which we treat as evidence that a large pretrained visual
+($5$ of $19$ shared settings in our favour), which we treat as evidence that a large pretrained visual
 prior is a complementary and currently stronger axis than our fusion design for point accuracy alone.
-A few long-horizon Weather and ETTm cells for TimesNet and the transfer reference were still being
-rerun after out-of-memory failures under packed scheduling; they are printed as ``--'' and excluded
-from the win counts, which are computed only over settings where every compared method has a value.}
+The matrix is otherwise complete: $138$ of the $140$ baseline cells finished, and the two printed as
+``--'' (TimesNet on ETTm1 at $H=720$, the transfer reference on Weather at $H=96$) were still training
+when this revision was prepared. All counts are computed only over settings where the compared methods
+both have a value, so neither missing cell affects them.}
 \rch{All comparison tables regenerated from our own runs; superiority claims removed; per-setting
 counts and mean gaps added; the protocol and its limitations stated; incomplete cells marked.}
 
 \subsection*{R7.11 Probabilistic claims are only partially supported}
 \rc{See R3.2 and R4.4: coverage, width, reliability and NLL are now reported over 16 sampling runs
-and 17 quantile-head runs; the negative result for sampling-based intervals is stated explicitly
+and 18 quantile-head runs; the negative result for sampling-based intervals is stated explicitly
 (mean PICP@90 $0.0619$ against a $0.90$ nominal level), and the learned quantile head raises mean
-coverage to $0.812$ with a per-cell range of $0.698$--$0.873$. We describe that as a substantial
+coverage to $0.8137$ with a per-cell range of $0.698$--$0.873$. We describe that as a substantial
 recovery of coverage rather than as calibration, since the mean is still short of nominal and the
 weakest cell (ETTh2, $H=192$) reaches $0.698$; a conformal correction on top of the quantile head is
-identified as the next step. Two of the six probabilistic cells rest on two runs rather than three.}
+identified as the next step. All six quantile-head cells are now backed by three independent training runs.}
 
 \subsection*{R7.12 Robustness is overstated; Exchange is not irregular}
 \rc{The reviewer is correct: Exchange is uniformly sampled and calling it irregular was wrong. We
@@ -779,7 +780,7 @@ R7.10 on baseline fairness) changed our conclusions materially: the paper no lon
 intervals from diffusion sampling, and no longer claims superior point accuracy. Several others led us
 to remove rather than defend a claim---the Appendix~I theory, robustness to irregular sampling,
 semantic textual guidance, and the transformation count. The revision is a weaker set of claims backed
-by a much stronger evidence base: 495 runs from one pipeline, every table script-generated from per-run
+by a much stronger evidence base: 500 runs from one pipeline, every table script-generated from per-run
 records with configuration, commit and dataset hashes, and zero violations of
 $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$. Where an experiment is incomplete or was not run we say so in
 both this letter and the manuscript rather than inferring the result. We believe the paper is more
