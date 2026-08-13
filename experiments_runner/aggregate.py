@@ -61,6 +61,66 @@ DEGRADED_RUNS = {
 }
 
 
+def p11s_facts(rows, groups):
+    """Machine-derived facts for the genuine multi-seed phase (audit A1).
+
+    Includes a per-cell seed-paired comparison against p11 where both exist. The pairing is by
+    SEED INDEX, which is only meaningful now that --seed actually controls the run; on the p11
+    data alone such a test would have been invalid, which is why none was ever claimed.
+    Reported as a paired mean difference with its own std -- not as a p-value, because 3 pairs
+    per cell is far too few to support one.
+    """
+    sel = [r for r in rows if r["phase"] == "p11s"]
+    if not sel:
+        return None
+    stds = [r["mse_std"] for r in sel if r["n_seeds"] > 1]
+    rel = [100.0 * r["mse_std"] / r["mse_mean"] for r in sel if r["n_seeds"] > 1
+           and r["mse_mean"]]
+    out = {
+        "n_runs": sum(r["n_seeds"] for r in sel),
+        "n_cells": len(sel),
+        "n_cells_with_3_seeds": sum(1 for r in sel if r["n_seeds"] == 3),
+        "n_cells_std_exactly_zero": sum(1 for r in sel if r["n_seeds"] > 1
+                                        and r["mse_std"] == 0.0),
+        "mse_std_min": round(min(stds), 6) if stds else None,
+        "mse_std_max": round(max(stds), 6) if stds else None,
+        "mse_std_mean": round(st.mean(stds), 6) if stds else None,
+        "mse_rel_std_pct_mean": round(st.mean(rel), 4) if rel else None,
+        "mse_rel_std_pct_max": round(max(rel), 4) if rel else None,
+        "note": "std is over REAL random seeds (1,2,3): --seed now seeds random/numpy/torch/CUDA "
+                "before any model or dataloader is built. Contrast p11, whose spread is "
+                "run-to-run non-determinism of one identical configuration (audit A1).",
+    }
+    paired = []
+    for r in sel:
+        old = {s: (m, a) for s, m, a in groups.get(("p11", r["dataset"], r["pred_len"], ""), [])}
+        new = {s: (m, a) for s, m, a in groups.get(("p11s", r["dataset"], r["pred_len"], ""), [])}
+        shared = sorted(set(old) & set(new))
+        if len(shared) < 2:
+            continue
+        d = [new[s][0] - old[s][0] for s in shared]
+        paired.append({
+            "dataset": r["dataset"], "H": r["pred_len"], "n_pairs": len(shared),
+            "seeds": shared,
+            "p11_mse_mean": round(st.mean([old[s][0] for s in shared]), 5),
+            "p11s_mse_mean": round(st.mean([new[s][0] for s in shared]), 5),
+            "paired_mean_diff": round(st.mean(d), 5),
+            "paired_std_diff": round(st.stdev(d), 5) if len(d) > 1 else 0.0,
+            "pct_change": round(100.0 * st.mean(d) / st.mean([old[s][0] for s in shared]), 3),
+        })
+    out["paired_vs_p11"] = paired
+    if paired:
+        out["paired_vs_p11_summary"] = {
+            "n_cells": len(paired),
+            "p11s_better": sum(1 for p in paired if p["paired_mean_diff"] < 0),
+            "p11s_worse": sum(1 for p in paired if p["paired_mean_diff"] > 0),
+            "mean_pct_change": round(st.mean([p["pct_change"] for p in paired]), 3),
+            "caveat": "p11s differs from p11 in TWO ways at once (real seeds AND the O1 "
+                      "periodicity), so a difference cannot be attributed to either alone.",
+        }
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", default=None)
@@ -116,6 +176,38 @@ def main():
             w.writeheader()
             for r in rows:
                 w.writerow(r)
+
+    # ---- p11s: the genuine multi-seed main table (audit A1 closed).
+    # Kept as its OWN table rather than merged into p11: p11's replicates are three runs of one
+    # identical configuration, p11s's are real seeds, and p11s additionally carries the O1
+    # periodicity. Averaging the two would mix configurations and mislabel the spread.
+    p11s = [r for r in rows if r["phase"] == "p11s"]
+    if p11s:
+        by_ds = defaultdict(dict)
+        for r in p11s:
+            by_ds[r["dataset"]][r["pred_len"]] = r
+        horizons = sorted({r["pred_len"] for r in p11s})
+        lines = [r"\begin{tabular}{l" + "cc" * len(horizons) + "}", r"\toprule",
+                 "Dataset & " + " & ".join(
+                     [f"\\multicolumn{{2}}{{c}}{{$H={h}$}}" for h in horizons]) + r" \\",
+                 " & " + " & ".join(["MSE & MAE"] * len(horizons)) + r" \\", r"\midrule"]
+        for ds in sorted(by_ds):
+            cells = []
+            for h in horizons:
+                r = by_ds[ds].get(h)
+                if not r:
+                    cells += ["--", "--"]
+                elif r["n_seeds"] < 3:
+                    # Fewer than the designed 3 seeds: mark it rather than let a reader assume
+                    # the full replication.
+                    cells += [f"{r['mse_mean']:.3f}$^\\dagger$", f"{r['mae_mean']:.3f}$^\\dagger$"]
+                else:
+                    cells += [f"{r['mse_mean']:.3f}$\\pm${r['mse_std']:.3f}",
+                              f"{r['mae_mean']:.3f}$\\pm${r['mae_std']:.3f}"]
+            lines.append(f"{ds} & " + " & ".join(cells) + r" \\")
+        lines += [r"\bottomrule", r"\end{tabular}"]
+        with open(os.path.join(OUT, "table_main_p11s.tex"), "w") as f:
+            f.write("\n".join(lines) + "\n")
 
     # LaTeX for the main (p11) table: dataset x horizon, mean+/-std
     p11 = [r for r in rows if r["phase"] == "p11"]
@@ -499,6 +591,7 @@ def main():
         "n_groups_std_below_0.01": sum(1 for r in rows
                                        if r["n_seeds"] > 1 and r["mse_std"] < 0.01),
     }
+    facts["p11s_multiseed"] = p11s_facts(rows, groups)
     facts["excluded_degraded_runs"] = excluded
     try:
         facts["vae_reconstruction"] = facts_recon
