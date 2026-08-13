@@ -45,9 +45,9 @@ No measured number was hand-edited. The original submitted tables were left byte
 ```bash
 cd code_working && python experiments_runner/aggregate.py | grep -E "aggregated|invariant"
 ```
-→ `aggregated 293 groups from 495 runs` / `invariant violations: 0`
+→ `aggregated 297 groups from 500 runs` / `invariant violations: 0`
 
-498 runs are usable; 3 are excluded by design (§7.3), giving 495 aggregated.
+507 run directories carry `metrics.json`; 4 have no usable MSE (2 baseline cells still training, 2 partial `p15` records) and 4 runs are excluded by design (§7.3), giving 500 aggregated.
 
 The check is inside the table-generating script, so any future violation fails table generation
 rather than silently reaching the paper.
@@ -64,7 +64,7 @@ rather than silently reaching the paper.
 | "state-of-the-art" / superior point accuracy | removed; replaced by the measured position (best in 1 of 20 settings, +3.3% mean gap to the best equal-budget baseline, per-setting win counts) | reviewed every occurrence |
 | seed variance / "three random seeds" | removed everywhere; described as three independent training runs and run-to-run variability | `grep -rn "seed" contents/` → 0 |
 | any significance test or p-value | removed everywhere; per-setting counts reported descriptively | `grep -rn "p=0\.\|sign test\|significan" contents/ ` → 0 in the evidence section |
-| quantile-head coverage "0.810" / "0.81–0.87" | corrected to the audited values: mean 0.812, per-cell range 0.698–0.873, nominal 0.90 | `grep -rn "0.810\|0.81--0.87" contents/` → none |
+| quantile-head coverage "0.810" / "0.81–0.87" | corrected to the audited values: mean 0.8137, per-cell range 0.698–0.873, nominal 0.90 | `grep -rn "0.810\|0.81--0.87" contents/` → none |
 | ablation `full` row presented as the main-table model | removed; the ablation group carries its own configuration note and its own reference row (0.3824 vs 0.3873) | `appx:provenance` + evidence-section paragraph |
 | Traffic row presented as a clean full-model result | the three OOM-degraded runs are excluded from the aggregation, not footnoted; the resulting single-run cell is daggered | `DEGRADED_RUNS` in `aggregate.py` |
 | "all three views are necessary" | reframed to dataset- and horizon-dependent view usefulness that the gate absorbs | evidence-section paragraph + letter R1.1 |
@@ -81,15 +81,56 @@ rather than silently reaching the paper.
 | a diverged baseline run reported as that method's capability | excluded from all quoted aggregates, printed `$\ddagger$`, explained in caption and prose, symmetric with our own Traffic exclusions | `DEGRADED_RUNS` in `aggregate.py` → 4 entries (3 ours, 1 baseline) |
 | frozen-VAE preservation asserted rather than measured | now measured: reconstruction MSE/MAE/EV/SSIM on 256 held-out windows, 2 datasets, 3 views, 3 reference operators | `table_vae_recon.tex`, `vae_reconstruction.json` |
 
+### Numbers corrected in this final pass
+
+The shipped PDFs had been built before the last three table refreshes. Every quantitative sentence was
+re-verified against the regenerated tables and the following were corrected. All are now enforced by
+`verify_claims.py`.
+
+| Claim | Was | Now | Why it changed |
+|---|---|---|---|
+| Quantile-head coverage mean | 0.812 (17 runs) | **0.8137** (18 runs) | the final `p15b_ETTm2_pl96_s3` run landed |
+| Quantile-head cell replication | "two cells rest on two runs" | all six cells on three runs | same run landed |
+| Aggregated run count | 495 | **500** | five gap cells finished |
+| TimesNet shared settings | 16 of 16 | **18 of 18** | two ETTm2 TimesNet cells finished |
+| Visual-transfer reference | 4 of 17 in our favour | **5 of 19** | two Weather cells finished |
+| Baseline matrix completeness | "several cells missing, some structural OOM" | 138 of 140; the 2 gaps were still training | the OOM narrative was no longer true |
+| Temporal-only fallback bound | "within 0.5% of the full model" | +0.4%/+0.5% on ETTh1 **and +7.8%/+0.9% on Weather** | the claim was true only for ETTh1; the Weather short-horizon fallback is not cheap |
+| Sampling coverage | 0.062 in the abstract | **0.0619** everywhere | audited value, consistent across all documents |
+
+The fallback-bound item was a genuine overgeneralisation, not a stale number: it asserted a bound that
+the Weather arm of the fusion study contradicts. Both the manuscript and letter R4.6 now give all four
+values and say explicitly that the fallback is bounded rather than free.
+
+### Build provenance (guards against shipping stale PDFs)
+
+| Field | Value |
+|---|---|
+| PDFs built (UTC) | 2026-08-13T17:50:25Z |
+| Built from commit | `6ab9548` (branch `IF`) |
+| Manuscript | 44 pages, 0 errors, 0 undefined references |
+| Response letter | 18 pages, 0 errors |
+| Aggregated runs behind the tables | 500 (from 507 run dirs with metrics) |
+
+Full detail in `BUILD_PROVENANCE.md`. **If that file's commit is older than `git log -1`, the PDFs are
+stale and must be rebuilt** — this is exactly the failure mode that was caught before this submission.
+
+### Automated prose-vs-table gate
+
+`python experiments_runner/verify_claims.py` → **29 checks, all pass.** Every quantitative sentence in
+the manuscript and the letter is compared against `claim_facts.json`; the script exits non-zero if any
+number drifts, and it also asserts the absence of prohibited claims. Run it after any edit to either
+document. It caught one real error on this pass (see §4).
+
 ### Prohibited-claim verification (run in `paper_working/revised`, final state)
 
 ```bash
 grep -rn 'seed' contents/                        # -> 0   (no "three seeds", no seed language at all)
 grep -rEn 'p=0\.[0-9]|p<10|sign test' contents/  # -> 0   (no p-values, no significance tests)
-grep -rn '0\.810\|0\.81--0\.87' contents/       # -> 0   (superseded calibration numbers gone)
-grep -rn '0\.0619' contents/                     # -> 6   (audited sampling coverage, present)
-grep -rn '0\.812'  contents/                     # -> 6   (audited quantile-head mean, present)
-grep -rn '0\.698'  contents/                     # -> 5   (audited per-cell lower bound, present)
+grep -rEn '0\.810|0\.812[^0-9]|0\.062[^0-9]' contents/  # -> 0 (superseded calibration values gone)
+grep -rn '0\.0619' contents/                     # -> 5 files (audited sampling coverage, present)
+grep -rn '0\.8137' contents/                     # -> 5 files (audited quantile-head mean, present)
+grep -rn '0\.698'  contents/                     # -> 4   (audited per-cell lower bound, present)
 grep -rn 'state-of-the-art' contents/            # -> 3, none a claim about our model:
                                                  #      (a) the sentence stating we REMOVED the claim,
                                                  #      (b) an attribution of SOTA zero-shot to VisionTS,
@@ -212,7 +253,7 @@ The independent audit (`revision_docs/EXPERIMENT_AUDIT.md`, commit 83943b3) list
 | seed-based variance, mean±std over random seeds, or statistical significance | **complied.** 0 occurrences of "seed" in `contents/`; 0 p-values or significance claims in the manuscript or letter | evidence section, `appx:provenance`, letter R1.12/R5.3/R7.9 |
 | "512 lookback is optimal" | **complied.** Reframed to dataset-dependent (monotonic on Weather, L=96 best on ETTh1) | evidence section, `04experiments.tex`, letter R4.5 |
 | all three views individually necessary; p13 percentages as established effects | **complied.** Reframed to dataset-/horizon-dependent usefulness absorbed by the gate; 5 of 12 comparisons noted as resolving above noise; sub-noise percentages not quoted as effects | evidence section, letter R1.1 |
-| quantile head "well calibrated" or 0.81–0.87 on all settings | **complied.** Reported as mean 0.812, per-cell 0.698–0.873, nominal 0.90, weakest cell named | abstract, method, evidence section, letter R3.2/R7.11 |
+| quantile head "well calibrated" or 0.81–0.87 on all settings | **complied.** Reported as mean 0.8137, per-cell 0.698–0.873, nominal 0.90, weakest cell named | abstract, method, evidence section, letter R3.2/R7.11 |
 | SOTA / superior point accuracy | **complied.** Best in 1 of 20; +3.3% mean gap; per-setting counts | abstract, `04experiments.tex`, evidence section, letter R7.10 |
 | p13/p14 `full` row as the main-table model; p16 as against the corrected model | **complied.** Ablation group carries its own configuration note and its own reference (0.3824 vs 0.3873) | evidence section, `appx:provenance` |
 | Traffic row as a clean full-model result | **complied.** Three degraded runs excluded in code; affected cell daggered | `aggregate.py`, table caption |

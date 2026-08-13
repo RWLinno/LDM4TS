@@ -21,7 +21,7 @@ objective rewards point accuracy.
 CRPS and QICE did not reveal this, which explains the metric inconsistency R4.4 identified.
 
 **What we did.** Added a learned quantile head (7 monotone quantiles, cumulative-softplus offsets,
-pinball loss trained jointly with the point MSE). Mean 90% coverage rises to **0.812** (range
+pinball loss trained jointly with the point MSE). Mean 90% coverage rises to **0.8137** (range
 0.698–0.873) at essentially unchanged point accuracy. Both the negative result and the fix are
 reported. The word "calibrated" no longer appears as a property of the sampling route anywhere, and
 even with the quantile head we describe coverage as largely recovered rather than achieved.
@@ -47,7 +47,7 @@ behind the strongest patch- and exogenous-attention models.
 class and never merged into the equal-budget ranking: in this harness such a model loads 111.9M
 pretrained parameters and adapts 55,808 of them, while LDM4TS trains 7.5M from random
 initialisation. We also state plainly that this reference class is ahead of us on point accuracy
-(4 of 17 shared settings in our favour), and treat a large pretrained visual prior as a complementary
+(5 of 19 shared settings in our favour), and treat a large pretrained visual prior as a complementary
 and currently stronger axis rather than as a rival explanation.
 
 ## 1. Framing: multi-source → single-origin multi-view (R3.1, R4.1, R7.1, D5.2)
@@ -78,7 +78,7 @@ autoencoder and text encoder, not the denoiser — the configuration table now s
 | View selection (leave-one-view-out) | R1.1, R4.2, R4.7, R3.5 | 32 | Every view contributes at H=96 (+0.7% to +7.3%); several removals are neutral or marginally beneficial at H=192. Complementarity is dataset- and horizon-dependent. |
 | Fusion operator | R1.5, R4.6, R3.5, R4.3 | 15 of 16 (operator comparison complete on both datasets) | Gate beats unweighted sum by 2.6–5.5% MSE. Temporal branch alone within 0.5% of full model; visual branch alone 65–86% worse on ETTh1 but only 24% worse on Weather, so the branch asymmetry is dataset-dependent. |
 | Lookback length | R4.5 | 4 of 8 (ETTh1 complete) | **Contradicts** the original 512-step optimum: against the study's own L=96 (0.3825), L=336 costs +1.0%, L=512 +6.0%, L=192 +9.9%. L=96 is both the fair choice and the better one; no reserve accuracy exists on this axis. |
-| Quantile head | R3.2, R7.11 | 17 | Coverage 0.062 → 0.812. |
+| Quantile head | R3.2, R7.11 | 18 | Coverage 0.0619 → 0.8137. |
 | Equal-budget baselines | R7.10, R5.2 | 131 | See §0.2. |
 | VAE 4-way control | R1.2, R5.1, R7.5 | 8 | Frozen ≈ fine-tuned > TS-AE / direct. Fine-tuning unnecessary. |
 | **Reconstruction error (new)** | R1.2, R5.1, R7.5 | 256 held-out windows × 2 datasets × 3 views, inference only | Frozen autoencoder preserves the views: EV 0.72–0.95 and SSIM 0.81–0.95 on SEG/RP, and it beats a same-compression resampling reference on SSIM in all 6 view×dataset combinations. |
@@ -108,7 +108,7 @@ GPU-hours) was **not** performed in this cycle and is deferred; see `OPTIMIZATIO
 
 ## 6. Metric validity (R7.8)
 
-The aggregation pipeline asserts MAE ≤ sqrt(MSE) for every run. **0 violations across 495 aggregated runs** (498 usable, 3 excluded per §13).
+The aggregation pipeline asserts MAE ≤ sqrt(MSE) for every run. **0 violations across 500 aggregated runs** (507 run dirs with metrics; 4 excluded per §13, 4 without usable MSE).
 The check runs inside the script that generates the tables, so a future violation fails the build
 rather than reaching a table.
 
@@ -221,7 +221,7 @@ the favourable one: the reported Traffic H=96 MSE improves from 0.482 to 0.473.
 
 **13.5 Calibration numbers corrected (audit A7).** Earlier drafts stated "0.810" and "0.81–0.87".
 The audited values are: sampling PICP@90 **mean 0.0619** (per-cell 0.021–0.109) and quantile head
-**mean 0.812** (per-cell **0.698–0.873**), against a 0.90 nominal level. Both mean and range are now
+**mean 0.8137** (per-cell **0.698–0.873**), against a 0.90 nominal level. Both mean and range are now
 reported everywhere, including the weakest cell (ETTh2 H=192, 0.698), and the result is described as
 a substantial recovery of coverage rather than as calibration.
 
