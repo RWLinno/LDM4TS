@@ -44,19 +44,36 @@ def parse_id(exp_id):
     return None
 
 
+# Runs whose visual encoding silently degraded: GAF and/or RP construction hit CUDA OOM and fell
+# back to the segmentation view, so these are effectively view-ablated runs and must not be
+# aggregated into a `full`-model cell (audit A4). Verified with
+#   grep -c "Falling back" experiments_runner/runs/<id>/stdout.log
+DEGRADED_RUNS = {
+    "p11_Traffic_pl192_s1": "1093 GAF/RP fallbacks to SEG (682 gaf, 411 rp)",
+    "p11_Traffic_pl96_s1": "106 GAF fallbacks to SEG",
+    "p11_Traffic_pl96_s3": "106 GAF fallbacks to SEG",
+}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", default=None)
+    ap.add_argument("--include-degraded", action="store_true",
+                    help="aggregate the OOM-degraded runs too (default: exclude, see A4)")
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
 
     groups = defaultdict(list)
+    excluded = []
     for d in sorted(os.listdir(RUNS)):
         mp = os.path.join(RUNS, d, "metrics.json")
         if not os.path.exists(mp):
             continue
         info = parse_id(d)
         if not info:
+            continue
+        if d in DEGRADED_RUNS and not args.include_degraded:
+            excluded.append({"run": d, "reason": DEGRADED_RUNS[d]})
             continue
         phase, ds, pl, seed, variant = info
         if args.phase and phase != args.phase:
@@ -105,13 +122,21 @@ def main():
                  "Dataset & " + " & ".join(
                      [f"\\multicolumn{{2}}{{c}}{{{h}}}" for h in horizons]) + r" \\",
                  " & " + " & ".join(["MSE & MAE"] * len(horizons)) + r" \\", r"\midrule"]
+        marked = []
         for ds in sorted(by_ds):
             cells = []
             for h in horizons:
                 r = by_ds[ds].get(h)
                 if r:
-                    cells.append(f"{r['mse_mean']:.3f}$\\pm${r['mse_std']:.3f}")
-                    cells.append(f"{r['mae_mean']:.3f}$\\pm${r['mae_std']:.3f}")
+                    # A single remaining run carries no spread; printing "+/-0.000" would
+                    # overstate the evidence, so such cells are daggered instead.
+                    if r["n_seeds"] < 2:
+                        cells.append(f"{r['mse_mean']:.3f}$^\\dagger$")
+                        cells.append(f"{r['mae_mean']:.3f}$^\\dagger$")
+                        marked.append(f"{ds}/{h}")
+                    else:
+                        cells.append(f"{r['mse_mean']:.3f}$\\pm${r['mse_std']:.3f}")
+                        cells.append(f"{r['mae_mean']:.3f}$\\pm${r['mae_std']:.3f}")
                 else:
                     cells += ["--", "--"]
             lines.append(f"{ds} & " + " & ".join(cells) + r" \\")
@@ -371,20 +396,12 @@ def main():
     p19r = [r for r in rows if r["phase"] == "p19"]
     facts["p19_lookback"] = [{"dataset": r["dataset"], "L": int(r["variant"][2:]),
                               "mse": r["mse_mean"], "mae": r["mae_mean"]} for r in p19r]
-    # Paired comparison over settings (R1.12/R5.3/R7.9). With 3 seeds a per-cell t-test has no
-    # power, so we pair by (dataset, horizon) across the equal-budget baselines and report an
-    # exact two-sided sign test. Only settings where both methods have a value are used.
-    def sign_test(k, n):
-        if n == 0:
-            return 1.0
-        from math import comb
-        lo = min(k, n - k)
-        p = sum(comb(n, i) for i in range(lo + 1)) / (2.0 ** n) * 2
-        return min(1.0, p)
-
+    # Per-setting win/loss counts against each retrained baseline. These are descriptive counts
+    # only. NO significance test is computed: the repeated runs are independent training runs of
+    # one identical configuration (audit A1), so they do not license a paired significance claim.
     p16rows = [r for r in rows if r["phase"] == "p16"]
     ours11 = {(r["dataset"], r["pred_len"]): r for r in rows if r["phase"] == "p11"}
-    sig = {}
+    counts = {}
     for mdl in sorted({r["variant"] for r in p16rows}):
         wins = losses = 0
         for r in p16rows:
@@ -397,14 +414,17 @@ def main():
                 wins += 1
             elif o["mse_mean"] > r["mse_mean"]:
                 losses += 1
-        n = wins + losses
-        sig[mdl] = {"ours_better": wins, "ours_worse": losses, "n": n,
-                    "sign_test_p": float(f"{sign_test(wins, n):.3g}")}
-    facts["paired_sign_tests_vs_baselines"] = sig
-    facts["seed_std_summary"] = {
+        counts[mdl] = {"ours_better": wins, "ours_worse": losses, "n": wins + losses}
+    facts["per_setting_counts_vs_baselines"] = counts
+    facts["replicate_spread_summary"] = {
+        "note": "spread across independent training runs of ONE identical configuration "
+                "(run-to-run variability, not seed variance -- audit A1)",
         "max_mse_std": max((r["mse_std"] for r in rows if r["n_seeds"] > 1), default=0.0),
-        "n_multiseed_groups": sum(1 for r in rows if r["n_seeds"] > 1),
+        "n_replicated_groups": sum(1 for r in rows if r["n_seeds"] > 1),
+        "n_groups_std_below_0.01": sum(1 for r in rows
+                                       if r["n_seeds"] > 1 and r["mse_std"] < 0.01),
     }
+    facts["excluded_degraded_runs"] = excluded
     facts["runs_per_phase"] = {}
 
     bad = [r for r in rows if not r["invariant_ok"]]

@@ -1,6 +1,6 @@
 {
-  "total_runs": 491,
-  "groups": 286,
+  "total_runs": 494,
+  "groups": 292,
   "sampling_picp90": {
     "n": 16,
     "min": 0.0206,
@@ -165,6 +165,11 @@
         "dataset": "Weather",
         "H": 96,
         "delta_pct": 7.81
+      },
+      {
+        "dataset": "Weather",
+        "H": 192,
+        "delta_pct": 0.87
       }
     ]
   },
@@ -192,82 +197,109 @@
       "L": 96,
       "mse": 0.3825,
       "mae": 0.4065
+    },
+    {
+      "dataset": "Weather",
+      "L": 192,
+      "mse": 0.153,
+      "mae": 0.2006
+    },
+    {
+      "dataset": "Weather",
+      "L": 336,
+      "mse": 0.1522,
+      "mae": 0.2034
+    },
+    {
+      "dataset": "Weather",
+      "L": 512,
+      "mse": 0.148,
+      "mae": 0.1998
+    },
+    {
+      "dataset": "Weather",
+      "L": 96,
+      "mse": 0.1665,
+      "mae": 0.2154
     }
   ],
-  "paired_sign_tests_vs_baselines": {
+  "per_setting_counts_vs_baselines": {
     "DLinear": {
       "ours_better": 14,
       "ours_worse": 6,
-      "n": 20,
-      "sign_test_p": 0.115
+      "n": 20
     },
     "PatchTST": {
       "ours_better": 7,
       "ours_worse": 13,
-      "n": 20,
-      "sign_test_p": 0.263
+      "n": 20
     },
     "TimeMixer": {
       "ours_better": 19,
       "ours_worse": 1,
-      "n": 20,
-      "sign_test_p": 4.01e-05
+      "n": 20
     },
     "TimeXer": {
       "ours_better": 2,
       "ours_worse": 18,
-      "n": 20,
-      "sign_test_p": 0.000402
+      "n": 20
     },
     "TimesNet": {
-      "ours_better": 15,
+      "ours_better": 16,
       "ours_worse": 0,
-      "n": 15,
-      "sign_test_p": 6.1e-05
+      "n": 16
     },
     "VisionTS": {
       "ours_better": 3,
       "ours_worse": 13,
-      "n": 16,
-      "sign_test_p": 0.0213
+      "n": 16
     },
     "iTransformer": {
       "ours_better": 15,
       "ours_worse": 5,
-      "n": 20,
-      "sign_test_p": 0.0414
+      "n": 20
     }
   },
-  "seed_std_summary": {
+  "replicate_spread_summary": {
+    "note": "spread across independent training runs of ONE identical configuration (run-to-run variability, not seed variance -- audit A1)",
     "max_mse_std": 0.0325,
-    "n_multiseed_groups": 112
+    "n_replicated_groups": 111,
+    "n_groups_std_below_0.01": 108
   },
+  "excluded_degraded_runs": [
+    {
+      "run": "p11_Traffic_pl192_s1",
+      "reason": "1093 GAF/RP fallbacks to SEG (682 gaf, 411 rp)"
+    },
+    {
+      "run": "p11_Traffic_pl96_s1",
+      "reason": "106 GAF fallbacks to SEG"
+    },
+    {
+      "run": "p11_Traffic_pl96_s3",
+      "reason": "106 GAF fallbacks to SEG"
+    }
+  ],
   "runs_per_phase": {
     "p01": 8,
     "p03": 8,
     "p04": 8,
-    "p11": 108,
+    "p11": 105,
     "p12": 144,
     "p13": 32,
-    "p14": 15,
+    "p14": 16,
     "p15": 16,
     "p15b": 17,
-    "p16": 131,
-    "p19": 4
+    "p16": 132,
+    "p19": 8
   },
   "invariant_violations": 0,
   "pending_cells": [
-    "p16_Weather_TimesNet_pl720_s1",
-    "p14_Weather_without_VE_pl192_s1",
     "p15b_ETTm2_pl96_s3",
     "p16_ETTm1_TimesNet_pl720_s1",
     "p16_ETTm2_TimesNet_pl336_s1",
     "p16_ETTm2_TimesNet_pl720_s1",
     "p16_Weather_VisionTS_pl96_s1",
-    "p16_Weather_TimesNet_pl96_s1",
-    "p19_Weather_sl96_pl96_s1",
-    "p19_Weather_sl192_pl96_s1",
-    "p19_Weather_sl336_pl96_s1",
-    "p19_Weather_sl512_pl96_s1"
+    "p16_Weather_TimesNet_pl96_s1"
   ]
 }

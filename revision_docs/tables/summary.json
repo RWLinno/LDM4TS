@@ -840,15 +840,13 @@
     "dataset": "Traffic",
     "pred_len": 96,
     "variant": "",
-    "n_seeds": 3,
-    "mse_mean": 0.4819,
-    "mse_std": 0.0162,
-    "mae_mean": 0.3264,
-    "mae_std": 0.0216,
+    "n_seeds": 1,
+    "mse_mean": 0.473,
+    "mse_std": 0.0,
+    "mae_mean": 0.3186,
+    "mae_std": 0.0,
     "seeds": [
-      1,
-      2,
-      3
+      2
     ],
     "invariant_ok": true
   },
@@ -857,13 +855,12 @@
     "dataset": "Traffic",
     "pred_len": 192,
     "variant": "",
-    "n_seeds": 3,
-    "mse_mean": 0.4775,
-    "mse_std": 0.0009,
-    "mae_mean": 0.3087,
-    "mae_std": 0.0011,
+    "n_seeds": 2,
+    "mse_mean": 0.4772,
+    "mse_std": 0.0011,
+    "mae_mean": 0.309,
+    "mae_std": 0.0014,
     "seeds": [
-      1,
       2,
       3
     ],
@@ -2262,6 +2259,21 @@
     "mse_mean": 0.271,
     "mse_std": 0.0,
     "mae_mean": 0.306,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p14",
+    "dataset": "Weather",
+    "pred_len": 192,
+    "variant": "without_VE",
+    "n_seeds": 1,
+    "mse_mean": 0.2205,
+    "mse_std": 0.0,
+    "mae_mean": 0.2544,
     "mae_std": 0.0,
     "seeds": [
       1
@@ -4423,6 +4435,21 @@
     "phase": "p16",
     "dataset": "Weather",
     "pred_len": 720,
+    "variant": "TimesNet",
+    "n_seeds": 1,
+    "mse_mean": 0.3567,
+    "mse_std": 0.0,
+    "mae_mean": 0.351,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 720,
     "variant": "iTransformer",
     "n_seeds": 1,
     "mse_mean": 0.3583,
@@ -4488,6 +4515,66 @@
     "mse_mean": 0.3825,
     "mse_std": 0.0,
     "mae_mean": 0.4065,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p19",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "sl192",
+    "n_seeds": 1,
+    "mse_mean": 0.153,
+    "mse_std": 0.0,
+    "mae_mean": 0.2006,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p19",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "sl336",
+    "n_seeds": 1,
+    "mse_mean": 0.1522,
+    "mse_std": 0.0,
+    "mae_mean": 0.2034,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p19",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "sl512",
+    "n_seeds": 1,
+    "mse_mean": 0.148,
+    "mse_std": 0.0,
+    "mae_mean": 0.1998,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p19",
+    "dataset": "Weather",
+    "pred_len": 96,
+    "variant": "sl96",
+    "n_seeds": 1,
+    "mse_mean": 0.1665,
+    "mse_std": 0.0,
+    "mae_mean": 0.2154,
     "mae_std": 0.0,
     "seeds": [
       1
