@@ -81,6 +81,7 @@ autoencoder and text encoder, not the denoiser — the configuration table now s
 | Quantile head | R3.2, R7.11 | 17 | Coverage 0.062 → 0.812. |
 | Equal-budget baselines | R7.10, R5.2 | 131 | See §0.2. |
 | VAE 4-way control | R1.2, R5.1, R7.5 | 8 | Frozen ≈ fine-tuned > TS-AE / direct. Fine-tuning unnecessary. |
+| **Reconstruction error (new)** | R1.2, R5.1, R7.5 | 256 held-out windows × 2 datasets × 3 views, inference only | Frozen autoencoder preserves the views: EV 0.72–0.95 and SSIM 0.81–0.95 on SEG/RP, and it beats a same-compression resampling reference on SSIM in all 6 view×dataset combinations. |
 | Text-conditioning 4-way control | R1.3, R4.8, R7.7 | 8 | BERT / numeric text / numeric MLP / none indistinguishable; BERT marginally weakest. |
 | Main tables, repeated runs | R1.12, R5.3, R7.9 | 108 | mean±std over three independent training runs; dispersion below 0.01 MSE in 108 of 111 replicated cells, worst case 0.033. |
 | Few-shot regenerated | R7.8 | 144 | Impossible metric pairs gone; invariant asserted per run. |
@@ -225,6 +226,69 @@ reported everywhere, including the weakest cell (ETTh2 H=192, 0.698), and the re
 a substantial recovery of coverage rather than as calibration.
 
 **13.6 Archive.** The complete record is snapshotted at
-`revision_docs/results_archive/2026-08-13/` (502 metrics + evidence pairs, all generated tables,
-queues, `STATUS.json`, the producing scripts, dataset hashes and a SHA-256 of the evidence tree),
-with a `MANIFEST.md` and a `README.md` stating exactly what is and is not trustworthy.
+`revision_docs/results_archive/2026-08-13/` (metrics + evidence pairs for every run, all generated
+tables, queues, `STATUS.json`, the producing scripts, dataset hashes and a SHA-256 of the evidence
+tree), with a `MANIFEST.md` and a `README.md` stating exactly what is and is not trustworthy.
+
+## 14. Final iteration
+
+### 14.1 Reconstruction error, measured directly (R1.2, R5.1, R7.5)
+
+All three reviewers asked whether a latent space pretrained on natural images preserves the structure
+of time-series-derived views. The revision previously answered with downstream forecasting MSE, which
+is the wrong quantity. We now measure it: each view of 256 held-out test windows is encoded with the
+frozen autoencoder exactly as deployed, decoded, and compared with the input (MSE, MAE, explained
+variance, SSIM), against two training-free references at the same spatial compression.
+
+| View | Frozen autoencoder (ETTh1 / Weather) | Bilinear resample at same compression |
+|------|--------------------------------------|----------------------------------------|
+| RP | MSE 0.0030 / 0.0079, EV 0.949 / 0.851, SSIM 0.946 / 0.894 | MSE 0.0058 / 0.0350, EV 0.904 / 0.341 |
+| SEG | MSE 0.0067 / 0.0075, EV 0.722 / 0.882, SSIM 0.811 / 0.859 | MSE 0.0348 / 0.0368, EV **−0.443** / 0.476 |
+| GAF | MSE 0.0129 / 0.0191, EV 0.603 / 0.146, SSIM 0.919 / 0.786 | MSE 0.0035 / 0.0200, EV 0.898 / 0.202 |
+
+The frozen autoencoder preserves all three views and beats resampling on SSIM in all six
+view×dataset combinations. The sharpest case is SEG on ETTh1, where resampling is *worse than
+predicting the mean* (EV −0.443) while the autoencoder holds at +0.722. GAF is the one view where
+resampling wins on pointwise MSE; it is a smooth low-frequency field, so its energy survives naive
+downsampling, and the autoencoder's advantage there is structural (SSIM 0.919 vs 0.723).
+
+We also report a result that complicates the naive reading, because it is the more useful conclusion:
+a small conv autoencoder of the same architecture as the TS-AE variant, trained *directly* on
+reconstruction, beats the frozen autoencoder at reconstruction on 4 of 6 combinations (RP/ETTh1:
+0.0002 vs 0.0030) — yet that architecture is among the *worst* forecasters in the downstream control
+(0.4013 vs 0.3889 on ETTh1). Reconstruction fidelity and forecasting utility are different
+objectives. Read together the two tables support the design choice; neither alone would.
+
+Scope: the frozen autoencoder is never trained, so this reproduces its deployed behaviour exactly. The
+fine-tuned and end-to-end variants get no reconstruction loss and their weights are not retained after
+a run, so the small-AE row is a generous upper bound for that architecture rather than a measurement
+of the trained variants. Script: `experiments_runner/vae_reconstruction.py` → `vae_reconstruction.json`
+→ `table_vae_recon.tex`, all script-generated. Inference only, CPU, ~150 s.
+
+### 14.2 Symmetric data hygiene: a diverged baseline cell excluded (audit A8)
+
+TimesNet on ETTh1 at H=720 diverged — training loss fell 0.639→0.285 while validation rose
+1.667→1.943 and test rose 0.546→1.473, so early stopping kept a checkpoint whose test error is nearly
+double its own first-epoch value. Reporting 0.997 as TimesNet's capability would inflate our margin on
+an optimisation failure. It is now excluded from every quoted aggregate, printed as `‡` in the table
+and explained in the caption and prose, under the same rule that excludes three of our own degraded
+Traffic runs. This costs us one nominal win (TimesNet 15/15 rather than 16/16 shared settings). We
+prefer that to asymmetric hygiene in the one table where our answer to R7.10 is strongest.
+
+### 14.3 The zero-shot inconsistency removed
+
+Our text implied every table had been regenerated; the zero-shot block had not been. Regenerating it
+requires training a source model per transfer pair, and the compute went to the equal-budget baseline
+comparison. Rather than leave the implication standing, the zero-shot table caption, the surrounding
+prose, the letter's reproducibility paragraph and letter items R1.4 and R3.9 now all state that this
+is the one block carrying the original submission's values, that it has no multi-run dispersion and no
+per-run evidence record, and that it should be read as indicative. It is now the single clearly
+labelled gap rather than a hidden inconsistency.
+
+### 14.4 Remaining decisions closed
+
+D7.3 (two configurations): keep both, disclosed in `appx:provenance`; the correction would improve our
+numbers, so the reported tables are the conservative ones. D7.5 (orphaned cells): queued and run by
+the coordinator, so the matrix is complete apart from the deliberate `‡` exclusion. D7.6 (commit
+drift): disclosed with per-run hashes retained; no comparison we make crosses a drifting boundary.
+Full reasoning and the items still requiring the author in `revision_docs/AUTHOR_DECISIONS.md`.
