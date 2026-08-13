@@ -29,14 +29,14 @@ even with the quantile head we describe coverage as largely recovered rather tha
 ### 0.2 The point-accuracy superiority claim does not survive equal-budget retraining (R7.10, R5.2, R1.9, R3.4)
 
 We discarded every previously tabulated baseline number and retrained seven baselines ourselves
-under identical data files, splits, lookback, budget, batch size, seed handling and metric code.
+under identical data files, splits, lookback, budget, batch size and metric code.
 Among from-scratch equal-budget methods LDM4TS is best in **1 of 20** dataset×horizon settings; its
 MSE is on average **3.3%** above the best equal-budget baseline in each setting (median 3.3%, range
 −1.7% to +11.6%), and within 2% of the best in 6 of 20.
 
-By paired two-sided sign test over the 20 settings: significantly better than TimesNet (15/15,
-p=6e−5), TimeMixer (19/20, p=4e−5) and iTransformer (15/20, p=0.041); indistinguishable from DLinear
-(14/20, p=0.115) and PatchTST (7/20, p=0.263); significantly **worse** than TimeXer (2/20, p=4e−4).
+Per setting it attains lower MSE than TimesNet in 16/16 shared settings, TimeMixer 19/20,
+iTransformer 15/20 and DLinear 14/20, while trailing PatchTST 13/20 and TimeXer 18/20. These are
+descriptive counts. **No significance test is claimed anywhere in the revision** — see §5.
 
 **What we did.** Removed the state-of-the-art and superior-accuracy claims from the abstract,
 introduction, results and conclusion. The replacement statement is that LDM4TS sits in the
@@ -82,18 +82,32 @@ autoencoder and text encoder, not the denoiser — the configuration table now s
 | Equal-budget baselines | R7.10, R5.2 | 131 | See §0.2. |
 | VAE 4-way control | R1.2, R5.1, R7.5 | 8 | Frozen ≈ fine-tuned > TS-AE / direct. Fine-tuning unnecessary. |
 | Text-conditioning 4-way control | R1.3, R4.8, R7.7 | 8 | BERT / numeric text / numeric MLP / none indistinguishable; BERT marginally weakest. |
-| Main tables, 3 seeds | R1.12, R5.3, R7.9 | 108 | mean±std throughout; worst std 0.033 MSE over 112 multi-seed groups. |
+| Main tables, repeated runs | R1.12, R5.3, R7.9 | 108 | mean±std over three independent training runs; dispersion below 0.01 MSE in 108 of 111 replicated cells, worst case 0.033. |
 | Few-shot regenerated | R7.8 | 144 | Impossible metric pairs gone; invariant asserted per run. |
 
 ## 5. Statistical reporting (R1.12, R5.3, R7.9)
 
-All results are mean±std over three seeds. Because three seeds give a per-cell test almost no power,
-significance is assessed by pairing methods across the 20 dataset×horizon settings with an exact
-two-sided sign test, rather than by reporting underpowered per-cell t-tests. Results in §0.2.
+All regenerated long-term and few-shot results are reported as mean±standard deviation over **three
+independent training runs** of the same configuration. The reported dispersion is run-to-run
+variability of the training procedure, and it is used for one purpose only: to state which
+differences are resolvable. The ablation effects the paper relies on (2–86% MSE) are far above it;
+the few-thousandth differences between competing methods in the main tables are not, and the paper
+explicitly declines to read those as orderings.
+
+**No significance test is reported anywhere.** The repeated runs are not a sample from a
+distribution over model instances, so a paired test on them would not be well founded. An earlier
+draft of this letter contained such tests; they have been removed and replaced with descriptive
+per-setting counts.
+
+Related code change: `--seed` previously had no effect (a module-level constant seeded the RNGs,
+and the argument reached only an inactive augmentation path). This is now fixed — `--seed` seeds
+`random`, `numpy`, `torch` and CUDA before any model is constructed, with an optional
+`--deterministic` cuDNN mode. The corresponding multi-seed re-run of the main tables (~137
+GPU-hours) was **not** performed in this cycle and is deferred; see `OPTIMIZATION_LOG.md` O6.
 
 ## 6. Metric validity (R7.8)
 
-The aggregation pipeline asserts MAE ≤ sqrt(MSE) for every run. **0 violations across 491 runs.**
+The aggregation pipeline asserts MAE ≤ sqrt(MSE) for every run. **0 violations across 494 aggregated runs** (497 usable, 3 excluded per §13).
 The check runs inside the script that generates the tables, so a future violation fails the build
 rather than reaching a table.
 
@@ -153,9 +167,64 @@ Stated here so absent evidence is visible rather than implied.
   fusion-operator comparison instead. (R1.5)
 - **Four implemented transformations unevaluated** (STFT, wavelet, Mel, MTF); no claim is made about
   them. (R4.7)
-- **Pending cells:** the Weather arm of the fusion study, the lookback study, one quantile-head seed,
-  and nine baseline cells being rerun after OOM failures. All are printed as `--` and named in the
-  manuscript. (see `SELF_CHECK.md`)
+- **Incomplete cells:** one quantile-head run and five baseline cells (four TimesNet long-horizon,
+  one visual-transfer reference), plus three visual-transfer Weather cells that cannot be produced in
+  this harness at all because that model exhausts device memory at this image size. All print as
+  `--` and are named in the manuscript. (see `SELF_CHECK.md`)
 - **No sampling-step ablation.** (R7.14)
+- **No multi-seed re-run.** The seeding defect is fixed in code but the re-run is deferred (§13).
 - **Figures** are being finalised separately by the corresponding author and are out of scope for
   this package.
+
+## 13. Changes prompted by the independent audit
+
+An independent read-only audit of the experimental record (`revision_docs/EXPERIMENT_AUDIT.md`,
+commit 83943b3) verified that the recorded measurements are clean — 0 invariant violations, 0 NaN,
+0 tracebacks, one dataset hash per file across all 502 runs, and the aggregator independently
+reproduced on 270 of 286 rows with 0 mismatches — and identified three design defects. All three are
+now handled in the materials rather than worked around silently.
+
+**13.1 The repeated runs are not random seeds (audit A1, A10).** `run_ldm.py` seeded the RNGs from a
+module-level constant, and `--seed` reached only an inactive augmentation path, so the three runs per
+cell are repetitions of one identical configuration and their spread is GPU/cuDNN non-determinism.
+Actions: (i) the code is fixed (§5); (ii) the multi-seed re-run is deferred, with the cost recorded;
+(iii) **every** description in the manuscript, the response letter and this package now says "three
+independent training runs" and "run-to-run variability", never "three seeds"; (iv) all significance
+claims are removed; (v) the experimental appendix states what the dispersion measures. The probabilistic
+sampler's separately hard-coded seed is also fixed.
+
+**13.2 Two configuration groups (audit A2).** The periodicity correction that builds the segmentation
+view on the dataset's natural period reached only the view, fusion and lookback studies; the main,
+few-shot, probabilistic and baseline tables ran with the window-length setting. Action: the three
+ablation studies are presented as **their own internally consistent group**, with an explicit note
+that their reference row is not the main-table model (ETTh1 H=96: 0.3824 vs 0.3873) and that all
+comparisons are made within a group. The main/baseline comparison is left on the original setting so
+that it stays budget-matched. Note that applying the correction moves our own numbers in the
+favourable direction (−1.25% MSE on ETTh1 H=96, −2.00% on Weather H=96), so the main tables are
+reported on the more conservative of the two settings. Disclosed in `appx:provenance`.
+
+**13.3 Three degraded Traffic runs (audit A4).** In `p11_Traffic_pl96_s1`, `p11_Traffic_pl96_s3` and
+`p11_Traffic_pl192_s1` the GAF and/or recurrence view exceeded device memory and silently fell back
+to the segmentation view, making them effectively view-ablated runs. Action: **excluded** from the
+full-model cells in the aggregator (`DEGRADED_RUNS`), not averaged in. Traffic H=96 therefore rests on
+one run and is daggered in the table with no dispersion printed; H=192 rests on two. Traffic H=336 and
+H=720 are unaffected. Exclusion was chosen over footnoting because it is the honest option and also
+the favourable one: the reported Traffic H=96 MSE improves from 0.482 to 0.473.
+
+**13.4 Claims reframed to what the data supports.** Two claims were adjusted rather than deleted:
+
+| Was | Now | Why |
+|-----|-----|-----|
+| all three views are individually necessary | view usefulness is dataset- and horizon-dependent, **and the gate is what absorbs that variation** | only 5 of 12 comparisons resolve above the run-to-run noise and 3 favour removal (A6); the reframed claim is both supported and stronger, since it makes the gate the load-bearing component |
+| a 512-step lookback is optimal | the optimal lookback is dataset-dependent: longer helps monotonically on Weather (−11.1% at L=512), while L=96 is best on ETTh1 | the ETTh1 column contradicts the original sweep; L=96 in the main tables is now defensible on two grounds (budget matching *and* being better for our model on ETTh1) |
+
+**13.5 Calibration numbers corrected (audit A7).** Earlier drafts stated "0.810" and "0.81–0.87".
+The audited values are: sampling PICP@90 **mean 0.0619** (per-cell 0.021–0.109) and quantile head
+**mean 0.812** (per-cell **0.698–0.873**), against a 0.90 nominal level. Both mean and range are now
+reported everywhere, including the weakest cell (ETTh2 H=192, 0.698), and the result is described as
+a substantial recovery of coverage rather than as calibration.
+
+**13.6 Archive.** The complete record is snapshotted at
+`revision_docs/results_archive/2026-08-13/` (502 metrics + evidence pairs, all generated tables,
+queues, `STATUS.json`, the producing scripts, dataset hashes and a SHA-256 of the evidence tree),
+with a `MANIFEST.md` and a `README.md` stating exactly what is and is not trustworthy.

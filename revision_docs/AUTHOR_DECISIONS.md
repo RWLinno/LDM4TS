@@ -63,6 +63,25 @@ Note on D6.1: I did not "fix" this by writing a caveat into the paper, because c
 "rerun it" and "publicly label a results table as non-reproduced" is exactly the kind of
 honesty-versus-presentation tradeoff reserved for the author.
 
+## PENDING — raised 2026-08-13 after the independent audit
+
+The audit (`EXPERIMENT_AUDIT.md`, commit 83943b3) prompted these. Decisions 1 and 2 below were taken
+by the author and are recorded as done; 3–6 remain open.
+
+| ID | Item | Status | Note |
+|----|------|--------|------|
+| D7.1 | A1 seed defect: fix code vs re-run | **DECIDED (option A, code only)** | `--seed` now seeds `random`/`numpy`/`torch`/CUDA, plus `--deterministic`; sampler seed also fixed (A10). Verified without a GPU. **No re-run launched** — deferred for lack of time. Consequence: every table describes "three independent training runs" and "run-to-run variability", and no significance test is claimed anywhere. Documented in `OPTIMIZATION_LOG.md` O6. |
+| D7.2 | Archive the record before anything else changes | **DONE** | `revision_docs/results_archive/2026-08-13/` — 502 metrics+evidence pairs, all tables, queues, STATUS, producing scripts, dataset hashes, evidence-tree SHA-256, MANIFEST + README. Committed (1041 files). |
+| D7.3 | A2: one model or two | **OPEN, provisional route taken** | The three ablation/lookback studies are reported as their own configuration group with their own reference row; main/baseline tables stay on the original setting so the comparison remains budget-matched. Disclosed in `appx:provenance`. **Author decision needed** on whether to re-run p11/p12/p15/p15b/p16 with the corrected periodicity (~23 h at 6 slots). Doing so would *improve* our own numbers by 1.25–2.00%, so the present choice is the conservative one — but a reviewer may still object to two configurations coexisting in one paper. |
+| D7.4 | A4: the three degraded Traffic runs | **DECIDED by me, please confirm** | **Excluded** from the full-model cells in `aggregate.py` rather than footnoted. This is both the honest option and the favourable one (Traffic H=96 improves 0.482 → 0.473). Cost: Traffic H=96 now rests on one run and is daggered. Alternative would be to re-run them with more memory headroom (~3 h). |
+| D7.5 | A3: 8 orphaned cells will never run | **OPEN** | They sit in retired queue files; the current scheduler will not pick them up, and `/root/exp_all_done.flag` will fire while they are missing. ~7 h at present concurrency to close. Left untouched per the instruction not to disturb the runner. |
+| D7.6 | A5: commit drift across 12 multi-run cells | **OPEN, disclosed** | 26 distinct commits across 502 runs; for p11 ETTh1 an intervening commit changed the SEG normalisation from global to per-sample/per-channel min-max. Per-run commit hashes are preserved in each `evidence.yaml` and the heterogeneity is stated in `appx:provenance`. Author may prefer to re-run those four cells. |
+| D7.7 | A8: `p16_ETTh1_TimesNet_pl720_s1` diverged | **OPEN** | Its reported MSE 0.9974 reflects a validation-selection failure, not TimesNet's capability (epoch-1 test loss 0.5459). We currently report it as measured. Footnoting it would be more generous to a competitor and would slightly weaken our own win count; re-running it is ~3 h. Not decided. |
+
+Note on D7.4 and D7.3: where the honest option and the favourable option coincided I took it and
+recorded it. Where they diverge (D7.7 — footnoting a competitor's diverging run would cost us a win),
+I have left the decision to the author rather than choosing silently.
+
 Implication of D5.1: this is a METHOD CHANGE (new loss term / head), so it requires
 (a) implementation, (b) re-running the probabilistic suite, and (c) verifying calibration
 improves (PICP@90 -> ~0.90). The point-forecast tables stay valid because the probabilistic
