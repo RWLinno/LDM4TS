@@ -1,7 +1,7 @@
 {
   "note": "stdout.log files are NOT copied; paths are relative to code_working",
   "count": 508,
-  "total_bytes": 4251771,
+  "total_bytes": 4276942,
   "files": [
     {
       "run": "p01_ETTh1_pl192_s1",
@@ -1801,7 +1801,7 @@
     {
       "run": "p15b_ETTm2_pl96_s3",
       "path": "experiments_runner/runs/p15b_ETTm2_pl96_s3/stdout.log",
-      "size_bytes": 3454
+      "size_bytes": 10406
     },
     {
       "run": "p16_ETTh1_DLinear_pl192_s1",
@@ -2176,7 +2176,7 @@
     {
       "run": "p16_ETTm1_TimesNet_pl720_s1",
       "path": "experiments_runner/runs/p16_ETTm1_TimesNet_pl720_s1/stdout.log",
-      "size_bytes": 6519
+      "size_bytes": 5729
     },
     {
       "run": "p16_ETTm1_TimesNet_pl96_s1",
@@ -2311,12 +2311,12 @@
     {
       "run": "p16_ETTm2_TimesNet_pl336_s1",
       "path": "experiments_runner/runs/p16_ETTm2_TimesNet_pl336_s1/stdout.log",
-      "size_bytes": 5474
+      "size_bytes": 9160
     },
     {
       "run": "p16_ETTm2_TimesNet_pl720_s1",
       "path": "experiments_runner/runs/p16_ETTm2_TimesNet_pl720_s1/stdout.log",
-      "size_bytes": 4426
+      "size_bytes": 7912
     },
     {
       "run": "p16_ETTm2_TimesNet_pl96_s1",
@@ -2461,17 +2461,17 @@
     {
       "run": "p16_Weather_TimesNet_pl96_s1",
       "path": "experiments_runner/runs/p16_Weather_TimesNet_pl96_s1/stdout.log",
-      "size_bytes": 4164
+      "size_bytes": 8217
     },
     {
       "run": "p16_Weather_VisionTS_pl192_s1",
       "path": "experiments_runner/runs/p16_Weather_VisionTS_pl192_s1/stdout.log",
-      "size_bytes": 9298
+      "size_bytes": 10887
     },
     {
       "run": "p16_Weather_VisionTS_pl336_s1",
       "path": "experiments_runner/runs/p16_Weather_VisionTS_pl336_s1/stdout.log",
-      "size_bytes": 9090
+      "size_bytes": 14252
     },
     {
       "run": "p16_Weather_VisionTS_pl720_s1",
@@ -2481,7 +2481,7 @@
     {
       "run": "p16_Weather_VisionTS_pl96_s1",
       "path": "experiments_runner/runs/p16_Weather_VisionTS_pl96_s1/stdout.log",
-      "size_bytes": 3186
+      "size_bytes": 4219
     },
     {
       "run": "p16_Weather_iTransformer_pl192_s1",

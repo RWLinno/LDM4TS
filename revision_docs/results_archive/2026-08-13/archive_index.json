@@ -1,10 +1,10 @@
 {
   "utc_date": "2026-08-13",
-  "git_commit": "0b30f637d9d34fa927efa6fdea04cc8c99c02084",
+  "git_commit": "5edf7f971830f51a9c85bd11f22857caa49a55b0",
   "git_branch": "IF",
   "runs_dirs": 508,
-  "metrics_json_copied": 502,
-  "evidence_yaml_copied": 502,
+  "metrics_json_copied": 507,
+  "evidence_yaml_copied": 507,
   "phases": {
     "p01": {
       "dirs": 8,
@@ -40,11 +40,11 @@
     },
     "p15b": {
       "dirs": 18,
-      "with_mse": 17
+      "with_mse": 18
     },
     "p16": {
       "dirs": 140,
-      "with_mse": 133
+      "with_mse": 138
     },
     "p19": {
       "dirs": 8,
@@ -64,9 +64,13 @@
     "table_prob_p15.tex",
     "table_tc_p04.tex",
     "table_vae_p03.tex",
-    "table_views_p13.tex"
+    "table_vae_recon.tex",
+    "table_views_p13.tex",
+    "vae_reconstruction.json"
   ],
   "queues": {
+    "queue_gap.jsonl": 6,
+    "queue_gap2.jsonl": 3,
     "queue_oom_retry.jsonl": 15,
     "queue_p01.jsonl": 8,
     "queue_p03.jsonl": 8,
@@ -121,14 +125,15 @@
     "430241d9a94392499034216797192b3fbb406f85": 10,
     "a0639bc6b1989b21b535c55df095cb84e5b90dd9": 10,
     "4fb9f800fecd8e32e636c0b926c43ce40f3dbcb2": 8,
-    "68fa18879a7c58f73f9de22b15fbbb5c5bcd279d": 8,
     "9b7f98d092975e10197e134a8c0b9f29f246681d": 8,
     "9f1f7030a5c7a01965c536727146cc00e34a37f7": 7,
     "833cb11bb829337a1873c547825631165dc66220": 7,
+    "68fa18879a7c58f73f9de22b15fbbb5c5bcd279d": 6,
     "2aa8dd827d67fd422f1e71cf55239dd98abf4e9f": 6,
     "1f9284e9307535cac81355a794547397006fa43f": 5,
     "340e46a8a1cde0d362cd8535cbcf0fe972c78492": 5,
     "69b0d5c87c2511dddc92a5bee3bbd00ad498de72": 3,
+    "4f6810abd49ee294ff3d43245eaaf6cec8da3fdc": 3,
     "a3ebf2bc3d2fd442691441d689c2ab1fa29e21e8": 2,
     "fabdf5b636c6e2b311a8b99d678ef86ba115ccd4": 2,
     "27ca94ccb1c47a1d6ff82266c76f35eb94004a79": 2,
@@ -138,9 +143,13 @@
     "fce9e39a31f3c8c002093ecd2e92b486df2f0c8e": 1,
     "34630a78a06dfa2f3163f7a2d1a539c00e734043": 1,
     "c8a1ddb344b2fe7c28ce493a3d02f60e126212ae": 1,
-    "64d39a7e48eed58fde8f575e21c734f88d8d378a": 1
+    "7237b8a4c9813ba16ea9db0bb409d5cb80e1c4e8": 1,
+    "91cf1801e17083da028b5ae1025da39a570713e2": 1,
+    "b4ad691a23ea49dc7af59773e27fd5b20725e6a0": 1,
+    "64d39a7e48eed58fde8f575e21c734f88d8d378a": 1,
+    "9dd528d27747394ab8753a74a41d8647f5e53b2a": 1
   },
-  "evidence_tree_sha256": "abee96bfaf346965a83c5ab006ef1f7619d8449c0d57a5cbde743c7182405322",
+  "evidence_tree_sha256": "6095a075271eee47849aadf1e3d7e73d1d3ffc9d3ae4953b360c0c431e832ecd",
   "runs_per_phase_with_metrics": {
     "p01": 8,
     "p03": 8,
@@ -150,17 +159,15 @@
     "p13": 32,
     "p14": 16,
     "p15": 16,
-    "p15b": 17,
-    "p16": 133,
+    "p15b": 18,
+    "p16": 137,
     "p19": 8
   },
   "invariant_violations": 0,
   "pending_cells": [
-    "p15b_ETTm2_pl96_s3",
     "p16_ETTm1_TimesNet_pl720_s1",
-    "p16_ETTm2_TimesNet_pl336_s1",
-    "p16_ETTm2_TimesNet_pl720_s1",
     "p16_Weather_VisionTS_pl96_s1",
-    "p16_Weather_TimesNet_pl96_s1"
+    "p15_ETTh1_pl96_s3",
+    "p15_ETTh2_pl192_s1"
   ]
 }

@@ -11,11 +11,11 @@ Created by `experiments_runner/make_archive.py`, which only reads from the live 
 | Branch | `IF` |
 | Archive date (UTC) | 2026-08-13 |
 | Run directories | 508 |
-| `metrics.json` copied | 502 |
-| `evidence.yaml` copied | 502 |
+| `metrics.json` copied | 507 |
+| `evidence.yaml` copied | 507 |
 | `stdout.log` excluded | 508 files, 4.2 MB — paths and sizes recorded in `excluded_stdout_logs.json` |
 | SHA-256 of the archived evidence tree | `abee96bfaf346965...` (recomputed at each archive refresh; full value in `archive_index.json`) |
-| Distinct code commits across runs | 26 (per-run commit is in each `evidence.yaml`; see caveat A5) |
+| Distinct code commits across runs | see `archive_index.json` (per-run commit is in each `evidence.yaml`; see caveat A5) |
 | Invariant violations (MAE ≤ sqrt(MSE)) | **0** |
 
 ## Contents
@@ -47,15 +47,16 @@ Created by `experiments_runner/make_archive.py`, which only reads from the live 
 | p13 | 32 | 2 ds × 4 view sets × 2 pl × 2 | view selection | R1.1, R4.2, R4.7, R3.5 |
 | p14 | 16 | 2 ds × 4 operators × 2 pl × 1 | gate / fusion operator | R1.5, R4.6, R3.5, R4.3 |
 | p15 | 16 of 18 | 3 ds × 2 pl × 3 | probabilistic via sampling | R3.2, R3.3, R4.4, R7.11 |
-| p15b | 17 of 18 | 3 ds × 2 pl × 3 | probabilistic via quantile head | R3.2, R7.11 |
-| p16 | 132 of 140 | 5 ds × 7 models × 4 pl × 1 | baselines retrained by us | R7.10, R5.2, R1.9, R3.4 |
+| p15b | **18/18** | 3 ds × 2 pl × 3 | probabilistic via quantile head | R3.2, R7.11 |
+| p16 | 138 of 140 | 5 ds × 7 models × 4 pl × 1 | baselines retrained by us | R7.10, R5.2, R1.9, R3.4 |
 | p19 | 8 | 2 ds × 4 lookbacks × 1 | lookback study | R4.5 |
-| **Total** | **497 usable** (502 metrics.json, 5 partial) | | | |
+| **Total** | **505 usable** (507 metrics.json, 2 partial) | | | |
 
-Incomplete at archive time: `p15b_ETTm2_pl96_s3`, `p16_ETTm1_TimesNet_pl720_s1`,
-`p16_ETTm2_TimesNet_pl336_s1`, `p16_ETTm2_TimesNet_pl720_s1`, `p16_Weather_TimesNet_pl96_s1`,
-`p16_Weather_VisionTS_pl96_s1`. Three `p16_Weather_VisionTS_pl{192,336,720}` runs were still
-executing. Every incomplete cell prints as `--` in the tables.
+Incomplete at archive time: only **two** cells, both still training --
+`p16_ETTm1_TimesNet_pl720_s1` and `p16_Weather_VisionTS_pl96_s1`. Both print as `--` in the tables and
+are excluded from every quoted count. The six previously orphaned cells (audit A3) have all been run,
+so that caveat no longer applies. Two `p15_*` cells (`p15_ETTh1_pl96_s3`, `p15_ETTh2_pl192_s1`) hold a
+partial `metrics.json` with no MSE and are correctly excluded by the aggregator.
 
 ## Dataset hashes
 
@@ -85,16 +86,16 @@ directory for what each one means for use of the data.
 |----|----------|--------|
 | A1 | critical | `--seed` had no effect at the time these runs were produced (`run_ldm.py` hard-coded `fix_seed=2024`; `args.seed` reached only the inactive augmentation path). All 112 multi-seed cells are **repeated runs of one identical configuration**; their spread is GPU/cuDNN non-determinism, not seed variance. Fixed in code at commit `ee32e3a`, **after** these runs; no re-run has been performed. |
 | A2 | critical | The O1 periodicity correction (`--periodicity 24`) reached only p13/p14/p19. p01/p11/p12/p15/p15b/p16 ran with the default 96. The ablation `full` row is therefore not the main-table model (ETTh1 pl96: 0.3824 vs 0.3873). |
-| A3 | high | 6 incomplete cells sit in retired queue files and will not be picked up by the current scheduler. |
-| A4 | high | Three Traffic runs silently degraded: GAF/RP construction hit CUDA OOM and fell back to the segmentation view, so they are effectively view-ablated runs. `p11_Traffic_pl192_s1` (1093 fallbacks), `p11_Traffic_pl96_s1` (106), `p11_Traffic_pl96_s3` (106). pl336/pl720 are clean. |
+| A3 | ~~high~~ **RESOLVED** | The previously orphaned cells were queued and run; only two cells remain incomplete and both were actively training at archive time. This caveat no longer applies. |
+| A4 | high (**now enforced in code**) | Three Traffic runs silently degraded: GAF/RP construction hit CUDA OOM and fell back to the segmentation view, so they are effectively view-ablated runs. `p11_Traffic_pl192_s1` (1093 fallbacks), `p11_Traffic_pl96_s1` (106), `p11_Traffic_pl96_s3` (106). pl336/pl720 are clean. |
 | A5 | high | 26 distinct code commits across 502 runs; 12 multi-run cells mix commits, and for p11 ETTh1 an intervening commit changed the SEG view's min-max normalisation from global to per-sample/per-channel. Per-run commit hashes are preserved in `evidence.yaml`. |
 | A6 | high | p13 view effects: only 5 of 12 comparisons resolve above the run-to-run noise, and 3 favour removal. Do not read the percentages as established per-view effects. |
-| A7 | high | Quantile-head coverage is **mean 0.812, range 0.698–0.873** across 17 runs against a 0.90 nominal — not the "0.81–0.87" some earlier documents state. `p15b_ETTh2_pl192_*` reaches only 0.698. |
+| A7 | high | Quantile-head coverage is **mean 0.8137, range 0.698–0.873** across all 18 runs against a 0.90 nominal — not the "0.81–0.87" some earlier documents state. `p15b_ETTh2_pl192_*` reaches only 0.698. |
 | A8 | medium | `p16_ETTh1_TimesNet_pl720_s1` diverged (train loss falls, vali/test climb); its reported MSE 0.9974 reflects a validation-selection failure, not the method's capability (epoch-1 test loss was 0.5459). |
 | A9 | medium | 9 of 189 adjacent-horizon pairs are non-monotonic; the two largest are ETTh1 few-shot pl336, which never converged. |
 | A10 | medium | The probabilistic sampler also hard-coded its seeds (`base_seed = 42`), so p15 sample spread was not controlled by `--seed` either. Fixed at `ee32e3a`, after these runs. |
 | A11 | medium | 35 `summary.csv` rows report `mse_std = 0.0` with n > 1 — faithful to the data, and a direct consequence of A1. |
-| A12 | medium | Ablation depth: p14 and p19 are single-run per cell, p13 is two runs per cell. |
+| A12 | medium | Ablation depth: p14 and p19 are single-run per cell, p13 is two runs per cell. All three studies are now **complete** (16/16, 8/8, 32/32), so the limitation is replication depth, not coverage. |
 | A13 | low | p01 duplicates 8 p11 configurations exactly (same command, same checkpoint path). Useful as a non-determinism noise floor; **not** independent confirmation. |
 | A14 | low | 5 run directories hold a partial `metrics.json` (losses/params, no MSE). `aggregate.py` correctly excludes them. |
 

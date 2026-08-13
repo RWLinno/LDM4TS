@@ -1,11 +1,9 @@
 {
   "pending": [
-    "p15b_ETTm2_pl96_s3",
     "p16_ETTm1_TimesNet_pl720_s1",
-    "p16_ETTm2_TimesNet_pl336_s1",
-    "p16_ETTm2_TimesNet_pl720_s1",
     "p16_Weather_VisionTS_pl96_s1",
-    "p16_Weather_TimesNet_pl96_s1"
+    "p15_ETTh1_pl96_s3",
+    "p15_ETTh2_pl192_s1"
   ],
   "runs_per_phase": {
     "p01": 8,
@@ -16,8 +14,8 @@
     "p13": 32,
     "p14": 16,
     "p15": 16,
-    "p15b": 17,
-    "p16": 133,
+    "p15b": 18,
+    "p16": 137,
     "p19": 8
   },
   "invariant_violations": 0
