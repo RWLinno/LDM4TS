@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p15b_ETTh2_pl96_s3
+[completed] p15b_ETTh2_pl96_s3 | elapsed 1582s | metrics={'mse': 0.29606205224990845, 'mae': 0.3482144773006439, 'sqrt_mse': 0.5441158445128284, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.4229917, 'final_vali_loss': 0.2282964, 'q_picp_90': 0.8279, 'q_mpiw_90': 1.2241, 'trainable_params': 7497390, 'total_params': 200633493}

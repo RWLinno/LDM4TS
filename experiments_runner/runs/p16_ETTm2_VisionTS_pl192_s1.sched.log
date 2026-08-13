@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p16_ETTm2_VisionTS_pl192_s1
+[completed] p16_ETTm2_VisionTS_pl192_s1 | elapsed 5480s | metrics={'mse': 0.24565650522708893, 'mae': 0.3084712326526642, 'sqrt_mse': 0.4956374735904146, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.2838881, 'final_vali_loss': 0.1836981, 'trainable_params': 55808, 'total_params': 111907840}

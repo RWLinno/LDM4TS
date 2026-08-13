@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p16_Weather_DLinear_pl336_s1
+[completed] p16_Weather_DLinear_pl336_s1 | elapsed 325s | metrics={'mse': 0.2836964428424835, 'mae': 0.3344340920448303, 'sqrt_mse': 0.532631620205263, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.5976972, 'final_vali_loss': 0.579525, 'trainable_params': 65184, 'total_params': 65184}

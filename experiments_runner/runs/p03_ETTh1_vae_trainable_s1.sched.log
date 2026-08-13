@@ -1,0 +1,1 @@
+[completed] p03_ETTh1_vae_trainable_s1 | elapsed 2332s | metrics={'mse': 0.38889816403388977, 'mae': 0.41055771708488464, 'sqrt_mse': 0.6236170010782979, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.3137616, 'final_vali_loss': 0.7150975, 'trainable_params': 7496543, 'total_params': 200632646}

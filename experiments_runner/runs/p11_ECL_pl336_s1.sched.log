@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p11_ECL_pl336_s1
+[completed] p11_ECL_pl336_s1 | elapsed 2144s | metrics={'mse': 0.20187908411026, 'mae': 0.29440832138061523, 'sqrt_mse': 0.4493095637867727, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.179713, 'final_vali_loss': 0.1815825, 'trainable_params': 965623563, 'total_params': 1158759666}

@@ -1,0 +1,41 @@
+identity:
+  experiment_id: p15b_ETTh1_pl192_s3
+  purpose: P1.5b quantile-head calibrated intervals
+  linked_reviewer_items: R3.2,R3.3,R7.11
+  code_commit: 36c55ee016fce5789de2cfb6ab605c9abd80e366
+  command: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name long_term_forecast --is_training 1 --model_id ETTh1_96_192_s3_full_qh --model LDM4TS --data ETTh1 --root_path ./dataset/ETT-small/ --data_path ETTh1.csv --features M --seq_len 96 --label_len 48 --pred_len 192 --enc_in 7 --dec_in 7 --c_out 7 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 4 --itr 1 --des IF --output_type full --inference_steps 20 --seed 3 --use_quantile_head 1 --lambda_quantile 1.0
+  start_time: 2026-08-11T12:35:52.273594
+  end_time: 2026-08-11T13:08:00.892495
+  elapsed_seconds: 1928.6
+  completion_status: completed
+environment:
+  os: unknown
+  python: 3.9.25
+  torch: 2.3.1+cu121
+  cuda_available: True
+  cuda: 12.1
+  gpu: NVIDIA A800-SXM4-80GB
+  gpu_count: 1
+  visible_devices: 0
+data:
+  file_hashes:
+    ./dataset/ETT-small/ETTh1.csv: f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066
+model_and_optimization:
+  seed: 3
+outputs:
+  stdout_stderr_log: /Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/experiments_runner/runs/p15b_ETTh1_pl192_s3/stdout.log
+  metrics_json: /Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/experiments_runner/runs/p15b_ETTh1_pl192_s3/metrics.json
+verification:
+  metrics:
+    mse: 0.4885694980621338
+    mae: 0.4507765769958496
+    sqrt_mse: 0.6989774660617707
+    mae_le_sqrt_mse: True
+    final_train_loss: 0.4970519
+    final_vali_loss: 1.0447608
+    q_picp_90: 0.8402
+    q_mpiw_90: 1.9076
+    trainable_params: 7573998
+    total_params: 200710101
+  mae_le_sqrt_mse: True
+  approved_for_manuscript: False

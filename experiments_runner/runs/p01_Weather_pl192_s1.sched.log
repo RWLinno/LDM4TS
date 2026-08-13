@@ -1,0 +1,1 @@
+[completed] p01_Weather_pl192_s1 | elapsed 16455s | metrics={'mse': 0.21515832841396332, 'mae': 0.255389541387558, 'sqrt_mse': 0.4638516232740415, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.4676391, 'final_vali_loss': 0.4794117, 'trainable_params': 11555451, 'total_params': 204691554}

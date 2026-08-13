@@ -42,7 +42,7 @@ answer every comment individually.
         narrow. (R3.2, R3.3, R4.4, R7.11)
   \item \textbf{Statistics and metric validity fixed.} All results are reported over three independent training runs as
         mean$\pm$std by an automatic aggregator; the impossible few-shot values are gone---across
-        494 runs there are \emph{zero} violations of $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$.
+        495 runs there are \emph{zero} violations of $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$.
         (R1.12, R5.3, R7.8, R7.9)
   \item \textbf{Baselines rerun by us under one protocol.} Seven baselines, including the recent
         VisionTS, TimeXer, iTransformer and TimeMixer, were retrained with identical data, splits,
@@ -638,7 +638,7 @@ MAE larger than $\sqrt{\mathrm{MSE}}$ is mathematically impossible, e.g.\ MSE 0.
 submission left no checkpoints or saved predictions, so we cannot explain how they arose and do not
 try to. All few-shot results were regenerated from scratch (5\% and 10\%, six datasets, four horizons,
 three independent runs each, 144 runs) with a pipeline that asserts $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$ for every
-run. Across all 494 aggregated runs there are zero violations; for example ETTh1 at 10\% and horizon
+run. Across all 495 aggregated runs there are zero violations; for example ETTh1 at 10\% and horizon
 96 gives MSE $0.4003\pm0.0000$ and MAE $0.4114\pm0.0000$, and at 5\% MSE $0.4126\pm0.0000$ and MAE
 $0.4191\pm0.0000$. The check is part of the aggregation script, so any future violation would fail the
 build rather than reach a table.}
@@ -676,7 +676,7 @@ ImageNet-pretrained weights ($111.9$M parameters) and adapts only $55{,}808$ of 
 \model{} trains $7.5$M from random initialisation. Those are different paradigms, so we report such
 models as a separate, clearly labelled reference class and never merge them into the equal-budget
 ranking---while also stating plainly that this reference class is ahead of us on point accuracy
-($3$ of $16$ shared settings in our favour), which we treat as evidence that a large pretrained visual
+($4$ of $17$ shared settings in our favour), which we treat as evidence that a large pretrained visual
 prior is a complementary and currently stronger axis than our fusion design for point accuracy alone.
 A few long-horizon Weather and ETTm cells for TimesNet and the transfer reference were still being
 rerun after out-of-memory failures under packed scheduling; they are printed as ``--'' and excluded
@@ -725,7 +725,7 @@ R7.10 on baseline fairness) changed our conclusions materially: the paper no lon
 intervals from diffusion sampling, and no longer claims superior point accuracy. Several others led us
 to remove rather than defend a claim---the Appendix~I theory, robustness to irregular sampling,
 semantic textual guidance, and the transformation count. The revision is a weaker set of claims backed
-by a much stronger evidence base: 494 runs from one pipeline, every table script-generated from per-run
+by a much stronger evidence base: 495 runs from one pipeline, every table script-generated from per-run
 records with configuration, commit and dataset hashes, and zero violations of
 $\mathrm{MAE}\le\sqrt{\mathrm{MSE}}$. Where an experiment is incomplete or was not run we say so in
 both this letter and the manuscript rather than inferring the result. We believe the paper is more

@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p16_ETTm2_iTransformer_pl96_s1
+[completed] p16_ETTm2_iTransformer_pl96_s1 | elapsed 206s | metrics={'mse': 0.18303795158863068, 'mae': 0.2663590610027313, 'sqrt_mse': 0.4278293486761172, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.1788406, 'final_vali_loss': 0.1392455, 'trainable_params': 553184, 'total_params': 553184}

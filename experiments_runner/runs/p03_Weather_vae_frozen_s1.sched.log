@@ -1,0 +1,1 @@
+[completed] p03_Weather_vae_frozen_s1 | elapsed 11171s | metrics={'mse': 0.16603471338748932, 'mae': 0.21513631939888, 'sqrt_mse': 0.40747357385171534, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.4021426, 'final_vali_loss': 0.4135847, 'trainable_params': 11478843, 'total_params': 204614946}

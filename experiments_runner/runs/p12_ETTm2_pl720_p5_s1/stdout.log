@@ -1,0 +1,95 @@
+# CMD: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name few_shot_forecast --is_training 1 --model_id ETTm2_96_720_s1_full_fs5 --model LDM4TS --data ETTm2 --root_path ./dataset/ETT-small/ --data_path ETTm2.csv --features M --seq_len 96 --label_len 48 --pred_len 720 --enc_in 7 --dec_in 7 --c_out 7 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 4 --itr 1 --des IF --output_type full --inference_steps 20 --seed 1 --percent 0.05
+
+Detected kernel version 5.4.250, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+True
+ETT-small
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          few_shot_forecast   Is Training:        1                   
+  Model ID:           ETTm2_96_720_s1_full_fs5Model:              LDM4TS              
+
+[1mData Loader[0m
+  Data:               ETTm2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTm2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            2                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        4                   Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                IF                  Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+MMVC Framework - Dataset description: The Electricity Transformer Temperature (ETT) dataset records oil temperature and six power-load features of electricity transformers. It exhibits hourly and daily periodicity driven by electricity consumption cycles.
+
+Learnable model parameters: 7,994,495
+Total model parameters: 201,130,598
+>>>>>>>start training : few_shot_forecast_ETTm2_96_720_s1_full_fs5_LDM4TS_ETTm2_ftM_sl96_ll48_pl720_dm128_df256_fs0.05_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+Few-shot sampling: 5.0% of in-distribution data, 1687 samples
+train 1687
+val 10801
+test 10801
+Epoch: 1 cost time: 14.903120279312134
+Epoch: 1, Steps: 53 | Train Loss: 0.6218291 Vali Loss: 0.3086511 Test Loss: 0.4280125
+Validation loss decreased (inf --> 0.308651).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_ETTm2_96_720_s1_full_fs5_LDM4TS_ETTm2_ftM_sl96_ll48_pl720_dm128_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.001
+Epoch: 2 cost time: 12.998059511184692
+Epoch: 2, Steps: 53 | Train Loss: 0.5737281 Vali Loss: 0.3006721 Test Loss: 0.4316805
+Validation loss decreased (0.308651 --> 0.300672).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_ETTm2_96_720_s1_full_fs5_LDM4TS_ETTm2_ftM_sl96_ll48_pl720_dm128_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.0005
+Epoch: 3 cost time: 12.9960298538208
+Epoch: 3, Steps: 53 | Train Loss: 0.5611734 Vali Loss: 0.2954496 Test Loss: 0.4141594
+Validation loss decreased (0.300672 --> 0.295450).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_ETTm2_96_720_s1_full_fs5_LDM4TS_ETTm2_ftM_sl96_ll48_pl720_dm128_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.00025
+Epoch: 4 cost time: 12.959524869918823
+Epoch: 4, Steps: 53 | Train Loss: 0.5513362 Vali Loss: 0.2982976 Test Loss: 0.4096891
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.000125
+Epoch: 5 cost time: 12.927645444869995
+Epoch: 5, Steps: 53 | Train Loss: 0.5420776 Vali Loss: 0.2986453 Test Loss: 0.4144418
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 6.25e-05
+Epoch: 6 cost time: 12.93125605583191
+Epoch: 6, Steps: 53 | Train Loss: 0.5425613 Vali Loss: 0.2953269 Test Loss: 0.4091462
+Validation loss decreased (0.295450 --> 0.295327).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_ETTm2_96_720_s1_full_fs5_LDM4TS_ETTm2_ftM_sl96_ll48_pl720_dm128_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 3.125e-05
+Epoch: 7 cost time: 12.928670644760132
+Epoch: 7, Steps: 53 | Train Loss: 0.5351407 Vali Loss: 0.2957080 Test Loss: 0.4084236
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 1.5625e-05
+Epoch: 8 cost time: 13.085854768753052
+Epoch: 8, Steps: 53 | Train Loss: 0.5337205 Vali Loss: 0.2964356 Test Loss: 0.4086634
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 7.8125e-06
+Epoch: 9 cost time: 12.929973363876343
+Epoch: 9, Steps: 53 | Train Loss: 0.5376949 Vali Loss: 0.2965873 Test Loss: 0.4087138
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : few_shot_forecast_ETTm2_96_720_s1_full_fs5_LDM4TS_ETTm2_ftM_sl96_ll48_pl720_dm128_df256_fs0.05_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 10801
+test shape: (10801, 720, 7) (10801, 720, 7)
+test shape: (10801, 720, 7) (10801, 720, 7)
+mse: 0.40869075059890747, mae: 0.4076389968395233, dtw: not calculated

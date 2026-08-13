@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p16_Weather_TimeXer_pl192_s1
+[completed] p16_Weather_TimeXer_pl192_s1 | elapsed 336s | metrics={'mse': 0.20731687545776367, 'mae': 0.25080782175064087, 'sqrt_mse': 0.4553206292907929, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.4755456, 'final_vali_loss': 0.4569288, 'trainable_params': 850368, 'total_params': 850368}

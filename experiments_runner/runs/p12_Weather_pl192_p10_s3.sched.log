@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p12_Weather_pl192_p10_s3
+[completed] p12_Weather_pl192_p10_s3 | elapsed 1990s | metrics={'final_train_loss': 0.5125984, 'final_vali_loss': 0.50822, 'trainable_params': 11555451, 'total_params': 204691554}

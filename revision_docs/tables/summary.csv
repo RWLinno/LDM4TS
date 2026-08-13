@@ -282,6 +282,7 @@ p16,Weather,720,PatchTST,1,0.3562,0.0,0.3478,0.0,[1],True
 p16,Weather,720,TimeMixer,1,0.3594,0.0,0.3547,0.0,[1],True
 p16,Weather,720,TimeXer,1,0.3461,0.0,0.3448,0.0,[1],True
 p16,Weather,720,TimesNet,1,0.3567,0.0,0.351,0.0,[1],True
+p16,Weather,720,VisionTS,1,0.3498,0.0,0.3459,0.0,[1],True
 p16,Weather,720,iTransformer,1,0.3583,0.0,0.3493,0.0,[1],True
 p19,ETTh1,96,sl192,1,0.4203,0.0,0.4228,0.0,[1],True
 p19,ETTh1,96,sl336,1,0.3865,0.0,0.4115,0.0,[1],True

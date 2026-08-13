@@ -840,15 +840,13 @@
     "dataset": "Traffic",
     "pred_len": 96,
     "variant": "",
-    "n_seeds": 3,
-    "mse_mean": 0.4819,
-    "mse_std": 0.0162,
-    "mae_mean": 0.3264,
-    "mae_std": 0.0216,
+    "n_seeds": 1,
+    "mse_mean": 0.473,
+    "mse_std": 0.0,
+    "mae_mean": 0.3186,
+    "mae_std": 0.0,
     "seeds": [
-      1,
-      2,
-      3
+      2
     ],
     "invariant_ok": true
   },
@@ -857,13 +855,12 @@
     "dataset": "Traffic",
     "pred_len": 192,
     "variant": "",
-    "n_seeds": 3,
-    "mse_mean": 0.4775,
-    "mse_std": 0.0009,
-    "mae_mean": 0.3087,
-    "mae_std": 0.0011,
+    "n_seeds": 2,
+    "mse_mean": 0.4772,
+    "mse_std": 0.0011,
+    "mae_mean": 0.309,
+    "mae_std": 0.0014,
     "seeds": [
-      1,
       2,
       3
     ],
@@ -4443,6 +4440,21 @@
     "mse_mean": 0.3567,
     "mse_std": 0.0,
     "mae_mean": 0.351,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 720,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.3498,
+    "mse_std": 0.0,
+    "mae_mean": 0.3459,
     "mae_std": 0.0,
     "seeds": [
       1

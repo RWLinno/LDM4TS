@@ -1,0 +1,84 @@
+# CMD: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name long_term_forecast --is_training 1 --model_id Exchange_96_192_s2_full --model LDM4TS --data custom --root_path ./dataset/exchange_rate/ --data_path exchange_rate.csv --features M --seq_len 96 --label_len 48 --pred_len 192 --enc_in 8 --dec_in 8 --c_out 8 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 4 --itr 1 --des IF --output_type full --inference_steps 20 --seed 2
+
+Detected kernel version 5.4.250, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+True
+exchange_rate
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           Exchange_96_192_s2_fullModel:              LDM4TS              
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/exchange_rate/
+  Data Path:          exchange_rate.csv   Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           192                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             8                   Dec In:             8                   
+  C Out:              8                   d model:            128                 
+  n heads:            2                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        4                   Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                IF                  Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+MMVC Framework - Dataset description: The Exchange dataset records daily exchange rates of eight countries. It is a non-stationary financial time series without strong fixed periodicity.
+
+Learnable model parameters: 7,737,728
+Total model parameters: 200,873,831
+>>>>>>>start training : long_term_forecast_Exchange_96_192_s2_full_LDM4TS_custom_ftM_sl96_ll48_pl192_dm128_df256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 5024
+val 569
+test 1326
+	iters: 100, epoch: 1 | loss: 0.2717019
+	speed: 0.3100s/iter; left time: 455.9841s
+Epoch: 1 cost time: 47.40062880516052
+Epoch: 1, Steps: 157 | Train Loss: 0.2563605 Vali Loss: 0.2273578 Test Loss: 0.1915324
+Validation loss decreased (inf --> 0.227358).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_Exchange_96_192_s2_full_LDM4TS_custom_ftM_sl96_ll48_pl192_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.1826581
+	speed: 0.8044s/iter; left time: 1056.9795s
+Epoch: 2 cost time: 46.30608654022217
+Epoch: 2, Steps: 157 | Train Loss: 0.2422521 Vali Loss: 0.2393957 Test Loss: 0.1849409
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.1732150
+	speed: 0.7883s/iter; left time: 912.0740s
+Epoch: 3 cost time: 45.65019750595093
+Epoch: 3, Steps: 157 | Train Loss: 0.2313147 Vali Loss: 0.2382122 Test Loss: 0.1876719
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.1858107
+	speed: 0.7857s/iter; left time: 785.6894s
+Epoch: 4 cost time: 45.31788754463196
+Epoch: 4, Steps: 157 | Train Loss: 0.2247042 Vali Loss: 0.2401330 Test Loss: 0.1863621
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_Exchange_96_192_s2_full_LDM4TS_custom_ftM_sl96_ll48_pl192_dm128_df256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 1326
+test shape: (1326, 192, 8) (1326, 192, 8)
+test shape: (1326, 192, 8) (1326, 192, 8)
+mse:0.1912437528371811, mae:0.31088313460350037, dtw:-999

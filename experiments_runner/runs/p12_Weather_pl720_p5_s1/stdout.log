@@ -1,0 +1,102 @@
+# CMD: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name few_shot_forecast --is_training 1 --model_id Weather_96_720_s1_full_fs5 --model LDM4TS --data custom --root_path ./dataset/weather/ --data_path weather.csv --features M --seq_len 96 --label_len 48 --pred_len 720 --enc_in 21 --dec_in 21 --c_out 21 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 4 --itr 1 --des IF --output_type full --inference_steps 20 --seed 1 --percent 0.05
+
+Detected kernel version 5.4.250, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+True
+weather
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          few_shot_forecast   Is Training:        1                   
+  Model ID:           Weather_96_720_s1_full_fs5Model:              LDM4TS              
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/weather/  
+  Data Path:          weather.csv         Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             21                  Dec In:             21                  
+  C Out:              21                  d model:            128                 
+  n heads:            2                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        4                   Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                IF                  Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+MMVC Framework - Dataset description: The Weather dataset contains 21 meteorological indicators (such as air temperature, humidity, and pressure) recorded at 10-minute intervals. It shows strong daily and seasonal periodic patterns.
+
+Learnable model parameters: 11,976,795
+Total model parameters: 205,112,898
+>>>>>>>start training : few_shot_forecast_Weather_96_720_s1_full_fs5_LDM4TS_custom_ftM_sl96_ll48_pl720_dm128_df256_fs0.05_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+Few-shot sampling: 5.0% of in-distribution data, 1803 samples
+train 1803
+val 4551
+test 9820
+Epoch: 1 cost time: 18.634397983551025
+Epoch: 1, Steps: 57 | Train Loss: 0.7858516 Vali Loss: 0.7449177 Test Loss: 0.3622454
+Validation loss decreased (inf --> 0.744918).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_Weather_96_720_s1_full_fs5_LDM4TS_custom_ftM_sl96_ll48_pl720_dm128_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.001
+Epoch: 2 cost time: 17.176923036575317
+Epoch: 2, Steps: 57 | Train Loss: 0.7234954 Vali Loss: 0.7434208 Test Loss: 0.3591913
+Validation loss decreased (0.744918 --> 0.743421).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_Weather_96_720_s1_full_fs5_LDM4TS_custom_ftM_sl96_ll48_pl720_dm128_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.0005
+Epoch: 3 cost time: 17.54527711868286
+Epoch: 3, Steps: 57 | Train Loss: 0.7046473 Vali Loss: 0.7349079 Test Loss: 0.3610762
+Validation loss decreased (0.743421 --> 0.734908).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_Weather_96_720_s1_full_fs5_LDM4TS_custom_ftM_sl96_ll48_pl720_dm128_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.00025
+Epoch: 4 cost time: 17.46466588973999
+Epoch: 4, Steps: 57 | Train Loss: 0.6849617 Vali Loss: 0.7288864 Test Loss: 0.3587357
+Validation loss decreased (0.734908 --> 0.728886).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_Weather_96_720_s1_full_fs5_LDM4TS_custom_ftM_sl96_ll48_pl720_dm128_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 0.000125
+Epoch: 5 cost time: 17.913875579833984
+Epoch: 5, Steps: 57 | Train Loss: 0.6870785 Vali Loss: 0.7234783 Test Loss: 0.3568658
+Validation loss decreased (0.728886 --> 0.723478).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_Weather_96_720_s1_full_fs5_LDM4TS_custom_ftM_sl96_ll48_pl720_dm128_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 6.25e-05
+Epoch: 6 cost time: 17.085363626480103
+Epoch: 6, Steps: 57 | Train Loss: 0.6782733 Vali Loss: 0.7238247 Test Loss: 0.3569484
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 3.125e-05
+Epoch: 7 cost time: 17.6888644695282
+Epoch: 7, Steps: 57 | Train Loss: 0.6776639 Vali Loss: 0.7233031 Test Loss: 0.3562804
+Validation loss decreased (0.723478 --> 0.723303).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_Weather_96_720_s1_full_fs5_LDM4TS_custom_ftM_sl96_ll48_pl720_dm128_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 1.5625e-05
+Epoch: 8 cost time: 17.400259256362915
+Epoch: 8, Steps: 57 | Train Loss: 0.6782299 Vali Loss: 0.7215981 Test Loss: 0.3563032
+Validation loss decreased (0.723303 --> 0.721598).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_Weather_96_720_s1_full_fs5_LDM4TS_custom_ftM_sl96_ll48_pl720_dm128_df256_fs0.05_0/checkpoint.pth
+Updating learning rate to 7.8125e-06
+Epoch: 9 cost time: 17.411322116851807
+Epoch: 9, Steps: 57 | Train Loss: 0.6783290 Vali Loss: 0.7235277 Test Loss: 0.3563504
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 3.90625e-06
+Epoch: 10 cost time: 17.30987048149109
+Epoch: 10, Steps: 57 | Train Loss: 0.6758411 Vali Loss: 0.7225063 Test Loss: 0.3563660
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 1.953125e-06
+>>>>>>>testing : few_shot_forecast_Weather_96_720_s1_full_fs5_LDM4TS_custom_ftM_sl96_ll48_pl720_dm128_df256_fs0.05_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 9820
+test shape: (9820, 720, 21) (9820, 720, 21)
+test shape: (9820, 720, 21) (9820, 720, 21)
+mse: 0.356152206659317, mae: 0.35152649879455566, dtw: not calculated

@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p16_ETTh1_VisionTS_pl336_s1
+[completed] p16_ETTh1_VisionTS_pl336_s1 | elapsed 2360s | metrics={'mse': 0.44472944736480713, 'mae': 0.4408073425292969, 'sqrt_mse': 0.6668803846004223, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.4057268, 'final_vali_loss': 1.3335835, 'trainable_params': 55808, 'total_params': 111907840}

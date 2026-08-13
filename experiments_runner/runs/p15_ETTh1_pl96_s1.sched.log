@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p15_ETTh1_pl96_s1
+[completed] p15_ETTh1_pl96_s1 | elapsed 4894s | metrics={'final_train_loss': 0.3151818, 'final_vali_loss': 0.71435, 'mse': 0.384, 'mae': 0.4073, 'sqrt_mse': 0.6196773353931867, 'mae_le_sqrt_mse': True, 'crps': 0.0144, 'qice': 0.1749, 'picp_90': 0.0206, 'mpiw_90': 0.0216, 'nll': 26812.5596, 'reliability': {'0.1': 0.5256210261093074, '0.25': 0.5297608478760822, '0.5': 0.5340924944196429, '0.75': 0.5381990242830087, '0.9': 0.5417776396780303}, 'trainable_params': 7496543, 'total_params': 200632646}

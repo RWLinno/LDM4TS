@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p11_ETTm2_pl720_s2
+[completed] p11_ETTm2_pl720_s2 | elapsed 3306s | metrics={'mse': 0.4120444059371948, 'mae': 0.4102318286895752, 'sqrt_mse': 0.6419068514490205, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.5112261, 'final_vali_loss': 0.2969768, 'trainable_params': 7994495, 'total_params': 201130598}

@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p16_Weather_VisionTS_pl720_s1
+[completed] p16_Weather_VisionTS_pl720_s1 | elapsed 17015s | metrics={'mse': 0.3498322367668152, 'mae': 0.345905601978302, 'sqrt_mse': 0.5914661755052567, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.6349712, 'final_vali_loss': 0.7156476, 'trainable_params': 55808, 'total_params': 111907840}

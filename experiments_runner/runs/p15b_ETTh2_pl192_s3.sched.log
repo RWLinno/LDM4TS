@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p15b_ETTh2_pl192_s3
+[completed] p15b_ETTh2_pl192_s3 | elapsed 806s | metrics={'mse': 0.3852413296699524, 'mae': 0.4045364558696747, 'sqrt_mse': 0.6206781208242742, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.5726775, 'final_vali_loss': 0.3080697, 'q_picp_90': 0.6975, 'q_mpiw_90': 1.0567, 'trainable_params': 7573998, 'total_params': 200710101}

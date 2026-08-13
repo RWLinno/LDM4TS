@@ -1,0 +1,144 @@
+# CMD: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name long_term_forecast --is_training 1 --model_id Traffic_96_192_s2_full --model LDM4TS --data custom --root_path ./dataset/traffic/ --data_path traffic.csv --features M --seq_len 96 --label_len 48 --pred_len 192 --enc_in 862 --dec_in 862 --c_out 862 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 4 --itr 1 --des IF --output_type full --inference_steps 20 --seed 2
+
+Detected kernel version 5.4.250, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+True
+traffic
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           Traffic_96_192_s2_fullModel:              LDM4TS              
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/traffic/  
+  Data Path:          traffic.csv         Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           192                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             862                 Dec In:             862                 
+  C Out:              862                 d model:            128                 
+  n heads:            2                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        4                   Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                IF                  Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+MMVC Framework - Dataset description: The Traffic dataset records hourly road occupancy rates from sensors on San Francisco Bay area freeways. It shows strong daily and weekly periodicity related to commuting patterns.
+
+Learnable model parameters: 6,881,184,056
+Total model parameters: 7,074,320,159
+>>>>>>>start training : long_term_forecast_Traffic_96_192_s2_full_LDM4TS_custom_ftM_sl96_ll48_pl192_dm128_df256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 11993
+val 1565
+test 3317
+	iters: 100, epoch: 1 | loss: 0.3664517
+	speed: 0.5420s/iter; left time: 1979.0172s
+	iters: 200, epoch: 1 | loss: 0.3429282
+	speed: 0.5214s/iter; left time: 1851.4562s
+	iters: 300, epoch: 1 | loss: 0.3079127
+	speed: 0.5278s/iter; left time: 1821.6081s
+Epoch: 1 cost time: 199.46875047683716
+Epoch: 1, Steps: 375 | Train Loss: 0.3558704 Vali Loss: 0.4253861 Test Loss: 0.4909730
+Validation loss decreased (inf --> 0.425386).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_Traffic_96_192_s2_full_LDM4TS_custom_ftM_sl96_ll48_pl192_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.2914686
+	speed: 3.0128s/iter; left time: 9870.0750s
+	iters: 200, epoch: 2 | loss: 0.2807698
+	speed: 0.5274s/iter; left time: 1675.1278s
+	iters: 300, epoch: 2 | loss: 0.2730731
+	speed: 0.5292s/iter; left time: 1627.9556s
+Epoch: 2 cost time: 199.39515328407288
+Epoch: 2, Steps: 375 | Train Loss: 0.2831221 Vali Loss: 0.4219147 Test Loss: 0.4860535
+Validation loss decreased (0.425386 --> 0.421915).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_Traffic_96_192_s2_full_LDM4TS_custom_ftM_sl96_ll48_pl192_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.2833671
+	speed: 3.0797s/iter; left time: 8934.1258s
+	iters: 200, epoch: 3 | loss: 0.2627488
+	speed: 0.5234s/iter; left time: 1465.9596s
+	iters: 300, epoch: 3 | loss: 0.2623163
+	speed: 0.5256s/iter; left time: 1419.5801s
+Epoch: 3 cost time: 198.38793778419495
+Epoch: 3, Steps: 375 | Train Loss: 0.2654460 Vali Loss: 0.4150559 Test Loss: 0.4802499
+Validation loss decreased (0.421915 --> 0.415056).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_Traffic_96_192_s2_full_LDM4TS_custom_ftM_sl96_ll48_pl192_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.2451671
+	speed: 2.9195s/iter; left time: 7374.5420s
+	iters: 200, epoch: 4 | loss: 0.2692901
+	speed: 0.5264s/iter; left time: 1276.9276s
+	iters: 300, epoch: 4 | loss: 0.2558782
+	speed: 0.5245s/iter; left time: 1219.8944s
+Epoch: 4 cost time: 199.3555555343628
+Epoch: 4, Steps: 375 | Train Loss: 0.2578041 Vali Loss: 0.4093336 Test Loss: 0.4750431
+Validation loss decreased (0.415056 --> 0.409334).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_Traffic_96_192_s2_full_LDM4TS_custom_ftM_sl96_ll48_pl192_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 0.2574750
+	speed: 3.1741s/iter; left time: 6827.5602s
+	iters: 200, epoch: 5 | loss: 0.2513506
+	speed: 0.5259s/iter; left time: 1078.5600s
+	iters: 300, epoch: 5 | loss: 0.2410205
+	speed: 0.5249s/iter; left time: 1024.0555s
+Epoch: 5 cost time: 198.69377899169922
+Epoch: 5, Steps: 375 | Train Loss: 0.2537375 Vali Loss: 0.4076664 Test Loss: 0.4780861
+Validation loss decreased (0.409334 --> 0.407666).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_Traffic_96_192_s2_full_LDM4TS_custom_ftM_sl96_ll48_pl192_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 6.25e-05
+	iters: 100, epoch: 6 | loss: 0.2632106
+	speed: 3.1773s/iter; left time: 5642.8589s
+	iters: 200, epoch: 6 | loss: 0.2565905
+	speed: 0.5282s/iter; left time: 885.2115s
+	iters: 300, epoch: 6 | loss: 0.2436323
+	speed: 0.5253s/iter; left time: 827.8491s
+Epoch: 6 cost time: 199.21581268310547
+Epoch: 6, Steps: 375 | Train Loss: 0.2514760 Vali Loss: 0.4114153 Test Loss: 0.4778924
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 3.125e-05
+	iters: 100, epoch: 7 | loss: 0.2475064
+	speed: 2.4962s/iter; left time: 3497.1434s
+	iters: 200, epoch: 7 | loss: 0.2615558
+	speed: 0.5261s/iter; left time: 684.4551s
+	iters: 300, epoch: 7 | loss: 0.2639896
+	speed: 0.5266s/iter; left time: 632.3997s
+Epoch: 7 cost time: 199.35337448120117
+Epoch: 7, Steps: 375 | Train Loss: 0.2502307 Vali Loss: 0.4103618 Test Loss: 0.4775087
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 1.5625e-05
+	iters: 100, epoch: 8 | loss: 0.2374539
+	speed: 2.5068s/iter; left time: 2571.9729s
+	iters: 200, epoch: 8 | loss: 0.2612348
+	speed: 0.5273s/iter; left time: 488.2530s
+	iters: 300, epoch: 8 | loss: 0.2438680
+	speed: 0.5285s/iter; left time: 436.5371s
+Epoch: 8 cost time: 199.00928449630737
+Epoch: 8, Steps: 375 | Train Loss: 0.2495078 Vali Loss: 0.4095458 Test Loss: 0.4768071
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_Traffic_96_192_s2_full_LDM4TS_custom_ftM_sl96_ll48_pl192_dm128_df256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 3317
+test shape: (3317, 192, 862) (3317, 192, 862)
+test shape: (3317, 192, 862) (3317, 192, 862)
+mse:0.4779841899871826, mae:0.30802837014198303, dtw:-999

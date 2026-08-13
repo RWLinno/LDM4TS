@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p16_Weather_iTransformer_pl96_s1
+[completed] p16_Weather_iTransformer_pl96_s1 | elapsed 285s | metrics={'mse': 0.1719740331172943, 'mae': 0.2113998383283615, 'sqrt_mse': 0.41469752002790455, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.4148559, 'final_vali_loss': 0.4228781, 'trainable_params': 553184, 'total_params': 553184}

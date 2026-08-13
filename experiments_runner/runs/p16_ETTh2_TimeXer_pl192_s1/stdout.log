@@ -1,0 +1,134 @@
+# CMD: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name long_term_forecast --is_training 1 --model_id ETTh2_96_192_s1_full_blTimeXer --model TimeXer --data ETTh2 --root_path ./dataset/ETT-small/ --data_path ETTh2.csv --features M --seq_len 96 --label_len 48 --pred_len 192 --enc_in 7 --dec_in 7 --c_out 7 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 1 --itr 1 --des IF --output_type full --inference_steps 20 --seed 1
+
+Detected kernel version 5.4.250, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+True
+ETT-small
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh2_96_192_s1_full_blTimeXerModel:              TimeXer             
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           192                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            2                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        1                   Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                IF                  Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 848,576
+Total model parameters: 848,576
+>>>>>>>start training : long_term_forecast_ETTh2_96_192_s1_full_blTimeXer_TimeXer_ETTh2_ftM_sl96_ll48_pl192_dm128_df256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8353
+val 2689
+test 2689
+	iters: 100, epoch: 1 | loss: 0.6630697
+	speed: 0.0375s/iter; left time: 94.6142s
+	iters: 200, epoch: 1 | loss: 0.3505347
+	speed: 0.0232s/iter; left time: 56.0760s
+Epoch: 1 cost time: 7.750152587890625
+Epoch: 1, Steps: 262 | Train Loss: 0.5830494 Vali Loss: 0.3087330 Test Loss: 0.3973093
+Validation loss decreased (inf --> 0.308733).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_192_s1_full_blTimeXer_TimeXer_ETTh2_ftM_sl96_ll48_pl192_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.5736949
+	speed: 0.0868s/iter; left time: 195.9794s
+	iters: 200, epoch: 2 | loss: 0.5242547
+	speed: 0.0256s/iter; left time: 55.3417s
+Epoch: 2 cost time: 7.728497266769409
+Epoch: 2, Steps: 262 | Train Loss: 0.5379150 Vali Loss: 0.2971890 Test Loss: 0.3800981
+Validation loss decreased (0.308733 --> 0.297189).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_192_s1_full_blTimeXer_TimeXer_ETTh2_ftM_sl96_ll48_pl192_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.3115087
+	speed: 0.1010s/iter; left time: 201.7128s
+	iters: 200, epoch: 3 | loss: 0.7268353
+	speed: 0.0298s/iter; left time: 56.5351s
+Epoch: 3 cost time: 9.005736112594604
+Epoch: 3, Steps: 262 | Train Loss: 0.4822416 Vali Loss: 0.2853778 Test Loss: 0.3765057
+Validation loss decreased (0.297189 --> 0.285378).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_192_s1_full_blTimeXer_TimeXer_ETTh2_ftM_sl96_ll48_pl192_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.3558309
+	speed: 0.1055s/iter; left time: 183.0437s
+	iters: 200, epoch: 4 | loss: 0.3405868
+	speed: 0.0360s/iter; left time: 58.8500s
+Epoch: 4 cost time: 9.403966188430786
+Epoch: 4, Steps: 262 | Train Loss: 0.4493685 Vali Loss: 0.2867251 Test Loss: 0.3770303
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 0.4608195
+	speed: 0.1165s/iter; left time: 171.6032s
+	iters: 200, epoch: 5 | loss: 0.5051307
+	speed: 0.0314s/iter; left time: 43.1583s
+Epoch: 5 cost time: 8.895796060562134
+Epoch: 5, Steps: 262 | Train Loss: 0.4334032 Vali Loss: 0.2810996 Test Loss: 0.3788504
+Validation loss decreased (0.285378 --> 0.281100).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_192_s1_full_blTimeXer_TimeXer_ETTh2_ftM_sl96_ll48_pl192_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 6.25e-05
+	iters: 100, epoch: 6 | loss: 0.4495948
+	speed: 0.1096s/iter; left time: 132.7125s
+	iters: 200, epoch: 6 | loss: 0.3027243
+	speed: 0.0421s/iter; left time: 46.7216s
+Epoch: 6 cost time: 11.755451679229736
+Epoch: 6, Steps: 262 | Train Loss: 0.4227214 Vali Loss: 0.2787254 Test Loss: 0.3798962
+Validation loss decreased (0.281100 --> 0.278725).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_192_s1_full_blTimeXer_TimeXer_ETTh2_ftM_sl96_ll48_pl192_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 3.125e-05
+	iters: 100, epoch: 7 | loss: 0.3941748
+	speed: 0.1293s/iter; left time: 122.6846s
+	iters: 200, epoch: 7 | loss: 0.5830858
+	speed: 0.0308s/iter; left time: 26.1219s
+Epoch: 7 cost time: 9.696713209152222
+Epoch: 7, Steps: 262 | Train Loss: 0.4189014 Vali Loss: 0.2803146 Test Loss: 0.3795983
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 1.5625e-05
+	iters: 100, epoch: 8 | loss: 0.2704081
+	speed: 0.0959s/iter; left time: 65.8707s
+	iters: 200, epoch: 8 | loss: 0.4947224
+	speed: 0.0275s/iter; left time: 16.1444s
+Epoch: 8 cost time: 7.374983549118042
+Epoch: 8, Steps: 262 | Train Loss: 0.4161829 Vali Loss: 0.2808495 Test Loss: 0.3814462
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 7.8125e-06
+	iters: 100, epoch: 9 | loss: 0.2907680
+	speed: 0.0755s/iter; left time: 32.1031s
+	iters: 200, epoch: 9 | loss: 0.5472815
+	speed: 0.0314s/iter; left time: 10.2004s
+Epoch: 9 cost time: 7.935919284820557
+Epoch: 9, Steps: 262 | Train Loss: 0.4134406 Vali Loss: 0.2800529 Test Loss: 0.3815564
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ETTh2_96_192_s1_full_blTimeXer_TimeXer_ETTh2_ftM_sl96_ll48_pl192_dm128_df256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2689
+test shape: (2689, 192, 7) (2689, 192, 7)
+test shape: (2689, 192, 7) (2689, 192, 7)
+mse:0.3758626878261566, mae:0.3951205909252167, dtw:-999

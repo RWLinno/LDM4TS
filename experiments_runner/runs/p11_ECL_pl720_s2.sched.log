@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p11_ECL_pl720_s2
+[completed] p11_ECL_pl720_s2 | elapsed 1638s | metrics={'mse': 0.24973683059215546, 'mae': 0.33542513847351074, 'sqrt_mse': 0.49973676129754097, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.2120284, 'final_vali_loss': 0.2327954, 'trainable_params': 965929995, 'total_params': 1159066098}

@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p16_Weather_TimeMixer_pl336_s1
+[completed] p16_Weather_TimeMixer_pl336_s1 | elapsed 301s | metrics={'mse': 0.2784976661205292, 'mae': 0.3009341061115265, 'sqrt_mse': 0.5277287808339898, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.3675281, 'final_vali_loss': 0.6673789, 'trainable_params': 993489, 'total_params': 993489}

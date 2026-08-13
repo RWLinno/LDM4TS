@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p16_ETTm1_PatchTST_pl720_s1
+[completed] p16_ETTm1_PatchTST_pl720_s1 | elapsed 251s | metrics={'mse': 0.4652943015098572, 'mae': 0.45221877098083496, 'sqrt_mse': 0.6821248430528367, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.4140469, 'final_vali_loss': 0.9908317, 'trainable_params': 1637072, 'total_params': 1637072}

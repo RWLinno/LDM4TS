@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p11_ETTm2_pl336_s2
+[completed] p11_ETTm2_pl336_s2 | elapsed 2742s | metrics={'mse': 0.31345418095588684, 'mae': 0.34857311844825745, 'sqrt_mse': 0.559869789286658, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.366624, 'final_vali_loss': 0.2316269, 'trainable_params': 7688063, 'total_params': 200824166}

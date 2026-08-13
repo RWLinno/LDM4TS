@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p14_ETTh1_without_VE_pl96_s1
+[completed] p14_ETTh1_without_VE_pl96_s1 | elapsed 1612s | metrics={'mse': 0.3841666281223297, 'mae': 0.4086920917034149, 'sqrt_mse': 0.6198117682993198, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.3174545, 'final_vali_loss': 0.7129297, 'trainable_params': 7496543, 'total_params': 200632646}

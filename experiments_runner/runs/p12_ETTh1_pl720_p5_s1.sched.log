@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p12_ETTh1_pl720_p5_s1
+[completed] p12_ETTh1_pl720_p5_s1 | elapsed 592s | metrics={'final_train_loss': 0.5820824, 'final_vali_loss': 1.6088692, 'trainable_params': 7994495, 'total_params': 201130598}

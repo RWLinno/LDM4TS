@@ -1,0 +1,35 @@
+identity:
+  experiment_id: p12_ETTh1_pl720_p10_s3
+  purpose: P1.2 few-shot regenerate
+  linked_reviewer_items: R7.8,C8
+  code_commit: 0ec98d413b0a990afea9d2318083f7ca0627bebc
+  command: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name few_shot_forecast --is_training 1 --model_id ETTh1_96_720_s3_full_fs10 --model LDM4TS --data ETTh1 --root_path ./dataset/ETT-small/ --data_path ETTh1.csv --features M --seq_len 96 --label_len 48 --pred_len 720 --enc_in 7 --dec_in 7 --c_out 7 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 4 --itr 1 --des IF --output_type full --inference_steps 20 --seed 3 --percent 0.1
+  start_time: 2026-08-08T00:46:21.602760
+  end_time: 2026-08-08T00:54:00.291956
+  elapsed_seconds: 458.7
+  completion_status: completed
+environment:
+  os: unknown
+  python: 3.9.25
+  torch: 2.3.1+cu121
+  cuda_available: True
+  cuda: 12.1
+  gpu: NVIDIA A800-SXM4-80GB
+  gpu_count: 1
+  visible_devices: 0
+data:
+  file_hashes:
+    ./dataset/ETT-small/ETTh1.csv: f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066
+model_and_optimization:
+  seed: 3
+outputs:
+  stdout_stderr_log: /Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/experiments_runner/runs/p12_ETTh1_pl720_p10_s3/stdout.log
+  metrics_json: /Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/experiments_runner/runs/p12_ETTh1_pl720_p10_s3/metrics.json
+verification:
+  metrics:
+    final_train_loss: 0.5912613
+    final_vali_loss: 1.6100006
+    trainable_params: 7994495
+    total_params: 201130598
+  mae_le_sqrt_mse: n/a
+  approved_for_manuscript: False

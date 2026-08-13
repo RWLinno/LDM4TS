@@ -1,0 +1,105 @@
+# CMD: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name long_term_forecast --is_training 1 --model_id ILI_36_60_s2_full --model LDM4TS --data custom --root_path ./dataset/illness/ --data_path national_illness.csv --features M --seq_len 36 --label_len 18 --pred_len 60 --enc_in 7 --dec_in 7 --c_out 7 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 4 --itr 1 --des IF --output_type full --inference_steps 20 --seed 2
+
+Detected kernel version 5.4.250, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+True
+illness
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ILI_36_60_s2_full   Model:              LDM4TS              
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/illness/  
+  Data Path:          national_illness.csvFeatures:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            36                  Label Len:          18                  
+  Pred Len:           60                  Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            2                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        4                   Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                IF                  Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+MMVC Framework - Dataset description: The Influenza-Like Illness (ILI) dataset records weekly ratios of patients with influenza-like symptoms. It exhibits seasonal periodicity peaking in winter.
+
+Learnable model parameters: 5,890,753
+Total model parameters: 199,026,856
+>>>>>>>start training : long_term_forecast_ILI_36_60_s2_full_LDM4TS_custom_ftM_sl36_ll18_pl60_dm128_df256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 581
+val 38
+test 134
+Epoch: 1 cost time: 6.868265867233276
+Epoch: 1, Steps: 19 | Train Loss: 1.0490603 Vali Loss: 0.4659793 Test Loss: 3.1392097
+Validation loss decreased (inf --> 0.465979).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ILI_36_60_s2_full_LDM4TS_custom_ftM_sl36_ll18_pl60_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+Epoch: 2 cost time: 4.683957815170288
+Epoch: 2, Steps: 19 | Train Loss: 0.7368232 Vali Loss: 0.3777508 Test Loss: 2.9859409
+Validation loss decreased (0.465979 --> 0.377751).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ILI_36_60_s2_full_LDM4TS_custom_ftM_sl36_ll18_pl60_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.0005
+Epoch: 3 cost time: 4.835167169570923
+Epoch: 3, Steps: 19 | Train Loss: 0.6690809 Vali Loss: 0.3193531 Test Loss: 2.9051304
+Validation loss decreased (0.377751 --> 0.319353).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ILI_36_60_s2_full_LDM4TS_custom_ftM_sl36_ll18_pl60_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+Epoch: 4 cost time: 4.77912974357605
+Epoch: 4, Steps: 19 | Train Loss: 0.6367377 Vali Loss: 0.3272213 Test Loss: 2.7622409
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.000125
+Epoch: 5 cost time: 5.004819393157959
+Epoch: 5, Steps: 19 | Train Loss: 0.6083183 Vali Loss: 0.2998667 Test Loss: 2.9462669
+Validation loss decreased (0.319353 --> 0.299867).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ILI_36_60_s2_full_LDM4TS_custom_ftM_sl36_ll18_pl60_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 6.25e-05
+Epoch: 6 cost time: 6.1647398471832275
+Epoch: 6, Steps: 19 | Train Loss: 0.6174766 Vali Loss: 0.2913808 Test Loss: 2.8089824
+Validation loss decreased (0.299867 --> 0.291381).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ILI_36_60_s2_full_LDM4TS_custom_ftM_sl36_ll18_pl60_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 3.125e-05
+Epoch: 7 cost time: 6.898972988128662
+Epoch: 7, Steps: 19 | Train Loss: 0.6046566 Vali Loss: 0.3108004 Test Loss: 2.7797470
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 1.5625e-05
+Epoch: 8 cost time: 6.34838604927063
+Epoch: 8, Steps: 19 | Train Loss: 0.5963970 Vali Loss: 0.2791751 Test Loss: 2.8108978
+Validation loss decreased (0.291381 --> 0.279175).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ILI_36_60_s2_full_LDM4TS_custom_ftM_sl36_ll18_pl60_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 7.8125e-06
+Epoch: 9 cost time: 6.045400142669678
+Epoch: 9, Steps: 19 | Train Loss: 0.5976166 Vali Loss: 0.2813383 Test Loss: 2.7978139
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 3.90625e-06
+Epoch: 10 cost time: 5.903304815292358
+Epoch: 10, Steps: 19 | Train Loss: 0.6077966 Vali Loss: 0.2871971 Test Loss: 2.8278637
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 1.953125e-06
+>>>>>>>testing : long_term_forecast_ILI_36_60_s2_full_LDM4TS_custom_ftM_sl36_ll18_pl60_dm128_df256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 134
+test shape: (134, 60, 7) (134, 60, 7)
+test shape: (134, 60, 7) (134, 60, 7)
+mse:2.200617551803589, mae:0.9498810768127441, dtw:-999

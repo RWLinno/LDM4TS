@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p19_Weather_sl336_pl96_s1
+[completed] p19_Weather_sl336_pl96_s1 | elapsed 3731s | metrics={'mse': 0.15217521786689758, 'mae': 0.2033776491880417, 'sqrt_mse': 0.3900964212433864, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.3493159, 'final_vali_loss': 0.4118362, 'trainable_params': 71960643, 'total_params': 265096746}

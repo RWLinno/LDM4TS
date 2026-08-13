@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p13_ETTh1_without_seg_pl96_s2
+[completed] p13_ETTh1_without_seg_pl96_s2 | elapsed 1750s | metrics={'mse': 0.3849150240421295, 'mae': 0.40846872329711914, 'sqrt_mse': 0.6204152029424566, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.3131517, 'final_vali_loss': 0.7180957, 'trainable_params': 7496543, 'total_params': 200632646}

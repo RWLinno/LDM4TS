@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p16_ETTm2_iTransformer_pl720_s1
+[completed] p16_ETTm2_iTransformer_pl720_s1 | elapsed 184s | metrics={'mse': 0.4152611494064331, 'mae': 0.4064458906650543, 'sqrt_mse': 0.6444075957082079, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.5593773, 'final_vali_loss': 0.2992332, 'trainable_params': 633680, 'total_params': 633680}

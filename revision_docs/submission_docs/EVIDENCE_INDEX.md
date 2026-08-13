@@ -30,7 +30,7 @@ Each `experiments_runner/runs/<exp_id>/` contains:
 | `metrics.json` | MSE, MAE, sqrt(MSE), invariant flag, final train/vali loss, trainable and total parameter counts; probabilistic runs additionally carry CRPS, QICE, PICP@90, MPIW@90, NLL, reliability, and (quantile-head runs) q_picp_90 / q_mpiw_90 |
 | `stdout.log` | full training and test log |
 
-## Run inventory (497 usable runs; 494 aggregated after 3 exclusions; 0 invariant violations)
+## Run inventory (498 usable runs; 495 aggregated after 3 exclusions; 0 invariant violations)
 
 | Phase | Runs | Purpose | Reviewer items | Exp-ID pattern |
 |-------|------|---------|----------------|----------------|
@@ -77,7 +77,7 @@ All values below are fields of `experiments_runner/aggregated/claim_facts.json` 
 
 | Claim | Value | Source field / runs |
 |-------|-------|---------------------|
-| runs behind the rerun section | 482 | `total_runs` |
+| runs behind the rerun section | 495 | `total_runs` |
 | invariant violations | 0 | `invariant_violations` |
 | sampling 90% coverage | mean 0.062, range 0.021–0.109 | `sampling_picp90` ← 16 `p15_*` with `picp_90` |
 | sampling interval width | mean 0.058 | `sampling_mpiw90` |

@@ -1,0 +1,1 @@
+[completed] p11_ETTh1_pl720_s1 | elapsed 1775s | metrics={'mse': 0.5677695870399475, 'mae': 0.5073987245559692, 'sqrt_mse': 0.7535048686239177, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.5068035, 'final_vali_loss': 1.6034825, 'trainable_params': 7994495, 'total_params': 201130598}

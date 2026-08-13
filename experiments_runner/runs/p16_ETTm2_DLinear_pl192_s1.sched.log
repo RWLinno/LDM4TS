@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p16_ETTm2_DLinear_pl192_s1
+[completed] p16_ETTm2_DLinear_pl192_s1 | elapsed 173s | metrics={'mse': 0.2448609173297882, 'mae': 0.3141586482524872, 'sqrt_mse': 0.494834232172541, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.314364, 'final_vali_loss': 0.1873371, 'trainable_params': 37248, 'total_params': 37248}

@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p11_ECL_pl192_s3
+[completed] p11_ECL_pl192_s3 | elapsed 1504s | metrics={'mse': 0.18845129013061523, 'mae': 0.27995365858078003, 'sqrt_mse': 0.43410976737527485, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.1600828, 'final_vali_loss': 0.1660986, 'trainable_params': 965508651, 'total_params': 1158644754}

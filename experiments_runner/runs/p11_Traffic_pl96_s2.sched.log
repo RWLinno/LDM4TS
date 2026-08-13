@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p11_Traffic_pl96_s2
+[completed] p11_Traffic_pl96_s2 | elapsed 2947s | metrics={'mse': 0.4730181097984314, 'mae': 0.31857267022132874, 'sqrt_mse': 0.6877631204116949, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.2496695, 'final_vali_loss': 0.4300389, 'trainable_params': 6881107448, 'total_params': 7074243551}

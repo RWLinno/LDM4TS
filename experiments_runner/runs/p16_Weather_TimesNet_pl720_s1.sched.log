@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p16_Weather_TimesNet_pl720_s1
+[completed] p16_Weather_TimesNet_pl720_s1 | elapsed 16119s | metrics={'mse': 0.356663316488266, 'mae': 0.35102587938308716, 'sqrt_mse': 0.5972129574015168, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.3452186, 'final_vali_loss': 0.8998868, 'trainable_params': 112561221, 'total_params': 112561221}

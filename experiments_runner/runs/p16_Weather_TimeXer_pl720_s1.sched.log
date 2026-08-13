@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p16_Weather_TimeXer_pl720_s1
+[completed] p16_Weather_TimeXer_pl720_s1 | elapsed 330s | metrics={'mse': 0.34608855843544006, 'mae': 0.3447766900062561, 'sqrt_mse': 0.5882929189064238, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.6112972, 'final_vali_loss': 0.6887637, 'trainable_params': 1323984, 'total_params': 1323984}

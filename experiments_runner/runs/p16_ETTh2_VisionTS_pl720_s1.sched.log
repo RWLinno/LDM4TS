@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p16_ETTh2_VisionTS_pl720_s1
+[completed] p16_ETTh2_VisionTS_pl720_s1 | elapsed 2456s | metrics={'mse': 0.4337262213230133, 'mae': 0.4479884207248688, 'sqrt_mse': 0.6585789408438546, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.7490654, 'final_vali_loss': 0.615914, 'trainable_params': 55808, 'total_params': 111907840}

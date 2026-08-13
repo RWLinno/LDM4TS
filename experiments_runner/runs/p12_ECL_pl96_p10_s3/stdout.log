@@ -1,0 +1,102 @@
+# CMD: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name few_shot_forecast --is_training 1 --model_id ECL_96_96_s3_full_fs10 --model LDM4TS --data custom --root_path ./dataset/electricity/ --data_path electricity.csv --features M --seq_len 96 --label_len 48 --pred_len 96 --enc_in 321 --dec_in 321 --c_out 321 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 4 --itr 1 --des IF --output_type full --inference_steps 20 --seed 3 --percent 0.1
+
+Detected kernel version 5.4.250, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+True
+electricity
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          few_shot_forecast   Is Training:        1                   
+  Model ID:           ECL_96_96_s3_full_fs10Model:              LDM4TS              
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/electricity/
+  Data Path:          electricity.csv     Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             321                 Dec In:             321                 
+  C Out:              321                 d model:            128                 
+  n heads:            2                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        4                   Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                IF                  Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+MMVC Framework - Dataset description: The Electricity (ECL) dataset records the hourly electricity consumption of 321 clients. It exhibits clear daily and weekly periodicity driven by human activity cycles.
+
+Learnable model parameters: 965,432,043
+Total model parameters: 1,158,568,146
+>>>>>>>start training : few_shot_forecast_ECL_96_96_s3_full_fs10_LDM4TS_custom_ftM_sl96_ll48_pl96_dm128_df256_fs0.1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+Few-shot sampling: 10.0% of in-distribution data, 1822 samples
+train 1822
+val 2537
+test 5165
+Epoch: 1 cost time: 19.056493759155273
+Epoch: 1, Steps: 57 | Train Loss: 0.3562523 Vali Loss: 0.1869653 Test Loss: 0.2122008
+Validation loss decreased (inf --> 0.186965).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_ECL_96_96_s3_full_fs10_LDM4TS_custom_ftM_sl96_ll48_pl96_dm128_df256_fs0.1_0/checkpoint.pth
+Updating learning rate to 0.001
+Epoch: 2 cost time: 17.320873737335205
+Epoch: 2, Steps: 57 | Train Loss: 0.2283419 Vali Loss: 0.1728199 Test Loss: 0.1942244
+Validation loss decreased (0.186965 --> 0.172820).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_ECL_96_96_s3_full_fs10_LDM4TS_custom_ftM_sl96_ll48_pl96_dm128_df256_fs0.1_0/checkpoint.pth
+Updating learning rate to 0.0005
+Epoch: 3 cost time: 17.047374963760376
+Epoch: 3, Steps: 57 | Train Loss: 0.2077652 Vali Loss: 0.1608935 Test Loss: 0.1832487
+Validation loss decreased (0.172820 --> 0.160893).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_ECL_96_96_s3_full_fs10_LDM4TS_custom_ftM_sl96_ll48_pl96_dm128_df256_fs0.1_0/checkpoint.pth
+Updating learning rate to 0.00025
+Epoch: 4 cost time: 18.11255645751953
+Epoch: 4, Steps: 57 | Train Loss: 0.1978085 Vali Loss: 0.1631461 Test Loss: 0.1874627
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.000125
+Epoch: 5 cost time: 18.234145402908325
+Epoch: 5, Steps: 57 | Train Loss: 0.1938650 Vali Loss: 0.1595275 Test Loss: 0.1825540
+Validation loss decreased (0.160893 --> 0.159528).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_ECL_96_96_s3_full_fs10_LDM4TS_custom_ftM_sl96_ll48_pl96_dm128_df256_fs0.1_0/checkpoint.pth
+Updating learning rate to 6.25e-05
+Epoch: 6 cost time: 17.514172077178955
+Epoch: 6, Steps: 57 | Train Loss: 0.1915018 Vali Loss: 0.1591906 Test Loss: 0.1827635
+Validation loss decreased (0.159528 --> 0.159191).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_ECL_96_96_s3_full_fs10_LDM4TS_custom_ftM_sl96_ll48_pl96_dm128_df256_fs0.1_0/checkpoint.pth
+Updating learning rate to 3.125e-05
+Epoch: 7 cost time: 17.31009316444397
+Epoch: 7, Steps: 57 | Train Loss: 0.1903997 Vali Loss: 0.1600829 Test Loss: 0.1833547
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 1.5625e-05
+Epoch: 8 cost time: 18.3049373626709
+Epoch: 8, Steps: 57 | Train Loss: 0.1899164 Vali Loss: 0.1586703 Test Loss: 0.1817345
+Validation loss decreased (0.159191 --> 0.158670).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_ECL_96_96_s3_full_fs10_LDM4TS_custom_ftM_sl96_ll48_pl96_dm128_df256_fs0.1_0/checkpoint.pth
+Updating learning rate to 7.8125e-06
+Epoch: 9 cost time: 18.420531511306763
+Epoch: 9, Steps: 57 | Train Loss: 0.1896537 Vali Loss: 0.1581773 Test Loss: 0.1810235
+Validation loss decreased (0.158670 --> 0.158177).  Saving model ...
+The current model save path is: ./checkpoints/few_shot_forecast_ECL_96_96_s3_full_fs10_LDM4TS_custom_ftM_sl96_ll48_pl96_dm128_df256_fs0.1_0/checkpoint.pth
+Updating learning rate to 3.90625e-06
+Epoch: 10 cost time: 18.21355438232422
+Epoch: 10, Steps: 57 | Train Loss: 0.1893574 Vali Loss: 0.1587747 Test Loss: 0.1812514
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 1.953125e-06
+>>>>>>>testing : few_shot_forecast_ECL_96_96_s3_full_fs10_LDM4TS_custom_ftM_sl96_ll48_pl96_dm128_df256_fs0.1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 5165
+test shape: (5165, 96, 321) (5165, 96, 321)
+test shape: (5165, 96, 321) (5165, 96, 321)
+mse: 0.1809510886669159, mae: 0.2742536664009094, dtw: not calculated

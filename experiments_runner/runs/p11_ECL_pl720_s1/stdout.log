@@ -1,0 +1,131 @@
+# CMD: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name long_term_forecast --is_training 1 --model_id ECL_96_720_s1_full --model LDM4TS --data custom --root_path ./dataset/electricity/ --data_path electricity.csv --features M --seq_len 96 --label_len 48 --pred_len 720 --enc_in 321 --dec_in 321 --c_out 321 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 4 --itr 1 --des IF --output_type full --inference_steps 20 --seed 1
+
+Detected kernel version 5.4.250, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+True
+electricity
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ECL_96_720_s1_full  Model:              LDM4TS              
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ./dataset/electricity/
+  Data Path:          electricity.csv     Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           720                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             321                 Dec In:             321                 
+  C Out:              321                 d model:            128                 
+  n heads:            2                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        4                   Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                IF                  Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+MMVC Framework - Dataset description: The Electricity (ECL) dataset records the hourly electricity consumption of 321 clients. It exhibits clear daily and weekly periodicity driven by human activity cycles.
+
+Learnable model parameters: 965,929,995
+Total model parameters: 1,159,066,098
+>>>>>>>start training : long_term_forecast_ECL_96_720_s1_full_LDM4TS_custom_ftM_sl96_ll48_pl720_dm128_df256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 17597
+val 1913
+test 4541
+	iters: 100, epoch: 1 | loss: 0.2926276
+	speed: 0.4751s/iter; left time: 2566.2343s
+	iters: 200, epoch: 1 | loss: 0.2896528
+	speed: 0.4276s/iter; left time: 2266.8062s
+	iters: 300, epoch: 1 | loss: 0.2627596
+	speed: 0.4276s/iter; left time: 2224.0664s
+	iters: 400, epoch: 1 | loss: 0.2762931
+	speed: 0.4285s/iter; left time: 2185.6426s
+	iters: 500, epoch: 1 | loss: 0.2428220
+	speed: 0.4381s/iter; left time: 2191.1123s
+Epoch: 1 cost time: 241.11237502098083
+Epoch: 1, Steps: 550 | Train Loss: 0.2842419 Vali Loss: 0.2307426 Test Loss: 0.2703122
+Validation loss decreased (inf --> 0.230743).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_96_720_s1_full_LDM4TS_custom_ftM_sl96_ll48_pl720_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.2911768
+	speed: 1.9121s/iter; left time: 9275.5202s
+	iters: 200, epoch: 2 | loss: 0.2615571
+	speed: 0.4384s/iter; left time: 2083.0172s
+	iters: 300, epoch: 2 | loss: 0.2367084
+	speed: 0.4355s/iter; left time: 2025.7179s
+	iters: 400, epoch: 2 | loss: 0.2337492
+	speed: 0.4302s/iter; left time: 1957.8209s
+	iters: 500, epoch: 2 | loss: 0.2550764
+	speed: 0.4414s/iter; left time: 1964.5586s
+Epoch: 2 cost time: 241.43863773345947
+Epoch: 2, Steps: 550 | Train Loss: 0.2400298 Vali Loss: 0.2221835 Test Loss: 0.2603527
+Validation loss decreased (0.230743 --> 0.222183).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ECL_96_720_s1_full_LDM4TS_custom_ftM_sl96_ll48_pl720_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.2321072
+	speed: 1.9378s/iter; left time: 8334.2872s
+	iters: 200, epoch: 3 | loss: 0.2164982
+	speed: 0.4304s/iter; left time: 1808.2435s
+	iters: 300, epoch: 3 | loss: 0.2401753
+	speed: 0.4466s/iter; left time: 1831.5909s
+	iters: 400, epoch: 3 | loss: 0.2293169
+	speed: 0.4460s/iter; left time: 1784.6147s
+	iters: 500, epoch: 3 | loss: 0.2124462
+	speed: 0.4388s/iter; left time: 1711.6592s
+Epoch: 3 cost time: 242.00316429138184
+Epoch: 3, Steps: 550 | Train Loss: 0.2251853 Vali Loss: 0.2298297 Test Loss: 0.2524388
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.2275191
+	speed: 1.8213s/iter; left time: 6831.8491s
+	iters: 200, epoch: 4 | loss: 0.2140579
+	speed: 0.4291s/iter; left time: 1566.5968s
+	iters: 300, epoch: 4 | loss: 0.2030593
+	speed: 0.4340s/iter; left time: 1541.1435s
+	iters: 400, epoch: 4 | loss: 0.2155077
+	speed: 0.4270s/iter; left time: 1473.4101s
+	iters: 500, epoch: 4 | loss: 0.2341681
+	speed: 0.4481s/iter; left time: 1501.4539s
+Epoch: 4 cost time: 239.2649221420288
+Epoch: 4, Steps: 550 | Train Loss: 0.2154535 Vali Loss: 0.2278858 Test Loss: 0.2559023
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 0.2084419
+	speed: 1.8509s/iter; left time: 5924.6939s
+	iters: 200, epoch: 5 | loss: 0.2032559
+	speed: 0.4376s/iter; left time: 1356.8604s
+	iters: 300, epoch: 5 | loss: 0.2078821
+	speed: 0.4451s/iter; left time: 1335.7749s
+	iters: 400, epoch: 5 | loss: 0.2109933
+	speed: 0.4394s/iter; left time: 1274.6089s
+	iters: 500, epoch: 5 | loss: 0.2019741
+	speed: 0.4308s/iter; left time: 1206.6205s
+Epoch: 5 cost time: 241.0046739578247
+Epoch: 5, Steps: 550 | Train Loss: 0.2110230 Vali Loss: 0.2358060 Test Loss: 0.2560314
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ECL_96_720_s1_full_LDM4TS_custom_ftM_sl96_ll48_pl720_dm128_df256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 4541
+test shape: (4541, 720, 321) (4541, 720, 321)
+test shape: (4541, 720, 321) (4541, 720, 321)
+mse:0.2602650821208954, mae:0.3487003743648529, dtw:-999

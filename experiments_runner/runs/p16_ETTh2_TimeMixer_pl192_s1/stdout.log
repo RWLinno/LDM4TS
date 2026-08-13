@@ -1,0 +1,90 @@
+# CMD: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name long_term_forecast --is_training 1 --model_id ETTh2_96_192_s1_full_blTimeMixer --model TimeMixer --data ETTh2 --root_path ./dataset/ETT-small/ --data_path ETTh2.csv --features M --seq_len 96 --label_len 48 --pred_len 192 --enc_in 7 --dec_in 7 --c_out 7 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 1 --itr 1 --des IF --output_type full --inference_steps 20 --seed 1 --down_sampling_layers 3 --down_sampling_window 2 --down_sampling_method avg --channel_independence 0
+
+Detected kernel version 5.4.250, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+True
+ETT-small
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh2_96_192_s1_full_blTimeMixerModel:              TimeMixer           
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           192                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            2                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        1                   Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                IF                  Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 933,203
+Total model parameters: 933,203
+>>>>>>>start training : long_term_forecast_ETTh2_96_192_s1_full_blTimeMixer_TimeMixer_ETTh2_ftM_sl96_ll48_pl192_dm128_df256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8353
+val 2689
+test 2689
+	iters: 100, epoch: 1 | loss: 0.2841051
+	speed: 0.0813s/iter; left time: 205.0496s
+	iters: 200, epoch: 1 | loss: 0.3489470
+	speed: 0.0685s/iter; left time: 165.8204s
+Epoch: 1 cost time: 20.016998529434204
+Epoch: 1, Steps: 262 | Train Loss: 0.4635837 Vali Loss: 0.2859459 Test Loss: 0.4222819
+Validation loss decreased (inf --> 0.285946).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_192_s1_full_blTimeMixer_TimeMixer_ETTh2_ftM_sl96_ll48_pl192_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.2792504
+	speed: 0.1891s/iter; left time: 427.1766s
+	iters: 200, epoch: 2 | loss: 0.3432983
+	speed: 0.0751s/iter; left time: 162.0710s
+Epoch: 2 cost time: 20.519466161727905
+Epoch: 2, Steps: 262 | Train Loss: 0.3747747 Vali Loss: 0.3383733 Test Loss: 0.4708979
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.3017305
+	speed: 0.1509s/iter; left time: 301.3781s
+	iters: 200, epoch: 3 | loss: 0.2811111
+	speed: 0.0660s/iter; left time: 125.1805s
+Epoch: 3 cost time: 15.584049701690674
+Epoch: 3, Steps: 262 | Train Loss: 0.3217012 Vali Loss: 0.3196516 Test Loss: 0.5029935
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.4534448
+	speed: 0.1605s/iter; left time: 278.3990s
+	iters: 200, epoch: 4 | loss: 0.1823548
+	speed: 0.0720s/iter; left time: 117.6948s
+Epoch: 4 cost time: 17.114982843399048
+Epoch: 4, Steps: 262 | Train Loss: 0.2779776 Vali Loss: 0.3089584 Test Loss: 0.4879943
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ETTh2_96_192_s1_full_blTimeMixer_TimeMixer_ETTh2_ftM_sl96_ll48_pl192_dm128_df256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2689
+test shape: (2689, 192, 7) (2689, 192, 7)
+test shape: (2689, 192, 7) (2689, 192, 7)
+mse:0.41629737615585327, mae:0.42222630977630615, dtw:-999

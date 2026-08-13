@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p11_ETTm2_pl192_s2
+[completed] p11_ETTm2_pl192_s2 | elapsed 4377s | metrics={'mse': 0.2516259551048279, 'mae': 0.31470778584480286, 'sqrt_mse': 0.5016233199372093, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.2729666, 'final_vali_loss': 0.1794772, 'trainable_params': 7573151, 'total_params': 200709254}

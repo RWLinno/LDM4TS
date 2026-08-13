@@ -44,9 +44,9 @@ No measured number was hand-edited. The original submitted tables were left byte
 ```bash
 cd code_working && python experiments_runner/aggregate.py | grep -E "aggregated|invariant"
 ```
-→ `aggregated 292 groups from 494 runs` / `invariant violations: 0`
+→ `aggregated 293 groups from 495 runs` / `invariant violations: 0`
 
-497 runs are usable; 3 are excluded by design (§7.3), giving 494 aggregated.
+498 runs are usable; 3 are excluded by design (§7.3), giving 495 aggregated.
 
 The check is inside the table-generating script, so any future violation fails table generation
 rather than silently reaching the paper.

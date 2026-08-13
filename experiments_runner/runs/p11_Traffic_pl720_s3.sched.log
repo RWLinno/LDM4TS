@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p11_Traffic_pl720_s3
+[completed] p11_Traffic_pl720_s3 | elapsed 1998s | metrics={'mse': 0.5733428597450256, 'mae': 0.3800046741962433, 'sqrt_mse': 0.757194070067262, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.3003618, 'final_vali_loss': 0.505534, 'trainable_params': 6881605400, 'total_params': 7074741503}

@@ -47,7 +47,7 @@ behind the strongest patch- and exogenous-attention models.
 class and never merged into the equal-budget ranking: in this harness such a model loads 111.9M
 pretrained parameters and adapts 55,808 of them, while LDM4TS trains 7.5M from random
 initialisation. We also state plainly that this reference class is ahead of us on point accuracy
-(3/16 settings in our favour, p=0.021), and treat a large pretrained visual prior as a complementary
+(4 of 17 shared settings in our favour), and treat a large pretrained visual prior as a complementary
 and currently stronger axis rather than as a rival explanation.
 
 ## 1. Framing: multi-source → single-origin multi-view (R3.1, R4.1, R7.1, D5.2)
@@ -107,7 +107,7 @@ GPU-hours) was **not** performed in this cycle and is deferred; see `OPTIMIZATIO
 
 ## 6. Metric validity (R7.8)
 
-The aggregation pipeline asserts MAE ≤ sqrt(MSE) for every run. **0 violations across 494 aggregated runs** (497 usable, 3 excluded per §13).
+The aggregation pipeline asserts MAE ≤ sqrt(MSE) for every run. **0 violations across 495 aggregated runs** (498 usable, 3 excluded per §13).
 The check runs inside the script that generates the tables, so a future violation fails the build
 rather than reaching a table.
 

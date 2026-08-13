@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p14_ETTh1_full_pl192_s1
+[completed] p14_ETTh1_full_pl192_s1 | elapsed 1339s | metrics={'mse': 0.44545266032218933, 'mae': 0.44056814908981323, 'sqrt_mse': 0.6674224002250668, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.3682711, 'final_vali_loss': 1.016724, 'trainable_params': 7573151, 'total_params': 200709254}

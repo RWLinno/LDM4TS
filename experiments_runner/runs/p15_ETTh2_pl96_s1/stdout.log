@@ -1,0 +1,107 @@
+# CMD: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name probabilistic_forecast --is_training 1 --model_id ETTh2_96_96_s1_full_prob --model LDM4TS_prob --data ETTh2 --root_path ./dataset/ETT-small/ --data_path ETTh2.csv --features M --seq_len 96 --label_len 48 --pred_len 96 --enc_in 7 --dec_in 7 --c_out 7 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 4 --itr 1 --des IF --output_type full --inference_steps 20 --seed 1 --num_samples 100
+
+Detected kernel version 5.4.250, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+True
+ETT-small
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          probabilistic_forecastIs Training:        1                   
+  Model ID:           ETTh2_96_96_s1_full_probModel:              LDM4TS_prob         
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            2                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        4                   Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                IF                  Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Using model_prob.py for probabilistic forecasting
+Use GPU: cuda:0
+MMVC Framework - Dataset description: The Electricity Transformer Temperature (ETT) dataset records oil temperature and six power-load features of electricity transformers. It exhibits hourly and daily periodicity driven by electricity consumption cycles.
+
+Learnable model parameters: 7,496,543
+Total model parameters: 200,632,646
+>>>>>>>start training : probabilistic_forecast_ETTh2_96_96_s1_full_prob_LDM4TS_prob_ETTh2_ftM_sl96_ll48_pl96_dm128_df256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8449
+val 2785
+test 2785
+	iters: 100, epoch: 1 | loss: 0.4366535
+	speed: 0.2687s/iter; left time: 685.4096s
+	iters: 200, epoch: 1 | loss: 0.6215049
+	speed: 0.2464s/iter; left time: 603.8517s
+Epoch: 1 cost time: 67.32425165176392
+Epoch: 1, Steps: 265 | Train Loss: 0.4600412 Vali Loss: 0.2326708 Test Loss: 0.3294511
+Validation loss decreased (inf --> 0.232671).  Saving model ...
+The current model save path is: ./checkpoints/probabilistic_forecast_ETTh2_96_96_s1_full_prob_LDM4TS_prob_ETTh2_ftM_sl96_ll48_pl96_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.3759367
+	speed: 1.1925s/iter; left time: 2726.0732s
+	iters: 200, epoch: 2 | loss: 0.2539501
+	speed: 0.2482s/iter; left time: 542.6294s
+Epoch: 2 cost time: 66.23477506637573
+Epoch: 2, Steps: 265 | Train Loss: 0.3906278 Vali Loss: 0.2400156 Test Loss: 0.3182953
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.2448449
+	speed: 1.1598s/iter; left time: 2343.9972s
+	iters: 200, epoch: 3 | loss: 0.3299919
+	speed: 0.2456s/iter; left time: 471.8112s
+Epoch: 3 cost time: 66.18494439125061
+Epoch: 3, Steps: 265 | Train Loss: 0.3529767 Vali Loss: 0.2212289 Test Loss: 0.2956540
+Validation loss decreased (0.232671 --> 0.221229).  Saving model ...
+The current model save path is: ./checkpoints/probabilistic_forecast_ETTh2_96_96_s1_full_prob_LDM4TS_prob_ETTh2_ftM_sl96_ll48_pl96_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.2581619
+	speed: 1.1689s/iter; left time: 2052.5023s
+	iters: 200, epoch: 4 | loss: 0.4062084
+	speed: 0.2487s/iter; left time: 411.8757s
+Epoch: 4 cost time: 65.51424050331116
+Epoch: 4, Steps: 265 | Train Loss: 0.3233030 Vali Loss: 0.2261142 Test Loss: 0.2889151
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 0.3069817
+	speed: 1.1698s/iter; left time: 1744.1261s
+	iters: 200, epoch: 5 | loss: 0.4410017
+	speed: 0.2439s/iter; left time: 339.3269s
+Epoch: 5 cost time: 65.96263718605042
+Epoch: 5, Steps: 265 | Train Loss: 0.3066741 Vali Loss: 0.2265964 Test Loss: 0.2975015
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 6.25e-05
+	iters: 100, epoch: 6 | loss: 0.3338265
+	speed: 1.1784s/iter; left time: 1444.6752s
+	iters: 200, epoch: 6 | loss: 0.4047246
+	speed: 0.2463s/iter; left time: 277.3757s
+Epoch: 6 cost time: 65.00118231773376
+Epoch: 6, Steps: 265 | Train Loss: 0.2994919 Vali Loss: 0.2265455 Test Loss: 0.2969719
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : probabilistic_forecast_ETTh2_96_96_s1_full_prob_LDM4TS_prob_ETTh2_ftM_sl96_ll48_pl96_dm128_df256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2785
+test shape: (2785, 96, 7) (2785, 96, 7)
+test shape: (2785, 96, 7) (2785, 96, 7)
+MSE: 0.2964, MAE: 0.3502, CRPS: 0.0466, QICE: 0.1556
+PICP90: 0.1060, MPIW90: 0.0900, NLL: 14068.0677
+RELIABILITY: {"0.1": 0.37794078480113635, "0.25": 0.3978630825554654, "0.5": 0.4210654254599567, "0.75": 0.44367591230384196, "0.9": 0.462936071090368}

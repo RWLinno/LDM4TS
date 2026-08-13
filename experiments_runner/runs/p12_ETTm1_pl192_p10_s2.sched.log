@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p12_ETTm1_pl192_p10_s2
+[completed] p12_ETTm1_pl192_p10_s2 | elapsed 3179s | metrics={'final_train_loss': 0.323971, 'final_vali_loss': 0.5303979, 'trainable_params': 7573151, 'total_params': 200709254}

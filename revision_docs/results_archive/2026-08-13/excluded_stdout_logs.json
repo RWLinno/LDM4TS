@@ -1,7 +1,7 @@
 {
   "note": "stdout.log files are NOT copied; paths are relative to code_working",
   "count": 508,
-  "total_bytes": 4244585,
+  "total_bytes": 4251771,
   "files": [
     {
       "run": "p01_ETTh1_pl192_s1",
@@ -2466,17 +2466,17 @@
     {
       "run": "p16_Weather_VisionTS_pl192_s1",
       "path": "experiments_runner/runs/p16_Weather_VisionTS_pl192_s1/stdout.log",
-      "size_bytes": 7190
+      "size_bytes": 9298
     },
     {
       "run": "p16_Weather_VisionTS_pl336_s1",
       "path": "experiments_runner/runs/p16_Weather_VisionTS_pl336_s1/stdout.log",
-      "size_bytes": 6781
+      "size_bytes": 9090
     },
     {
       "run": "p16_Weather_VisionTS_pl720_s1",
       "path": "experiments_runner/runs/p16_Weather_VisionTS_pl720_s1/stdout.log",
-      "size_bytes": 13211
+      "size_bytes": 15980
     },
     {
       "run": "p16_Weather_VisionTS_pl96_s1",

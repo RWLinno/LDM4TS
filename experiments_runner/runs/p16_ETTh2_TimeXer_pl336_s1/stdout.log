@@ -1,0 +1,108 @@
+# CMD: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name long_term_forecast --is_training 1 --model_id ETTh2_96_336_s1_full_blTimeXer --model TimeXer --data ETTh2 --root_path ./dataset/ETT-small/ --data_path ETTh2.csv --features M --seq_len 96 --label_len 48 --pred_len 336 --enc_in 7 --dec_in 7 --c_out 7 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 1 --itr 1 --des IF --output_type full --inference_steps 20 --seed 1
+
+Detected kernel version 5.4.250, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+True
+ETT-small
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh2_96_336_s1_full_blTimeXerModel:              TimeXer             
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           336                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            2                   e layers:           2                   
+  d layers:           1                   d FF:               768                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        1                   Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.001               
+  Des:                IF                  Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+Learnable model parameters: 977,744
+Total model parameters: 977,744
+>>>>>>>start training : long_term_forecast_ETTh2_96_336_s1_full_blTimeXer_TimeXer_ETTh2_ftM_sl96_ll48_pl336_dm128_df256_fs1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8209
+val 2545
+test 2545
+	iters: 100, epoch: 1 | loss: 0.3793134
+	speed: 0.0514s/iter; left time: 127.0856s
+	iters: 200, epoch: 1 | loss: 0.3732141
+	speed: 0.0267s/iter; left time: 63.2249s
+Epoch: 1 cost time: 9.218003511428833
+Epoch: 1, Steps: 257 | Train Loss: 0.6627303 Vali Loss: 0.3789981 Test Loss: 0.4369784
+Validation loss decreased (inf --> 0.378998).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_336_s1_full_blTimeXer_TimeXer_ETTh2_ftM_sl96_ll48_pl336_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.7377014
+	speed: 0.0863s/iter; left time: 191.0441s
+	iters: 200, epoch: 2 | loss: 0.4997562
+	speed: 0.0362s/iter; left time: 76.5390s
+Epoch: 2 cost time: 9.487091064453125
+Epoch: 2, Steps: 257 | Train Loss: 0.6289103 Vali Loss: 0.3762938 Test Loss: 0.4304525
+Validation loss decreased (0.378998 --> 0.376294).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_336_s1_full_blTimeXer_TimeXer_ETTh2_ftM_sl96_ll48_pl336_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.4084320
+	speed: 0.1004s/iter; left time: 196.5131s
+	iters: 200, epoch: 3 | loss: 0.5109303
+	speed: 0.0343s/iter; left time: 63.6206s
+Epoch: 3 cost time: 9.942069292068481
+Epoch: 3, Steps: 257 | Train Loss: 0.5862868 Vali Loss: 0.3622636 Test Loss: 0.4315220
+Validation loss decreased (0.376294 --> 0.362264).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTh2_96_336_s1_full_blTimeXer_TimeXer_ETTh2_ftM_sl96_ll48_pl336_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.3791166
+	speed: 0.1077s/iter; left time: 183.1556s
+	iters: 200, epoch: 4 | loss: 0.5914726
+	speed: 0.0470s/iter; left time: 75.2775s
+Epoch: 4 cost time: 12.127431392669678
+Epoch: 4, Steps: 257 | Train Loss: 0.5525805 Vali Loss: 0.3688439 Test Loss: 0.4360090
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.000125
+	iters: 100, epoch: 5 | loss: 0.4678881
+	speed: 0.1031s/iter; left time: 148.7555s
+	iters: 200, epoch: 5 | loss: 0.3940520
+	speed: 0.0479s/iter; left time: 64.3094s
+Epoch: 5 cost time: 11.781115293502808
+Epoch: 5, Steps: 257 | Train Loss: 0.5353085 Vali Loss: 0.3667458 Test Loss: 0.4389144
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 6.25e-05
+	iters: 100, epoch: 6 | loss: 0.5496858
+	speed: 0.1280s/iter; left time: 151.8316s
+	iters: 200, epoch: 6 | loss: 0.8344988
+	speed: 0.0435s/iter; left time: 47.2579s
+Epoch: 6 cost time: 12.536693811416626
+Epoch: 6, Steps: 257 | Train Loss: 0.5261913 Vali Loss: 0.3670204 Test Loss: 0.4381015
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ETTh2_96_336_s1_full_blTimeXer_TimeXer_ETTh2_ftM_sl96_ll48_pl336_dm128_df256_fs1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2545
+test shape: (2545, 336, 7) (2545, 336, 7)
+test shape: (2545, 336, 7) (2545, 336, 7)
+mse:0.42679762840270996, mae:0.4313245415687561, dtw:-999

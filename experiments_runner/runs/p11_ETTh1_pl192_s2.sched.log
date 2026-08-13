@@ -1,0 +1,1 @@
+[completed] p11_ETTh1_pl192_s2 | elapsed 1722s | metrics={'mse': 0.4413556754589081, 'mae': 0.43845269083976746, 'sqrt_mse': 0.6643460509846567, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.3693168, 'final_vali_loss': 1.0386844, 'trainable_params': 7573151, 'total_params': 200709254}

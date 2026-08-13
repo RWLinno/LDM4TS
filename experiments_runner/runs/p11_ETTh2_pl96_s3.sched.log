@@ -1,0 +1,2 @@
+[cleanup] removed 1 own checkpoint(s) for p11_ETTh2_pl96_s3
+[completed] p11_ETTh2_pl96_s3 | elapsed 857s | metrics={'mse': 0.3021259009838104, 'mae': 0.35221338272094727, 'sqrt_mse': 0.5496598047736531, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.3018216, 'final_vali_loss': 0.2246752, 'trainable_params': 7496543, 'total_params': 200632646}

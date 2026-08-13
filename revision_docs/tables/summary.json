@@ -4450,6 +4450,21 @@
     "phase": "p16",
     "dataset": "Weather",
     "pred_len": 720,
+    "variant": "VisionTS",
+    "n_seeds": 1,
+    "mse_mean": 0.3498,
+    "mse_std": 0.0,
+    "mae_mean": 0.3459,
+    "mae_std": 0.0,
+    "seeds": [
+      1
+    ],
+    "invariant_ok": true
+  },
+  {
+    "phase": "p16",
+    "dataset": "Weather",
+    "pred_len": 720,
     "variant": "iTransformer",
     "n_seeds": 1,
     "mse_mean": 0.3583,

@@ -1,6 +1,6 @@
 {
-  "total_runs": 494,
-  "groups": 292,
+  "total_runs": 495,
+  "groups": 293,
   "sampling_picp90": {
     "n": 16,
     "min": 0.0206,
@@ -250,9 +250,9 @@
       "n": 16
     },
     "VisionTS": {
-      "ours_better": 3,
+      "ours_better": 4,
       "ours_worse": 13,
-      "n": 16
+      "n": 17
     },
     "iTransformer": {
       "ours_better": 15,
@@ -290,7 +290,7 @@
     "p14": 16,
     "p15": 16,
     "p15b": 17,
-    "p16": 132,
+    "p16": 133,
     "p19": 8
   },
   "invariant_violations": 0,
