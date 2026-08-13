@@ -26,7 +26,10 @@ from datetime import datetime
 RUNNER_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_DIR = os.path.dirname(RUNNER_DIR)
 RUNS_DIR = os.path.join(RUNNER_DIR, "runs")
+# Overridable so two schedulers can run concurrently on different GPUs without one
+# clobbering the other's status board / completion flag.
 STATUS_PATH = os.path.join(RUNNER_DIR, "STATUS.json")
+DONE_FLAG = "/root/exp_all_done.flag"
 _lock = threading.Lock()
 _status = {}
 
@@ -96,7 +99,18 @@ def main():
     ap.add_argument("--gpus", default="0,1")
     ap.add_argument("--slots_per_gpu", type=int, default=1,
                     help="concurrent jobs per GPU (use >1 only for light jobs)")
+    ap.add_argument("--status", default=None,
+                    help="status board path (default STATUS.json); set this when a second "
+                         "scheduler runs concurrently so the boards do not overwrite each other")
+    ap.add_argument("--done_flag", default=None,
+                    help="file to touch when every job is complete (default "
+                         "/root/exp_all_done.flag); give each scheduler its own")
     args = ap.parse_args()
+    global STATUS_PATH, DONE_FLAG
+    if args.status:
+        STATUS_PATH = args.status
+    if args.done_flag:
+        DONE_FLAG = args.done_flag
 
     jobs = []
     with open(args.queue) as f:
@@ -126,7 +140,7 @@ def main():
     print(f"Scheduler finished: {done}/{len(jobs)} done")
     # Signal the watchdog to stop respawning once every job is complete.
     if done == len(jobs):
-        open("/root/exp_all_done.flag", "w").close()
+        open(DONE_FLAG, "w").close()
 
 
 if __name__ == "__main__":

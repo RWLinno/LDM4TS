@@ -202,6 +202,31 @@ def main():
                         emit(f, f"p15_{name}_pl{pl}_s{seed}",
                              "P1.5 probabilistic", "R3.2,R3.3,R7.11", seed,
                              root + dfile, args)
+        elif which in ("p11s", "p11s_ett", "p11s_rest"):
+            # P1.1-S: the REAL multi-seed main table (audit A1 / OPTIMIZATION_LOG O6).
+            # `--seed` now actually seeds initialisation and shuffling, so these 3 runs per cell
+            # are genuine seed replicates, unlike p11. Also carries the O1 per-dataset
+            # periodicity, so p11s is internally one single configuration (fixes A2 for itself).
+            # exp_id prefix p11s and tag "ms" keep both the run dirs and the checkpoint paths
+            # disjoint from every existing run (see checkpoint-collision note in base_args).
+            ett = ["ETTh1", "ETTh2", "Exchange", "ILI"]
+            rest = ["ETTm1", "ETTm2", "Weather", "ECL", "Traffic"]
+            order = {"p11s": ett + rest, "p11s_ett": ett, "p11s_rest": rest}[which]
+            for name in order:
+                seq = ILI_SEQ if name == "ILI" else DEFAULT_SEQ
+                horizons = HORIZONS.get(name, DEFAULT_HORIZONS)
+                _, root, dfile, _ = DATASETS[name]
+                for pl in horizons:
+                    # seed is the INNER loop so each (dataset, horizon) cell completes all three
+                    # seeds before the next horizon starts: partial results stay usable.
+                    for seed in [1, 2, 3]:
+                        a = base_args(name, pl, seq, seed, tag="ms")
+                        # 1 loader worker: with several packed jobs the default 4 workers x
+                        # torch's intra-op pool thrashed the CPU and made jobs ~8x slower.
+                        a[a.index("--num_workers") + 1] = "1"
+                        emit(f, f"p11s_{name}_pl{pl}_s{seed}",
+                             "P1.1-S main table, genuine multi-seed (seed plumbing fixed)",
+                             "R1.12,R5.3,R7.9", seed, root + dfile, a)
         elif which == "p11":
             # P1.1: main tables, 3 seeds, all datasets, 4 horizons.
             # ORDER cheap->expensive so the bulk of the evidence base finishes fast;
