@@ -10,6 +10,10 @@ this file will disagree with `git log` and with `experiments_runner/aggregated/c
 
 - **Built (UTC):** 2026-08-13T17:50:25Z
 - **Source commit:** `6ab9548` (full: `6ab9548e01bfb036a07b72111395a50102848fb0`), branch `IF`
+- **Note on the hash:** this is the commit whose *sources* produced the PDFs. The commit that
+  records this file is necessarily one later (`0d0109a`), since a commit cannot contain its own
+  hash. To check for staleness, compare the PDF mtime and this timestamp against the last commit
+  that touched `paper_working/revised/` or `revision_docs/response_letter.tex`.
 - **Evidence behind the tables:** 500 aggregated runs from 507 run directories with `metrics.json`.
   Of the remainder: 4 cells have no usable MSE (2 baseline cells still training, 2 partial `p15`
   records) and 4 runs are excluded by the documented hygiene rules (3 of ours where a visual view

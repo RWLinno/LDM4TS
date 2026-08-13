@@ -13,8 +13,7 @@ is good I say so, but the value here is in the failures.
 
 ## 1. Headline assessment
 
-*Updated 2026-08-13 after the final materials iteration: reconstruction-error table added, diverged
-baseline cell excluded, zero-shot inconsistency removed, experimental matrix completed.*
+*Updated 2026-08-13, submission gate. Since the previous revision of this document: the reconstruction-error table was added; the diverged baseline cell was excluded and footnoted; the zero-shot block was explicitly scoped to the original submission; the experimental matrix reached 138/140 baseline cells and full replication of the probabilistic study; the R4.5 lookback and R1.5/R4.6 Weather results are now quoted from finished runs; the abstract, introduction and conclusion were rewritten to lead with the gate result and the trained intervals; and an automated gate (`verify_claims.py`, 29 checks) now enforces prose-table agreement. That gate caught one real overgeneralisation, corrected below.*
 
 **Probability of acceptance without a further revision round: low (~10%),** up from <5%. Seven
 reviewers and 60 items make a clean first-pass accept unlikely regardless of quality, but the
@@ -44,6 +43,14 @@ estimate:
 **What has not moved: the seed request.** R1.12, R5.3 and R7.9 asked for seed variability; the code is
 fixed but the re-run is deferred. This remains the single largest rejection risk and it is unchanged
 by this iteration.
+
+**One correction found by the automated gate.** The letter's R4.6 answer had claimed the temporal-only
+fallback stays "within $0.5\%$ of the full model", which is true on ETTh1 ($+0.4\%$, $+0.5\%$) but not
+on Weather, where the short-horizon fallback costs $+7.8\%$. Both documents now give all four values
+and describe the fallback as bounded rather than free. This was an overgeneralisation from one dataset,
+the same error class the audit flagged for the view study, and it is the kind of thing a careful
+reviewer checks — worth noting that it survived several manual passes and was caught only by the
+mechanical check.
 
 ## 2. Item-by-item verdict
 
