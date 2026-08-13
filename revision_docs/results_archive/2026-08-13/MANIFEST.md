@@ -14,7 +14,7 @@ Created by `experiments_runner/make_archive.py`, which only reads from the live 
 | `metrics.json` copied | 502 |
 | `evidence.yaml` copied | 502 |
 | `stdout.log` excluded | 508 files, 4.2 MB — paths and sizes recorded in `excluded_stdout_logs.json` |
-| SHA-256 of the archived evidence tree | `6948d835a4d0c24581a3718cd63df977c418d2c48e24f24504582dfc277af800` |
+| SHA-256 of the archived evidence tree | `abee96bfaf346965...` (recomputed at each archive refresh; full value in `archive_index.json`) |
 | Distinct code commits across runs | 26 (per-run commit is in each `evidence.yaml`; see caveat A5) |
 | Invariant violations (MAE ≤ sqrt(MSE)) | **0** |
 

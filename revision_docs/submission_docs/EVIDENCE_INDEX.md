@@ -130,7 +130,7 @@ All values below are fields of `experiments_runner/aggregated/claim_facts.json` 
 - **Frozen snapshot:** `revision_docs/results_archive/2026-08-13/` contains, self-contained, the
   `metrics.json` + `evidence.yaml` for all 502 runs, every generated table, `summary.{json,csv}`,
   `claim_facts.json`, `STATUS.json`, all 14 queue files, the producing scripts, the dataset hashes,
-  a SHA-256 of the whole evidence tree (`6948d835a4d0c245...`), and `MANIFEST.md` + `README.md`
+  a SHA-256 of the whole evidence tree (see `archive_index.json`), and `MANIFEST.md` + `README.md`
   stating what is and is not trustworthy. `stdout.log` files are excluded to keep the archive at 1 MB;
   their paths and byte sizes are recorded in `excluded_stdout_logs.json`.
 - **Independent audit:** `revision_docs/EXPERIMENT_AUDIT.md` (commit 83943b3) is a read-only
