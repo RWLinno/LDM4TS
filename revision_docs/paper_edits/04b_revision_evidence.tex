@@ -83,9 +83,19 @@ These are per-setting counts and mean gaps, reported descriptively; we do not at
 tests to them, since the repeated runs of one configuration that back our own column measure
 run-to-run variability rather than a sampling distribution over model instances.
 
-Two further conditions belong with the table. The baselines are single runs against our
+Three further conditions belong with the table. The baselines are single runs against our
 three-run means, and no method received per-model hyper-parameter tuning, so the table measures
-behaviour under a shared budget rather than best attainable accuracy. Several long-horizon Weather
+behaviour under a shared budget rather than best attainable accuracy.
+
+We also apply the same data-hygiene rule to a competitor's runs that we apply to our own. One
+baseline cell, TimesNet on ETTh1 at $H=720$, did not merely perform poorly but \emph{diverged}: its
+training loss fell from $0.639$ to $0.285$ while validation rose from $1.667$ to $1.943$ and test
+rose from $0.546$ to $1.473$, so early stopping retained a checkpoint whose test error is nearly
+twice its own first-epoch value. Reporting that number as TimesNet's capability would inflate our
+margin on the strength of an optimisation failure, so we exclude the cell from the counts above and
+mark it in the table, exactly as we exclude three of our own Traffic runs in which a visual view
+could not be constructed. Applying the rule symmetrically costs us one nominal win against TimesNet
+and we prefer that to an asymmetric comparison. Several long-horizon Weather
 and ETTm cells for TimesNet and for the visual-transfer reference appear as ``--''. Some were still
 executing at submission; for the visual-transfer reference on Weather at the longer horizons the
 omission is structural, since that model exhausts device memory at this image size even when run
@@ -97,7 +107,10 @@ over settings where the compared methods both have a value.
 \centering
 \caption{Comparison with baselines retrained by us under one protocol (same data, splits,
 lookback, budget and metric code). Pre-trained visual-transfer models are reported separately as
-a reference class, since they adapt only a small number of parameters.}
+a reference class, since they adapt only a small number of parameters. ``--'' marks a cell that could
+not be produced under the available device memory; $\ddagger$ marks a run excluded because it diverged
+(TimesNet, ETTh1, $H=720$: training loss falling while validation and test loss rose monotonically),
+under the same rule by which we exclude three of our own degraded Traffic runs.}
 \label{tab:rerun_baselines}
 \resizebox{\textwidth}{!}{\input{table/rerun_table_baselines_p16}}
 \end{table*}

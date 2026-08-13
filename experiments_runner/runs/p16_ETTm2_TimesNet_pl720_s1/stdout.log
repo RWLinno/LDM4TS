@@ -1,6 +1,7 @@
 # CMD: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name long_term_forecast --is_training 1 --model_id ETTm2_96_720_s1_full_blTimesNet --model TimesNet --data ETTm2 --root_path ./dataset/ETT-small/ --data_path ETTm2.csv --features M --seq_len 96 --label_len 48 --pred_len 720 --enc_in 7 --dec_in 7 --c_out 7 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 1 --itr 1 --des IF --output_type full --inference_steps 20 --seed 1
 
 Detected kernel version 5.4.250, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+Seeded all RNGs with --seed 1 (cudnn deterministic=False)
 True
 ETT-small
 Args in experiment:
@@ -50,28 +51,3 @@ Total model parameters: 112,554,039
 train 33745
 val 10801
 test 10801
-	iters: 100, epoch: 1 | loss: 0.3295653
-	speed: 5.9685s/iter; left time: 62377.0601s
-	iters: 200, epoch: 1 | loss: 0.4777563
-	speed: 5.8997s/iter; left time: 61067.7660s
-	iters: 300, epoch: 1 | loss: 0.7676654
-	speed: 6.4030s/iter; left time: 65637.2122s
-	iters: 400, epoch: 1 | loss: 0.6426893
-	speed: 6.5119s/iter; left time: 66102.2815s
-	iters: 500, epoch: 1 | loss: 0.6717470
-	speed: 6.6007s/iter; left time: 66344.0942s
-	iters: 600, epoch: 1 | loss: 0.4681986
-	speed: 6.2195s/iter; left time: 61890.2739s
-	iters: 700, epoch: 1 | loss: 0.5265045
-	speed: 6.4214s/iter; left time: 63256.7597s
-	iters: 800, epoch: 1 | loss: 0.6522198
-	speed: 6.6243s/iter; left time: 64593.1762s
-	iters: 900, epoch: 1 | loss: 0.2940496
-	speed: 5.9312s/iter; left time: 57242.4035s
-	iters: 1000, epoch: 1 | loss: 0.4203034
-	speed: 4.9412s/iter; left time: 47193.0198s
-Epoch: 1 cost time: 6396.561325550079
-Epoch: 1, Steps: 1055 | Train Loss: 0.6085058 Vali Loss: 0.3019282 Test Loss: 0.4463650
-Validation loss decreased (inf --> 0.301928).  Saving model ...
-The current model save path is: ./checkpoints/long_term_forecast_ETTm2_96_720_s1_full_blTimesNet_TimesNet_ETTm2_ftM_sl96_ll48_pl720_dm128_df256_fs1_0/checkpoint.pth
-Updating learning rate to 0.001

@@ -1,0 +1,1 @@
+[failed(rc=1)] p16_Weather_VisionTS_pl96_s1 | elapsed 15s | metrics={'trainable_params': 55808, 'total_params': 111907840}

@@ -170,8 +170,13 @@ def main():
                     else:
                         r = next((x for x in p16 if x["dataset"] == ds and x["pred_len"] == h
                                   and x["variant"] == mdl), None)
-                    cells += ([f"{r['mse_mean']:.3f}", f"{r['mae_mean']:.3f}"] if r
-                              else ["--", "--"])
+                    if r:
+                        cells += [f"{r['mse_mean']:.3f}", f"{r['mae_mean']:.3f}"]
+                    else:
+                        # Distinguish "excluded because the run diverged" from "no run".
+                        exc = any(e["run"].startswith(f"p16_{ds}_{mdl}_pl{h}")
+                                  for e in excluded)
+                        cells += ([r"$\ddagger$", r"$\ddagger$"] if exc else ["--", "--"])
                 lines.append(f"{ds} & {mdl} & " + " & ".join(cells) + r" \\")
             lines.append(r"\midrule")
         lines += [r"\bottomrule", r"\end{tabular}"]

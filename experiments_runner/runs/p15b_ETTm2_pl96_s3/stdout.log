@@ -74,3 +74,7 @@ test 11425
 	iters: 1000, epoch: 1 | loss: 0.3079039
 	speed: 0.6791s/iter; left time: 6621.7514s
 Epoch: 1 cost time: 730.5195178985596
+Epoch: 1, Steps: 1075 | Train Loss: 0.3403758 Vali Loss: 0.1340181 Test Loss: 0.1872679
+Validation loss decreased (inf --> 0.134018).  Saving model ...
+The current model save path is: ./checkpoints/long_term_forecast_ETTm2_96_96_s3_full_qh_LDM4TS_ETTm2_ftM_sl96_ll48_pl96_dm128_df256_fs1_0/checkpoint.pth
+Updating learning rate to 0.001

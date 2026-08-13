@@ -1,6 +1,7 @@
 # CMD: /root/miniconda3/envs/LDM4TS/bin/python run_ldm.py --task_name long_term_forecast --is_training 1 --model_id Weather_96_96_s1_full_blVisionTS --model VisionTS --data custom --root_path ./dataset/weather/ --data_path weather.csv --features M --seq_len 96 --label_len 48 --pred_len 96 --enc_in 21 --dec_in 21 --c_out 21 --d_model 128 --d_ldm 256 --d_fusion 256 --e_layers 2 --n_heads 2 --train_epochs 10 --batch_size 32 --num_workers 1 --itr 1 --des IF --output_type full --inference_steps 20 --seed 1
 
 Detected kernel version 5.4.250, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+Seeded all RNGs with --seed 1 (cudnn deterministic=False)
 True
 weather
 Args in experiment:
@@ -50,3 +51,43 @@ Total model parameters: 111,907,840
 train 36696
 val 5175
 test 10444
+Traceback (most recent call last):
+  File "/Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/run_ldm.py", line 274, in <module>
+    exp.train(setting)
+  File "/Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/exp/exp_long_term_forecasting.py", line 149, in train
+    outputs = self.model(batch_x, batch_x_mark, dec_inp, batch_y_mark)
+  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1532, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1541, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/models/VisionTS.py", line 147, in forward
+    dec_out = self.forecast(x_enc, x_mark_enc, x_dec, x_mark_dec)
+  File "/Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/models/VisionTS.py", line 181, in forecast
+    _, y, mask = self.vision_model(
+  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1532, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1541, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/models/models_mae.py", line 220, in forward
+    pred = self.forward_decoder(latent, ids_restore)  # [N, L, p*p*3]
+  File "/Knowin/demo/weilinruan/LDM4TS_IF_work/code_working/models/models_mae.py", line 189, in forward_decoder
+    x = blk(x)
+  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1532, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1541, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/timm/models/vision_transformer.py", line 213, in forward
+    x = x + self.drop_path2(self.ls2(self.mlp(self.norm2(x))))
+  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1532, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1541, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/timm/layers/mlp.py", line 49, in forward
+    x = self.act(x)
+  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1532, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1541, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/root/miniconda3/envs/LDM4TS/lib/python3.9/site-packages/torch/nn/modules/activation.py", line 696, in forward
+    return F.gelu(input, approximate=self.approximate)
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.01 GiB. GPU 
