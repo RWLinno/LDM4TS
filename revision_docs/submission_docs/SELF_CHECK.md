@@ -30,7 +30,8 @@ and no number from it is quoted.
 **PASS.** All rerun tables and every quantitative statement in the rerun section and in the letter
 come from `experiments_runner/aggregate.py`, which reads per-run `metrics.json` files and emits:
 
-- the eight `table_*.tex` files copied to `paper_working/revised/table/rerun_*.tex`;
+- the nine `table_*.tex` files copied to `paper_working/revised/table/rerun_*.tex`, including the
+  new `table_vae_recon.tex` (reconstruction error) built from `vae_reconstruction.json`;
 - `claim_facts.json`, containing every value quoted in prose (coverage ranges, per-view deltas,
   fusion deltas, per-setting counts, replicate-spread summary);
 - `pending_cells.json`, reconciling every queued exp_id against the runs that actually have metrics.
@@ -76,6 +77,34 @@ rather than silently reaching the paper.
 | Appendix-I theoretical claims | withdrawn. Neither is asserted any longer; both are quoted once, in the sentence that states they were removed and why (not isometries; the inequality fails when representations share information). The `\begin{enumerate}` block that presented them as framework properties is gone | `grep -rn "mathcal{I}(X;Z)" appendix/` → 1, inside the withdrawal statement |
 | "6.7M parameters" | replaced by 7.5M trainable / 200.63M total in the prose; the legacy efficiency table keeps 6.7M but now carries an asterisk defining it as trainable-only and pointing to the full accounting | `grep -rn "6.7M" contents/` → none; `table/efficiency_main.tex` → 1, qualified |
 | semantic textual guidance | removed; channel described as a numerical summary that does not justify its cost | reviewed |
+| "everything was regenerated" while zero-shot was not | corrected; the zero-shot block is now declared as the original submission's values in the table caption, the prose, the letter's reproducibility paragraph and letter R1.4/R3.9 | `grep -n "Provenance" table/zero_shot.tex` → 1 |
+| a diverged baseline run reported as that method's capability | excluded from all quoted aggregates, printed `$\ddagger$`, explained in caption and prose, symmetric with our own Traffic exclusions | `DEGRADED_RUNS` in `aggregate.py` → 4 entries (3 ours, 1 baseline) |
+| frozen-VAE preservation asserted rather than measured | now measured: reconstruction MSE/MAE/EV/SSIM on 256 held-out windows, 2 datasets, 3 views, 3 reference operators | `table_vae_recon.tex`, `vae_reconstruction.json` |
+
+### Prohibited-claim verification (run in `paper_working/revised`, final state)
+
+```bash
+grep -rn 'seed' contents/                        # -> 0   (no "three seeds", no seed language at all)
+grep -rEn 'p=0\.[0-9]|p<10|sign test' contents/  # -> 0   (no p-values, no significance tests)
+grep -rn '0\.810\|0\.81--0\.87' contents/       # -> 0   (superseded calibration numbers gone)
+grep -rn '0\.0619' contents/                     # -> 6   (audited sampling coverage, present)
+grep -rn '0\.812'  contents/                     # -> 6   (audited quantile-head mean, present)
+grep -rn '0\.698'  contents/                     # -> 5   (audited per-cell lower bound, present)
+grep -rn 'state-of-the-art' contents/            # -> 3, none a claim about our model:
+                                                 #      (a) the sentence stating we REMOVED the claim,
+                                                 #      (b) an attribution of SOTA zero-shot to VisionTS,
+                                                 #      (c) a commented-out legacy paragraph
+grep -rni 'irregular' contents/                  # -> 6, none a claim of robustness to irregular sampling:
+                                                 #      2 are the LaTeX label/ref `sec:discussion_irregular`,
+                                                 #      1 an explicit disavowal ("Exchange is uniformly
+                                                 #      sampled ... we make no claim about irregularly
+                                                 #      sampled or missing-timestamp data"), 1 a related-work
+                                                 #      citation (CSDI), 2 descriptive section text
+grep -rn '6\.7M' contents/                       # -> 0   (prose uses 7.5M trainable / 200.63M total)
+grep -c 'ast' table/efficiency_main.tex          # -> 2   (legacy table's 6.7M carries the trainable-only asterisk)
+```
+
+Every result above was re-run against the final files, not carried over from a previous iteration.
 
 **Claims we deliberately did NOT make**, because the evidence does not exist: robustness under
 injected missing values / noise / outliers; a per-sample gate-weight distribution; any statement about
