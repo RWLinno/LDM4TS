@@ -11,9 +11,9 @@ import pywt
 import matplotlib.cm as cm
 import os
 
-class TimeSeriesPixelEncoder(nn.Module):
+class MT2VEncoder(nn.Module):
     def __init__(self, config):
-        super(TimeSeriesPixelEncoder, self).__init__()
+        super(MT2VEncoder, self).__init__()
         self.image_size = config.image_size
         self.periodicity = config.periodicity
         self.interpolation = config.interpolation
@@ -49,7 +49,6 @@ class TimeSeriesPixelEncoder(nn.Module):
         )
 
     def normalize_minmax(self, x, eps=1e-8):
-        """Min-max normalization with stable numerical handling"""
         if x.numel() == 0:
             return torch.zeros_like(x)
             
@@ -61,7 +60,6 @@ class TimeSeriesPixelEncoder(nn.Module):
         return (x - x_min) / (x_max - x_min + eps)
 
     def segmentation(self, x):
-        """Convert time series to segmented image representation"""
         B, L, D = x.shape
         x = einops.rearrange(x, 'b s d -> b d s')
         pad_left = 0
@@ -83,14 +81,11 @@ class TimeSeriesPixelEncoder(nn.Module):
             align_corners=False
         )
         
-        x_channels = torch.zeros(B, D, 1, self.image_size, self.image_size, device=x.device)
-        
-        for i in range(D):
-            channel = x_resize[:, i:i+1]
-            channel = self.normalize_minmax(channel)
-            x_channels[:, i] = channel
-        
-        x_combined = torch.mean(x_channels, dim=1)
+        # x_resize: [B, D, H, W]. Per-channel min-max normalize, vectorized (was a D-loop).
+        cmin = x_resize.amin(dim=(-2, -1), keepdim=True)
+        cmax = x_resize.amax(dim=(-2, -1), keepdim=True)
+        x_norm = (x_resize - cmin) / (cmax - cmin + 1e-8)
+        x_combined = x_norm.mean(dim=1, keepdim=True)   # [B, 1, H, W]
         
         grid_size = self.image_size // 8
         grid_mask = torch.ones_like(x_combined)
@@ -101,25 +96,22 @@ class TimeSeriesPixelEncoder(nn.Module):
         return x_combined
 
     def gramian_angular_field(self, x):
-        """Convert time series to Gramian Angular Field images"""
         B, L, D = x.shape
-        
-        x_norm = self.normalize_minmax(x) * 2 - 1 
-        theta = torch.arccos(x_norm.clamp(-1 + 1e-6, 1 - 1e-6))
-        gaf = torch.zeros(B, D, L, L, device=x.device)
-        
-        for b in range(B):
-            for d in range(D):
-                angle_i = theta[b, :, d].unsqueeze(1)
-                angle_j = theta[b, :, d].unsqueeze(0)
-                
-                if self.gaf_method == 'summation':
-                    gaf_matrix = torch.cos(angle_i + angle_j)
-                else:
-                    gaf_matrix = torch.sin(angle_i - angle_j)
-                    
-                gaf[b, d] = self.normalize_minmax(gaf_matrix)
-        
+
+        x_norm = self.normalize_minmax(x) * 2 - 1
+        theta = torch.arccos(x_norm.clamp(-1 + 1e-6, 1 - 1e-6))  # [B, L, D]
+        # Vectorized over batch and channels (was a double python loop over B*D).
+        t = theta.permute(0, 2, 1)                     # [B, D, L]
+        angle_i = t.unsqueeze(-1)                       # [B, D, L, 1]
+        angle_j = t.unsqueeze(-2)                       # [B, D, 1, L]
+        if self.gaf_method == 'summation':
+            gaf = torch.cos(angle_i + angle_j)          # [B, D, L, L]
+        else:
+            gaf = torch.sin(angle_i - angle_j)
+        # per-(b,d) min-max normalize over the LxL matrix
+        gmin = gaf.amin(dim=(-2, -1), keepdim=True)
+        gmax = gaf.amax(dim=(-2, -1), keepdim=True)
+        gaf = (gaf - gmin) / (gmax - gmin + 1e-8)
         gaf = gaf.mean(dim=1, keepdim=True)
         
         gaf = F.interpolate(
@@ -132,29 +124,23 @@ class TimeSeriesPixelEncoder(nn.Module):
         return gaf
 
     def recurrence_plot(self, x):
-        """Convert time series to Recurrence Plot images"""
         B, L, D = x.shape
-        rp = torch.zeros(B, 1, L, L, device=x.device)
-        
-        for b in range(B):
-            x_b = x[b]
-            x_i = x_b.unsqueeze(1)
-            x_j = x_b.unsqueeze(0)
-            
-            distances = torch.norm(x_i - x_j, dim=2)
-            
-            if self.rp_threshold == 'point':
-                threshold = torch.quantile(distances, self.rp_percentage / 100.0)
-                binary_matrix = (distances <= threshold).float()
-                rp[b, 0] = binary_matrix
-            elif self.rp_threshold == 'distance':
-                threshold = self.rp_percentage / 100.0
-                binary_matrix = (distances <= threshold).float()
-                rp[b, 0] = binary_matrix
-            else:
-                sigma = torch.std(distances)
-                rp[b, 0] = torch.exp(-distances**2 / (2 * sigma**2))
-        
+        # Vectorized pairwise distances over batch (was a python loop over B).
+        # x: [B, L, D] -> distances [B, L, L] using the D-dim feature vector per timestep.
+        diff = x.unsqueeze(2) - x.unsqueeze(1)          # [B, L, L, D]
+        distances = torch.norm(diff, dim=3)             # [B, L, L]
+        if self.rp_threshold == 'point':
+            thr = torch.quantile(distances.reshape(B, -1), self.rp_percentage / 100.0,
+                                 dim=1).view(B, 1, 1)
+            rp = (distances <= thr).float()
+        elif self.rp_threshold == 'distance':
+            thr = self.rp_percentage / 100.0
+            rp = (distances <= thr).float()
+        else:
+            sigma = distances.std(dim=(-2, -1), keepdim=True)
+            rp = torch.exp(-distances ** 2 / (2 * sigma ** 2 + 1e-8))
+        rp = rp.unsqueeze(1)                             # [B, 1, L, L]
+
         rp = F.interpolate(
             rp, 
             size=(self.image_size, self.image_size),
@@ -165,39 +151,19 @@ class TimeSeriesPixelEncoder(nn.Module):
         return rp
 
     def stft_spectrogram(self, x):
-        """Convert time series to STFT spectrogram images
-        Based on improved implementation with faster computation
-        
-        Args:
-            x: Input tensor [B, L, D]
-            
-        Returns:
-            Tensor [B, 1, image_size, image_size]
-        """
         B, L, D = x.shape
         
-        # Parameters for STFT - use class parameters
         n_fft = min(self.stft_window_size, L)
-        hop_length = max(1, self.stft_hop_length)  # More efficient with larger hop
+        hop_length = max(1, self.stft_hop_length)
         win_length = n_fft
-        
-        # Create window once for efficiency
         window = torch.hann_window(win_length, device=x.device)
-        
-        # Pre-allocate output tensor
         n_freq_bins = n_fft // 2 + 1
         n_time_bins = max(1, (L - win_length) // hop_length + 1)
         spectrograms = torch.zeros(B, D, n_freq_bins, n_time_bins, device=x.device)
-        
-        # Compute STFT for each sample and channel
         for b in range(B):
-            # Process all channels for this batch at once if possible
             for d in range(D):
-                # Normalize input before STFT for better visualization
                 ts = x[b, :, d]
-                ts = (ts - ts.mean()) / (ts.std() + 1e-10)  # Standardize
-                
-                # Compute STFT
+                ts = (ts - ts.mean()) / (ts.std() + 1e-10)
                 stft_result = torch.stft(
                     ts, 
                     n_fft=n_fft,
@@ -205,24 +171,13 @@ class TimeSeriesPixelEncoder(nn.Module):
                     win_length=win_length,
                     window=window,
                     return_complex=True,
-                    pad_mode='reflect'  # Better padding for edge continuity
+                    pad_mode='reflect'
                 )
-                
-                # Calculate magnitude spectrum (log scale for better visualization)
                 magnitude = torch.abs(stft_result)
-                
-                # Apply log scaling for better visualization of dynamics
                 if self.use_log_scale:
-                    # Add small constant to avoid log(0)
-                    magnitude = torch.log1p(magnitude * 10)  # log(1+10x) enhances contrast
-                
-                # Normalize to [0, 1] range with better dynamic range preservation
+                    magnitude = torch.log1p(magnitude * 10)
                 spectrograms[b, d] = self.normalize_minmax(magnitude)
-        
-        # Average across dimensions
         spectrograms = spectrograms.mean(dim=1, keepdim=True)
-        
-        # Resize to target dimensions
         spectrograms = F.interpolate(
             spectrograms, 
             size=(self.image_size, self.image_size),
@@ -235,15 +190,6 @@ class TimeSeriesPixelEncoder(nn.Module):
         return spectrograms
 
     def wavelet_transform(self, x):
-        """Convert time series to Wavelet transform images
-        Improved implementation based on time2img library approach
-        
-        Args:
-            x: Input tensor [B, L, D]
-            
-        Returns:
-            Tensor [B, 1, image_size, image_size]
-        """
         B, L, D = x.shape
         
         wavelet_type = self.wavelet_type
@@ -318,39 +264,19 @@ class TimeSeriesPixelEncoder(nn.Module):
         return scalograms
     
     def mel_filterbank(self, x):
-        """Convert time series to Mel filterbank spectrogram
-        New method based on D2I-Group implementation
-        
-        Args:
-            x: Input tensor [B, L, D]
-            
-        Returns:
-            Tensor [B, 1, image_size, image_size]
-        """
         B, L, D = x.shape
         
-        # Parameters for STFT
         n_fft = min(self.stft_window_size, L)
         hop_length = max(1, self.stft_hop_length)
         win_length = n_fft
-        
-        # Create window
         window = torch.hann_window(win_length, device=x.device)
-        
-        # Number of frequency bins and time frames
         n_freq_bins = n_fft // 2 + 1
         n_time_bins = max(1, (L - win_length) // hop_length + 1)
-        
-        # Pre-allocate tensor for spectrograms
         spectrograms = torch.zeros(B, D, n_freq_bins, n_time_bins, device=x.device)
         
-        # Compute STFT for each batch and channel
         for b in range(B):
             for d in range(D):
-                # Normalize input
                 ts = self.normalize_minmax(x[b, :, d])
-                
-                # Compute STFT
                 stft_result = torch.stft(
                     ts, 
                     n_fft=n_fft,
@@ -360,13 +286,8 @@ class TimeSeriesPixelEncoder(nn.Module):
                     return_complex=True,
                     pad_mode='constant'
                 )
-                
-                # Calculate power spectrogram
                 power_spec = torch.abs(stft_result)**2
-                
-                # Handle dimension mismatch by reshaping if needed
                 if power_spec.shape != spectrograms[b, d].shape:
-                    # Resize the power spectrogram to match expected dimensions
                     power_spec = F.interpolate(
                         power_spec.unsqueeze(0).unsqueeze(0),
                         size=spectrograms[b, d].shape,
@@ -375,61 +296,40 @@ class TimeSeriesPixelEncoder(nn.Module):
                     ).squeeze(0).squeeze(0)
                 
                 spectrograms[b, d] = power_spec
-        
-        # Create mel filterbank
-        # Calculate frequency range
-        sample_rate = 1.0  # Normalized sample rate
+        sample_rate = 1.0
         freqs = torch.fft.rfftfreq(n_fft, d=1.0/sample_rate, device=x.device)
         
         if self.use_mel:
-            # Create mel-spaced filters (approximation of librosa's mel filterbank)
             mel_min = 2595 * torch.log10(1 + freqs[0] / 700)
             mel_max = 2595 * torch.log10(1 + freqs[-1] / 700)
             mel_points = torch.linspace(mel_min, mel_max, self.num_filters + 2, device=x.device)
             freq_points = 700 * (10 ** (mel_points / 2595) - 1)
-            
-            # Create triangular filters
             filter_bank = torch.zeros(self.num_filters, n_freq_bins, device=x.device)
-            
             for i in range(self.num_filters):
                 f_left = freq_points[i]
                 f_center = freq_points[i + 1]
                 f_right = freq_points[i + 2]
-                
-                # Create triangular filter using vectorized operations
                 left_mask = (freqs >= f_left) & (freqs <= f_center)
                 right_mask = (freqs >= f_center) & (freqs <= f_right)
-                
-                # Calculate slopes
                 left_slope = (freqs[left_mask] - f_left) / (f_center - f_left)
                 right_slope = (f_right - freqs[right_mask]) / (f_right - f_center)
-                
-                # Assign to filter bank
                 filter_bank[i, left_mask] = left_slope
                 filter_bank[i, right_mask] = right_slope
         else:
-            # Create linear-spaced filters
             bandwidth = freqs[-1] / self.num_filters
             filter_bank = torch.zeros(self.num_filters, n_freq_bins, device=x.device)
-            
             for i in range(self.num_filters):
                 center = (i + 0.5) * bandwidth
                 filter_bank[i] = torch.exp(-0.5 * ((freqs - center) / (bandwidth / 2)) ** 2)
         
-        # Apply filter bank to spectrograms
         mel_spectrograms = torch.zeros(B, D, self.num_filters, n_time_bins, device=x.device)
-        
         for b in range(B):
             for d in range(D):
-                # Matrix multiplication to apply filters
                 try:
                     mel_spectrograms[b, d] = torch.matmul(filter_bank, spectrograms[b, d])
                 except RuntimeError as e:
-                    # Handle dimension mismatch
                     print(f"Dimension mismatch: {filter_bank.shape}, {spectrograms[b, d].shape}")
-                    # Try reshaping filter_bank or spectrograms
                     if filter_bank.shape[1] != spectrograms[b, d].shape[0]:
-                        # Adjust filter_bank to match spectrogram dimensions
                         resized_filter = F.interpolate(
                             filter_bank.unsqueeze(0),
                             size=(spectrograms[b, d].shape[0]),
@@ -437,17 +337,9 @@ class TimeSeriesPixelEncoder(nn.Module):
                             align_corners=False
                         ).squeeze(0)
                         mel_spectrograms[b, d] = torch.matmul(resized_filter, spectrograms[b, d])
-        
-        # Convert to log scale
         mel_spectrograms = 10 * torch.log10(mel_spectrograms + 1e-6)
-        
-        # Normalize
         mel_spectrograms = self.normalize_minmax(mel_spectrograms)
-        
-        # Average across dimensions
         mel_spectrograms = mel_spectrograms.mean(dim=1, keepdim=True)
-        
-        # Resize to target dimensions
         mel_spectrograms = F.interpolate(
             mel_spectrograms,
             size=(self.image_size, self.image_size),
@@ -458,16 +350,6 @@ class TimeSeriesPixelEncoder(nn.Module):
         return mel_spectrograms
     
     def markov_transition_field(self, x, n_bins=8):
-        """Convert time series to Markov Transition Field (MTF)
-        Optimized implementation with vectorized operations
-        
-        Args:
-            x: Input tensor [B, L, D]
-            n_bins: Number of bins for quantization
-            
-        Returns:
-            Tensor [B, 1, image_size, image_size]
-        """
         B, L, D = x.shape
         mtf = torch.zeros(B, D, L, L, device=x.device)
         downsample_factor = 1
@@ -535,68 +417,38 @@ class TimeSeriesPixelEncoder(nn.Module):
         return mtf
 
     def norm(self, x):
-        """Final normalization ensuring output is in range [0,1]"""
-        # Shift to make minimum zero
         x = x - x.min()
-        
-        # Scale to [0,1], avoiding division by zero
         max_val = x.max()
         if max_val > 0:
             x = x / (max_val + 1e-6)
-            
         return x
 
     @torch.no_grad()
     def save_images(self, images, method, batch_idx):
-        """Save generated images for visualization"""
         save_dir = "image_visualization"
         os.makedirs(save_dir, exist_ok=True)
         
         for i, img_tensor in enumerate(images):
-            # Convert single channel image to colored image
-            if img_tensor.shape[0] == 1:  # If single channel
-                # Apply color map (viridis)
+            if img_tensor.shape[0] == 1:
                 gray_img = img_tensor[0].cpu().numpy()
-                colored_img = cm.viridis(gray_img)  # Apply viridis color map
-                colored_img = colored_img[:, :, :3]  # Remove alpha channel
-                
-                # Ensure values are in [0,255] range
+                colored_img = cm.viridis(gray_img)
+                colored_img = colored_img[:, :, :3]
                 colored_img = (colored_img * 255).astype(np.uint8)
-                
-                # Create PIL image
                 img = Image.fromarray(colored_img)
-            elif img_tensor.shape[0] == 3:  # Already in color
-                # Convert RGB tensor to image
+            elif img_tensor.shape[0] == 3:
                 rgb_img = img_tensor.permute(1, 2, 0).cpu().numpy()
                 rgb_img = (rgb_img * 255).clip(0, 255).astype(np.uint8)
                 img = Image.fromarray(rgb_img)
             else:
-                # Handle other channel counts
-                other_img = img_tensor.mean(dim=0).cpu().numpy()  # Channel average
+                other_img = img_tensor.mean(dim=0).cpu().numpy()
                 other_img = (other_img * 255).clip(0, 255).astype(np.uint8)
                 img = Image.fromarray(other_img, mode='L')
-                
-            # Save the image
             img.save(os.path.join(save_dir, f"image_{method}_{batch_idx}_{i}.png"))
 
     def forward(self, x, method='seg', save_images=False):
-        """Convert time series to image representation
-        
-        Args:
-            x: Input tensor [B, L, D]
-            method: Transformation method - 'seg', 'gaf', 'rp', 'stft'
-            save_images: Whether to save visualization
-            
-        Returns:
-            Tensor [B, 1, image_size, image_size]
-        """
         B, L, D = x.shape
-        
-        # Time the execution of the selected method
         start_time = time.time()
-        
         try:
-            # Select appropriate transformation method
             if method == 'seg':
                 output = self.segmentation(x)
             elif method == 'gaf':
@@ -614,46 +466,33 @@ class TimeSeriesPixelEncoder(nn.Module):
             else:
                 raise ValueError(f"Unknown method: {method}. Choose from 'seg', 'gaf', 'rp', 'stft', 'wavelet', 'mel', 'mtf'")
             
-            # Ensure output has correct dimensions
             if output.dim() != 4 or output.size(1) != 1 or output.size(2) != self.image_size or output.size(3) != self.image_size:
-                # Reshape if needed
                 if output.dim() == 2:
-                    output = output.unsqueeze(1).unsqueeze(1)  # [B, 1, 1, D]
+                    output = output.unsqueeze(1).unsqueeze(1)
                 elif output.dim() == 3:
-                    if output.size(1) == output.size(2):  # Probably [B, H, W]
-                        output = output.unsqueeze(1)  # [B, 1, H, W]
-                    else:  # Probably [B, C, D]
-                        output = output.unsqueeze(2)  # [B, C, 1, D]
-                
-                # Resize to target dimensions
+                    if output.size(1) == output.size(2):
+                        output = output.unsqueeze(1)
+                    else:
+                        output = output.unsqueeze(2)
                 output = F.interpolate(
                     output, 
                     size=(self.image_size, self.image_size),
                     mode='bilinear',
                     align_corners=False
                 )
-                
-                # Ensure channel dimension is 1
                 if output.size(1) != 1:
                     output = output.mean(dim=1, keepdim=True)
             
-            # Track execution time
             exec_time = time.time() - start_time
             if method not in self.method_times:
                 self.method_times[method] = []
             self.method_times[method].append(exec_time)
-            
-            # Final normalization to ensure [0,1] range
             output = self.norm(output)
-
-            # Save debug images if requested
             if save_images:
                 self.save_images(output, method, B)
-            
             return output
             
         except Exception as e:
-            # Fall back to segmentation method which is most reliable
             print(f"Error in {method} method: {e}. Falling back to segmentation.")
             output = self.segmentation(x)
             output = self.norm(output)

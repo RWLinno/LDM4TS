@@ -127,6 +127,8 @@ def load_content(args):
         file = 'Weather'
     elif dataset_name == 'illness':
         file = 'ILI'
+    elif dataset_name in ('exchange_rate', 'exchange'):
+        file = 'Exchange'
     else:
         file = args.data
     with open('./dataset/prompt_bank/{0}.txt'.format(file), 'r') as f:

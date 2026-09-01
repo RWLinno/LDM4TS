@@ -7,20 +7,7 @@ import numpy as np
 from PIL import Image
 from torchvision.transforms import Resize
 
-#================================ Utilities =================================
-
 def print_trainable_parameters(model, detail=False, nn_name=""):
-    """
-    Prints the number of trainable and total parameters in a model.
-
-    Args:
-        model (torch.nn.Module): The model to inspect.
-        detail (bool): If True, prints details of each parameter.
-        nn_name (str): Name of the neural network.
-
-    Returns:
-        tuple: (trainable_params, all_param)
-    """
     trainable_params = 0
     all_param = 0
     for name, param in model.named_parameters():
@@ -38,16 +25,6 @@ def print_trainable_parameters(model, detail=False, nn_name=""):
     return trainable_params, all_param
 
 def check_numerical_stability(tensor, name=""):
-    """
-    Checks if tensor contains NaN or Inf values and prints warning if found.
-    
-    Args:
-        tensor (torch.Tensor): The tensor to check.
-        name (str): Name for identification in warning message.
-        
-    Returns:
-        bool: True if tensor is stable (no NaN/Inf), False otherwise.
-    """
     if torch.isnan(tensor).any() or torch.isinf(tensor).any():
         print(f"Warning: {name} contains NaN or Inf values")
         print(f"Shape: {tensor.shape}")
@@ -57,12 +34,6 @@ def check_numerical_stability(tensor, name=""):
     return True
 
 def test(tensor):
-    """
-    Prints various statistics of a tensor.
-
-    Args:
-        tensor (torch.Tensor): The tensor to analyze.
-    """
     print("Shape:", tensor.shape)
     print("Average:", tensor.mean())
     print("Standard Deviation:", tensor.std())
@@ -73,16 +44,6 @@ def test(tensor):
     print("Gradient:", tensor.grad)
 
 def safe_resize(size, interpolation):
-    """
-    Safely creates a Resize transform, handling the 'antialias' parameter if available.
-
-    Args:
-        size (int or tuple): Desired output size.
-        interpolation (int): Interpolation method.
-
-    Returns:
-        torchvision.transforms.Resize: The Resize transform.
-    """
     signature = inspect.signature(Resize)
     params = signature.parameters
     if 'antialias' in params:
@@ -91,16 +52,6 @@ def safe_resize(size, interpolation):
         return Resize(size, interpolation)
 
 def normalization(x, norm_const=1.):
-    """
-    Normalizes time series data using mean and standard deviation.
-    
-    Args:
-        x (torch.Tensor): Input tensor.
-        norm_const (float): Normalization constant.
-        
-    Returns:
-        tuple: (normalized_x, means, std)
-    """
     means = x.mean(1, keepdim=True).detach()
     x = x - means
     std = torch.sqrt(torch.var(x, dim=1, keepdim=True, unbiased=False) + 1e-5)
@@ -109,65 +60,22 @@ def normalization(x, norm_const=1.):
     return (x - means) / std, means, std
 
 def denormalization(y, means, std, padding=0):
-    """
-    Reverses the normalization process.
-    
-    Args:
-        y (torch.Tensor): Normalized tensor.
-        means (torch.Tensor): Mean values used in normalization.
-        std (torch.Tensor): Standard deviation values used in normalization.
-        padding (int): Padding length.
-        
-    Returns:
-        torch.Tensor: Denormalized tensor.
-    """
     y = y * (std.repeat(1, padding, 1))
     y = y + (means.repeat(1, padding, 1))
     return y
 
 def reshape_to_image(embedding, channels=3, height=16, width=16):
-    """
-    Reshapes the embedding tensor to image format.
-
-    Args:
-        embedding (torch.Tensor): Embedding tensor of shape (B, D).
-        channels (int): Number of channels.
-        height (int): Height of the image.
-        width (int): Width of the image.
-
-    Returns:
-        torch.Tensor: Reshaped image tensor of shape (B, C, H, W).
-    """
     B, D = embedding.shape
     assert D == channels * height * width, "Embedding dimensions do not match image size."
     images = embedding.view(B, channels, height, width)
     return images
 
 def reshape_from_image(images):
-    """
-    Reshapes image tensor to embedding format.
-
-    Args:
-        images (torch.Tensor): Image tensor of shape (B, C, H, W).
-
-    Returns:
-        torch.Tensor: Reshaped embedding tensor of shape (B, C*H*W).
-    """
     B, C, H, W = images.shape
     embedding = images.view(B, C * H * W)
     return embedding
 
 def calculate_lags(x_enc, top_k):
-    """
-    Calculates the top_k lags based on cross-correlation.
-
-    Args:
-        x_enc (torch.Tensor): Encoded input tensor of shape (B, T, C).
-        top_k (int): Number of top lags to return.
-
-    Returns:
-        torch.Tensor: Tensor containing the top_k lags for each batch.
-    """
     q_fft = torch.fft.rfft(x_enc.permute(0, 2, 1).contiguous(), dim=-1)
     k_fft = torch.fft.rfft(x_enc.permute(0, 2, 1).contiguous(), dim=-1)
     res = q_fft * torch.conj(k_fft)
@@ -176,20 +84,10 @@ def calculate_lags(x_enc, top_k):
     _, lags = torch.topk(mean_value, top_k, dim=-1)
     return lags
 
-def generate_description(x_enc, description, pred_len, seq_len, top_k=5):
-    """
-    Generates textual prompts for a language model based on time series data.
-
-    Args:
-        x_enc (torch.Tensor): Time series data tensor of shape [B, T, d_model].
-        description (str): Description of the dataset.
-        pred_len (int): Prediction length.
-        seq_len (int): Input sequence length.
-        top_k (int): Number of top lags to include, default is 5.
-
-    Returns:
-        list: List of generated textual prompts for each batch.
-    """
+def generate_description(x_enc, description, pred_len, seq_len, top_k=5, numeric_only=False):
+    """Build per-window text prompts from the OBSERVED input window only (no target -> no
+    leakage, R1.4). numeric_only=True (P0.4 R1.3/R7.7) strips all natural language and keeps
+    only the numeric statistics, to test whether the signal is semantic or numeric."""
     min_values = torch.min(x_enc, dim=1)[0]
     max_values = torch.max(x_enc, dim=1)[0]
     medians = torch.median(x_enc, dim=1).values
@@ -203,30 +101,42 @@ def generate_description(x_enc, description, pred_len, seq_len, top_k=5):
         median_values_str = str(medians[b].tolist()[0])
         lags_values_str = str(lags[b].tolist())
         trend_direction = "upward" if trends[b].mean() > 0 else "downward"
-        
-        prompt = (
-            f"<|start_prompt|>Dataset description: {description}"
-            f"Task description: forecast the next {str(pred_len)} steps given the previous {str(seq_len)} steps information; "
-            "Input statistics: "
-            f"min value {min_values_str}, "
-            f"max value {max_values_str}, "
-            f"median value {median_values_str}, "
-            f"the trend of input is {trend_direction}, "
-            f"top {top_k} lags are: {lags_values_str}<|<end_prompt>|>"
-        )
+
+        if numeric_only:
+            # No natural-language semantics: numbers + minimal tokens only.
+            prompt = (
+                f"{min_values_str} {max_values_str} {median_values_str} "
+                f"{1 if trends[b].mean() > 0 else 0} {lags_values_str} "
+                f"{seq_len} {pred_len}"
+            )
+        else:
+            prompt = (
+                f"<|start_prompt|>Dataset description: {description}"
+                f"Task description: forecast the next {str(pred_len)} steps given the previous {str(seq_len)} steps information; "
+                "Input statistics: "
+                f"min value {min_values_str}, "
+                f"max value {max_values_str}, "
+                f"median value {median_values_str}, "
+                f"the trend of input is {trend_direction}, "
+                f"top {top_k} lags are: {lags_values_str}<|<end_prompt>|>"
+            )
         prompts.append(prompt)
-    
+
     return prompts
 
-def save_images(save_dir, images, batch_idx):
-    """
-    Saves a batch of images to the specified directory.
 
-    Args:
-        save_dir (str): Directory to save images.
-        images (torch.Tensor): Batch of image tensors.
-        batch_idx (int): Index of the batch.
-    """
+def numeric_statistics(x_enc, top_k=5):
+    """Return a per-sample numeric feature vector [B, F] of the SAME statistics used in the
+    text prompt (min/max/median/trend/top-k lags), for the numeric-MLP TC control (R7.7)."""
+    min_v = torch.min(x_enc, dim=1)[0]           # [B, D]
+    max_v = torch.max(x_enc, dim=1)[0]
+    med_v = torch.median(x_enc, dim=1).values
+    trend = x_enc.diff(dim=1).sum(dim=1)          # [B, D]
+    lags = calculate_lags(x_enc, top_k).float()   # [B, top_k]
+    feats = torch.cat([min_v, max_v, med_v, trend, lags], dim=1)
+    return feats
+
+def save_images(save_dir, images, batch_idx):
     for i, img_tensor in enumerate(images):
         img_tensor = img_tensor.cpu().numpy().transpose(1, 2, 0) * 255
         img_tensor = img_tensor.astype(np.uint8)

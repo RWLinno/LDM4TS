@@ -15,12 +15,32 @@ import random
 import numpy as np
 from accelerate import Accelerator
 
-if __name__ == '__main__':
-    fix_seed = 2024
-    random.seed(fix_seed)
-    torch.manual_seed(fix_seed)
-    np.random.seed(fix_seed)
+def set_seed(seed, deterministic=False):
+    """Seed every RNG that affects initialisation, shuffling and training.
 
+    Before this fix a module-level constant (2024) seeded random/torch/numpy and --seed was
+    consumed only by utils/augmentation.py, which is inactive when augmentation_ratio == 0.
+    Passing a different --seed therefore produced no change in behaviour.
+    """
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed(seed)
+        torch.cuda.manual_seed_all(seed)
+    os.environ["PYTHONHASHSEED"] = str(seed)
+    if deterministic:
+        # Reproducibility over throughput: fixed algorithm choice, no autotuning.
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
+        os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+        try:
+            torch.use_deterministic_algorithms(True, warn_only=True)
+        except (AttributeError, TypeError):
+            pass
+
+
+if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='LDM4TS')
 
     # basic config
@@ -83,9 +103,13 @@ if __name__ == '__main__':
     parser.add_argument('--unet_layers', type=int, default=1, help='number of layers in unet') # ablation
     parser.add_argument('--d_ldm', type=int, default=256, help='hidden dimension of ldm') # ablation
     parser.add_argument('--d_fusion', type=int, default=256, help='hidden dimension of ldm') # ablation
-    parser.add_argument('--d_model', type=int, default=256, help='dimension of model') # ablation
+    parser.add_argument('--d_model', type=int, default=128, help='dimension of model') # ablation
     
     parser.add_argument('--output_type', type=str, default='full', help='output type using for ablation study')
+    parser.add_argument('--use_quantile_head', type=int, default=0, help='enable learned quantile head + pinball loss (D5.1, R3.2/R7.11)')
+    parser.add_argument('--lambda_quantile', type=float, default=1.0, help='weight of the pinball loss')
+    parser.add_argument('--vae_mode', type=str, default='frozen', help='VAE control (P0.3): frozen|trainable|ts_ae|direct')
+    parser.add_argument('--tc_mode', type=str, default='bert', help='text-conditioning control (P0.4): bert|numeric_text|numeric_mlp|none')
     parser.add_argument('--expand', type=int, default=2, help='expansion factor for Mamba')
     parser.add_argument('--d_conv', type=int, default=4, help='conv kernel size for Mamba')
     parser.add_argument('--top_k', type=int, default=5, help='for TimesBlock')
@@ -93,7 +117,7 @@ if __name__ == '__main__':
     parser.add_argument('--enc_in', type=int, default=7, help='encoder input size')
     parser.add_argument('--dec_in', type=int, default=7, help='decoder input size')
     parser.add_argument('--c_out', type=int, default=7, help='output size')
-    parser.add_argument('--n_heads', type=int, default=8, help='num of heads')
+    parser.add_argument('--n_heads', type=int, default=2, help='num of heads')
     parser.add_argument('--e_layers', type=int, default=2, help='num of encoder layers')
     parser.add_argument('--d_layers', type=int, default=1, help='num of decoder layers')
     parser.add_argument('--d_ff', type=int, default=768, help='dimension of fcn') # for each llm
@@ -150,6 +174,8 @@ if __name__ == '__main__':
     # Augmentation
     parser.add_argument('--augmentation_ratio', type=int, default=0, help="How many times to augment")
     parser.add_argument('--seed', type=int, default=2024, help="Randomization seed")
+    parser.add_argument('--deterministic', action='store_true',
+                        help='cuDNN-deterministic mode: reproducible at some throughput cost')
     parser.add_argument('--jitter', default=False, action="store_true", help="Jitter preset augmentation")
     parser.add_argument('--scaling', default=False, action="store_true", help="Scaling preset augmentation")
     parser.add_argument('--permutation', default=False, action="store_true", help="Equal Length Permutation preset augmentation")
@@ -181,6 +207,11 @@ if __name__ == '__main__':
 
     args = parser.parse_args()
     args.use_gpu = True if torch.cuda.is_available() else False
+
+    # Seed before any model/dataloader is constructed, so --seed reaches initialisation.
+    set_seed(args.seed, deterministic=args.deterministic)
+    print(f"Seeded all RNGs with --seed {args.seed} "
+          f"(cudnn deterministic={bool(args.deterministic)})")
 
     print(torch.cuda.is_available())
 
@@ -217,7 +248,7 @@ if __name__ == '__main__':
         Exp = Exp_Long_Term_Forecast
 
     accelerator = Accelerator()
-    if args.use_amp:
+    if args.use_amp and not args.deterministic:
         torch.backends.cudnn.benchmark = True
     # if torch.cuda.device_count() > 1:
     #     args.use_multi_gpu = True
