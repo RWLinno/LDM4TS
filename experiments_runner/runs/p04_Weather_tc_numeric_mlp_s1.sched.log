@@ -1,1 +1,0 @@
-[completed] p04_Weather_tc_numeric_mlp_s1 | elapsed 4285s | metrics={'mse': 0.18090596795082092, 'mae': 0.22351670265197754, 'sqrt_mse': 0.4253304220847845, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.4357994, 'final_vali_loss': 0.4405616, 'trainable_params': 11478843, 'total_params': 204614946}

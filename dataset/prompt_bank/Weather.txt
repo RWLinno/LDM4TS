@@ -1,1 +1,0 @@
-The Weather dataset contains 21 meteorological indicators (such as air temperature, humidity, and pressure) recorded at 10-minute intervals. It shows strong daily and seasonal periodic patterns.

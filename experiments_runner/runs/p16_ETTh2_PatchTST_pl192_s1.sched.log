@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p16_ETTh2_PatchTST_pl192_s1
-[completed] p16_ETTh2_PatchTST_pl192_s1 | elapsed 71s | metrics={'mse': 0.36727818846702576, 'mae': 0.3953472375869751, 'sqrt_mse': 0.6060348079665274, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.4661264, 'final_vali_loss': 0.2864797, 'trainable_params': 825536, 'total_params': 825536}

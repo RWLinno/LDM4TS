@@ -1,1 +1,0 @@
-The Influenza-Like Illness (ILI) dataset records weekly ratios of patients with influenza-like symptoms. It exhibits seasonal periodicity peaking in winter.

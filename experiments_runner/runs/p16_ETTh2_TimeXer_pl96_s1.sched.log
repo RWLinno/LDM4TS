@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p16_ETTh2_TimeXer_pl96_s1
-[completed] p16_ETTh2_TimeXer_pl96_s1 | elapsed 77s | metrics={'mse': 0.2861805558204651, 'mae': 0.33873456716537476, 'sqrt_mse': 0.534958461771066, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.3260416, 'final_vali_loss': 0.2160514, 'trainable_params': 762464, 'total_params': 762464}

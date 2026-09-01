@@ -1,2 +1,4 @@
 runs/
-STATUS.json
+aggregated/
+STATUS*.json
+queue_*.jsonl

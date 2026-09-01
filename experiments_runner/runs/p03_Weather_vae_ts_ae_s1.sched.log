@@ -1,1 +1,0 @@
-[completed] p03_Weather_vae_ts_ae_s1 | elapsed 10772s | metrics={'mse': 0.1672438681125641, 'mae': 0.2133302390575409, 'sqrt_mse': 0.40895460397526284, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.4059156, 'final_vali_loss': 0.4147411, 'trainable_params': 11478843, 'total_params': 121034498}

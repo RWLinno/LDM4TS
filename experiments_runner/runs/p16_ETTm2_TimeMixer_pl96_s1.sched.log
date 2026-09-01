@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p16_ETTm2_TimeMixer_pl96_s1
-[completed] p16_ETTm2_TimeMixer_pl96_s1 | elapsed 417s | metrics={'mse': 0.17907139658927917, 'mae': 0.26480430364608765, 'sqrt_mse': 0.42316828400682294, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.0965121, 'final_vali_loss': 0.1698668, 'trainable_params': 897875, 'total_params': 897875}

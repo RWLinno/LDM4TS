@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p12_ECL_pl192_p10_s2
-[completed] p12_ECL_pl192_p10_s2 | elapsed 1566s | metrics={'final_train_loss': 0.2074281, 'final_vali_loss': 0.1744078, 'trainable_params': 965508651, 'total_params': 1158644754}

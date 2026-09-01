@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p16_ETTm1_DLinear_pl720_s1
-[completed] p16_ETTm1_DLinear_pl720_s1 | elapsed 171s | metrics={'mse': 0.48565199971199036, 'mae': 0.46851882338523865, 'sqrt_mse': 0.6968873651545064, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.4589316, 'final_vali_loss': 0.8825098, 'trainable_params': 139680, 'total_params': 139680}

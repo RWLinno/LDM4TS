@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p11_Traffic_pl192_s3
-[completed] p11_Traffic_pl192_s3 | elapsed 3293s | metrics={'mse': 0.4763864576816559, 'mae': 0.30997416377067566, 'sqrt_mse': 0.690207546815924, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.2507552, 'final_vali_loss': 0.4086434, 'trainable_params': 6881184056, 'total_params': 7074320159}

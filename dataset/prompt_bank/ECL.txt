@@ -1,1 +1,0 @@
-The Electricity (ECL) dataset records the hourly electricity consumption of 321 clients. It exhibits clear daily and weekly periodicity driven by human activity cycles.

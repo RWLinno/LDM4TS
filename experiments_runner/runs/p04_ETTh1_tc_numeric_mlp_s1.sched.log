@@ -1,1 +1,0 @@
-[completed] p04_ETTh1_tc_numeric_mlp_s1 | elapsed 2472s | metrics={'mse': 0.3876537084579468, 'mae': 0.40917760133743286, 'sqrt_mse': 0.6226184292630172, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.312169, 'final_vali_loss': 0.7013496, 'trainable_params': 7496543, 'total_params': 200632646}

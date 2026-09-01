@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p14_Weather_without_TE_pl96_s1
-[completed] p14_Weather_without_TE_pl96_s1 | elapsed 4524s | metrics={'mse': 0.21931572258472443, 'mae': 0.2649928629398346, 'sqrt_mse': 0.4683115657174446, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.588924, 'final_vali_loss': 0.8831956, 'trainable_params': 11478843, 'total_params': 204614946}

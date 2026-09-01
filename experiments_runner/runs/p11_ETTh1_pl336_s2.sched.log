@@ -1,1 +1,0 @@
-[completed] p11_ETTh1_pl336_s2 | elapsed 3135s | metrics={'mse': 0.5001527070999146, 'mae': 0.4692074656486511, 'sqrt_mse': 0.7072147531690176, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.4055924, 'final_vali_loss': 1.378749, 'trainable_params': 7688063, 'total_params': 200824166}

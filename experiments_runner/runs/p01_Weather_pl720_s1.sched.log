@@ -1,1 +1,0 @@
-[completed] p01_Weather_pl720_s1 | elapsed 16730s | metrics={'mse': 0.3492838144302368, 'mae': 0.3473050594329834, 'sqrt_mse': 0.5910023810698539, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.6379702, 'final_vali_loss': 0.6957847, 'trainable_params': 11976795, 'total_params': 205112898}

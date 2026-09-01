@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p11_ILI_pl24_s1
-[completed] p11_ILI_pl24_s1 | elapsed 116s | metrics={'mse': 2.471954584121704, 'mae': 0.9670192003250122, 'sqrt_mse': 1.5722450776268007, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.5436629, 'final_vali_loss': 0.24789, 'trainable_params': 5880457, 'total_params': 199016560}

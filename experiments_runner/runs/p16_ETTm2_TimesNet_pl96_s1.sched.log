@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p16_ETTm2_TimesNet_pl96_s1
-[completed] p16_ETTm2_TimesNet_pl96_s1 | elapsed 10217s | metrics={'mse': 0.2031024843454361, 'mae': 0.27387678623199463, 'sqrt_mse': 0.4506689298647468, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.0659287, 'final_vali_loss': 0.1669018, 'trainable_params': 112493511, 'total_params': 112493511}

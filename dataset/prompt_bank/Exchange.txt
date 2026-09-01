@@ -1,1 +1,0 @@
-The Exchange dataset records daily exchange rates of eight countries. It is a non-stationary financial time series without strong fixed periodicity.

@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p14_Weather_simple_add_pl192_s1
-[completed] p14_Weather_simple_add_pl192_s1 | elapsed 8627s | metrics={'mse': 0.22372500598430634, 'mae': 0.2639318108558655, 'sqrt_mse': 0.4729957779772525, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.4986558, 'final_vali_loss': 0.4920949, 'trainable_params': 11555451, 'total_params': 204691554}

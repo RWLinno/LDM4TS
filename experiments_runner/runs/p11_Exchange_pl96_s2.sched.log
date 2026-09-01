@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p11_Exchange_pl96_s2
-[completed] p11_Exchange_pl96_s2 | elapsed 490s | metrics={'mse': 0.08923608809709549, 'mae': 0.20888645946979523, 'sqrt_mse': 0.2987241002950641, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.1011734, 'final_vali_loss': 0.139326, 'trainable_params': 7661120, 'total_params': 200797223}

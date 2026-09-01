@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p12_ETTh2_pl96_p10_s3
-[completed] p12_ETTh2_pl96_p10_s3 | elapsed 677s | metrics={'final_train_loss': 0.3764839, 'final_vali_loss': 0.2231904, 'trainable_params': 7496543, 'total_params': 200632646}

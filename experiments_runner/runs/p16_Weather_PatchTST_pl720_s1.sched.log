@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p16_Weather_PatchTST_pl720_s1
-[completed] p16_Weather_PatchTST_pl720_s1 | elapsed 634s | metrics={'mse': 0.3561611771583557, 'mae': 0.3478069305419922, 'sqrt_mse': 0.5967924070883909, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.6888693, 'final_vali_loss': 0.7272106, 'trainable_params': 1637072, 'total_params': 1637072}

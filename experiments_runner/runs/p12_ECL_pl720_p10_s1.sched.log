@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p12_ECL_pl720_p10_s1
-[completed] p12_ECL_pl720_p10_s1 | elapsed 1750s | metrics={'final_train_loss': 0.2765528, 'final_vali_loss': 0.2217371, 'trainable_params': 965929995, 'total_params': 1159066098}

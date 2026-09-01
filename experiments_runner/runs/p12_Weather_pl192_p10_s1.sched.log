@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p12_Weather_pl192_p10_s1
-[completed] p12_Weather_pl192_p10_s1 | elapsed 1973s | metrics={'final_train_loss': 0.512811, 'final_vali_loss': 0.5081369, 'trainable_params': 11555451, 'total_params': 204691554}

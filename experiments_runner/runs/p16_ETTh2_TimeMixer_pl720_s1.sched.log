@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p16_ETTh2_TimeMixer_pl720_s1
-[completed] p16_ETTh2_TimeMixer_pl720_s1 | elapsed 196s | metrics={'mse': 0.5960617065429688, 'mae': 0.5456439256668091, 'sqrt_mse': 0.772050326431489, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.4328128, 'final_vali_loss': 0.6717482, 'trainable_params': 1127507, 'total_params': 1127507}

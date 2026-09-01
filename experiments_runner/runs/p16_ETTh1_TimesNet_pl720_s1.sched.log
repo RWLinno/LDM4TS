@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p16_ETTh1_TimesNet_pl720_s1
-[completed] p16_ETTh1_TimesNet_pl720_s1 | elapsed 1801s | metrics={'mse': 0.9974232912063599, 'mae': 0.7262160181999207, 'sqrt_mse': 0.9987108146036869, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.2854734, 'final_vali_loss': 1.9425682, 'trainable_params': 112554039, 'total_params': 112554039}

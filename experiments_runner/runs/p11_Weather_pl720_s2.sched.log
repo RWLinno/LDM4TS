@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p11_Weather_pl720_s2
-[completed] p11_Weather_pl720_s2 | elapsed 4276s | metrics={'mse': 0.3469755947589874, 'mae': 0.3478432893753052, 'sqrt_mse': 0.5890463434730645, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.6268418, 'final_vali_loss': 0.6987552, 'trainable_params': 11976795, 'total_params': 205112898}

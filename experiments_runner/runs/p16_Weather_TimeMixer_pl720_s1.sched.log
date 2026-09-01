@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p16_Weather_TimeMixer_pl720_s1
-[completed] p16_Weather_TimeMixer_pl720_s1 | elapsed 373s | metrics={'mse': 0.3594140112400055, 'mae': 0.3546968400478363, 'sqrt_mse': 0.5995114771545291, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.4888344, 'final_vali_loss': 0.7867378, 'trainable_params': 1134801, 'total_params': 1134801}

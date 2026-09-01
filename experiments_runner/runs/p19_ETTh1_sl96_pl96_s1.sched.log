@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p19_ETTh1_sl96_pl96_s1
-[completed] p19_ETTh1_sl96_pl96_s1 | elapsed 1721s | metrics={'mse': 0.3824540376663208, 'mae': 0.4065004885196686, 'sqrt_mse': 0.6184286843818945, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.3140638, 'final_vali_loss': 0.7141719, 'trainable_params': 7496543, 'total_params': 200632646}

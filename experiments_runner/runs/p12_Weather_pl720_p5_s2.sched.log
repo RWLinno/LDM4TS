@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p12_Weather_pl720_p5_s2
-[completed] p12_Weather_pl720_p5_s2 | elapsed 2606s | metrics={'final_train_loss': 0.6758429, 'final_vali_loss': 0.7226072, 'trainable_params': 11976795, 'total_params': 205112898}

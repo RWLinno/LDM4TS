@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p11_Weather_pl96_s3
-[completed] p11_Weather_pl96_s3 | elapsed 4899s | metrics={'mse': 0.17653566598892212, 'mae': 0.22495092451572418, 'sqrt_mse': 0.4201614760885654, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.4199392, 'final_vali_loss': 0.4367349, 'trainable_params': 11478843, 'total_params': 204614946}

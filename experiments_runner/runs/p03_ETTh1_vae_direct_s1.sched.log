@@ -1,1 +1,0 @@
-[completed] p03_ETTh1_vae_direct_s1 | elapsed 1921s | metrics={'mse': 0.40128445625305176, 'mae': 0.4113129675388336, 'sqrt_mse': 0.6334701699788647, 'mae_le_sqrt_mse': True, 'final_train_loss': 0.3257733, 'final_vali_loss': 0.6921179, 'trainable_params': 7496543, 'total_params': 117052198}

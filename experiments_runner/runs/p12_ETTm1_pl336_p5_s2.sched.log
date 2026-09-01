@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p12_ETTm1_pl336_p5_s2
-[completed] p12_ETTm1_pl336_p5_s2 | elapsed 2258s | metrics={'final_train_loss': 0.3975906, 'final_vali_loss': 0.7860346, 'trainable_params': 7688063, 'total_params': 200824166}

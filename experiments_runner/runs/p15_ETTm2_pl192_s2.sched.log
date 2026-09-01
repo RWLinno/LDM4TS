@@ -1,2 +1,0 @@
-[cleanup] removed 1 own checkpoint(s) for p15_ETTm2_pl192_s2
-[completed] p15_ETTm2_pl192_s2 | elapsed 23087s | metrics={'final_train_loss': 0.2737057, 'final_vali_loss': 0.1771405, 'mse': 0.2475, 'mae': 0.3109, 'sqrt_mse': 0.49749371855331, 'mae_le_sqrt_mse': True, 'crps': 0.0239, 'qice': 0.1698, 'picp_90': 0.0366, 'mpiw_90': 0.0337, 'nll': 221683.5817, 'reliability': {'0.1': 0.5141978826081489, '0.25': 0.5206438500796444, '0.5': 0.5279698372526826, '0.75': 0.53557241888833, '0.9': 0.5426087121688464}, 'trainable_params': 7573151, 'total_params': 200709254}
